@@ -110,6 +110,7 @@ sup.cite a:hover { color: var(--brand); }
 .verdict--cycle { color: var(--cycle); background: var(--cycle-bg); }
 .verdict--watch { color: var(--watch); background: var(--watch-bg); }
 .verdict--incident { color: var(--incident); background: var(--incident-bg); }
+.verdict--review { color: var(--ink); background: var(--hl); }
 .tag.tag--soft { background: var(--sunk); color: var(--ink-2); }
 .verdict-line .tag--soft { margin-left: 2px; }
 .chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 12px 0 12px !important; }
@@ -407,6 +408,7 @@ table.data td:nth-child(n+2):not(:last-child) { white-space: nowrap; }
 @media (max-width: 600px) { .week-more li { grid-template-columns: 1fr; gap: 4px; } .week-more .verdict { justify-self: start; } }
 .changes li[hidden] { display: none; }
 .search--week { margin: 4px 0 20px; max-width: 34rem; }
+.tldr + .search--week { margin-top: 28px; }
 [data-week-section][hidden], [data-search][hidden] { display: none; }
 
 /* Homepage search suggestions */
