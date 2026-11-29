@@ -28,11 +28,11 @@
   ],
   "product": "Drupal core",
   "disclosed": "2026-11-18",
-  "updated": "2026-11-26",
+  "updated": "2026-11-29",
   "verdict": "now",
-  "tile_line": "Both bugs exploited, no login. First in CISA KEV.",
-  "tldr": "Drupal's installer, `install.php`, can let someone with no login take over a site. Drupal's 18 Nov fix was incomplete, and both bugs are exploited; the first is in CISA KEV. Block `install.php`, check for a takeover, then update and run `update.php`.",
-  "summary": "The first bug (CVE-2026-132165, 18 Nov, Highly critical 20 of 25, complex attack) is in CISA KEV; Drupal credits Anthropic's OSS Scanner with finding it and reports attacks from 19 Nov, and a proof of concept posted on GitHub on 20 Nov replaces the main admin account on 11.4.12 after planting a half-finished installer state itself, and shows no code execution. The second (CVE-2026-136716, 25 Nov, 21 of 25, basic attack) is about sites left in an unusual or incomplete install state, production sites included, which stayed open to takeover after the first fix; Drupal gives no date or source for attacks on it. The new fix makes the installer refuse to continue an install that has no session token recorded, and an update hook marks stuck sites as installed, which is why `update.php` must run.",
+  "tile_line": "Both bugs exploited, no login. Both in CISA KEV.",
+  "tldr": "Drupal's installer, `install.php`, can let someone with no login take over a site. Drupal's 18 Nov fix was incomplete, and both bugs are exploited and in CISA KEV. Block `install.php`, check for a takeover, then update and run `update.php`.",
+  "summary": "The first bug (CVE-2026-132165, 18 Nov, Highly critical 20 of 25, complex attack) is in CISA KEV; Drupal credits Anthropic's OSS Scanner with finding it and reports attacks from 19 Nov, and a proof of concept posted on GitHub on 20 Nov replaces the main admin account on 11.4.12 after planting a half-finished installer state itself, and shows no code execution. The second (CVE-2026-136716, 25 Nov, 21 of 25, basic attack) is about sites left in an unusual or incomplete install state, production sites included, which stayed open to takeover after the first fix; Drupal gives no date or source for attacks on it, and CISA added it to KEV on 27 Nov. The new fix makes the installer refuse to continue an install that has no session token recorded, and an update hook marks stuck sites as installed, which is why `update.php` must run.",
   "status": {
     "exploit": "public",
     "attacks": "seen",
@@ -139,7 +139,7 @@
     },
     {
       "label": "Why it's Patch now",
-      "text": "Drupal rates the exploitable setups as uncommon (`TD:Uncommon`) but doesn't list them, and says the user interface doesn't show whether a site is in the vulnerable state, so you can't rule your site out. `install.php` stays reachable unless you block it, attacks on live sites are reported for both bugs, and the first is in CISA KEV. A related, older hole in the installer was already being probed: on 28 Oct 2025 someone on Drupal's issue 3455853 reported automated requests trying to exploit it. The workaround is one web server rule.",
+      "text": "Drupal rates the exploitable setups as uncommon (`TD:Uncommon`) but doesn't list them, and says the user interface doesn't show whether a site is in the vulnerable state, so you can't rule your site out. `install.php` stays reachable unless you block it, attacks on live sites are reported for both bugs, and both are in CISA KEV. A related, older hole in the installer was already being probed: on 28 Oct 2025 someone on Drupal's issue 3455853 reported automated requests trying to exploit it. The workaround is one web server rule.",
       "cite": [
         1,
         15,
@@ -164,9 +164,9 @@
       "date": "18 Nov"
     },
     {
-      "title": "CISA KEV catalog: added 24 Nov 2026, due 27 Nov, forensic triage required",
+      "title": "CISA KEV catalog: first bug added 24 Nov 2026 (due 27 Nov), second added 27 Nov (due 30 Nov), forensic triage required",
       "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
-      "date": "24 Nov"
+      "date": "27 Nov"
     },
     {
       "title": "Drupal docs: securing the installer, web server rules and checks",
@@ -256,6 +256,10 @@
     }
   ],
   "changes": [
+    {
+      "date": "2026-11-29",
+      "text": "CISA added the second bug, CVE-2026-136716, to its exploited list (KEV) on 27 Nov, so both bugs are in KEV now."
+    },
     {
       "date": "2026-11-26",
       "text": "Drupal's 18 Nov fix was incomplete: a second bug (CVE-2026-136716, SA-CORE-2026-019) is also exploited. The fix is now 11.4.14, 11.3.23 or 10.6.23 plus running `update.php`, after Drupal's checks for a takeover, which the update would disturb."
