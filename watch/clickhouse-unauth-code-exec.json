@@ -1,0 +1,140 @@
+{
+  "id": "clickhouse-unauth-code-exec",
+  "title": "ClickHouse Server: code execution without a login, under conditions ClickHouse hasn't described",
+  "cves": [
+    "CVE-2026-116366"
+  ],
+  "product": "ClickHouse",
+  "evaluated": "2026-11-28",
+  "decision": "watch",
+  "recheck": "2026-12-05",
+  "why": "ClickHouse rates it 9.5 and says an attacker needs no login, but only \"under certain conditions\" it hasn't described, and it rates the attack as hard to pull off. There's no public code-execution exploit, no reported attacks and no CISA KEV listing, and CISA's assessment in the CVE record says no exploitation and not automatable. Fixes have been out since 30 Oct, ClickHouse Cloud is already patched, and we found little discussion beyond a few security news sites and one third-party GitHub repository. A page would make it look bigger than what's known. Whatever this CVE turns out to be, ClickHouse also bundles Brotli, and the exploited Brotli bug has its own page: [Brotli](/brotli/).",
+  "page_if": [
+    "a public exploit that runs code, or a credible report of attacks",
+    "a CISA KEV listing",
+    "ClickHouse confirming which part of the server is vulnerable and which setups are exposed",
+    "wide discussion beyond security news sites"
+  ],
+  "facts": [
+    {
+      "text": "ClickHouse's security changelog (30 Oct 2026): under certain conditions, an unauthenticated user with network access could execute arbitrary code on ClickHouse Server. Fixed in 26.3.62.3 (LTS), 26.8.36.3 (LTS), 26.9.27.3 and 26.10.3.7; ClickHouse Cloud and BYOC deployments are patched. Credited to Elshad Toklayev.",
+      "cite": [
+        1
+      ]
+    },
+    {
+      "text": "The CVE record, titled by ClickHouse \"Unauthenticated RCE vulnerability against ClickHouse Server\", scores it CVSS 4.0 9.5 with high attack complexity and files it as an integer overflow (CWE-190). It lists the 26.3, 26.8, 26.9 and 26.10 lines as affected below the fixed builds, and other versions default to affected. CISA's assessment in the same record: exploitation none, not automatable. GitHub's advisory GHSA-qhgw-ghp3-xh36 is unreviewed and carries the same score.",
+      "cite": [
+        2,
+        3
+      ]
+    },
+    {
+      "text": "ClickHouse supports 26.11, 26.10, 26.9, 26.8 and 26.3 with security updates; 26.4 to 26.7, 26.1, 26.2 and 25.x and older aren't supported. The newest releases on the supported lines are 26.11.4.11, 26.10.15.10, 26.9.41.4, 26.8.49.6 (LTS) and 26.3.73.9 (LTS), all from 27 Nov 2026.",
+      "cite": [
+        4,
+        5
+      ]
+    },
+    {
+      "text": "A third-party GitHub repository (googlesky, since 31 Oct) says the cause is the bundled Brotli 1.2.0 decoder, the same bug as CVE-2026-111497, reached through HTTP requests with `Content-Encoding: br`. Its README calls the bug pre-authorization, but its exploit script says the attacker must be able to log in, and that the \"certain conditions\" are the `default` user with an empty password on a server listening beyond localhost. It offers a denial-of-service tool, not code execution. It also says 26.8.34.13 and 26.9.25.15 aren't vulnerable because they still bundle Brotli 1.0.9, which disagrees with this CVE's affected ranges and with the Brotli CVE record, which lists every Brotli from 1.0.3 to before 1.0.10 as affected. ClickHouse hasn't confirmed any of this, and an out-of-bounds write in Brotli doesn't match the CWE-190 integer overflow in the CVE record.",
+      "cite": [
+        6,
+        2,
+        15
+      ]
+    },
+    {
+      "text": "The fixed builds carry two candidate fixes, and ClickHouse hasn't said which one fixes the CVE. ClickHouse's pull request #127419 (merged 25 Oct) moves its bundled Brotli to 1.2.1, which its Brotli fork ties to CVE-2026-111497, and says the bug is reachable through `Content-Encoding: br` requests, `.br` files and Parquet; the four fixed builds are the first on their lines with that Brotli. The same builds also merged a ClickHouse-internal fix (commit 95f8d3da67 on 26.10) that rejects out-of-range decimal scales in wire data; its code comment says one affected reader \"is reached from the pre-auth native settings reader\".",
+      "cite": [
+        7,
+        8,
+        9,
+        12,
+        13,
+        14
+      ]
+    },
+    {
+      "text": "Debian 12 ships a very old ClickHouse, 18.16, which Debian marks vulnerable; it has postponed a fix and is considering ending support for the package. Not on CISA's KEV catalog (catalog of 27 Nov 2026).",
+      "cite": [
+        10,
+        11
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "ClickHouse: security changelog, CVE-2026-116366 fixed versions, Cloud and BYOC patched",
+      "url": "https://clickhouse.com/docs/resources/changelogs/security-changelog",
+      "date": "30 Oct"
+    },
+    {
+      "title": "CVE record (ClickHouse): affected ranges, CVSS 4.0 9.5, CWE-190, CISA assessment",
+      "url": "https://www.cve.org/CVERecord?id=CVE-2026-116366",
+      "date": "30 Oct"
+    },
+    {
+      "title": "GitHub Advisory Database: GHSA-qhgw-ghp3-xh36 (unreviewed)",
+      "url": "https://github.com/advisories/GHSA-qhgw-ghp3-xh36",
+      "date": "30 Oct"
+    },
+    {
+      "title": "ClickHouse SECURITY.md: versions supported with security updates",
+      "url": "https://github.com/ClickHouse/ClickHouse/blob/master/SECURITY.md"
+    },
+    {
+      "title": "GitHub: ClickHouse releases, 27 Nov releases on every supported line",
+      "url": "https://github.com/ClickHouse/ClickHouse/releases",
+      "date": "27 Nov"
+    },
+    {
+      "title": "googlesky on GitHub: third-party Brotli root-cause claim and DoS tool, not confirmed by ClickHouse",
+      "url": "https://github.com/googlesky/CVE-2026-116366",
+      "date": "31 Oct"
+    },
+    {
+      "title": "ClickHouse pull request #127419: Brotli 1.2.0 to 1.2.1, how the decoder bug is reached, backports",
+      "url": "https://github.com/ClickHouse/ClickHouse/pull/127419",
+      "date": "25 Oct"
+    },
+    {
+      "title": "ClickHouse's Brotli fork, pull request #2: rebase onto Brotli 1.2.1 for CVE-2026-111497",
+      "url": "https://github.com/ClickHouse/brotli/pull/2"
+    },
+    {
+      "title": "GitHub: ClickHouse 26.10.2.103 to 26.10.3.7, with the Brotli bump and the ClickHouse-internal fix (commit 95f8d3da67)",
+      "url": "https://github.com/ClickHouse/ClickHouse/compare/v26.10.2.103-stable...v26.10.3.7-stable"
+    },
+    {
+      "title": "Debian tracker: CVE-2026-116366, bookworm 18.16 vulnerable, fix postponed",
+      "url": "https://security-tracker.debian.org/tracker/CVE-2026-116366"
+    },
+    {
+      "title": "CISA KEV catalog: not listed",
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"
+    },
+    {
+      "title": "GitHub: ClickHouse 26.9.25.15 to 26.9.27.3, with the Brotli bump and the same internal fix",
+      "url": "https://github.com/ClickHouse/ClickHouse/compare/v26.9.25.15-stable...v26.9.27.3-stable"
+    },
+    {
+      "title": "GitHub: ClickHouse 26.8.34.13 to 26.8.36.3, with the Brotli bump and the same internal fix",
+      "url": "https://github.com/ClickHouse/ClickHouse/compare/v26.8.34.13-lts...v26.8.36.3-lts"
+    },
+    {
+      "title": "GitHub: ClickHouse 26.3.60.2 to 26.3.62.3, with the Brotli bump and the same internal fix",
+      "url": "https://github.com/ClickHouse/ClickHouse/compare/v26.3.60.2-lts...v26.3.62.3-lts"
+    },
+    {
+      "title": "CVE record: CVE-2026-111497 (Brotli), affected from 1.0.3 to before 1.0.10, and 1.1.0 and 1.2.0",
+      "url": "https://www.cve.org/CVERecord?id=CVE-2026-111497"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-11-28",
+      "text": "Evaluated: watch, no page. icez researched it and proposed a full page in a pull request on GitHub (#62); the facts here build on that work, rechecked against ClickHouse's own sources."
+    }
+  ]
+}
