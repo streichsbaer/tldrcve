@@ -36,7 +36,7 @@
     "Spring Boot"
   ],
   "disclosed": "2026-11-19",
-  "updated": "2026-11-24",
+  "updated": "2026-11-29",
   "verdict": "cycle",
   "tile_line": "CISA says 9.1, Apache says Low. Off-by-default features.",
   "tldr": "Apache disclosed 11 Tomcat bugs on 19 Nov 2026. None has a public exploit or attacks, and all but one need a feature you turn on; the \"9.1 critical\" is CISA's score, Apache rates it Low. Update Tomcat; TLS-PSK clusters stay on TLS 1.2.",
@@ -99,15 +99,14 @@
     },
     {
       "label": "Clusters: stay on TLS 1.2",
-      "text": "If your cluster uses TLS-PSK, keep it on TLS 1.2: on TLS 1.3 a node without the key can join (CVE-2026-133325). The fix comes in 11.0.30, 10.1.63 and 9.0.125; Apache hasn't announced a date, and we'll check again by 28 Nov 2026. The old EncryptInterceptor isn't fixed (CVE-2026-95517) and Apache has deprecated it: move to TLS-PSK on TLS 1.2.",
+      "text": "If your cluster uses TLS-PSK, keep it on TLS 1.2: on TLS 1.3 a node without the key can join (CVE-2026-133325). The fix comes in 11.0.30, 10.1.63 and 9.0.125; on 29 Nov Apache still listed them as not yet released, with no date announced. We'll check again by 3 Dec 2026. The old EncryptInterceptor isn't fixed (CVE-2026-95517) and Apache has deprecated it: move to TLS-PSK on TLS 1.2.",
       "cite": [
+        1,
+        2,
+        3,
         7,
-        8,
-        1
-      ],
-      "pending": {
-        "expected": "2026-11-28"
-      }
+        8
+      ]
     },
     {
       "label": "Don't panic over the 9.1",
@@ -286,6 +285,11 @@
     }
   ],
   "changes": [
+    {
+      "date": "2026-11-29",
+      "minor": true,
+      "text": "Rechecked: the cluster fix (11.0.30, 10.1.63, 9.0.125) is still not released, and no Spring Boot release brings in a fixed Tomcat yet."
+    },
     {
       "date": "2026-11-24",
       "text": "Corrected: the 13–16 Nov releases fix 9 of the 11 bugs, not 10; the EncryptInterceptor bug isn't fixed (Apache has deprecated it)."

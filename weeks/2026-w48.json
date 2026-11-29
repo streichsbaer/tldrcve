@@ -1,0 +1,4 @@
+{
+  "week": "2026-W48",
+  "intro": "Exploited bugs led the week: seven of the 13 new vulnerability pages are on CISA's exploited list, among them Check Point Management, Cisco Expressway, GeoServer and Drupal's installer, whose 18 Nov fix turned out to be incomplete. Seven incidents got pages too, including 1Password, Todoist and SAP's GitHub incident, and Linux distros are still shipping fixes for Nfs2root and NoisyTCP."
+}

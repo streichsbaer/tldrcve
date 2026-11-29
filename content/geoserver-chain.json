@@ -53,15 +53,18 @@
   "product": "GeoServer",
   "disclosed": "2026-11-23",
   "news": "2026-11-25",
-  "updated": "2026-11-26",
+  "updated": "2026-11-29",
   "verdict": "now",
-  "tile_line": "Public exploit, no login, default setup. Probes seen.",
-  "tldr": "Five chained bugs let someone with no login run code on an unpatched GeoServer in its default setup. Exploit code is public and attackers are already probing servers. Update GeoServer now, or use GeoServer's workarounds until you can.",
-  "summary": "CryptoCat reported the chain on 2 Aug 2026: leak the data directory path (CVE-2026-129244), save a stored query without logging in through `service=x/WFS` (CVE-2026-129243), read the admin password digest and the remember-me key through XML injection (CVE-2026-120705), forge an admin cookie with that key, which ships as `geoserver` (CVE-2026-129245), and run commands through an uploaded database (CVE-2026-129242); Eye Security, which also found CVE-2026-120705 and counts over 3,000 GeoServer servers online, ends with a different admin bug instead (CVE-2026-120704). Sources disagree on what attackers are doing: watchTowr's post on X says its honeypots saw CVE-2026-120705 and CVE-2026-129243 used in error-based probes that create and invoke stored queries, while its FAQ says all five are exploited but its table marks only CVE-2026-129245; no source has shown attackers getting as far as running commands. The Hacker News lists CVE-2026-120704 as the chain's last step; GeoServer says it's CVE-2026-129242.",
+  "tile_line": "Public exploit, no login, default setup. In CISA KEV.",
+  "tldr": "Five chained bugs let someone with no login run code on an unpatched GeoServer in its default setup. Exploit code is public, attackers are probing servers and two of the bugs are in CISA KEV. Update GeoServer now, or use its workarounds until you can.",
+  "summary": "CryptoCat reported the chain on 2 Aug 2026: leak the data directory path (CVE-2026-129244), save a stored query without logging in through `service=x/WFS` (CVE-2026-129243), read the admin password digest and the remember-me key through XML injection (CVE-2026-120705), forge an admin cookie with that key, which ships as `geoserver` (CVE-2026-129245), and run commands through an uploaded database (CVE-2026-129242); Eye Security, which also found CVE-2026-120705 and counts over 3,000 GeoServer servers online, ends with a different admin bug instead (CVE-2026-120704). Sources disagree on what attackers are doing: watchTowr's post on X says its honeypots saw CVE-2026-120705 and CVE-2026-129243 used in error-based probes that create and invoke stored queries, while its FAQ says all five are exploited but its table marks only CVE-2026-129245; CISA added the two from watchTowr's post, CVE-2026-120705 and CVE-2026-129243, to KEV on 27 Nov. No source has shown attackers getting as far as running commands. The Hacker News lists CVE-2026-120704 as the chain's last step; GeoServer says it's CVE-2026-129242.",
   "status": {
     "exploit": "public",
     "attacks": "seen",
-    "kev": null,
+    "kev": {
+      "added": "2026-11-27",
+      "due": "2026-11-30"
+    },
     "no_login": true,
     "scare": 3.3
   },
@@ -241,8 +244,9 @@
       "date": "24 Nov"
     },
     {
-      "title": "CISA KEV catalog: not listed",
-      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"
+      "title": "CISA KEV catalog: CVE-2026-120705 and CVE-2026-129243 added 27 Nov 2026, due 30 Nov",
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+      "date": "27 Nov"
     },
     {
       "title": "GeoServer docs: About GeoServer page shows build information when logged in",
@@ -262,6 +266,10 @@
     }
   ],
   "changes": [
+    {
+      "date": "2026-11-29",
+      "text": "CISA added CVE-2026-120705 and CVE-2026-129243, the two bugs watchTowr saw used on its honeypots, to its exploited list (KEV) on 27 Nov."
+    },
     {
       "date": "2026-11-26",
       "text": "Published."
