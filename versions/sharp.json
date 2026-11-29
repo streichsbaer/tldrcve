@@ -8,13 +8,13 @@
     "https://github.com/lovell/sharp/releases"
   ],
   "filter": "sharp",
-  "checked": "2026-11-24",
+  "checked": "2026-11-29",
   "lines": [
     {
       "line": "0.35",
       "key": "0.35",
-      "latest": "0.35.5",
-      "released": "2026-09-27"
+      "latest": "0.35.6",
+      "released": "2026-11-28"
     }
   ],
   "older": "Versions before 0.35.5 bundle the unfixed librsvg. Check with `npm ls sharp`.",
