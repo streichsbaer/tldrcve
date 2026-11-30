@@ -5,7 +5,15 @@
     "php",
     "php-fpm",
     "mod_php",
-    "session.upload_progress"
+    "session.upload_progress",
+    "pan-os",
+    "palo alto",
+    "panorama",
+    "check point",
+    "mobile access",
+    "fragnesia",
+    "cve-2026-46300",
+    "cve-2026-123039"
   ],
   "cves": [
     "CVE-2026-109618",
@@ -17,29 +25,32 @@
   ],
   "product": "PHP",
   "disclosed": "2026-10-21",
-  "updated": "2026-11-24",
+  "updated": "2026-11-30",
   "verdict": "now",
-  "tile_line": "Exploited in the wild. In CISA KEV.",
-  "tldr": "Two bugs in PHP itself let an attacker with no login run code on web servers running PHP. Exploited, on CISA's exploited list. If you serve PHP on the web, update now, to the 19 Nov 2026 releases or later, and restart it.",
-  "summary": "PHP's 19 Nov 2026 releases also close two gaps PHP found in the October fix (CVE-2026-129481 and CVE-2026-129182); PHP says code execution through either hasn't been demonstrated. See the [PHP 19 Nov release](/php-2026-11-19/) page. PHP 8.1 and older get no official release.",
+  "tile_line": "Exploited on web servers and firewalls. In CISA KEV.",
+  "tldr": "Two bugs in PHP let an attacker with no login run code on PHP web servers and on Palo Alto and Check Point firewalls that bundle it. Exploited, on CISA's exploited list. Update PHP to the 19 Nov 2026 releases or later and restart it; patch those firewalls.",
+  "summary": "Firewalls bundle PHP too: Palo Alto (attacks reported from 27 Oct) and Check Point (12 Nov) report attacks on their own web interfaces, and Check Point says a couple of dozen unpatched gateways were hit from 30 Oct to 4 Nov, some with destructive activity. CISA says Fragnesia (CVE-2026-46300), a Linux kernel bug on its exploited list since 28 Oct, can be chained with PHP2Shell to run commands as root; Palo Alto says attackers did that on PAN-OS. PHP's 19 Nov 2026 releases also close two gaps PHP found in the October fix (CVE-2026-129481 and CVE-2026-129182); PHP says code execution through either hasn't been demonstrated. See the [PHP 19 Nov release](/php-2026-11-19/) page. PHP 8.1 and older get no official release.",
   "affected": [
     {
-      "label": "PHP older than 8.2.35 / 8.3.36 / 8.4.27 / 8.5.12",
-      "text": "Or any end-of-life branch (8.1 and older), or patched but workers not restarted since. Check the runtime that serves the web, not just the CLI. Distros may backport the fix without changing the version number.",
+      "label": "The PHP serving the web is unpatched",
+      "text": "Every PHP older than 8.2.35 / 8.3.36 / 8.4.27 / 8.5.12 is affected, including end-of-life branches (8.1 and older). A patched PHP stays vulnerable until its workers restart. Check the runtime that serves the web, not just the CLI. Distros may backport the fix without changing the version number. Firewalls bundle their own PHP: Palo Alto PAN-OS is affected until you install the hotfix for your release (older, unsupported releases get none). Check Point Security Gateways from R80 to R82.20 are affected until they have the PHP2Shell hotfix (23 Oct) or the November Jumbo Hotfix, and Check Point lists Spark firewalls R77.20.x, R80.20.x, R81.10.x and R82.00.x too, pointing to sk1000302.",
       "cmd": "php -v\nphp-fpm -v",
       "cite": [
         1,
-        5
+        5,
+        14,
+        16
       ]
     },
     {
       "label": "PHP serves web requests",
-      "text": "Via mod_php, PHP-FPM, php-cgi, FrankenPHP or LiteSpeed. Full exploitation has been shown on Apache mod_php, and for CVE-2026-109619 also on PHP-FPM. Command-line-only use isn't in scope.",
-      "cmd": "apachectl -M | grep php",
+      "text": "This includes mod_php, PHP-FPM, php-cgi, FrankenPHP and LiteSpeed. Full exploitation has been shown on Apache mod_php, and for CVE-2026-109619 also on PHP-FPM. Command-line-only use isn't in scope. On PAN-OS it's the management web interface (web UI and XML API), including a dataplane interface with a management profile; GlobalProtect and Captive Portal aren't affected. On Check Point Security Gateways it's the Mobile Access Portal; for Spark, Check Point only says firewall web interfaces.",
       "cite": [
         1,
         2,
-        3
+        3,
+        14,
+        16
       ]
     }
   ],
@@ -56,6 +67,17 @@
       ],
       "versions": [
         "php"
+      ]
+    },
+    {
+      "label": "Patch Palo Alto and Check Point firewalls",
+      "text": "PAN-OS: install the hotfix for your release from Palo Alto's advisory (for example 12.2.4-h1, 12.1.10-h3, 11.2.16-h1, 11.1.16-h4 or 10.2.18-h13); unsupported releases get none. Restrict the management interface to trusted internal addresses: the attacks Palo Alto describes targeted interfaces exposed to the internet. Later hotfixes (such as 12.2.4-h3 or 11.2.16-h3) also fix Fragnesia (CVE-2026-46300), the Linux root bug attackers chained with PHP2Shell; if your management interface is reachable from the internet, Palo Alto says to take them now. Check Point: install the November Jumbo Hotfix on all gateways and management servers, internet-facing Mobile Access gateways first. It also fixes CVE-2026-123039, the root bug used after PHP2Shell. Check Point's indicators include PHP session files containing `upload_progress_pwn` and a process named like `CPconfigdaemon`.",
+      "cite": [
+        14,
+        15,
+        16,
+        17,
+        18
       ]
     },
     {
@@ -138,9 +160,37 @@
       "title": "PHP GHSA-2fjv: CVE-2026-129182, fatal-error backtrace refilled after shutdown",
       "url": "https://github.com/php/php-src/security/advisories/GHSA-2fjv-p558-g82m",
       "date": "19 Nov"
+    },
+    {
+      "title": "Palo Alto Networks: CVE-2026-109618 advisory, PAN-OS management interface affected and attacked, fixed hotfixes",
+      "url": "https://security.paloaltonetworks.com/CVE-2026-109618",
+      "date": "21 Oct"
+    },
+    {
+      "title": "Palo Alto Networks PAN-SA-2026-0015: Fragnesia fixed in PAN-OS, exploited only after PHP2Shell",
+      "url": "https://security.paloaltonetworks.com/PAN-SA-2026-0015",
+      "date": "25 Nov"
+    },
+    {
+      "title": "Check Point: active exploitation of PHP2Shell and CVE-2026-123039 on Security Gateways, affected versions, indicators",
+      "url": "https://blog.checkpoint.com/security/security-advisory-active-exploitation-of-php2shell-and-local-privilege-escalation/",
+      "date": "12 Nov"
+    },
+    {
+      "title": "CISA KEV catalog: Fragnesia (CVE-2026-46300) added 28 Oct, can be chained with PHP2Shell; CVE-2026-123039 added 13 Nov",
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"
+    },
+    {
+      "title": "Palo Alto Networks: CVE-2026-109618 advisory as archived 27 Oct 2026, \"Very limited exploitation has been observed\"",
+      "url": "https://web.archive.org/web/20261027171028/https://security.paloaltonetworks.com/CVE-2026-109618",
+      "date": "27 Oct"
     }
   ],
   "changes": [
+    {
+      "date": "2026-11-30",
+      "text": "Added Palo Alto PAN-OS and Check Point gateways: both bundle PHP and report attacks on their web interfaces. The page should have said so since 21 Oct (PAN-OS affected; attacks reported from 27 Oct) and 12 Nov. Added their fixes, Check Point's indicators, and Fragnesia (CVE-2026-46300), the Linux root bug CISA says can be chained with PHP2Shell. \"Are you affected?\" is reworded so each item is one condition."
+    },
     {
       "date": "2026-11-24",
       "text": "Corrected the count of Critical PHP advisories on 19 Nov (seven).",
@@ -199,5 +249,9 @@
     "kev": [
       4
     ]
-  }
+  },
+  "also_in": [
+    "PAN-OS",
+    "Check Point Gateways"
+  ]
 }
