@@ -1,0 +1,42 @@
+{
+  "id": "erlang-otp",
+  "name": "Erlang/OTP",
+  "about": "The newest release on each supported Erlang/OTP line. Each one fixes every Erlang/OTP bug we cover.",
+  "feed": "github:erlang/otp:major",
+  "latest_from": [
+    "https://github.com/erlang/otp/releases"
+  ],
+  "filter": "erlang",
+  "checked": "2026-11-30",
+  "lines": [
+    {
+      "line": "OTP 29",
+      "key": "29",
+      "latest": "29.1.3",
+      "released": "2026-11-24"
+    },
+    {
+      "line": "OTP 28",
+      "key": "28",
+      "latest": "28.5.0.9",
+      "released": "2026-11-24"
+    },
+    {
+      "line": "OTP 27",
+      "key": "27",
+      "latest": "27.3.4.20",
+      "released": "2026-11-24"
+    }
+  ],
+  "older": "Erlang/OTP supports the last three releases with security fixes. On OTP 26 or older, move to OTP 27 or newer.",
+  "sources": [
+    {
+      "title": "GitHub: Erlang/OTP releases",
+      "url": "https://github.com/erlang/otp/releases"
+    },
+    {
+      "title": "GitHub: Erlang/OTP SECURITY.md, the last three releases are supported",
+      "url": "https://github.com/erlang/otp/blob/master/SECURITY.md"
+    }
+  ]
+}
