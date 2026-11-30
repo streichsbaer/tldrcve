@@ -1,0 +1,47 @@
+{
+  "id": "rabbitmq",
+  "name": "RabbitMQ",
+  "about": "The newest release on each RabbitMQ line with community support. Each one fixes every RabbitMQ bug we cover.",
+  "feed": "github:rabbitmq/rabbitmq-server",
+  "latest_from": [
+    "https://github.com/rabbitmq/rabbitmq-server/releases",
+    "https://www.rabbitmq.com/release-information"
+  ],
+  "filter": "rabbitmq",
+  "checked": "2026-11-30",
+  "lines": [
+    {
+      "line": "4.4",
+      "key": "4.4",
+      "latest": "4.4.1",
+      "released": "2026-11-16"
+    },
+    {
+      "line": "4.3",
+      "key": "4.3",
+      "latest": "4.3.8",
+      "released": "2026-11-16",
+      "note": "Community support ends 31 Jan 2027."
+    }
+  ],
+  "older": "Community support for 4.2 and older has ended. Newer 4.2, 4.1 and 3.13 releases go to commercial customers only; otherwise move to 4.3 or 4.4.",
+  "sources": [
+    {
+      "title": "GitHub: RabbitMQ releases",
+      "url": "https://github.com/rabbitmq/rabbitmq-server/releases"
+    },
+    {
+      "title": "RabbitMQ: release information, community and commercial support per line",
+      "url": "https://www.rabbitmq.com/release-information"
+    }
+  ],
+  "unfixed": [
+    {
+      "line": "4.2",
+      "note": "4.2.9 to 4.2.12 have no public fix: community support has ended. Move to 4.3 or 4.4.",
+      "pages": [
+        "rabbitmq-oauth2-token"
+      ]
+    }
+  ]
+}
