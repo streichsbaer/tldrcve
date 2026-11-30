@@ -106,7 +106,7 @@
     {
       "date": "2026-11-12",
       "who": "record",
-      "text": "Bert de Jong (HOB ICT Security) reports a Q-Dir 12.83 installer from a software catalog that installs a Python remote-access trojan running as SYSTEM. Later that day they add that the catalog vendor says the file came from the official Q-Dir site, which served it for a period before a clean version was restored. BleepingComputer says SoftwareOK confirmed this to de Jong; de Jong's post credits the catalog vendor.",
+      "text": "Bert de Jong (HOB ICT Security) reports a Q-Dir 12.83 installer from a software catalog that installs a Python remote-access trojan running as SYSTEM. They also report that the catalog vendor says the file came from the official Q-Dir site, which served it for a period before a clean version was restored. BleepingComputer says SoftwareOK confirmed this to de Jong; de Jong's post credits the catalog vendor.",
       "cite": [
         2,
         5
@@ -186,8 +186,8 @@
   },
   "affected": [
     {
-      "label": "Recent Q-Dir/DesktopOK install",
-      "text": "You installed or updated Q-Dir or DesktopOK on Windows on or after 28 Oct 2026, from softwareok.com, a software catalog that redistributes it, or the program's own updater. AhnLab saw malicious files created during updates too, and warns that versions it hasn't listed can also be affected. Nobody has published when the bad files were served: AhnLab gives no dates, the first detection we found is 9 Nov and Aura said it was still going on 23 Nov. 28 Oct is our own cut-off: that's when DesktopOK 12.82, the oldest tampered version, came out.",
+      "label": "You use Q-Dir/DesktopOK",
+      "text": "Both are SoftwareOK's Windows tools. Copies come from softwareok.com, from software catalogs that redistribute them, and through the programs' own updater; AhnLab saw malicious files created during updates too, and warns that versions it hasn't listed can also be affected. Nobody has published when the bad files were served: AhnLab gives no dates, the first detection we found is 9 Nov and Aura said it was still going on 23 Nov. Our advice: treat any install or update since 28 Oct 2026, when DesktopOK 12.82, the oldest tampered version, came out, as worth checking.",
       "cite": [
         1,
         2,
@@ -227,19 +227,21 @@
     },
     {
       "label": "Look for its Run entry",
-      "text": "Thrunting Labs reported a Registry Run entry named `DeviceSyncUpdate_b2`, as quoted by BleepingComputer. The report doesn't say which Run key, so this checks the machine-wide ones (including the 32-bit one) and the current user's; it prints nothing when none of them has it.",
+      "text": "Thrunting Labs reported the Run entry `DeviceSyncUpdate_b2` under `HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Run`. As our own precaution, this also checks the two machine-wide Run keys. It prints nothing when none of them has it.",
       "cmd": "Get-ItemProperty -Path 'HKLM:\\Software\\Microsoft\\Windows\\CurrentVersion\\Run', 'HKLM:\\Software\\WOW6432Node\\Microsoft\\Windows\\CurrentVersion\\Run', 'HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Run' -Name DeviceSyncUpdate_b2 -ErrorAction SilentlyContinue",
       "cite": [
+        4,
         5
       ]
     },
     {
       "label": "Search your network logs",
-      "text": "AhnLab gives the control server as `8.210.69.51` on port 9876, and the download address as `mail.c1a2.top` (files `7zr.exe` and `dsv2_py39_agent.7z` under `/dl/`). De Jong saw connections to `8.210.69.51` on port 9876 or 443. Search firewall, proxy and DNS logs back to late October. This command only shows connections open at the moment you run it.",
+      "text": "AhnLab gives the control server as `8.210.69.51` on port 9876, and the download address as `mail.c1a2.top` (files `7zr.exe` and `dsv2_py39_agent.7z` under `/dl/`). De Jong saw connections to `8.210.69.51` on port 9876 or 443, and Thrunting Labs on ports 9876 and 9092. As our own precaution, search firewall, proxy and DNS logs back to late October. This command only shows current TCP connections, including ones that are closing.",
       "cmd": "Get-NetTCPConnection -RemoteAddress 8.210.69.51 -ErrorAction SilentlyContinue",
       "cite": [
         1,
-        2
+        2,
+        4
       ]
     },
     {
@@ -281,7 +283,7 @@
       "date": "16 Nov"
     },
     {
-      "title": "Kostas (Thrunting Labs) on X: loader launches a signed Q-Dir.exe from C:\\Users\\Public",
+      "title": "Kostas (Thrunting Labs) on X: signed Q-Dir.exe launched from C:\\Users\\Public, HKCU Run entry DeviceSyncUpdate_b2, connections to 8.210.69.51 on ports 9876 and 9092, activity 11 to 15 Nov",
       "url": "https://x.com/Kostastsale/status/2122403027307114902",
       "date": "16 Nov"
     },
