@@ -1,5 +1,543 @@
 {
   "week": "2026-W48",
   "tldr": "Exploited bugs led the week: seven of the 13 new vulnerability pages are on CISA's exploited list, from Check Point and Cisco Expressway to GeoServer and Drupal. Seven incidents got pages too.",
-  "intro": "Drupal's 18 Nov installer fix turned out to be incomplete, and CISA added two GeoServer bugs and Drupal's second installer bug to KEV on 27 Nov. The incidents include 1Password, Todoist and SAP's GitHub incident, and Linux distros are still shipping fixes for Nfs2root and NoisyTCP."
+  "intro": "Drupal's 18 Nov installer fix turned out to be incomplete, and CISA added two GeoServer bugs and Drupal's second installer bug to KEV on 27 Nov. The incidents include 1Password, Todoist and SAP's GitHub incident, and Linux distros are still shipping fixes for Nfs2root and NoisyTCP.",
+  "snapshot": {
+    "start": "2026-11-23",
+    "end": "2026-11-29",
+    "new": [
+      "mitel-micollab",
+      "checkpoint-gt13",
+      "cisco-expressway",
+      "geoserver-chain",
+      "vmsa-2026-0011",
+      "drupal-installer",
+      "juniper-ssr-conductor",
+      "optimizely-malware",
+      "azure-apim-secrets",
+      "sap-portal-jndi",
+      "todoist-breach",
+      "hexpm-break-in",
+      "nfs2root",
+      "cia-odni-breach",
+      "noisytcp",
+      "sap-github-incident",
+      "onepassword-breach",
+      "grafana-2026-11-24",
+      "whatsapp-nov-2026",
+      "linux-socket-race"
+    ],
+    "changed": [
+      [
+        "2026-11-29",
+        "tomcat-2026-11-19",
+        "Rechecked: the cluster fix (11.0.30, 10.1.63, 9.0.125) is still not released, and no Spring Boot release brings in a fixed Tomcat yet."
+      ],
+      [
+        "2026-11-29",
+        "geoserver-chain",
+        "CISA added CVE-2026-120705 and CVE-2026-129243, the two bugs watchTowr saw used on its honeypots, to its exploited list (KEV) on 27 Nov."
+      ],
+      [
+        "2026-11-29",
+        "drupal-installer",
+        "CISA added the second bug, CVE-2026-136716, to its exploited list (KEV) on 27 Nov, so both bugs are in KEV now."
+      ],
+      [
+        "2026-11-28",
+        "sap-github-incident",
+        "Rechecked: no new statement from SAP or GitHub, and no product, package or repository named. The free-to-read part of Handelsblatt's updated article doesn't list the steps SAP reportedly took, so heise and All About Security, which reported them from Handelsblatt, are now cited for them. Added Handelsblatt's insider report that SAP detected the incident in the week before its 27 Nov report, and All About Security's report, citing Handelsblatt, that every code change must now be cryptographically signed."
+      ],
+      [
+        "2026-11-28",
+        "noisytcp",
+        "Red Hat released fixes for its older RHEL 8.6 (AUS and EUS Long-Life) and RHEL 10.0 EUS streams. RHEL 9.8 and 10.2 still have no fix."
+      ],
+      [
+        "2026-11-28",
+        "nfs2root",
+        "Red Hat released fixes for RHEL 8 and 10.2 (and its older 8.6 and 10.0 streams), and Debian fixed Debian 12's default kernel in 6.1.192-3. RHEL 6, 7 and 9 and Ubuntu still have no fix. Red Hat's score is a verified 9.4; this page said 9.8 before."
+      ],
+      [
+        "2026-11-28",
+        "linux-sctp-root",
+        "Corrected: an older kernel version doesn't rule you out. The change that caused the bug was also copied into the 4.14.16, 4.9.79, 4.4.114, 4.1.50, 3.18.93, 3.16.55 and 3.2.100 stable kernels in 2018. Rechecked: still no stable kernel with the fix, it's in none of the stable queues, and it has no CVE."
+      ],
+      [
+        "2026-11-27",
+        "mysql-client",
+        "Oracle released the fixed MySQL NDB Cluster 8.0.51, 8.4.13.1, 9.7.4.1 and 26.10.0.1 on 26 Nov; the Cluster step now says to update."
+      ],
+      [
+        "2026-11-26",
+        "ruby2shell",
+        "Rechecked: Veria Labs hasn't published its proof of concept yet, though it had planned to on 25 Nov."
+      ],
+      [
+        "2026-11-26",
+        "optimizely-malware",
+        "Optimizely published the root cause: a legacy free-trial signup flaw plus a legacy impersonation feature, used on real users whose addresses the attacker found by brute force. Added that its own sign-in page served the code, the earlier test-code window from 01:20 UTC, updated indicators and Optimizely's new CSP advice."
+      ],
+      [
+        "2026-11-26",
+        "noisytcp",
+        "Red Hat released a fix for RHEL 8.8 Telecommunications Update Service and SAP customers (4.18.0-477.181.1.el8_8)."
+      ],
+      [
+        "2026-11-26",
+        "drupal-installer",
+        "Drupal's 18 Nov fix was incomplete: a second bug (CVE-2026-136716, SA-CORE-2026-019) is also exploited. The fix is now 11.4.14, 11.3.23 or 10.6.23 plus running `update.php`, after Drupal's checks for a takeover, which the update would disturb."
+      ],
+      [
+        "2026-11-25",
+        "vmsa-2026-0011",
+        "Exploit code for the vCenter login bypass (CVE-2026-123903) was posted on GitHub on 24 Nov 2026. Raised to Patch now, scare 2.9 to 3.3; patch vCenter first. Still no attacks reported and none of the 23 on CISA's exploited list."
+      ],
+      [
+        "2026-11-25",
+        "azure-apim-secrets",
+        "Now an incident page: it already happened, so it shows how bad it is instead of a patch verdict. What to do is unchanged."
+      ],
+      [
+        "2026-11-24",
+        "vcenter-zero-day",
+        "Broadcom fixed a second, separate vCenter login bypass in the same service (CVE-2026-123903). vCenter 8.0 U3m covers both; on 9.1 and 9.0, update again to 9.1.2 or 9.0.2.0300. VCF 9.1.2 also removes the upgrade block that 8.0 U3m and 9.0.2.0200 created."
+      ],
+      [
+        "2026-11-24",
+        "tomcat-2026-11-19",
+        "Corrected: the 13–16 Nov releases fix 9 of the 11 bugs, not 10; the EncryptInterceptor bug isn't fixed (Apache has deprecated it)."
+      ],
+      [
+        "2026-11-24",
+        "synology-dsm",
+        "Corrected: Synology's own warning says the bug was patched in December 2024, while its advisory and the DSM 7 fixes date from November 2024; the page now says so. The ransomware name C3RB3R comes from BleepingComputer, not Synology. CISA now marks known ransomware use. Synology's warning points to its advisory SA-24:20 but names no CVE; corrected the page's wording. Noted the two moderate bugs in the same advisory, and that its DSM 6.2 fix is for one of them."
+      ],
+      [
+        "2026-11-24",
+        "sshole",
+        "Clarified: the attack also needs another account with a real password hash, and OpenSSH calls 10.6p2 a workaround. Alpine and the CVE record give different working password lengths (257 vs 256 to 1024). musl itself hasn't changed crypt() yet."
+      ],
+      [
+        "2026-11-24",
+        "spring-security-el",
+        "Spring updated the score on 23 Nov; the rating is now medium, not critical, and now says the attacker needs high privileges; the page no longer says no login is needed."
+      ],
+      [
+        "2026-11-24",
+        "spring-2026-11-19",
+        "CVE-2026-59273 (ELRequestMatcher) is now medium: Spring lowered it on 23 Nov. Four critical advisories remain."
+      ],
+      [
+        "2026-11-24",
+        "sglang",
+        "NEAR AI has patched its own servers; SGLang still has no release with a fix (newest v0.5.23), and its partial fixes are merged but unreleased."
+      ],
+      [
+        "2026-11-24",
+        "ruby2shell",
+        "GitLab and Chatwoot shipped fixed releases; GitHub Enterprise Server 3.22.6 updated Ruby without naming this bug. The UTF-8 note now mentions a separate 4 GiB case-conversion bug fixed in the same releases. Added Mastodon and OpenProject backport versions."
+      ],
+      [
+        "2026-11-24",
+        "redcap-survey-rce",
+        "Corrected the headline: Unit 42 reported the attacks on 7 Oct; it didn't say they started that day."
+      ],
+      [
+        "2026-11-24",
+        "php2shell",
+        "Corrected the count of Critical PHP advisories on 19 Nov (seven)."
+      ],
+      [
+        "2026-11-24",
+        "php-sessions",
+        "PHP calls this bug separate from PHP2Shell, so the page no longer calls it a sibling."
+      ],
+      [
+        "2026-11-24",
+        "pam-mysql",
+        "The stopgap now matches the researcher's wording: delete password-less rows, not lock them."
+      ],
+      [
+        "2026-11-24",
+        "openssl-encodeblock",
+        "OpenSSL now rates it Low and says no attacker path is known; CISA lowered its score from 9.8 to 5.9. Dropped an outdated note on Debian and Ubuntu."
+      ],
+      [
+        "2026-11-24",
+        "nginx2root",
+        "Clarified: the public exploit can run code as the worker user, not only crash nginx; it gets around ASLR with addresses the bug itself leaks. Added how hard the public exploit is to use (about 128 GB of traffic, built for a fresh test server) and Xint's claim that its own exploit works on busy cloud servers. Noted the 23 Nov releases, which also fix a separate `ssl_early_data` CPU bug."
+      ],
+      [
+        "2026-11-24",
+        "nextjs-image-rce",
+        "Corrected the SVG bypass range (15.0.0 onwards). Vercel's claim that upgrading Next.js pulls in a fixed sharp conflicts with 15.x's dependency range. Explained why CISA's \"poc\" doesn't make the exploit public. With SVG support on, Next.js passes SVGs through instead of handing them to sharp."
+      ],
+      [
+        "2026-11-24",
+        "mysql-client",
+        "Oracle released fixed MySQL Server 8.4.13.1, 9.7.4.1 and 26.10.0.1 on 24 Nov; verdict moved from Watching to Patch now if… Cluster fixes are dated 26 Nov. Noted that Oracle's patch table and CVE record describe the protocol differently."
+      ],
+      [
+        "2026-11-24",
+        "linux-socket-race",
+        "Linked the sibling bug NoisyTCP (CVE-2026-99288), fixed in the same patch series."
+      ],
+      [
+        "2026-11-24",
+        "linux-socket-race",
+        "Disclosed date changed from 20 Nov (CVE published) to 21 Oct 2026, when the fix and the bug were first discussed on the public netdev list. Workaround and processor wording narrowed to what the sources say; Ubuntu 18.04's 5.4 kernels added to the vulnerable list."
+      ],
+      [
+        "2026-11-24",
+        "linux-sctp-root",
+        "Rechecked: the 23 Nov stable kernels (7.3.6, 6.18.65, 6.12.119, 6.6.163, 6.1.193) don't have the fix and it isn't queued; Fedora Rawhide's build carrying it is now 7.4-rc4, still in testing. Still no CVE."
+      ],
+      [
+        "2026-11-24",
+        "java4shell",
+        "Clarified that the CPU and version checks help narrow it down but don't settle it: check every Java your apps use."
+      ],
+      [
+        "2026-11-24",
+        "iterm2-cat-rce",
+        "3.7.9 also closes the same hole in Kitty drag-and-drop replies and hardens title reports. The command's output shows between garbled shell errors; it isn't hidden."
+      ],
+      [
+        "2026-11-24",
+        "cisco-expressway",
+        "Cisco updated its advisory on 23 Nov to note the KEV listing; it says it has no direct evidence of active exploitation."
+      ],
+      [
+        "2026-11-24",
+        "chrome-zero-day",
+        "The bug is in libxslt, and upstream libxslt hasn't taken the fix. Added the rejected duplicate CVE-2026-125346 as a search term."
+      ],
+      [
+        "2026-11-24",
+        "brotli",
+        "Corrected: ELLIO reproduced the public exploit on official, unmodified Node.js builds and saw it in attacks, so it isn't limited to a weakened build. Java JNI wrappers around the C decoder are affected too. Added the GitHub advisory for the Python Brotli packages."
+      ],
+      [
+        "2026-11-24",
+        "apache-http2",
+        "Ubuntu 20.04's 2.4.41 is affected too; its fix comes only through Ubuntu Pro."
+      ],
+      [
+        "2026-11-24",
+        "4everable2shell",
+        "Corrected: the step to root may already have a CVE (N-able hasn't said which of its CVEs covers it), and Huntback saw attacks from 12 Nov; Rapid7 says N-able reported exploitation on 13 Nov, after N-able's 12 Nov update said it had seen no signs of compromise. N-able's 20 Nov update says to upgrade servers, Agents and Probes to 2026.4 HF4 (2026.4.1.40) as soon as possible; HF4 also updates N-central's Java for CVE-2026-114938."
+      ],
+      [
+        "2026-11-23",
+        "linux-sctp-root",
+        "Rechecked: the fix is in the 7.4-rc4 test release, but still in no stable kernel or stable queue, and it has no CVE yet. Summary now names the only distro kernels we found with it."
+      ]
+    ],
+    "releases": [
+      [
+        "2026-11-29",
+        "litellm",
+        "LiteLLM",
+        "1.111",
+        "1.111.1"
+      ],
+      [
+        "2026-11-28",
+        "sharp",
+        "sharp",
+        "0.35",
+        "0.35.6"
+      ],
+      [
+        "2026-11-28",
+        "litellm",
+        "LiteLLM",
+        "1.108 (LTS)",
+        "1.108.21"
+      ],
+      [
+        "2026-11-26",
+        "mysql",
+        "MySQL",
+        "NDB Cluster 26.10",
+        "26.10.0.1"
+      ],
+      [
+        "2026-11-26",
+        "mysql",
+        "MySQL",
+        "NDB Cluster 9.7",
+        "9.7.4.1"
+      ],
+      [
+        "2026-11-26",
+        "mysql",
+        "MySQL",
+        "NDB Cluster 8.4",
+        "8.4.13.1"
+      ],
+      [
+        "2026-11-26",
+        "mysql",
+        "MySQL",
+        "NDB Cluster 8.0",
+        "8.0.51"
+      ],
+      [
+        "2026-11-25",
+        "litellm",
+        "LiteLLM",
+        "1.110",
+        "1.110.4"
+      ],
+      [
+        "2026-11-25",
+        "litellm",
+        "LiteLLM",
+        "1.109",
+        "1.109.5"
+      ],
+      [
+        "2026-11-25",
+        "drupal",
+        "Drupal core",
+        "11.4",
+        "11.4.14"
+      ],
+      [
+        "2026-11-25",
+        "drupal",
+        "Drupal core",
+        "11.3",
+        "11.3.23"
+      ],
+      [
+        "2026-11-25",
+        "drupal",
+        "Drupal core",
+        "10.6",
+        "10.6.23"
+      ],
+      [
+        "2026-11-24",
+        "vcenter",
+        "VMware vCenter",
+        "9.1",
+        "9.1.2"
+      ],
+      [
+        "2026-11-24",
+        "vcenter",
+        "VMware vCenter",
+        "9.0",
+        "9.0.2.0300"
+      ],
+      [
+        "2026-11-24",
+        "mysql",
+        "MySQL",
+        "8.4",
+        "8.4.13.1"
+      ],
+      [
+        "2026-11-24",
+        "mysql",
+        "MySQL",
+        "9.7",
+        "9.7.4.1"
+      ],
+      [
+        "2026-11-24",
+        "mysql",
+        "MySQL",
+        "26.10",
+        "26.10.0.1"
+      ],
+      [
+        "2026-11-24",
+        "grafana",
+        "Grafana",
+        "13.3",
+        "13.3.2"
+      ],
+      [
+        "2026-11-24",
+        "grafana",
+        "Grafana",
+        "13.2",
+        "13.2.7"
+      ],
+      [
+        "2026-11-24",
+        "grafana",
+        "Grafana",
+        "13.1",
+        "13.1.11"
+      ],
+      [
+        "2026-11-24",
+        "grafana",
+        "Grafana",
+        "13.0",
+        "13.0.14"
+      ],
+      [
+        "2026-11-24",
+        "grafana",
+        "Grafana",
+        "12.4",
+        "12.4.16"
+      ],
+      [
+        "2026-11-24",
+        "esx",
+        "VMware ESX",
+        "9.1",
+        "9.1.2"
+      ],
+      [
+        "2026-11-24",
+        "esx",
+        "VMware ESX",
+        "9.0",
+        "9.0.2.0200"
+      ],
+      [
+        "2026-11-23",
+        "nginx-plus",
+        "NGINX Plus",
+        "37.x (CR)",
+        "37.3.1.1"
+      ],
+      [
+        "2026-11-23",
+        "nginx-plus",
+        "NGINX Plus",
+        "37.0 (LTS)",
+        "37.0.9.1"
+      ],
+      [
+        "2026-11-23",
+        "nginx",
+        "nginx",
+        "1.31 (mainline)",
+        "1.31.10"
+      ],
+      [
+        "2026-11-23",
+        "nginx",
+        "nginx",
+        "1.30 (stable)",
+        "1.30.8"
+      ]
+    ],
+    "ahead": [
+      {
+        "date": "2026-11-30",
+        "kind": "deadline",
+        "title": "CISA deadline: GeoServer chain",
+        "product": "GeoServer",
+        "note": "CISA's fix-by date for US federal civilian agencies.",
+        "expected": false,
+        "url": "/geoserver-chain/",
+        "source": "",
+        "match": "geoserver chain geoserver cve-2026-129244 cve-2026-129243 cve-2026-120705 cve-2026-129245 cve-2026-129242 cve-2026-120704 ghsa-4v26-c537-jvxc ghsa-rv5g-g2r9-58rj ghsa-39mw-5chv-jh47 ghsa-hgm3-wq4h-8vvq ghsa-9wf2-fcgq-vxhq ghsa-wc3v-48j7-xf57 geoserver geotools osgeo wfs stored query getfeaturebyid x/wfs xinclude xml injection remember-me rememberme hsqldb jdbc deserialization sqlite rce remote code execution pre-auth rce geoserver-unauth-rce-poc cve-2026-129244 cve-2026-129243 cve-2026-120705 cve-2026-129245 cve-2026-129242 cve-2026-120704 ghsa-4v26-c537-jvxc ghsa-rv5g-g2r9-58rj ghsa-39mw-5chv-jh47 ghsa-hgm3-wq4h-8vvq ghsa-9wf2-fcgq-vxhq ghsa-wc3v-48j7-xf57"
+      },
+      {
+        "date": "2026-12-01",
+        "kind": "deadline",
+        "title": "CISA deadline: Puppet Server RCE",
+        "product": "Puppet / OpenVox",
+        "note": "CISA's fix-by date for US federal civilian agencies.",
+        "expected": false,
+        "url": "/puppet/",
+        "source": "",
+        "match": "puppet server rce puppet / openvox cve-2026-115731 ghsa-ffr6-rwpm-p5wq puppet openvox puppet enterprise puppetserver autosign"
+      },
+      {
+        "date": "2026-12-01",
+        "kind": "pending",
+        "title": "Azure APIM secrets: Microsoft hasn't published details",
+        "product": "Azure API Management",
+        "note": "We'll check again by this date.",
+        "expected": true,
+        "url": "/azure-apim-secrets/",
+        "source": "",
+        "match": "azure apim secrets azure api management azure api management api management apim apim classic azure microsoft named values subscription keys direct management api management.azure-api.net equinor skagerak energi nsm mzk9-gh0 zero-day"
+      },
+      {
+        "date": "2026-12-01",
+        "kind": "pending",
+        "title": "OpenSSL base64: Update when 4.1.1 / 4.0.4 ship",
+        "product": "OpenSSL",
+        "note": "We'll check again by this date.",
+        "expected": true,
+        "url": "/openssl-encodeblock/",
+        "source": "",
+        "match": "openssl base64 openssl cve-2026-121481 ghsa-83xj-7xh4-4p7x openssl evp_encodeblock base64 s_client proxy_pass heap overflow cve-2026-121481 ghsa-83xj-7xh4-4p7x"
+      },
+      {
+        "date": "2026-12-02",
+        "kind": "deadline",
+        "title": "CISA deadline: LiteLLM RCE",
+        "product": "BerriAI LiteLLM proxy",
+        "note": "CISA's fix-by date for US federal civilian agencies.",
+        "expected": false,
+        "url": "/litellm/",
+        "source": "",
+        "match": "litellm rce berriai litellm proxy cve-2026-40217 ghsa-wxxx-gvqv-xp7p litellm berriai litellm proxy ai gateway test_custom_code custom code guardrail cve-2026-40217 cve-2026-42271 cve-2026-42208 cve-2026-59822 cve-2026-47101 cve-2026-47102"
+      },
+      {
+        "date": "2026-12-08",
+        "kind": "patch-day",
+        "title": "Windows Patch Tuesday",
+        "product": "Microsoft Windows",
+        "note": "Windows monthly security updates come out on the second Tuesday of each month.",
+        "expected": false,
+        "url": "https://learn.microsoft.com/en-us/windows/deployment/update/release-cycle",
+        "source": "Microsoft: Windows monthly security update, second Tuesday of each month"
+      },
+      {
+        "date": "2026-12-08",
+        "kind": "release",
+        "title": "Chrome 159 stable",
+        "product": "Chrome",
+        "note": "Google's scheduled stable release day. Chrome updates itself; relaunch it to finish.",
+        "expected": false,
+        "url": "https://chromiumdash.appspot.com/schedule",
+        "source": "Chromium: release schedule"
+      },
+      {
+        "date": "2026-12-08",
+        "kind": "release",
+        "title": "Firefox 162",
+        "product": "Firefox",
+        "note": "Mozilla's scheduled release day. Update Firefox once it ships.",
+        "expected": false,
+        "url": "https://whattrainisitnow.com/release/?version=162",
+        "source": "Mozilla: Firefox 162 release schedule"
+      },
+      {
+        "date": "2026-12-15",
+        "kind": "patch-day",
+        "title": "Oracle Critical Security Patch Update",
+        "product": "Oracle",
+        "note": "Oracle's newer update stream, eight times a year, complementing the quarterly Critical Patch Updates.",
+        "expected": false,
+        "url": "https://www.oracle.com/security-alerts/",
+        "source": "Oracle: Critical Security Patch Update dates"
+      },
+      {
+        "date": "2026-12-17",
+        "kind": "release",
+        "title": "PHP releases",
+        "product": "PHP",
+        "note": "Not announced yet: PHP releases on a four-week cycle, and the last ones were on 19 Nov.",
+        "expected": true,
+        "url": "https://www.php.net/archive/2026.php#2026-11-18-1",
+        "source": "php.net: PHP's regular four-week release cycle"
+      }
+    ]
+  }
 }
