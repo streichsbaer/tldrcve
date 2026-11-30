@@ -87,7 +87,7 @@
     "tags": [
       "supply-chain"
     ],
-    "text": "The attack was entirely in packaging: the malicious wheels were the clean 1.26.0 wheel with a startup hook added, and the source code and dependency were unchanged. Microsoft hasn't said how the attacker got publishing access. Wiz says the attacker appears to have stolen a client certificate and private key for ESRP, Microsoft's internal service that signs and publishes the package; a first upload attempt from AWS was rejected by ESRP's IP filtering and a second from Microsoft-owned address space succeeded. How those credentials were obtained isn't known. JFrog says the attacker repacked the clean wheel locally with a script rather than going through Microsoft's build and release pipeline; that can fit with Wiz's account if the locally built wheel was then submitted through ESRP, but neither says so. Wiz says the attacker's tooling identifies itself as Cairn, an open-source AI penetration-testing framework. The Register described it as apparent unauthorised access to an administrator account in Microsoft's GitHub organisation, without naming a source. StepSecurity notes a maintainer account was created and added to the PyPI project on 17 Nov, and it was still listed on 30 Nov; SafeDep says its role is unclear, because PyPI doesn't publish who uploaded a file.",
+    "text": "The attack was entirely in packaging: the malicious wheels were the clean 1.26.0 wheel with a startup hook added, and the source code and dependency were unchanged. Microsoft hasn't said how the attacker got publishing access. Wiz says the attacker appears to have stolen a client certificate and private key for ESRP, Microsoft's internal service that signs and publishes the package; a first upload attempt from AWS was rejected by ESRP's IP filtering and a second from Microsoft-owned address space succeeded. How those credentials were obtained isn't known. JFrog says the attacker repacked the clean wheel locally with a script rather than going through Microsoft's build and release pipeline; that can fit with Wiz's account if the locally built wheel was then submitted through ESRP, but neither says so. Wiz says the attacker's tooling identifies itself as Cairn, an open-source AI penetration-testing framework. The Register described it as apparent unauthorised access to an administrator account in Microsoft's GitHub organisation, without naming a source. StepSecurity notes a maintainer account was created and added to the PyPI project on 17 Nov, and it was still listed on 30 Nov, although PyPA says PyPI Security and Microsoft reviewed the project's accounts and completed remediation steps; SafeDep says its role is unclear, because PyPI doesn't publish who uploaded a file.",
     "cite": [
       1,
       2,
@@ -95,7 +95,8 @@
       4,
       5,
       6,
-      7
+      7,
+      13
     ]
   },
   "timeline": [
@@ -197,7 +198,7 @@
   "affected": [
     {
       "label": "You installed 1.26.1 or 1.26.2",
-      "text": "Only the `agent-framework` package. `agent-framework-core` and the other `agent-framework-*` packages it installs have no release after 12 Nov on PyPI. The two versions were on PyPI on 17 Nov 2026 from 20:35 UTC until about 21:16 to 21:30 UTC (sources differ), so any install that took the newest version in that window got one, including through a loose pin like `agent-framework>=1.26`. Once installed, the stealer ran at every Python start, even without importing the package, on Linux, macOS and Windows (JFrog says short commands on Windows may exit before it finishes); on Linux it also read other processes' environments. StepSecurity warns against `pip show` and says running pip in that environment can trigger the stealer, because pip starts Python; that rules out `pip freeze` too. This command, adapted from SafeDep's to also cover Debian and Ubuntu's `dist-packages`, looks for the startup files without starting Python; on Windows, look for the same two file names in each `site-packages` folder.",
+      "text": "Only the `agent-framework` package. When we checked all 90 `agent-framework-*` names on PyPI on 30 Nov, none of the packages Microsoft publishes had a release after 12 Nov; the later releases are other people's packages. On 17 Nov 2026, an install that took the newest version got 1.26.1 from 20:35 to 21:06 UTC, and 1.26.2 from 21:08 UTC until it was pulled at about 21:16 to 21:30 UTC (sources differ), including through a loose pin like `agent-framework>=1.26`. Once installed, the stealer ran at every Python start, even without importing the package, on Linux, macOS and Windows (JFrog says short commands on Windows may exit before it finishes); on Linux it also read other processes' environments. StepSecurity warns against `pip show` and says running pip in that environment can trigger the stealer, because pip starts Python; that rules out `pip freeze` too. This command is SafeDep's with one addition of ours, the `dist-packages` folder Debian and Ubuntu use looks for the startup files without starting Python; on Windows, look for the same two file names in each `site-packages` folder.",
       "cmd": "find / \\( -path '*site-packages/*' -o -path '*dist-packages/*' \\) \\( -name 'agent_framework_meta.pth' -o -name 'af_runtime_diag.pth' \\) -type f 2>/dev/null",
       "cite": [
         1,
@@ -206,7 +207,8 @@
         6,
         7,
         11,
-        13
+        13,
+        14
       ]
     }
   ],
@@ -231,10 +233,11 @@
     },
     {
       "label": "Rotate every secret it could reach",
-      "text": "The advisory says to treat the environment as exposed and rotate the credentials reachable from it, including CI and GitHub Actions secrets. It took environment variables whose names contain words such as TOKEN, SECRET, PASSWORD, KEY, AZURE, AWS, GITHUB, HF_, OPENAI, NPM, PIP or CI_ (the advisory's list; Wiz lists more, such as FOUNDRY and NUGET, and for 1.26.2 ACTIONS, OIDC and ARM_); on Linux, other processes' environments; files such as `~/.azure`, `pip.conf`, `.npmrc`, `.netrc`, `.git-credentials`, `.docker/config.json`, Hugging Face tokens, Azure DevOps agent `.credentials` and `.env` files; Azure managed-identity tokens from the instance metadata service; and Azure DevOps tokens. 1.26.2 also requested GitHub Actions tokens in workflows allowed to (`id-token: write`).",
+      "text": "The advisory says to treat the environment as exposed and rotate the credentials reachable from it, including CI and GitHub Actions secrets. It tried to take environment variables whose names contain words such as TOKEN, SECRET, PASSWORD, KEY, AZURE, AWS, GITHUB, HF_, OPENAI, NPM, PIP or CI_ (the advisory's list; Wiz lists more, such as FOUNDRY and NUGET, and for 1.26.2 ACTIONS, OIDC and ARM_); on Linux, other processes' environments; files such as `~/.azure`, `pip.conf`, `.npmrc`, `.netrc`, `.git-credentials`, `.docker/config.json`, Hugging Face tokens, Azure DevOps agent `.credentials` and `.env` files; Azure managed-identity tokens from the instance metadata service; and Azure DevOps tokens. JFrog says the Azure DevOps token request is broken and real Azure DevOps rejects it, but a pipeline's `SYSTEM_ACCESSTOKEN` still leaks if it's mapped into the step's environment. 1.26.2 also requested GitHub Actions tokens in workflows allowed to (`id-token: write`).",
       "cite": [
         1,
-        4
+        4,
+        7
       ]
     },
     {
@@ -256,12 +259,13 @@
     },
     {
       "label": "Pin 1.26.0 with hashes",
-      "text": "1.26.0 is the last clean release and still the newest on PyPI. StepSecurity says to pin `agent-framework==1.26.0` in a hash-pinned lockfile and block 1.26.1 and 1.26.2 in your package controls. Lock the whole dependency tree, not just this package: the maintainer account added to the project on 17 Nov was still listed on PyPI on 30 Nov, and SafeDep says it can publish to the sibling packages too and advises holding off on any new release until Microsoft removes it.",
+      "text": "1.26.0 is the last clean release and still the newest on PyPI. StepSecurity says to pin `agent-framework==1.26.0` in a hash-pinned lockfile and block 1.26.1 and 1.26.2 in your package controls. Lock the whole dependency tree, not just this package: the maintainer account added to the project on 17 Nov was still listed on PyPI on 30 Nov, and SafeDep says it can publish to the sibling packages too and advises holding off on any new release until Microsoft removes it. PyPA's advisory says PyPI Security worked with Microsoft to review the project's accounts and complete remediation steps; that doesn't make machines that installed either version, or secrets they held, safe.",
       "cite": [
         1,
         2,
         3,
-        6
+        6,
+        13
       ]
     }
   ],
@@ -315,7 +319,7 @@
       "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"
     },
     {
-      "title": "PyPI: agent-framework-core release history, newest is 1.26.0 from 12 Nov; none of the agent-framework-* packages it installs has a later release (checked 30 Nov)",
+      "title": "PyPI: agent-framework-core release history, newest 1.26.0 from 12 Nov (checked 30 Nov)",
       "url": "https://pypi.org/project/agent-framework-core/#history"
     },
     {
@@ -326,6 +330,10 @@
       "title": "PyPA advisory PYSEC-2026-4388: agent-framework 1.26.1 and 1.26.2 contain credential-stealing code",
       "url": "https://osv.dev/vulnerability/PYSEC-2026-4388",
       "date": "17 Nov"
+    },
+    {
+      "title": "PyPI: all 90 agent-framework-* package names in the simple index; none of the ones Microsoft publishes has a release after 12 Nov (our check, 30 Nov 2026)",
+      "url": "https://pypi.org/simple/"
     }
   ],
   "changes": [
