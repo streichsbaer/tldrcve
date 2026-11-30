@@ -210,7 +210,7 @@
   "do": [
     {
       "label": "Look for the trojan's folder",
-      "text": "AhnLab says the trojan unpacks a Python runtime to `C:\\ProgramData\\Microsoft\\DeviceSync\\b2`, or another path such as `C:\\ProgramData\\DeviceSync\\b2` if that fails, and runs `py39\\pythonw.exe` with `py39\\agent\\py_client_dsv2.py`. De Jong also names `python.exe` running `check_deps.py` or `py_client_b2_dll.py` from `b2\\py39`, and `C:\\Windows\\Temp\\b2_py39_agent.7z` unpacked with `C:\\Windows\\Temp\\7zr.exe`. Uninstalling Q-Dir or DesktopOK doesn't remove it. This command prints True for a folder that exists.",
+      "text": "AhnLab says the trojan unpacks a Python runtime to `C:\\ProgramData\\Microsoft\\DeviceSync\\b2`, or another path such as `C:\\ProgramData\\DeviceSync\\b2` if that fails, and runs `py39\\pythonw.exe` with `py39\\agent\\py_client_dsv2.py`. De Jong also names `python.exe` running `check_deps.py` or `py_client_b2_dll.py` from `b2\\py39`, and `C:\\Windows\\Temp\\b2_py39_agent.7z` unpacked with `C:\\Windows\\Temp\\7zr.exe`. Uninstalling Q-Dir or DesktopOK may not remove it. This command prints True for a folder that exists.",
       "cmd": "Test-Path 'C:\\ProgramData\\Microsoft\\DeviceSync\\b2', 'C:\\ProgramData\\DeviceSync\\b2'",
       "cite": [
         1,
