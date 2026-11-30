@@ -8,6 +8,7 @@
     "GHSA-cvg6-q922-q66p"
   ],
   "product": "Linux kernel",
+  "disclosed": "2026-08-17",
   "evaluated": "2026-11-23",
   "decision": "page",
   "page": "nfs2root",

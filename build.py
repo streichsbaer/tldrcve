@@ -1403,9 +1403,11 @@ def watch_checks(all_c: list) -> tuple:
     for f in sorted(WATCH_DIR.glob("*.json")) if WATCH_DIR.exists() else []:
         w = json.loads(f.read_text())
         name = f"watch/{f.name}"
-        for key in ("id", "title", "cves", "evaluated", "decision", "why", "facts", "sources", "history"):
+        for key in ("id", "title", "cves", "disclosed", "evaluated", "decision", "why", "facts", "sources", "history"):
             if key not in w:
                 warnings.append(f"{name}: missing {key!r}")
+        if "disclosed" in w and not re.fullmatch(r"\d{4}-\d{2}-\d{2}", str(w["disclosed"])):
+            warnings.append(f"{name}: 'disclosed' must be YYYY-MM-DD")
         if w.get("decision") not in WATCH_DECISIONS:
             warnings.append(f"{name}: decision must be one of {', '.join(WATCH_DECISIONS)}")
         n_src = len(w.get("sources", []))

@@ -6,6 +6,7 @@
     "CVE-2026-76536"
   ],
   "product": "Splunk Enterprise",
+  "disclosed": "2026-11-18",
   "evaluated": "2026-11-20",
   "decision": "watch",
   "recheck": "2026-11-27",
