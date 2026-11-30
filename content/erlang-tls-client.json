@@ -12,7 +12,8 @@
     "cve-2026-116225",
     "cve-2026-116293",
     "cve-2026-116382",
-    "cve-2026-89422"
+    "cve-2026-89422",
+    "cve-2026-94200"
   ],
   "cves": [
     "CVE-2026-124286"
@@ -54,7 +55,7 @@
   "affected": [
     {
       "label": "Erlang/OTP without the fix",
-      "text": "Affected: every OTP from 17.0 that's older than 27.3.4.14 on OTP 27, 28.5.0.9 on OTP 28 or 29.0.3 on OTP 29 (the `ssl` app before 11.2.12.10, 11.6.0.8 or 11.7.3). OTP 26 and older are affected and no longer get fixes. Distro packages count: as of 30 Nov, Debian 12 (OTP 25) and 13 (OTP 27.3.4.1) are marked vulnerable, and Ubuntu rates it Medium but lists every release as needs evaluation. The first command prints an installed OTP's version (a `**` at the end means it was patched in place), the second its `ssl` version. A release (for example one built with `mix release`) usually has no OTP_VERSION file, so check `ssl` inside it with the third (use your release's name):",
+      "text": "Affected: every OTP from 17.0 that's older than 27.3.4.14 on OTP 27, 28.5.0.9 on OTP 28 or 29.0.3 on OTP 29 (the `ssl` app before 11.2.12.10, 11.6.0.8 or 11.7.3). OTP 17 through 26 are affected and no longer get fixes. Distro packages count: as of 30 Nov, Debian 12 (OTP 25) and 13 (OTP 27.3.4.1) are marked vulnerable, and Ubuntu rates it Medium but lists every release as needs evaluation. The first command prints an installed OTP's version (a `**` at the end means it was patched in place), the second its `ssl` version. A release (for example one built with `mix release`) usually has no OTP_VERSION file, so check `ssl` inside it with the third (use your release's name):",
       "cmd": "erl -noshell -eval '{ok, V} = file:read_file(filename:join([code:root_dir(), \"releases\", erlang:system_info(otp_release), \"OTP_VERSION\"])), io:put_chars(V), halt().'\nerl -noshell -eval 'application:load(ssl), {ok, V} = application:get_key(ssl, vsn), io:format(\"ssl ~s~n\", [V]), halt().'\nbin/RELEASE_NAME eval \"Application.load(:ssl); IO.puts(Application.spec(:ssl, :vsn))\"",
       "cite": [
         1,
@@ -63,7 +64,9 @@
         5,
         6,
         7,
-        10
+        10,
+        13,
+        14
       ]
     },
     {
@@ -100,10 +103,11 @@
     },
     {
       "label": "Can't update yet? Mind TLS 1.3",
-      "text": "Erlang's workaround is to let clients use only TLS 1.3 (`{versions, ['tlsv1.3']}`). But Erlang's TLS 1.3 client had its own critical server-impersonation bug, CVE-2026-89422, fixed only in 29.1.1, 28.5.0.7 and 27.3.4.18, and its workaround is the opposite: TLS 1.2 only. So on supported lines, TLS 1.3 only is safe just on 28.5.0.7 and 28.5.0.8; everywhere else, update. Erlang doesn't recommend its last resort, offering only static RSA suites: it gives up forward secrecy and the handshake may fail.",
+      "text": "Erlang's workaround is to let clients use only TLS 1.3 (`{versions, ['tlsv1.3']}`). But Erlang's TLS 1.3 client had its own critical server-impersonation bug, CVE-2026-89422, fixed only in 29.1.1, 28.5.0.7 and 27.3.4.18, and its workaround is the opposite: TLS 1.2 only. So among releases this bug still affects, TLS 1.3 only avoids both server-impersonation bugs just on 28.5.0.7 and 28.5.0.8; everywhere else, update. On 28.5.0.7, also leave `session_tickets` off (the default) or manual: with `{session_tickets, auto}`, a malicious TLS 1.3 server can crash TLS across the whole node (CVE-2026-94200, fixed in 28.5.0.8). Erlang doesn't recommend its last resort, offering only static RSA suites: it gives up forward secrecy and the handshake may fail.",
       "cite": [
         1,
-        12
+        12,
+        15
       ]
     }
   ],
@@ -167,6 +171,19 @@
       "title": "GitHub: Erlang/OTP advisory GHSA-rgxr-4g4w-j875 (CVE-2026-89422), TLS 1.3 client bug, fixed versions, TLS 1.2-only workaround",
       "url": "https://github.com/erlang/otp/security/advisories/GHSA-rgxr-4g4w-j875",
       "date": "22 Sep"
+    },
+    {
+      "title": "Erlang docs: application:get_key/2, read an application's version (vsn)",
+      "url": "https://www.erlang.org/doc/apps/kernel/application.html"
+    },
+    {
+      "title": "Elixir docs: Application.spec/2, read an application's version (:vsn)",
+      "url": "https://hexdocs.pm/elixir/Application.html#spec/2"
+    },
+    {
+      "title": "GitHub: Erlang/OTP advisory GHSA-m5mh-q53w-67jq (CVE-2026-94200), TLS 1.3 ticket store crash with session_tickets auto, fixed in 28.5.0.8",
+      "url": "https://github.com/erlang/otp/security/advisories/GHSA-m5mh-q53w-67jq",
+      "date": "14 Oct"
     }
   ],
   "changes": [
