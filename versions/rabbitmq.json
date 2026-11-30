@@ -38,7 +38,7 @@
   "unfixed": [
     {
       "line": "4.2",
-      "note": "4.2.9 to 4.2.12 have no public fix: community support has ended. Move to 4.3 or 4.4.",
+      "note": "The advisory lists 4.2.13 as fixed, but it isn't public: the last community release is 4.2.9, and community support ended 31 Jul 2026. Move to 4.3 or 4.4.",
       "pages": [
         "rabbitmq-oauth2-token"
       ]

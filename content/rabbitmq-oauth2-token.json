@@ -20,9 +20,9 @@
   "disclosed": "2026-11-27",
   "updated": "2026-11-30",
   "verdict": "if",
-  "tile_line": "No login, but only with OAuth2 and a client secret.",
+  "tile_line": "No-login admin takeover on OAuth2 setups with a secret.",
   "tldr": "RabbitMQ's management plugin lets anyone who can reach it get access tokens, admin ones if your identity provider allows it, when OAuth2 sign-in uses a client secret. The advisory shows how; no attacks seen. Update to 4.4.1 or 4.3.8.",
-  "summary": "A web route the management UI uses to swap sign-in codes for tokens, `/js/oidc-oauth/token-endpoint/<resource-server-id>`, forwards anyone's request to the identity provider, adds RabbitMQ's client secret and passes on the scope the caller asks for; with `grant_type=client_credentials` the provider can hand back a signed token with no login at all. RabbitMQ rates it critical; the reporter, shanz0ng, used such a token to create a new administrator and, as the password on the AMQP 0-9-1 port, to read, publish and delete messages on every virtual host. The fix (pull request #17937, 22 Oct) lets the route pass on only sign-in codes and refresh tokens; it shipped on 16 Nov and the advisory followed on 27 Nov, with no CVE yet. RabbitMQ published six more advisories that day, five of them fixed in the same releases; the most serious is a high-rated CSRF in the management API (GHSA-c22p-g5xq-x5jm).",
+  "summary": "A web route the management UI uses to swap sign-in codes for tokens, `/js/oidc-oauth/token-endpoint/<resource-server-id>`, forwards anyone's request to the identity provider, adds RabbitMQ's client secret and passes on the scope the caller asks for; with `grant_type=client_credentials` the provider can hand back a signed token with no login at all. RabbitMQ rates it critical; the reporter, shanz0ng, used such a token to create a new administrator and, as the password on the AMQP 0-9-1 port, to read, publish and delete messages on every virtual host. The fix (pull request #17937, 22 Oct) lets the route pass on only sign-in codes and refresh tokens; it shipped on 16 Nov and the advisory followed on 27 Nov, with no CVE yet. RabbitMQ published six more advisories that day; the most serious, a high-rated CSRF in the management API (GHSA-c22p-g5xq-x5jm), is fixed in the same releases.",
   "status": {
     "exploit": "public",
     "attacks": "none",
@@ -59,8 +59,7 @@
     },
     {
       "label": "OAuth2 sign-in with a client secret",
-      "text": "The management UI signs in through OAuth2 (`management.oauth_enabled = true`) and a client secret is set: `management.oauth_client_secret`, or `oauth_client_secret` for one resource server (`management.oauth_resource_servers.<id>.oauth_client_secret`). The advisory names only the first; RabbitMQ's code uses either. RabbitMQ's docs say the UI shouldn't normally need a secret, but some providers require one, for example UAA to refresh tokens. The command reads the usual Linux config files and prints `(set)` instead of the secret. Run it as root: no output can also mean the files aren't readable. `rabbitmq-diagnostics status` lists the files your node uses.",
-      "cmd": "grep -rhE '^[[:space:]]*management\\.(oauth_enabled|oauth_client_secret|oauth_resource_servers\\.[^.]+\\.oauth_client_secret)[[:space:]]*=' /etc/rabbitmq/rabbitmq.conf /etc/rabbitmq/conf.d 2>/dev/null | sed -E 's/(client_secret[[:space:]]*=).*/\\1 (set)/'",
+      "text": "The management UI signs in through OAuth2 (`management.oauth_enabled = true`) and a client secret is set: `management.oauth_client_secret`, or `oauth_client_secret` for one resource server (`management.oauth_resource_servers.<id>.oauth_client_secret`). The advisory names only the first; RabbitMQ's code uses either. RabbitMQ's docs say the UI shouldn't normally need a secret, but some providers require one, for example UAA to refresh tokens. Look for these keys in your config files; `rabbitmq-diagnostics status` lists the ones your node uses.",
       "cite": [
         1,
         12,
@@ -99,7 +98,7 @@
     },
     {
       "label": "Can't update yet?",
-      "text": "The advisory gives two workarounds: remove `management.oauth_client_secret`, or put authentication in front of the management port. Remove any per-resource-server `oauth_client_secret` too: the advisory doesn't mention it, but RabbitMQ's code uses it the same way. If your provider needs the secret, removing it can break signing in to the UI, so in that case we'd block the port from untrusted networks instead.",
+      "text": "The advisory gives two workarounds: remove `management.oauth_client_secret`, or put authentication in front of the management port. We'd also remove any per-resource-server `oauth_client_secret`: the advisory doesn't mention it, but RabbitMQ's code uses it the same way. If your provider needs the secret, removing it can break signing in to the UI, so in that case we'd block the port from untrusted networks instead.",
       "cite": [
         1,
         12,
@@ -108,7 +107,7 @@
     },
     {
       "label": "Look for a break-in",
-      "text": "RabbitMQ doesn't say what to check. We would, because updating doesn't undo what a stolen token already did: in the advisory's test, the token created a new administrator, and a token issued before the update keeps working until it expires. List users and remove any you didn't create, and look in your provider's logs for `client_credentials` or `password` token requests for RabbitMQ's client: the advisory says they come from the broker itself. The attacker never sees the secret itself, so rotating it isn't needed for this bug.",
+      "text": "RabbitMQ doesn't say what to check. We would, because updating doesn't undo what a stolen token already did: in the advisory's test, the token created a new administrator, and a token issued before the update keeps working until it expires. List users and remove any you didn't create, and look in your provider's logs for `client_credentials` or `password` token requests for RabbitMQ's client: the advisory says they come from the broker itself. We don't think the secret itself needs rotating for this bug: RabbitMQ's code adds it only to the request it sends your provider, so the attacker never sees it.",
       "cmd": "rabbitmqctl list_users",
       "cite": [
         1,
