@@ -20,7 +20,7 @@
   "disclosed": "2026-11-27",
   "updated": "2026-11-30",
   "verdict": "if",
-  "tile_line": "No-login admin takeover on OAuth2 setups with a secret.",
+  "tile_line": "No-login admin tokens on some OAuth2 setups.",
   "tldr": "RabbitMQ's management plugin lets anyone who can reach it get access tokens, admin ones if your identity provider allows it, when OAuth2 sign-in uses a client secret. The advisory shows how; no attacks seen. Update to 4.4.1 or 4.3.8.",
   "summary": "A web route the management UI uses to swap sign-in codes for tokens, `/js/oidc-oauth/token-endpoint/<resource-server-id>`, forwards anyone's request to the identity provider, adds RabbitMQ's client secret and passes on the scope the caller asks for; with `grant_type=client_credentials` the provider can hand back a signed token with no login at all. RabbitMQ rates it critical; the reporter, shanz0ng, used such a token to create a new administrator and, as the password on the AMQP 0-9-1 port, to read, publish and delete messages on every virtual host. The fix (pull request #17937, 22 Oct) lets the route pass on only sign-in codes and refresh tokens; it shipped on 16 Nov and the advisory followed on 27 Nov, with no CVE yet. RabbitMQ published six more advisories that day; the most serious, a high-rated CSRF in the management API (GHSA-c22p-g5xq-x5jm), is fixed in the same releases.",
   "status": {
