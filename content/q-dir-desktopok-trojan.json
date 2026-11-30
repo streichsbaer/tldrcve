@@ -1,0 +1,328 @@
+{
+  "slug": "q-dir-desktopok-trojan",
+  "kind": "incident",
+  "name": "Q-Dir trojan",
+  "aliases": [
+    "q-dir",
+    "qdir",
+    "quad explorer",
+    "desktopok",
+    "softwareok",
+    "softwareok.com",
+    "nenad hrg",
+    "python rat",
+    "remote access trojan",
+    "trojanized installer",
+    "supply chain attack",
+    "devicesync",
+    "microsoftedge_dcntel",
+    "devicesyncupdate_b2",
+    "py_client_dsv2.py",
+    "dsv2_py39_agent",
+    "c1a2.top",
+    "8.210.69.51",
+    "ahnlab",
+    "asec"
+  ],
+  "cves": [],
+  "product": "Q-Dir and DesktopOK",
+  "disclosed": "2026-11-12",
+  "news": "2026-11-26",
+  "updated": "2026-11-30",
+  "verdict": "if",
+  "tile_line": "Official downloads served a RAT. Cause still unknown.",
+  "tldr": "SoftwareOK's official site served tampered Q-Dir and DesktopOK installers that also install a remote-access trojan, found on real PCs. How the files were swapped is unknown. If you installed or updated either since 28 Oct 2026, check for its traces.",
+  "summary": "The bad installer runs the real, signed Q-Dir or DesktopOK from `C:\\Users\\Public` as a decoy, so the program works normally; Bert de Jong found it unsigned and about twice the normal size. The trojan brings its own Python, can run commands and Python code, move files and take screenshots, and checks running processes against a list of 1,206 process names of security products; AhnLab found Chinese-language comments in its code, and Thrunting Labs saw what looked like hands-on reconnaissance after one infection. SoftwareOK's notes for Q-Dir 12.84 (13 Nov) and 12.85 (21 Nov) blame a false-positive Windows virus alert, its Q-Dir and DesktopOK pages don't mention an attack (checked 30 Nov 2026), and it hadn't answered BleepingComputer.",
+  "incident": {
+    "checks": {
+      "confirmed": {
+        "state": "yes",
+        "cite": [
+          1,
+          2
+        ]
+      },
+      "taken": {
+        "state": "part",
+        "cite": [
+          1,
+          5
+        ]
+      },
+      "reach": {
+        "state": "yes",
+        "cite": [
+          1,
+          2,
+          3
+        ]
+      },
+      "entry": {
+        "state": "no",
+        "cite": [
+          1,
+          5
+        ]
+      },
+      "contained": {
+        "state": "no",
+        "cite": [
+          1,
+          5
+        ]
+      }
+    }
+  },
+  "root_cause": {
+    "tags": [
+      "supply-chain",
+      "unknown"
+    ],
+    "text": "Installers on SoftwareOK's own site were swapped for tampered ones, and AhnLab also saw malicious files created when existing installs updated themselves. Nobody has said how the files were replaced: AhnLab says the cause and path haven't been identified. Aura, who found a genuine Q-Dir 12.77 launching a malicious `Q-Dir_AutoUpdate.exe`, suspects SoftwareOK's update system was compromised; the exact method is unknown.",
+    "cite": [
+      1,
+      5
+    ]
+  },
+  "timeline": [
+    {
+      "date": "2026-10-28",
+      "who": "record",
+      "text": "SoftwareOK releases DesktopOK 12.82, the oldest version AhnLab later found tampered copies of. Q-Dir 12.83 follows on 4 Nov.",
+      "cite": [
+        7,
+        6,
+        1
+      ]
+    },
+    {
+      "date": "2026-11-09",
+      "who": "record",
+      "text": "Microsoft Defender for Endpoint starts flagging files dropped by Q-Dir on an endpoint, the researcher Aura reports.",
+      "cite": [
+        3
+      ]
+    },
+    {
+      "date": "2026-11-12",
+      "who": "record",
+      "text": "Bert de Jong (HOB ICT Security) reports a Q-Dir 12.83 installer from a software catalog that installs a Python remote-access trojan running as SYSTEM. They also report that the catalog vendor says the file came from the official Q-Dir site, which served it for a period before a clean version was restored. BleepingComputer says SoftwareOK confirmed this to de Jong; de Jong's post credits the catalog vendor.",
+      "cite": [
+        2,
+        5
+      ]
+    },
+    {
+      "date": "2026-11-13",
+      "who": "record",
+      "text": "SoftwareOK releases Q-Dir 12.84, describing it as an update for a false-positive Windows virus alert and saying no virus was actually present.",
+      "cite": [
+        6
+      ]
+    },
+    {
+      "date": "2026-11-16",
+      "who": "record",
+      "text": "Aura posts a warning that Q-Dir looks like a supply chain attack. Kostas (Thrunting Labs) adds hunting details, including the decoy Q-Dir launched from `C:\\Users\\Public`, a Run entry named `DeviceSyncUpdate_b2` and what looked like hands-on reconnaissance.",
+      "cite": [
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "date": "2026-11-21",
+      "who": "record",
+      "text": "SoftwareOK releases Q-Dir 12.85, again citing a false-positive Windows virus alert. DesktopOK 12.85 came out on 19 Nov.",
+      "cite": [
+        6,
+        7
+      ]
+    },
+    {
+      "date": "2026-11-23",
+      "who": "press",
+      "text": "Aura warns the attack is still going on after Q-Dir 12.85. Later, after a tip from MalwareHunterTeam, Aura links DesktopOK to the same attacker servers.",
+      "cite": [
+        5
+      ]
+    },
+    {
+      "date": "2026-11-26",
+      "who": "record",
+      "text": "AhnLab (ASEC) confirms tampered copies of Q-Dir 12.83, 12.84 and 12.85 and DesktopOK 12.82 and 12.85 on the official site, publishes their hashes and the trojan's traces, and says the cause is unknown. SoftwareOK releases DesktopOK 12.88 the same day.",
+      "cite": [
+        1,
+        7
+      ]
+    },
+    {
+      "date": "2026-11-28",
+      "who": "press",
+      "text": "BleepingComputer reports the attack and says SoftwareOK hasn't replied to its questions.",
+      "cite": [
+        5
+      ]
+    }
+  ],
+  "status": {
+    "exploit": "none",
+    "attacks": "seen",
+    "kev": null,
+    "scare": 3.2
+  },
+  "status_cite": {
+    "exploit": [
+      1
+    ],
+    "attacks": [
+      1,
+      2,
+      3
+    ],
+    "kev": [
+      9
+    ]
+  },
+  "affected": [
+    {
+      "label": "You use Q-Dir/DesktopOK",
+      "text": "Both are SoftwareOK's Windows tools. Copies come from softwareok.com, from software catalogs that redistribute them, and through the programs' own updater; AhnLab saw malicious files created during updates too, and warns that versions it hasn't listed can also be affected. Nobody has published when the bad files were served: AhnLab gives no dates, the first detection we found is 9 Nov and Aura said it was still going on 23 Nov. Our advice: treat any install or update since 28 Oct 2026, when DesktopOK 12.82, the oldest tampered version, came out, as worth checking.",
+      "cite": [
+        1,
+        2,
+        3,
+        5,
+        7
+      ]
+    },
+    {
+      "label": "You got a tampered copy",
+      "text": "Not every copy was bad: AhnLab found clean and tampered files for each affected version (Q-Dir 12.83, 12.84 and 12.85, DesktopOK 12.82 and 12.85) and lists both sets of SHA-256 hashes in its Table 1. De Jong says the genuine installer is signed by Nenad Hrg and the tampered one is unsigned and about twice the size. If you still have the installer, check its signature (Status should be `Valid` and the signer Nenad Hrg) and compare `Get-FileHash` with AhnLab's clean hashes in its Table 1 (SoftwareOK's Q-Dir download page lists only the current 12.85 hashes). The command uses the Q-Dir x64 installer's file name; for DesktopOK or another file, put in your installer's name. If you don't have it, or it came through the updater, you can't rule this out this way: look for the traces under Clean up.",
+      "cmd": "Get-AuthenticodeSignature -FilePath .\\Q-Dir_Installer_x64.exe | Format-List Status, SignerCertificate",
+      "cite": [
+        1,
+        2,
+        8
+      ]
+    }
+  ],
+  "do": [
+    {
+      "label": "Look for the trojan's folder",
+      "text": "AhnLab says the trojan unpacks a Python runtime to `C:\\ProgramData\\Microsoft\\DeviceSync\\b2`, or another path such as `C:\\ProgramData\\DeviceSync\\b2` if that fails, and runs `py39\\pythonw.exe` with `py39\\agent\\py_client_dsv2.py`. De Jong also names `python.exe` running `check_deps.py` or `py_client_b2_dll.py` from `b2\\py39`, and `C:\\Windows\\Temp\\b2_py39_agent.7z` unpacked with `C:\\Windows\\Temp\\7zr.exe`. Uninstalling Q-Dir or DesktopOK may not remove it. This command prints True for a folder that exists.",
+      "cmd": "Test-Path 'C:\\ProgramData\\Microsoft\\DeviceSync\\b2', 'C:\\ProgramData\\DeviceSync\\b2'",
+      "cite": [
+        1,
+        2
+      ]
+    },
+    {
+      "label": "Look for its scheduled task",
+      "text": "AhnLab says the trojan restarts through a scheduled task named `\\UPnp\\MicrosoftEdge_dcntel`. Run this in an administrator prompt; \"cannot find the file specified\" means the task isn't there.",
+      "cmd": "schtasks /query /tn \"\\UPnp\\MicrosoftEdge_dcntel\" /v /fo list",
+      "cite": [
+        1
+      ]
+    },
+    {
+      "label": "Look for its Run entry",
+      "text": "Thrunting Labs reported the Run entry `DeviceSyncUpdate_b2` under `HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Run`. As our own precaution, this also checks the two machine-wide Run keys. It prints nothing when none of them has it.",
+      "cmd": "Get-ItemProperty -Path 'HKLM:\\Software\\Microsoft\\Windows\\CurrentVersion\\Run', 'HKLM:\\Software\\WOW6432Node\\Microsoft\\Windows\\CurrentVersion\\Run', 'HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Run' -Name DeviceSyncUpdate_b2 -ErrorAction SilentlyContinue",
+      "cite": [
+        4,
+        5
+      ]
+    },
+    {
+      "label": "Search your network logs",
+      "text": "AhnLab gives the control server as `8.210.69.51` on port 9876, and the download address as `mail.c1a2.top` (files `7zr.exe` and `dsv2_py39_agent.7z` under `/dl/`). De Jong saw connections to `8.210.69.51` on port 9876 or 443, and Thrunting Labs on ports 9876 and 9092. As our own precaution, search firewall, proxy and DNS logs back to late October. This command only shows current TCP connections, including ones that are closing.",
+      "cmd": "Get-NetTCPConnection -RemoteAddress 8.210.69.51 -ErrorAction SilentlyContinue",
+      "cite": [
+        1,
+        2,
+        4
+      ]
+    },
+    {
+      "label": "Found something? Reimage",
+      "text": "De Jong says to isolate and reimage the machine, then reset passwords and revoke sessions for everyone who used it, because removing the folder doesn't remove the persistence. AhnLab says to isolate it and work out whether more malware ran or data left. The trojan ran as SYSTEM, could read files and take screenshots, and what looked like hands-on activity by an attacker was seen on at least one infected PC, so we'd also rotate any keys, tokens or saved logins on it.",
+      "cite": [
+        1,
+        2,
+        5
+      ]
+    },
+    {
+      "label": "Reinstall a checked copy",
+      "text": "AhnLab says to uninstall, reinstall the latest version, which it says has been verified as safe, and check its SHA-256 against the one on SoftwareOK's download page first (Q-Dir and DesktopOK each have their own download page listing the current version's hashes); its clean hash for the Q-Dir 12.85 x64 installer, `f6ed37559bca28eff3379e4a87c36383e0b0913c058bf124a8b20d5ea975706d`, matches the one that page lists (checked 30 Nov 2026). The newest versions are Q-Dir 12.85 and DesktopOK 12.88 (checked 30 Nov 2026); Q-Dir 12.85 is one of the versions with tampered copies, so the hash check matters. Aura's 23 Nov warning that it was still going on predates AhnLab's 26 Nov report, and SoftwareOK hasn't said how its files were swapped or that it's fixed, so until it does we'd check the signature of every new download and not rely on the built-in updater.",
+      "cite": [
+        1,
+        6,
+        7,
+        8,
+        10
+      ]
+    }
+  ],
+  "versions_skip": "There's no flaw in Q-Dir or DesktopOK to patch: the files on SoftwareOK's site were swapped. SoftwareOK hasn't said the problem is fixed, so there's no safe version to list.",
+  "sources": [
+    {
+      "title": "AhnLab ASEC: tampered Q-Dir and DesktopOK installers on SoftwareOK's site, affected versions, hashes, folder, scheduled task, C2, cause unknown",
+      "url": "https://asec.ahnlab.com/en/96827/",
+      "date": "26 Nov"
+    },
+    {
+      "title": "Bert de Jong (HOB ICT Security): trojanized Q-Dir 12.83, unsigned and twice the size, came from the official site, indicators, what to do",
+      "url": "https://www.linkedin.com/feed/update/urn:li:share:7526619219313037312/",
+      "date": "12 Nov"
+    },
+    {
+      "title": "Aura on X: suspected Q-Dir supply chain attack, Defender flagged it on 9 Nov",
+      "url": "https://x.com/SecurityAura/status/2122355975726276646",
+      "date": "16 Nov"
+    },
+    {
+      "title": "Kostas (Thrunting Labs) on X: signed Q-Dir.exe launched from C:\\Users\\Public, HKCU Run entry DeviceSyncUpdate_b2, connections to 8.210.69.51 on ports 9876 and 9092, activity 11 to 15 Nov",
+      "url": "https://x.com/Kostastsale/status/2122403027307114902",
+      "date": "16 Nov"
+    },
+    {
+      "title": "BleepingComputer: researchers' timeline, Q-Dir_AutoUpdate.exe, DeviceSyncUpdate_b2 Run entry, still ongoing 23 Nov, SoftwareOK no reply (updated 29 Nov)",
+      "url": "https://www.bleepingcomputer.com/news/security/q-dir-and-desktopok-windows-utilities-compromised-to-push-python-rat/",
+      "date": "28 Nov"
+    },
+    {
+      "title": "SoftwareOK: Q-Dir version history, 12.83 to 12.85 dates, false-positive notes",
+      "url": "https://www.softwareok.com/?seite=Freeware/Q-Dir/History"
+    },
+    {
+      "title": "SoftwareOK: DesktopOK version history, 12.82 to 12.88 dates",
+      "url": "https://www.softwareok.com/?seite=Freeware/DesktopOK/History"
+    },
+    {
+      "title": "SoftwareOK: Q-Dir download page, SHA-256 of each file",
+      "url": "https://www.softwareok.com/?Download=Q-Dir"
+    },
+    {
+      "title": "CISA KEV catalog: no CVE named, so nothing listed",
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"
+    },
+    {
+      "title": "SoftwareOK: DesktopOK download page, SHA-256 hashes for the current version",
+      "url": "https://www.softwareok.com/?Download=DesktopOK"
+    }
+  ],
+  "changes": [
+    {
+      "date": "2026-11-30",
+      "text": "Published."
+    }
+  ],
+  "orgs": [
+    {
+      "name": "SoftwareOK (Nenad Hrg), maker of Q-Dir and DesktopOK",
+      "url": "https://www.softwareok.com/"
+    }
+  ]
+}
