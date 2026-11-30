@@ -30,7 +30,7 @@
       ]
     },
     {
-      "text": "ClickHouse supports 26.11, 26.10, 26.9, 26.8 and 26.3 with security updates; 26.4 to 26.7, 26.1, 26.2 and 25.x and older aren't supported. Every supported line has had newer releases since the fixed builds, most recently on 29 Nov 2026 (26.10.17.2, 26.9.42.15, 26.8.51.4 and 26.3.75.5) and 28 Nov 2026 (26.11.5.8).",
+      "text": "ClickHouse supports 26.11, 26.10, 26.9, 26.8 and 26.3 with security updates; 26.4 to 26.7, 26.1, 26.2 and 25.x and older aren't supported. Every supported line has had releases since the fixes, most recently on 29 Nov 2026 (26.10.17.2, 26.9.42.15, 26.8.51.4 and 26.3.75.5) and 28 Nov 2026 (26.11.5.8).",
       "cite": [
         4,
         5
