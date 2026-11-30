@@ -19,8 +19,8 @@
   "disclosed": "2026-11-26",
   "updated": "2026-11-30",
   "verdict": "if",
-  "tile_line": "Exploited. No login if guest access is on as shipped.",
-  "tldr": "Cacti, a network monitoring tool, has a bug letting any user with default rights become admin and run commands, or anyone if guest access is on as shipped. It's exploited, with public exploit code. No release fixes it: apply Cacti's patch, turn guest off.",
+  "tile_line": "Exploited. No login if guest access is turned on.",
+  "tldr": "Cacti, a network monitoring tool, has a bug letting any user with default rights become admin and run commands, or anyone if guest access is turned on. It's exploited, with public exploit code. No release fixes it: apply Cacti's patch, turn guest off.",
   "summary": "The attacker saves a crafted \"graphs per page\" preference, which Cacti later pastes into a database query (SQL injection); from there they make themselves admin, or plant a command that Cacti's realtime graph page runs. Despite the name, commands run as the user behind Cacti's web server and poller, often not root. amdadulbari reported the logged-in bug to Cacti on 19 Nov, which rates it 8.8 (high); a researcher called ek0ms savi0r published the guest chain on 26 Nov, and watchTowr saw attacks on 27 Nov. Cacti stores SNMP strings and device logins, so a break-in can reach well beyond the Cacti server.",
   "status": {
     "exploit": "public",
@@ -43,8 +43,7 @@
   "affected": [
     {
       "label": "Cacti 1.2.31 or older, unpatched",
-      "text": "Cacti's advisory lists every release up to 1.2.31; watchTowr lists only 1.2.31, but the public exploit also worked on 1.2.22. The fix will be in 1.2.32, which isn't out yet: 1.2.31 (15 Jun 2026) is the newest release. If you applied Cacti's 1.2.31 patch (commit `8910e2a`), you're not affected. The version file doesn't show the patch; the second command prints 1 or more on 1.2.31 with Cacti's patch. Run both in your Cacti folder:",
-      "cmd": "cat include/cacti_version\ngrep -c cacti_graph_pagination lib/functions.php",
+      "text": "Cacti's advisory lists every release up to 1.2.31; watchTowr lists only 1.2.31, but the public exploit also worked on 1.2.22. The fix will be in 1.2.32, which isn't out yet: 1.2.31 (15 Jun 2026) is the newest release. If you applied Cacti's 1.2.31 patch (commit `8910e2a`), you're not affected. Your version is in `include/cacti_version` in the Cacti folder, but that file doesn't change when you patch: the patch adds a function called `cacti_graph_pagination` to `lib/functions.php`.",
       "cite": [
         1,
         2,
@@ -106,8 +105,7 @@
     },
     {
       "label": "Look for a break-in",
-      "text": "Cacti says to check the `settings_user` table for non-numeric values in numeric preferences; this query, run against your Cacti database, lists them. An empty result doesn't rule out a break-in: the public exploit puts that setting back by default, but leaves its rewritten poller entry and the `.php` file it drops, on a stock install in Cacti's `cache/` folder. Also look for log warnings about a non-numeric value in a graph display setting, poller entries with commands you didn't set up, and new files written by the poller. If you find any, we'd treat the server as compromised and change the SNMP strings and device logins stored in Cacti.",
-      "cmd": "SELECT user_id, name, value FROM settings_user WHERE name IN ('preview_graphs_per_page','treeview_graphs_per_page','realtime_interval','min_tree_width','max_tree_width','page_refresh') AND value NOT REGEXP '^[0-9]+$';",
+      "text": "Cacti says to check the `settings_user` table for non-numeric values in numeric preferences: `preview_graphs_per_page`, `treeview_graphs_per_page`, `realtime_interval`, `min_tree_width`, `max_tree_width` and `page_refresh`. Finding none doesn't rule out a break-in: the public exploit puts that setting back by default, but leaves its rewritten poller entry and the `.php` file it drops, on a stock install in Cacti's `cache/` folder. Also look for log warnings about a non-numeric value in a graph display setting, poller entries with commands you didn't set up, and new files written by the poller. If you find any, we'd treat the server as compromised and change the SNMP strings and device logins stored in Cacti.",
       "cite": [
         1,
         2,

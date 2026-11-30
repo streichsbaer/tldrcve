@@ -55,8 +55,7 @@
   "affected": [
     {
       "label": "Erlang/OTP without the fix",
-      "text": "Affected: every OTP from 17.0 that's older than 27.3.4.14 on OTP 27, 28.5.0.9 on OTP 28 or 29.0.3 on OTP 29 (the `ssl` app before 11.2.12.10, 11.6.0.8 or 11.7.3). OTP 17 through 26 are affected and no longer get fixes. Distro packages count: as of 30 Nov, Debian 12 (OTP 25) and 13 (OTP 27.3.4.1) are marked vulnerable, and Ubuntu rates it Medium but lists every release as needs evaluation. The first command prints an installed OTP's version (a `**` at the end means it was patched in place), the second its `ssl` version. A release (for example one built with `mix release`) usually has no OTP_VERSION file, so check `ssl` inside it with the third (use your release's name):",
-      "cmd": "erl -noshell -eval '{ok, V} = file:read_file(filename:join([code:root_dir(), \"releases\", erlang:system_info(otp_release), \"OTP_VERSION\"])), io:put_chars(V), halt().'\nerl -noshell -eval 'application:load(ssl), {ok, V} = application:get_key(ssl, vsn), io:format(\"ssl ~s~n\", [V]), halt().'\nbin/RELEASE_NAME eval \"Application.load(:ssl); IO.puts(Application.spec(:ssl, :vsn))\"",
+      "text": "Affected: every OTP from 17.0 that's older than 27.3.4.14 on OTP 27, 28.5.0.9 on OTP 28 or 29.0.3 on OTP 29 (the `ssl` app before 11.2.12.10, 11.6.0.8 or 11.7.3). OTP 17 through 26 are affected and no longer get fixes. Distro packages count: as of 30 Nov, Debian 12 (OTP 25) and 13 (OTP 27.3.4.1) are marked vulnerable, and Ubuntu rates it Medium but lists every release as needs evaluation. The installed OTP version is in `releases/<OTP release>/OTP_VERSION` under the Erlang root (a `**` at the end means it was patched in place); the `ssl` version is what `application:get_key(ssl, vsn)` returns, or `Application.spec(:ssl, :vsn)` in Elixir. A release (for example one built with `mix release`) usually has no OTP_VERSION file, so check its `ssl` version.",
       "cite": [
         1,
         2,
@@ -70,7 +69,7 @@
       ]
     },
     {
-      "label": "Your client allows TLS 1.2 (the default)",
+      "label": "Your client allows TLS 1.2 or DTLS 1.2",
       "text": "Only TLS and DTLS clients are affected: code that connects to another server with Erlang's `ssl`, including from Elixir. The default `ssl:connect` options allow TLS 1.2, and what counts is whether your client allows it, not what the real server prefers. Not affected: clients restricted to TLS 1.3, cipher suites without a ServerKeyExchange (RSA key transport, ECDH_RSA, ECDH_ECDSA), and servers.",
       "cite": [
         1,
@@ -79,9 +78,11 @@
     },
     {
       "label": "An attacker can intercept the traffic",
-      "text": "The attacker has to be in a man-in-the-middle position between your app and the server it connects to. Erlang says the type of key in the real server's certificate doesn't matter, because the attacker picks the cipher suite.",
+      "text": "The attacker has to be in a man-in-the-middle position between your app and the server it connects to. Erlang says the type of key in the real server's certificate doesn't matter, because the attacker picks the cipher suite. The public reproduction also needs that position. So whether you're exposed depends on your network path, not just your version, which is why we rate it Patch if, not Patch now.",
       "cite": [
-        1
+        1,
+        2,
+        11
       ]
     }
   ],
