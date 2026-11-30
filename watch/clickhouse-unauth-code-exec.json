@@ -30,7 +30,7 @@
       ]
     },
     {
-      "text": "ClickHouse supports 26.11, 26.10, 26.9, 26.8 and 26.3 with security updates; 26.4 to 26.7, 26.1, 26.2 and 25.x and older aren't supported. The newest releases on the supported lines are 26.11.4.11, 26.10.15.10, 26.9.41.4, 26.8.49.6 (LTS) and 26.3.73.9 (LTS), all from 27 Nov 2026.",
+      "text": "ClickHouse supports 26.11, 26.10, 26.9, 26.8 and 26.3 with security updates; 26.4 to 26.7, 26.1, 26.2 and 25.x and older aren't supported. Every supported line has had newer releases since the fixed builds, most recently on 29 Nov 2026 (26.10.17.2, 26.9.42.15, 26.8.51.4 and 26.3.75.5) and 28 Nov 2026 (26.11.5.8).",
       "cite": [
         4,
         5
@@ -84,9 +84,9 @@
       "url": "https://github.com/ClickHouse/ClickHouse/blob/master/SECURITY.md"
     },
     {
-      "title": "GitHub: ClickHouse releases, 27 Nov releases on every supported line",
+      "title": "GitHub: ClickHouse releases, newest release on every supported line",
       "url": "https://github.com/ClickHouse/ClickHouse/releases",
-      "date": "27 Nov"
+      "date": "29 Nov"
     },
     {
       "title": "googlesky on GitHub: third-party Brotli root-cause claim and DoS tool, not confirmed by ClickHouse",
@@ -134,7 +134,7 @@
   "history": [
     {
       "date": "2026-11-28",
-      "text": "Evaluated: watch, no page. icez researched it and proposed a full page in a pull request on GitHub (#62); the facts here build on that work, rechecked against ClickHouse's own sources."
+      "text": "Evaluated: watch, no page. icez drafted a page for it in a pull request on GitHub (#62); the facts here build on that work, rechecked against ClickHouse's own sources."
     }
   ]
 }
