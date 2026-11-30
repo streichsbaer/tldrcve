@@ -887,6 +887,26 @@ def ahead_items(ahead: list) -> str:
     return "\n".join(rows) or '        <li><span></span><span>Nothing scheduled that we know of.</span></li>'
 
 
+def week_toolbar(wk: dict) -> str:
+    w = wk["week"]
+    url = f"{SITE_URL}/week/{week_slug(w)}/"
+    lead = wk.get("tldr") or wk.get("intro", "")
+    post = quote(f"{week_title(w)} ({week_label(w)}): the weekly review.")
+    x = f"https://x.com/intent/post?text={post}&url={quote(url, safe='')}"
+    li = f"https://www.linkedin.com/sharing/share-offsite/?url={quote(url, safe='')}"
+    copy = (f'\n        <button class="icon-btn" type="button" data-copy="tldr-text" aria-label="Copy TL;DR and link" data-tip="Copy TL;DR">{ICONS["copy"]}</button>'
+            if lead else "")
+    hidden = f'\n      <p id="tldr-text" class="visually-hidden">{html.escape(plain(lead))} {html.escape(url)}</p>' if lead else ""
+    return f"""    <div class="toolbar">
+      <a class="back" href="/week/">{ICONS["back"]}All weeks</a>
+      <div class="share" role="group" aria-label="Share">{copy}
+        <button class="icon-btn" type="button" data-copy-link="{html.escape(url)}" aria-label="Copy link" data-tip="Copy link">{ICONS["link"]}</button>
+        <a class="icon-btn" href="{html.escape(x)}" target="_blank" rel="noopener" aria-label="Post on X" data-tip="Post on X">{ICONS["x"]}</a>
+        <a class="icon-btn" href="{html.escape(li)}" target="_blank" rel="noopener" aria-label="Share on LinkedIn" data-tip="LinkedIn">{ICONS["in"]}</a>
+      </div>{hidden}
+    </div>"""
+
+
 def week_page(wk: dict, all_c: list) -> str:
     w = wk["week"]
     d = week_data(w, all_c)
@@ -895,7 +915,15 @@ def week_page(wk: dict, all_c: list) -> str:
     next_w = WEEKS[idx + 1]["week"] if idx + 1 < len(WEEKS) else None
     n_upd = len({c["slug"] for _, c, _ in d["changed"]})
     counts = f'{len(d["new"])} new page{"s" if len(d["new"]) != 1 else ""}, {n_upd} page{"s" if n_upd != 1 else ""} updated'
-    intro = f'\n      <p>{text(wk["intro"])}</p>' if wk.get("intro") else ""
+    lead = wk.get("tldr") or wk.get("intro", "")
+    more = wk.get("intro", "") if wk.get("tldr") else ""
+    more_html = f'\n        <details class="tldr__more"><summary>More details</summary><p>{text(more)}</p></details>' if more else ""
+    summary = f"""    <section class="pane tldr" aria-labelledby="h-tldr">
+      <div class="pane__head"><h2 id="h-tldr">TL;DR</h2></div>
+      <div class="pane__body">
+        <p class="tldr__text">{text(lead)}</p>{more_html}
+      </div>
+    </section>""" if lead else ""
     by_page = {}
     for dt, c, t in d["changed"]:  # newest first, so the first entry per page is its latest change
         by_page.setdefault(c["slug"], (dt, c, t, []))[3].append(t)
@@ -932,10 +960,13 @@ def week_page(wk: dict, all_c: list) -> str:
         f'<a href="/week/{week_slug(next_w)}/">{week_title(next_w)} →</a>' if next_w else ""] if x)
     end = date.fromisoformat(d["end"])
     body = f"""  <main class="wrap prose-page">
-    <header class="page-head">
+{week_toolbar(wk)}
+    <header class="brief-head">
+      <p class="kicker">{week_label(w)}</p>
       <h1>{week_title(w)}</h1>
-      <p>{week_label(w)}: {counts}.</p>{intro}
+      <p class="verdict-line"><span class="verdict verdict--review verdict--lg">Weekly review</span><span>{counts[:1].upper() + counts[1:]}.</span></p>
     </header>
+{summary}
     <div class="search search--week" role="search">
       <label for="wq" class="visually-hidden">Search this week</label>
       {SEARCH_ICON}
@@ -978,7 +1009,7 @@ def week_page(wk: dict, all_c: list) -> str:
     <p class="week-nav">{nav}</p>
   </main>
 """
-    return page(f"{week_title(w)} ({week_label(w)}) · tldrcve", f"The week in vulnerabilities, {week_label(w)}: {counts}, and what's coming up.",
+    return page(f"{week_title(w)} ({week_label(w)}) · tldrcve", (plain(wk["tldr"]) if wk.get("tldr") else f"The week in vulnerabilities, {week_label(w)}: {counts}, and what's coming up."),
                 body, current="week", path=f"/week/{week_slug(w)}/", data=f"/week/{week_slug(w)}.json")
 
 
@@ -1494,8 +1525,11 @@ def editor_checks(all_c: list) -> list:
         if not WEEK_RE.match(wk.get("week", "")):
             warnings.append(f"weeks: bad week id {wk.get('week')!r}, use YYYY-Www")
             continue
-        if RELATIVE.search(wk.get("intro", "")):
-            warnings.append(f"weeks/{week_slug(wk['week'])}.json: relative date in intro, use an absolute date")
+        for key in ("tldr", "intro"):
+            if RELATIVE.search(wk.get(key, "")):
+                warnings.append(f"weeks/{week_slug(wk['week'])}.json: relative date in {key}, use an absolute date")
+        if len(wk.get("tldr", "")) > TLDR_MAX:
+            warnings.append(f"weeks/{week_slug(wk['week'])}.json: tldr is {len(wk['tldr'])} chars, keep it to {TLDR_MAX}")
     return warnings
 
 
