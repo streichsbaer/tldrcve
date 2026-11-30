@@ -5,6 +5,7 @@
     "CVE-2026-133325"
   ],
   "product": "Apache Tomcat",
+  "disclosed": "2026-11-19",
   "evaluated": "2026-11-21",
   "decision": "page",
   "page": "tomcat-2026-11-19",

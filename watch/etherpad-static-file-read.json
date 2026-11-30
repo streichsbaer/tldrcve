@@ -8,6 +8,7 @@
     "GHSA-mc8w-wjhw-45x5"
   ],
   "product": "Etherpad",
+  "disclosed": "2026-07-29",
   "evaluated": "2026-11-20",
   "decision": "watch",
   "recheck": "2026-11-27",

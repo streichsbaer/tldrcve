@@ -5,6 +5,7 @@
     "CVE-2026-107494"
   ],
   "product": "OpenSSL",
+  "disclosed": "2026-11-04",
   "evaluated": "2026-11-24",
   "decision": "watch",
   "recheck": "2026-12-02",

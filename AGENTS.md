@@ -120,7 +120,7 @@ Below them, the checklist, "Are you affected?", "What to do" and the sources hol
 
 ### Evaluated, no page (`watch/<id>.json`)
 
-When a vulnerability gets attention but doesn't qualify yet, record it instead of dropping it: `id`, `title`, `cves`, `product`, `evaluated`, `decision` (`watch`, `page` or `dropped`), `why`, `page_if` (what would change our mind), `recheck` (date), `facts[]` (`text`, `cite`), `sources[]`, `history[]` (`date`, `text`, newest first). On each recheck, add a `history` entry and a new `recheck` date. When it gets a page, set `decision` to `page` and add `"page": "<slug>"`; the build fails if a watched CVE already has a page.
+When a vulnerability gets attention but doesn't qualify yet, record it instead of dropping it: `id`, `title`, `cves`, `product`, `disclosed` (`YYYY-MM-DD`, when the bug was first made public, the same as on a page), `evaluated`, `decision` (`watch`, `page` or `dropped`), `why`, `page_if` (what would change our mind), `recheck` (date), `facts[]` (`text`, `cite`), `sources[]`, `history[]` (`date`, `text`, newest first). On each recheck, add a `history` entry and a new `recheck` date. When it gets a page, set `decision` to `page` and add `"page": "<slug>"`; the build fails if a watched CVE already has a page.
 
 ### Rules
 - **Sources:**

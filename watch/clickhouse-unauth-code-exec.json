@@ -5,6 +5,7 @@
     "CVE-2026-116366"
   ],
   "product": "ClickHouse",
+  "disclosed": "2026-10-30",
   "evaluated": "2026-11-28",
   "decision": "watch",
   "recheck": "2026-12-05",

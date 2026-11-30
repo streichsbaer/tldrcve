@@ -8,6 +8,7 @@
     "GHSA-cw64-jwv6-f83g"
   ],
   "product": "MySQL Server",
+  "disclosed": "2026-11-17",
   "evaluated": "2026-11-20",
   "decision": "page",
   "recheck": "2026-11-27",
