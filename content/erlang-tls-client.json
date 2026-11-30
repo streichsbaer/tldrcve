@@ -78,7 +78,7 @@
     },
     {
       "label": "An attacker can intercept the traffic",
-      "text": "The attacker has to be in a man-in-the-middle position between your app and the server it connects to. Erlang says the type of key in the real server's certificate doesn't matter, because the attacker picks the cipher suite. The public reproduction also needs that position. So whether you're exposed depends on your network path, not just your version, which is why we rate it Patch if, not Patch now.",
+      "text": "The attacker has to be in a man-in-the-middle position between your app and the server it connects to. Erlang says the type of key in the real server's certificate doesn't matter, because the attacker picks the cipher suite. The public reproduction is a test server the client connects to on purpose; using it against a real connection would need that position. So whether you're exposed depends on your network path, not just your version, which is why we rate it Patch if, not Patch now.",
       "cite": [
         1,
         2,
