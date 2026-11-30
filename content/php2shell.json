@@ -181,7 +181,7 @@
       "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"
     },
     {
-      "title": "Palo Alto Networks: CVE-2026-109618 advisory as archived 27 Oct 2026, \"Very limited exploitation has been observed\" (the 09:24 UTC copy that day still says no exploitation)",
+      "title": "Palo Alto Networks: CVE-2026-109618 advisory as archived 27 Oct 2026, \"Very limited exploitation has been observed\"",
       "url": "https://web.archive.org/web/20261027171028/https://security.paloaltonetworks.com/CVE-2026-109618",
       "date": "27 Oct"
     }
