@@ -42,8 +42,8 @@
   },
   "affected": [
     {
-      "label": "Cacti 1.2.31 or older, unpatched",
-      "text": "Cacti's advisory lists every release up to 1.2.31; watchTowr lists only 1.2.31, but the public exploit also worked on 1.2.22. The fix will be in 1.2.32, which isn't out yet: 1.2.31 (15 Jun 2026) is the newest release. If you applied Cacti's 1.2.31 patch (commit `8910e2a`), you're not affected. Your version is in `include/cacti_version` in the Cacti folder, but that file doesn't change when you patch: the patch adds a function called `cacti_graph_pagination` to `lib/functions.php`.",
+      "label": "Cacti 1.x up to 1.2.31, unpatched",
+      "text": "Cacti's advisory lists every release up to 1.2.31; watchTowr lists only 1.2.31, but the public exploit also worked on 1.2.22. Its author says 0.8.x doesn't have the vulnerable code. The fix will be in 1.2.32, which isn't out yet: 1.2.31 (15 Jun 2026) is the newest release. If you applied Cacti's 1.2.31 patch (commit `8910e2a`), you're not affected. Your version is in `include/cacti_version` in the Cacti folder, but that file doesn't change when you patch: the patch adds a function called `cacti_graph_pagination` to `lib/functions.php`.",
       "cite": [
         1,
         2,
@@ -56,7 +56,7 @@
     },
     {
       "label": "Someone untrusted can view graphs",
-      "text": "With guest access on, anyone who can load Cacti counts, no login needed, as long as the guest account can still use graph preview, which it can by default; the exploit's author says revoking that breaks the no-login attack. It's on when Guest User under Console → Configuration → Settings → Authentication names an account; Cacti ships with it set to No User. With guest access off, an attacker needs an account with View Graphs and Update Profile, which every Normal User has by default.",
+      "text": "With guest access on, anyone who can load Cacti counts, no login needed, as long as the guest account can still use graph preview, which it can by default; the exploit's author says revoking that breaks the no-login attack. It's on when Guest User under Console → Configuration → Settings → Authentication names an account; Cacti ships with guest access disabled. With guest access off, an attacker needs an account with View Graphs and Update Profile, which every Normal User has by default.",
       "cite": [
         1,
         2,
@@ -135,8 +135,8 @@
       "date": "28 Nov"
     },
     {
-      "title": "GitHub: Cacti 1.2.31 settings, Guest User is No User by default",
-      "url": "https://github.com/Cacti/cacti/blob/release/1.2.31/include/global_settings.php#L1537-L1544"
+      "title": "Cacti docs: User Management, guest access is disabled by default",
+      "url": "https://github.com/Cacti/documentation/blob/develop/User-Management.md"
     },
     {
       "title": "GitHub: Cacti 1.2.31, include/cacti_version",
