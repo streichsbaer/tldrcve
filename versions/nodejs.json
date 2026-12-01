@@ -7,17 +7,17 @@
     "https://nodejs.org/dist/index.json"
   ],
   "filter": "node",
-  "checked": "2026-11-22",
+  "checked": "2026-12-01",
   "lines": [
     {
       "line": "26",
       "key": "26",
-      "latest": "26.13.1"
+      "latest": "26.14.0"
     },
     {
       "line": "24",
       "key": "24",
-      "latest": "24.22.3"
+      "latest": "24.23.0"
     },
     {
       "line": "22",
