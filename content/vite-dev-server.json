@@ -26,7 +26,7 @@
   "news": "2026-11-30",
   "updated": "2026-12-01",
   "verdict": "if",
-  "tile_line": "Only dev servers opened to the network with --host.",
+  "tile_line": "Only dev servers opened to the network.",
   "tldr": "Vite's dev server lets anyone who can reach it read files and run code on the machine running it. Steps to read files are public; no attacks seen. Only the dev server is affected, and only when exposed with `--host` or `server.host`. Update Vite.",
   "summary": "Vite rates it Critical (CVSS 4.0 9.1); its advisory and fixes came out on 9 and 10 Nov, and the CVE record followed on 30 Nov. A request with a crafted module name gets the attacker's text into a module Vite trusts, so the dev server serves files outside its allow list and can evaluate the code. Attackers have gone after exposed Vite dev servers before: CVE-2025-31125, which needs the same setup, has been on CISA's KEV list since 22 Jan 2026.",
   "status": {
@@ -56,7 +56,7 @@
     },
     {
       "label": "An attacker can reach that port",
-      "text": "No login is needed: any HTTP request to the dev server can trigger it. With `--host` (or `server.host` set to `true` or `'0.0.0.0'`) it listens on all addresses, \"including LAN and public addresses\", so anyone on the same network, or the internet if the port is open, can send that request.",
+      "text": "No login is needed: one crafted HTTP request to the dev server can trigger it. With `--host` (or `server.host` set to `true` or `'0.0.0.0'`) it listens on all addresses, \"including LAN and public addresses\", so anyone on the same network, or the internet if the port is open, can send that request.",
       "cite": [
         1,
         2,
