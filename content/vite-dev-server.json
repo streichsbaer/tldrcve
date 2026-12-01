@@ -139,6 +139,11 @@
     {
       "title": "Vite 8.2.6 changelog: same Rolldown update as 8.2.5",
       "url": "https://github.com/vitejs/vite/blob/v8.2.6/packages/vite/CHANGELOG.md"
+    },
+    {
+      "title": "cvedotnow on X: shares it as Critical 9.1, 30 Nov 2026",
+      "url": "https://x.com/cvedotnow/status/2127541281035317707",
+      "date": "30 Nov"
     }
   ],
   "changes": [
