@@ -1,0 +1,61 @@
+{
+  "id": "vite",
+  "name": "Vite",
+  "about": "The newest Vite release on each supported line. Each one fixes every Vite bug we cover.",
+  "feed": "npm:vite",
+  "latest_from": [
+    "https://registry.npmjs.org/vite",
+    "https://github.com/vitejs/vite/releases"
+  ],
+  "filter": "vite",
+  "checked": "2026-12-01",
+  "lines": [
+    {
+      "line": "8.4",
+      "key": "8.4",
+      "latest": "8.4.0",
+      "released": "2026-11-26"
+    },
+    {
+      "line": "8.3",
+      "key": "8.3",
+      "latest": "8.3.8",
+      "released": "2026-11-11"
+    },
+    {
+      "line": "8.2",
+      "key": "8.2",
+      "latest": "8.2.6",
+      "released": "2026-11-09",
+      "note": "Security patches only."
+    },
+    {
+      "line": "7.3",
+      "key": "7.3",
+      "latest": "7.3.8",
+      "released": "2026-11-09"
+    },
+    {
+      "line": "6.4",
+      "key": "6.4",
+      "latest": "6.4.6",
+      "released": "2026-11-09",
+      "note": "Security patches only."
+    }
+  ],
+  "older": "Vite says all versions before these are no longer supported. Check with `npm ls vite`.",
+  "sources": [
+    {
+      "title": "npm registry: Vite releases and dates",
+      "url": "https://registry.npmjs.org/vite"
+    },
+    {
+      "title": "Vite: supported versions; regular patches for 8.4, important fixes and security patches for 8.3 and 7.3, security patches for 8.2 and 6.4",
+      "url": "https://vite.dev/releases"
+    },
+    {
+      "title": "Vite GHSA-p4f5: fixed in 8.3.7, 8.2.5, 8.1.7, 7.3.8 and 6.4.6",
+      "url": "https://github.com/vitejs/vite/security/advisories/GHSA-p4f5-76q4-ffq7"
+    }
+  ]
+}
