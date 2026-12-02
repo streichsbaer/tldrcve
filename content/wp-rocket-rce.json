@@ -22,7 +22,7 @@
   "news": "2026-11-27",
   "updated": "2026-12-02",
   "verdict": "if",
-  "tile_line": "Exploited, no login. Only with two settings on.",
+  "tile_line": "Exploited, no login. Only with a risky setting on.",
   "tldr": "WP Rocket, a WordPress caching plugin, lets attackers with no login plant and run PHP code; attacks seen since 25 Nov. Only sites with LazyLoad for CSS background images or Self-host Google Fonts on are at risk. Update to 3.24.2 or later.",
   "summary": "WP Rocket reports page measurements from visitors' browsers to a public endpoint and didn't check the URLs in them strictly enough, so an attacker can make the site download a file from their own server and save it as PHP. Vorelito reported it through Patchstack's bug bounty on 4 Nov, the fix shipped on 19 Nov, and Patchstack saw the first attack on 25 Nov at 15:27 UTC, about three hours after the CVE record went public; the \"KEV\" label in Patchstack's database is its own, as CISA's catalog doesn't list it. Sources disagree on which versions are affected: WP Rocket says 3.15 to 3.24.1, Patchstack and the CVE record say every version before 3.24.2; WP Rocket's changelog backs the narrower range, as the two features arrived in 3.15 and 3.18.",
   "status": {

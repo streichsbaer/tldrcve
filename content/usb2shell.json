@@ -32,19 +32,18 @@
     "CVE-2026-98232"
   ],
   "product": "Linux kernel",
-  "disclosed": "2026-09-04",
+  "disclosed": "2026-07-17",
   "news": "2026-11-30",
   "updated": "2026-12-02",
   "verdict": "cycle",
-  "tile_line": "Root from a rigged USB device; needs physical access.",
+  "tile_line": "Root via a rigged USB device; needs local access.",
   "tldr": "A Linux kernel bug lets a rigged USB device, once plugged in, get commands run as root; no login or click needed. Drivesec showed it but shared no code; no attacks seen. It hits kernels 6.5 and later, plus RHEL 9. Update the kernel.",
-  "summary": "When the kernel scans a new USB storage device that claims Command Duration Limits (CDL) support, `scsi_cdl_enable()` trusts length fields in the device's reply, so the device can read up to 64 bytes of kernel stack and overwrite one stack byte; Drivesec chained this into root on a stock Debian 6.12.22+bpo kernel with a Cynthion USB board, an attack that is probabilistic but doesn't crash the machine when it misses. On the Android builds Drivesec checked (Android GKI and the Samsung Galaxy A16 kernel) it is only a leak, and Red Hat adds that a crafted virtual device attached to a VM guest can trigger it too. Sashiko AI Review first reported the bug on the linux-scsi mailing list (the fix links that report; we couldn't open it to confirm its date), Drivesec found it independently and sent the fix there on 4 Sep, and fixed stable kernels came out on 25 Sep and 3 Oct, two months before the write-up on 30 Nov.",
+  "summary": "When the kernel scans a new USB storage device that claims Command Duration Limits (CDL) support, `scsi_cdl_enable()` trusts length fields in the device's reply, so the device can read up to 64 bytes of kernel stack and overwrite one stack byte; Drivesec chained this into root on a stock Debian 6.12.22+bpo kernel with a Cynthion USB board, an attack that is probabilistic but doesn't crash the machine when it misses. On the Android builds Drivesec checked (Android GKI and the Samsung Galaxy A16 kernel) it is only a leak, and Red Hat adds that a crafted virtual device attached to a VM guest can trigger it too. Sashiko AI Review first reported the bug on the linux-scsi mailing list on 17 Jul, Drivesec found it independently and sent the fix there on 4 Sep, and fixed stable kernels came out on 25 Sep and 3 Oct, two months before the write-up on 30 Nov.",
   "status": {
     "exploit": "demonstrated",
     "attacks": "none",
     "kev": null,
-    "no_login": false,
-    "needs": "physical access to a USB port and a custom USB device",
+    "no_login": true,
     "scare": 1.3
   },
   "status_cite": {
@@ -87,19 +86,20 @@
     },
     {
       "label": "Unknown USB devices are accepted",
-      "text": "The attacker needs brief physical access to a USB port and a custom USB device; Drivesec used a Cynthion board. No login, mount or click is needed: the bug fires during the kernel's automatic scan of the device. USB allow-listing stops that scan for devices that aren't authorised. Drivesec's checker reads the setting with this command; a 0 means the kernel doesn't authorise new devices by default, 1 (the kernel default) means it does, and 2 means only devices on internal ports are authorised by default.",
+      "text": "The attacker needs brief physical access to a USB port and a custom USB device; Drivesec used a Cynthion board. Red Hat adds one more way in: someone who can attach virtual devices to a VM guest. No login, mount or click is needed: the bug fires during the kernel's automatic scan of the device. USB allow-listing stops that scan for devices that aren't authorised. Drivesec's checker reads the setting with this command; a 0 means the kernel doesn't authorise new devices by default, 1 (the kernel default) means it does, and 2 means only devices on internal ports are authorised by default.",
       "cmd": "cat /sys/bus/usb/devices/usb*/authorized_default",
       "cite": [
         1,
         8,
-        13
+        13,
+        9
       ]
     }
   ],
   "do": [
     {
       "label": "Update the kernel and reboot",
-      "text": "Fixed: Debian 13 in 6.12.113-1 (DSA-6568-1) and Debian 12's optional linux-6.12 kernel in 6.12.113-1~deb12u1; Ubuntu 26.04 in 7.0.0-42.42, 24.04 in 6.8.0-149.149 and 22.04's 6.8 HWE kernel in 6.8.0-149.149~22.04.1; RHEL 10.3 in 6.12.0-264.19.1.el10_3 and RHEL 10.2 EUS in 6.12.0-211.76.1.el10_2 (both 23 Nov), RHEL 9 in 5.14.0-741.24.1.el9_9 (20 Nov) and RHEL 9.8 EUS in 5.14.0-687.69.1.el9_8 (24 Nov). A few Ubuntu kernels for NVIDIA and Xilinx hardware are still pending. For a device with its own vendor kernel, Drivesec says to look for the vendor's advisory for CVE-2026-98232 or for fix commit 3d676e458fe0 in its source.",
+      "text": "Fixed: Debian 13 in 6.12.113-1 (DSA-6568-1) and Debian 12's optional linux-6.12 kernel in 6.12.113-1~deb12u1; Ubuntu 26.04 in 7.0.0-42.42, 24.04 in 6.8.0-149.149 and 22.04's 6.8 HWE kernel in 6.8.0-149.149~22.04.1; RHEL 10.3 in 6.12.0-264.19.1.el10_3 and RHEL 10.2 EUS in 6.12.0-211.76.1.el10_2 (both 23 Nov), RHEL 9 in 5.14.0-741.24.1.el9_9 (19 Nov) and RHEL 9.8 EUS in 5.14.0-687.69.1.el9_8 (24 Nov). A few Ubuntu kernels for NVIDIA and Xilinx hardware are still pending. For a device with its own vendor kernel, Drivesec says to look for the vendor's advisory for CVE-2026-98232 or for fix commit 3d676e458fe0 in its source.",
       "cite": [
         11,
         10,
@@ -137,7 +137,7 @@
     },
     {
       "label": "Why it isn't Patch now",
-      "text": "Someone has to be at the machine with a custom USB device, and the attack doesn't always work the first time. Drivesec showed it working but published no exploit code, we found no reports of attacks, and it isn't on CISA's list of exploited bugs. Red Hat rates it Important (8.4) and Ubuntu Medium. We'd change the verdict if exploit code is published or attacks are reported.",
+      "text": "Someone has to be at the machine with a custom USB device (or, for a VM, able to attach virtual devices to it), and the attack doesn't always work the first time. Drivesec showed it working but published no exploit code, we found no reports of attacks, and it isn't on CISA's list of exploited bugs. Red Hat rates it Important (8.4) and Ubuntu Medium. We'd change the verdict if exploit code is published or attacks are reported.",
       "cite": [
         1,
         12,
@@ -215,6 +215,11 @@
     {
       "title": "Linux kernel docs: USB authorization, authorized_default",
       "url": "https://docs.kernel.org/usb/authorization.html"
+    },
+    {
+      "title": "linux-scsi: Sashiko AI Review's report of the bug, 17 Jul 2026 (linked from the fix's Closes: tag)",
+      "url": "https://lore.kernel.org/linux-scsi/20260717192313.93D791F000E9@smtp.kernel.org/",
+      "date": "17 Jul"
     }
   ],
   "changes": [
