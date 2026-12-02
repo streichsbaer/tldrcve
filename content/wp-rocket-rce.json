@@ -65,7 +65,7 @@
     },
     {
       "label": "A risky setting is on",
-      "text": "LazyLoad for CSS background images, Self-host Google Fonts, or both are turned on. WP Rocket puts them under WP Rocket > Page Optimization > Image & Media, or the Media tab before 3.24. Patchstack calls the second one Host Fonts Locally and says both are off by default but common on performance-tuned sites; WP Rocket doesn't say. The command prints each setting; `0` means off. They are stored as `lazyload_css_bg_img` and `host_fonts_locally` in `wp_rocket_settings`, the names WP Rocket's own mitigation helper switches off.",
+      "text": "At least one of these is on: LazyLoad for CSS background images, Self-host Google Fonts. Both are under WP Rocket > Page Optimization > Image & Media (in the Media tab before 3.24). Patchstack calls the second one Host Fonts Locally and says both are off by default but common on performance-tuned sites; WP Rocket doesn't say. The command prints each setting; `0` means off. They are stored as `lazyload_css_bg_img` and `host_fonts_locally` in `wp_rocket_settings`, the names WP Rocket's own mitigation helper switches off.",
       "cmd": "wp option pluck wp_rocket_settings lazyload_css_bg_img; wp option pluck wp_rocket_settings host_fonts_locally",
       "cite": [
         1,
