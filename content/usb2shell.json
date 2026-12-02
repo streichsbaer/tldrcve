@@ -99,7 +99,7 @@
   "do": [
     {
       "label": "Update the kernel and reboot",
-      "text": "Fixed: Debian 13 in 6.12.113-1 (DSA-6568-1) and Debian 12's optional linux-6.12 kernel in 6.12.113-1~deb12u1; Ubuntu 26.04 in 7.0.0-42.42, 24.04 in 6.8.0-149.149 and 22.04's 6.8 HWE kernel in 6.8.0-149.149~22.04.1; RHEL 10.3 in 6.12.0-264.19.1.el10_3 and RHEL 10.2 EUS in 6.12.0-211.76.1.el10_2 (both 23 Nov), RHEL 9 in 5.14.0-741.24.1.el9_9 (19 Nov) and RHEL 9.8 EUS in 5.14.0-687.69.1.el9_8 (24 Nov). A few Ubuntu kernels for NVIDIA and Xilinx hardware are still pending. For a device with its own vendor kernel, Drivesec says to look for the vendor's advisory for CVE-2026-98232 or for fix commit 3d676e458fe0 in its source.",
+      "text": "Fixed: Debian 13 in 6.12.113-1 (DSA-6568-1) and Debian 12's optional linux-6.12 kernel in 6.12.113-1~deb12u1; Ubuntu 26.04 in 7.0.0-42.42, 24.04 in 6.8.0-149.149 and 22.04's 6.8 HWE kernel in 6.8.0-149.149~22.04.1; RHEL 10.3 in 6.12.0-264.19.1.el10_3 and RHEL 10.2 EUS in 6.12.0-211.76.1.el10_2 (both 23 Nov), RHEL 9 in 5.14.0-741.24.1.el9_9 (19 Nov; 20 Nov in Red Hat's CVE data) and RHEL 9.8 EUS in 5.14.0-687.69.1.el9_8 (24 Nov). A few Ubuntu kernels for NVIDIA and Xilinx hardware are still pending. For a device with its own vendor kernel, Drivesec says to look for the vendor's advisory for CVE-2026-98232 or for fix commit 3d676e458fe0 in its source.",
       "cite": [
         11,
         10,

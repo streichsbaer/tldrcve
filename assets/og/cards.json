@@ -100,7 +100,7 @@
   "versions/nginx-plus": "20d2de00fe5f17b7",
   "versions/nodejs": "3c48f3bc151a006c",
   "versions/openssh": "16fef3a64d335f36",
-  "versions/openssl": "920f43ada468aa01",
+  "versions/openssl": "9a599f19312739cd",
   "versions/openvox": "543d79c77cbd53fc",
   "versions/php": "b12318261069d3e7",
   "versions/rabbitmq": "c417f3a4bc768f62",

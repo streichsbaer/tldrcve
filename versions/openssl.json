@@ -11,8 +11,8 @@
   "lines": [],
   "unfixed": [
     {
-      "line": "4.0.0 to 4.0.4, 4.1.0 to 4.1.1",
-      "note": "4.1.1 and 4.0.4 shipped on 1 Dec 2026 without this fix, though the CVE record names them as fixed. 3.x isn't listed as affected.",
+      "line": "4.0.0 to 4.0.4, 4.1.0 to 4.1.1 (Debian: 3.x too)",
+      "note": "4.1.1 and 4.0.4 shipped on 1 Dec 2026 without this fix, though the CVE record names them as fixed. The CVE record doesn't list 3.x; Debian's tracker marks its 3.0, 3.5 and 3.6 packages vulnerable.",
       "pages": [
         "openssl-encodeblock"
       ]
@@ -30,6 +30,10 @@
     {
       "title": "OpenSSL 4.1.1 release notes: CVE-2026-121481 not listed",
       "url": "https://github.com/openssl/openssl/releases/tag/openssl-4.1.1"
+    },
+    {
+      "title": "Debian tracker: openssl 3.x packages marked vulnerable",
+      "url": "https://security-tracker.debian.org/tracker/CVE-2026-121481"
     }
   ]
 }

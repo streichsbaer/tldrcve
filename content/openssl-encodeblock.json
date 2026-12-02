@@ -23,7 +23,7 @@
   "updated": "2026-12-02",
   "verdict": "cycle",
   "tile_line": "OpenSSL rates it Low. No attacker path known.",
-  "tldr": "OpenSSL 4.0 and 4.1 can write past a buffer if a program base64-encodes about 1.6 GB in one call. OpenSSL rates it Low because no attacker path is known, and CISA lowered its score from 9.8 to 5.9. Take the fix with normal updates when it ships.",
+  "tldr": "OpenSSL 4.x (Debian says 3.x too) can write past a buffer if a program base64-encodes about 1.6 GB in one call. OpenSSL rates it Low because no attacker path is known, and CISA lowered its score from 9.8 to 5.9. Take the fix when it ships.",
   "summary": "The bug is in `EVP_EncodeBlock()`. OpenSSL says its own TLS, QUIC and CMS code never encode that much and its command-line tools can't practically be made to; only an app that passes an attacker-controlled length without its own check is exposed. CISA's change came on 20 Nov; Ubuntu rates it Medium.",
   "status": {
     "exploit": "none",
@@ -35,8 +35,8 @@
   },
   "affected": [
     {
-      "label": "Any OpenSSL 4.x release so far",
-      "text": "OpenSSL's CVE record lists 4.0.0 to 4.0.3 and 4.1.0, but 4.1.1 and 4.0.4 (1 Dec 2026) ship the same unfixed code; 3.x and older are not listed. Ubuntu disagrees in one place: it marks the Node.js package on Ubuntu 22.04, which bundles OpenSSL 1.1.1m, as vulnerable. Apps can also bundle their own OpenSSL.",
+      "label": "OpenSSL without the EncodeBlock fix",
+      "text": "OpenSSL's CVE record lists 4.0.0 to 4.0.3 and 4.1.0, and 4.1.1 and 4.0.4 (1 Dec 2026) ship the same unfixed code. The CVE record doesn't list 3.x, but Debian's tracker marks its 3.0, 3.5 and 3.6 packages vulnerable too. Ubuntu marks the Node.js package on Ubuntu 22.04, which bundles OpenSSL 1.1.1m, as vulnerable. Apps can also bundle their own OpenSSL.",
       "cmd": "openssl version",
       "cite": [
         1,
@@ -44,7 +44,8 @@
         10,
         11,
         12,
-        13
+        13,
+        8
       ]
     },
     {
@@ -127,7 +128,7 @@
       "date": "19 Nov"
     },
     {
-      "title": "Debian tracker: no packages assessed yet",
+      "title": "Debian tracker: openssl 3.0 (bookworm), 3.5 (trixie) and 3.6 (forky, sid) marked vulnerable, unfixed",
       "url": "https://security-tracker.debian.org/tracker/CVE-2026-121481"
     },
     {
@@ -156,7 +157,7 @@
   "changes": [
     {
       "date": "2026-12-02",
-      "text": "OpenSSL 4.1.1 and 4.0.4 shipped on 1 Dec without this fix, though the CVE record still names them; the fix is still an open pull request."
+      "text": "OpenSSL 4.1.1 and 4.0.4 shipped on 1 Dec without this fix, though the CVE record still names them; the fix is still an open pull request. Debian's tracker also marks its OpenSSL 3.0, 3.5 and 3.6 packages vulnerable, so 3.x users shouldn't rule themselves out."
     },
     {
       "date": "2026-11-24",

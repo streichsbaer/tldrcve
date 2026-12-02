@@ -103,7 +103,7 @@
     },
     {
       "label": "Virtual machines and hosting",
-      "text": "On Fedora, VMs get UEFI firmware from the `edk2-ovmf` package; Fedora's fix (20260812-10 on Fedora 44) went to testing on 27 Oct and became a stable update on 11 Nov. Check with `rpm -q edk2-ovmf`. Google says Compute Engine VMs don't boot over external PXE and need no action. Hetzner said on 28 Oct that no official patch was available, then on 10 Nov that, \"based on our current knowledge\", with its network filters active across its infrastructure, the bug can no longer be exploited there.",
+      "text": "On Fedora, VMs get UEFI firmware from the `edk2-ovmf` package; Fedora's fix (20260812-10 on Fedora 44) went to testing on 27 Oct and became a stable update on 11 Nov. To see which version you have, we'd run `rpm -q edk2-ovmf`. Google says Compute Engine VMs don't boot over external PXE and need no action. Hetzner said on 28 Oct that no official patch was available, then on 10 Nov that, \"based on our current knowledge\", with its network filters active across its infrastructure, the bug can no longer be exploited there.",
       "cite": [
         6,
         10,
@@ -159,7 +159,7 @@
     },
     {
       "title": "Fedora update FEDORA-2026-e04bb75fbf: edk2 20260812-10 on Fedora 44 backports the fix; testing 27 Oct, stable 11 Nov",
-      "url": "https://bodhi.fedoraproject.org/updates/FEDORA-2026-e04bb75fbf",
+      "url": "https://bodhi.fedoraproject.org/updates/?alias=FEDORA-2026-e04bb75fbf",
       "date": "11 Nov"
     },
     {
