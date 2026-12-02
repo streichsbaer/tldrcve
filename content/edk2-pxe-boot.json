@@ -1,0 +1,202 @@
+{
+  "slug": "edk2-pxe-boot",
+  "name": "PXECUTE",
+  "aliases": [
+    "uefi",
+    "edk2",
+    "edk ii",
+    "tianocore",
+    "pxe",
+    "pxe boot",
+    "network boot",
+    "ovmf",
+    "secure boot",
+    "firmware",
+    "bios",
+    "icmp",
+    "project mu",
+    "gemini",
+    "claude",
+    "pxecute",
+    "rce",
+    "pre-boot rce",
+    "cve-2026-97631",
+    "ghsa-99cj-7hg9-mp4m"
+  ],
+  "cves": [
+    "CVE-2026-97631"
+  ],
+  "ghsa": [
+    "GHSA-99cj-7hg9-mp4m"
+  ],
+  "product": "EDK II UEFI firmware",
+  "disclosed": "2026-10-22",
+  "updated": "2026-12-02",
+  "verdict": "if",
+  "tile_line": "Only while a machine network-boots (PXE). No attacks.",
+  "tldr": "A bug in EDK II, the base of most PC, server and VM firmware, lets someone on the network run code before the OS loads, past Secure Boot. Shown in labs; no attacks seen. Only machines booting over the network (PXE) are at risk. Install firmware updates.",
+  "summary": "An oversized ICMP error message overflows a 504-byte buffer in the PXE driver: a hung boot is reliable, but running code needs the target's exact firmware build, and Google's lab exploit booted an unsigned OS image with Secure Boot on. Google (with Gemini, in May) and Anthropic (with an unreleased Claude model) found it independently; Google calls it PXECUTE, and the faulty copy loop dates to April 2008. Its 'Critical 9.5' only drops from 10 for one precondition (CVSS `AT:P`): the machine has to be network-booting and the attacker has to reach it during that boot.",
+  "status": {
+    "exploit": "demonstrated",
+    "attacks": "none",
+    "kev": null,
+    "no_login": true,
+    "scare": 1.5
+  },
+  "affected": [
+    {
+      "label": "Firmware built on EDK II",
+      "text": "EDK II is TianoCore's open-source UEFI code that firmware makers build on. Google says the vulnerable code \"shipped across nearly every UEFI server, workstation, and virtual machine firmware image\"; virtual machines using OVMF and forks such as Microsoft's Project Mu inherit it. TianoCore lists every release up to edk2-stable202608 as affected.",
+      "cite": [
+        2,
+        6,
+        7
+      ]
+    },
+    {
+      "label": "It boots from the network (PXE)",
+      "text": "The bug is only reachable during a PXE network boot, over IPv4 or IPv6. Machines that boot from local disk with PXE turned off, or that use UEFI HTTP(S) Boot or LinuxBoot, aren't exposed. Anthropic notes that many servers ship with network boot first in the boot order. On Linux, `efibootmgr` run as root shows the boot order and boot entries; look for a PXE or network entry.",
+      "cite": [
+        1,
+        6,
+        7,
+        12
+      ]
+    },
+    {
+      "label": "An attacker can reach it then",
+      "text": "No login is needed: one oversized ICMP error message addressed to the machine during the PXE boot is enough. TianoCore's advisory says it works \"from any network distance\"; Anthropic says the realistic attacker is on the same network segment, or a routed host when the provisioning network isn't isolated, and for an OVMF virtual machine, anything on its virtual network.",
+      "cite": [
+        1,
+        7
+      ]
+    }
+  ],
+  "do": [
+    {
+      "label": "Install firmware updates",
+      "text": "The fix reaches you as a BIOS/UEFI update from your server, PC or board maker. \"Patched 15 Oct\" is the date TianoCore merged the code, and the fix is in its edk2-stable202611 release (23 Nov), but vendors still have to build and ship it: Anthropic, which is coordinating with AMI, Insyde, AMD, Intel, Dell and Supermicro, expects that to take months. TianoCore's advisory, unchanged since 22 Oct, still says \"Not patched currently\". Google advises vendor updates that include TianoCore PR #13302.",
+      "cite": [
+        1,
+        3,
+        4,
+        5,
+        6,
+        7
+      ]
+    },
+    {
+      "label": "Turn off PXE you don't need",
+      "text": "Google and Anthropic both advise turning off network boot where it isn't used. Google also suggests putting local disk ahead of PXE in the boot order, or moving network provisioning to UEFI HTTP(S) Boot, which uses a separate code path.",
+      "cite": [
+        6,
+        7
+      ]
+    },
+    {
+      "label": "Protect networks that PXE-boot",
+      "text": "Isolate provisioning networks. Google suggests router or switch rules toward PXE subnets that drop ICMPv4 types 3, 4, 5, 11 and 12 and ICMPv6 types 1 to 4 larger than 500 bytes, plus fragmented ICMP; it says these don't break normal Path MTU Discovery or PXE DHCP/TFTP.",
+      "cite": [
+        6,
+        7
+      ]
+    },
+    {
+      "label": "Virtual machines and hosting",
+      "text": "On Fedora, VMs get UEFI firmware from the `edk2-ovmf` package; Fedora's fix (20260812-10 on Fedora 44) went to testing on 27 Oct and became a stable update on 11 Nov. Check with `rpm -q edk2-ovmf`. Google says Compute Engine VMs don't boot over external PXE and need no action. Hetzner said on 28 Oct that no official patch was available, then on 10 Nov that, \"based on our current knowledge\", with its network filters active across its infrastructure, the bug can no longer be exploited there.",
+      "cite": [
+        6,
+        10,
+        11,
+        13
+      ]
+    }
+  ],
+  "versions_skip": "Fixes reach users as firmware updates from each PC, server and board maker, on their own schedules, and as distro OVMF packages; there's no single release to list.",
+  "sources": [
+    {
+      "title": "TianoCore GHSA-99cj-7hg9-mp4m, \"Pre-boot RCE in EDK II PXE driver\": PXE over IPv4 or IPv6, one ICMP error from any network distance, hung boot or code execution with the firmware build known; \"Not patched currently\"",
+      "url": "https://github.com/tianocore/edk2/security/advisories/GHSA-99cj-7hg9-mp4m",
+      "date": "22 Oct"
+    },
+    {
+      "title": "CVE record: CVE-2026-97631, TianoCore, CVSS 4.0 9.5 (AT:P), affected up to edk2-stable202608; CISA SSVC: exploitation none",
+      "url": "https://www.cve.org/CVERecord?id=CVE-2026-97631",
+      "date": "22 Oct"
+    },
+    {
+      "title": "TianoCore PR #13302: the fix, merged 15 Oct 2026",
+      "url": "https://github.com/tianocore/edk2/pull/13302",
+      "date": "15 Oct"
+    },
+    {
+      "title": "GitHub: the fix commits are included in edk2-stable202611",
+      "url": "https://github.com/tianocore/edk2/compare/fa789071ff0b29f1e568bfe153ef7f3d76bd60e4...edk2-stable202611"
+    },
+    {
+      "title": "TianoCore: edk2-stable202611 release, 23 Nov 2026",
+      "url": "https://github.com/tianocore/edk2/releases/tag/edk2-stable202611",
+      "date": "23 Nov"
+    },
+    {
+      "title": "Google (Dan Holmes-Mitra): PXECUTE write-up; found with Gemini in May, Secure Boot bypass in the lab, who's exposed, mitigations",
+      "url": "https://security.googlecloudcommunity.com/community-blog-42/pxecute-cve-2026-97631-eighteen-years-in-plain-sight-and-the-new-reality-of-firmware-embargoes-8595",
+      "date": "25 Nov"
+    },
+    {
+      "title": "Anthropic Frontier Red Team: found by an unreleased Claude model, dates to April 2008, code execution in the lab, vendor fixes will take months",
+      "url": "https://www.anthropic.com/research/server-firmware-vulnerability",
+      "date": "30 Nov"
+    },
+    {
+      "title": "EDK II commit 982a9ea, 2 Apr 2008: adds the ICMP error copy loop",
+      "url": "https://github.com/tianocore/edk2/commit/982a9eaea270fdc05d60d570e3d0e4d168654c05",
+      "date": "2 Apr 2008"
+    },
+    {
+      "title": "CISA KEV catalog: not listed",
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"
+    },
+    {
+      "title": "Fedora update FEDORA-2026-e04bb75fbf: edk2 20260812-10 on Fedora 44 backports the fix; testing 27 Oct, stable 11 Nov",
+      "url": "https://bodhi.fedoraproject.org/updates/FEDORA-2026-e04bb75fbf",
+      "date": "11 Nov"
+    },
+    {
+      "title": "Hetzner status: no official patch yet (28 Oct); network filters active across its infrastructure (10 Nov)",
+      "url": "https://status.hetzner.com/incident/54493dac-b3a2-44f0-8d8b-6de8b25d8f17",
+      "date": "10 Nov"
+    },
+    {
+      "title": "efibootmgr README: shows the current boot settings, including PXE entries",
+      "url": "https://github.com/rhboot/efibootmgr"
+    },
+    {
+      "title": "Fedora package data: edk2-ovmf, UEFI firmware for x86_64 virtual machines, 20260812-10 on Fedora 44",
+      "url": "https://mdapi.fedoraproject.org/f44/pkg/edk2-ovmf"
+    }
+  ],
+  "changes": [
+    {
+      "date": "2026-12-02",
+      "text": "Published."
+    }
+  ],
+  "status_cite": {
+    "exploit": [
+      6,
+      7
+    ],
+    "attacks": [
+      2,
+      9,
+      6
+    ],
+    "kev": [
+      9
+    ],
+    "no_login": [
+      1
+    ]
+  }
+}

@@ -20,7 +20,7 @@
   "product": "OpenSSL",
   "disclosed": "2026-11-18",
   "news": "2026-11-19",
-  "updated": "2026-11-24",
+  "updated": "2026-12-02",
   "verdict": "cycle",
   "tile_line": "OpenSSL rates it Low. No attacker path known.",
   "tldr": "OpenSSL 4.0 and 4.1 can write past a buffer if a program base64-encodes about 1.6 GB in one call. OpenSSL rates it Low because no attacker path is known, and CISA lowered its score from 9.8 to 5.9. Take the fix with normal updates when it ships.",
@@ -35,12 +35,16 @@
   },
   "affected": [
     {
-      "label": "OpenSSL 4.0.0 to 4.0.3, or 4.1.0",
-      "text": "OpenSSL's CVE record lists only these versions; 3.x and older are not listed. Ubuntu disagrees in one place: it marks the Node.js package on Ubuntu 22.04, which bundles OpenSSL 1.1.1m, as vulnerable. Apps can also bundle their own OpenSSL.",
+      "label": "Any OpenSSL 4.x release so far",
+      "text": "OpenSSL's CVE record lists 4.0.0 to 4.0.3 and 4.1.0, but 4.1.1 and 4.0.4 (1 Dec 2026) ship the same unfixed code; 3.x and older are not listed. Ubuntu disagrees in one place: it marks the Node.js package on Ubuntu 22.04, which bundles OpenSSL 1.1.1m, as vulnerable. Apps can also bundle their own OpenSSL.",
       "cmd": "openssl version",
       "cite": [
         1,
-        7
+        7,
+        10,
+        11,
+        12,
+        13
       ]
     },
     {
@@ -62,18 +66,15 @@
   ],
   "do": [
     {
-      "label": "Update when 4.1.1 / 4.0.4 ship",
-      "text": "OpenSSL's CVE record names 4.1.1 and 4.0.4 as the first fixed versions, and OpenSSL has scheduled those releases for 1 Dec 2026. On 23 Nov the fix was still unmerged, on hold for discussion with changes requested, so check the release notes.",
-      "pending": {
-        "expected": "2026-12-01"
-      },
+      "label": "4.1.1 and 4.0.4 don't fix it",
+      "text": "OpenSSL's CVE record still names 4.1.1 and 4.0.4 as the first fixed versions, and both shipped on 1 Dec 2026, but their release notes don't list this CVE and `crypto/evp/encode.c` is unchanged in both (from 4.1.0 and 4.0.3). The fix is still an open pull request, with changes requested. Updating to 4.1.1 or 4.0.4 is still worth it for the other bugs they fix, but not for this one. We'll check again by 9 Dec 2026.",
       "cite": [
         1,
-        4,
         2,
-        9,
-        7,
-        8
+        10,
+        11,
+        12,
+        13
       ]
     },
     {
@@ -130,11 +131,33 @@
       "url": "https://security-tracker.debian.org/tracker/CVE-2026-121481"
     },
     {
-      "title": "OpenSSL releases: newest are 4.1.0 and 4.0.3, no 4.1.1 or 4.0.4 yet",
+      "title": "OpenSSL releases: 4.1.1 and 4.0.4 published 1 Dec 2026",
       "url": "https://github.com/openssl/openssl/releases"
+    },
+    {
+      "title": "OpenSSL 4.1.1 release notes, 1 Dec 2026: CVE-2026-121481 not among the CVEs fixed",
+      "url": "https://github.com/openssl/openssl/releases/tag/openssl-4.1.1",
+      "date": "1 Dec"
+    },
+    {
+      "title": "GitHub: openssl-4.1.0 to openssl-4.1.1 compare; crypto/evp/encode.c unchanged",
+      "url": "https://github.com/openssl/openssl/compare/openssl-4.1.0...openssl-4.1.1"
+    },
+    {
+      "title": "OpenSSL 4.0.4 release notes, 1 Dec 2026: CVE-2026-121481 not listed",
+      "url": "https://github.com/openssl/openssl/releases/tag/openssl-4.0.4",
+      "date": "1 Dec"
+    },
+    {
+      "title": "GitHub: openssl-4.0.3 to openssl-4.0.4 compare; crypto/evp/encode.c unchanged",
+      "url": "https://github.com/openssl/openssl/compare/openssl-4.0.3...openssl-4.0.4"
     }
   ],
   "changes": [
+    {
+      "date": "2026-12-02",
+      "text": "OpenSSL 4.1.1 and 4.0.4 shipped on 1 Dec without this fix, though the CVE record still names them; the fix is still an open pull request."
+    },
     {
       "date": "2026-11-24",
       "text": "OpenSSL now rates it Low and says no attacker path is known; CISA lowered its score from 9.8 to 5.9. Dropped an outdated note on Debian and Ubuntu."

@@ -1,0 +1,226 @@
+{
+  "slug": "usb2shell",
+  "name": "USB2Shell",
+  "aliases": [
+    "usb2shell",
+    "usb 2 shell",
+    "usb",
+    "usb-storage",
+    "usb_storage",
+    "uas",
+    "usb mass storage",
+    "cdl",
+    "command duration limits",
+    "scsi",
+    "scsi_cdl_enable",
+    "mode sense",
+    "linux",
+    "linux kernel",
+    "kernel",
+    "physical access",
+    "malicious usb",
+    "badusb",
+    "usbguard",
+    "authorized_default",
+    "cynthion",
+    "drivesec",
+    "android",
+    "stack out-of-bounds",
+    "cve-2026-98232"
+  ],
+  "cves": [
+    "CVE-2026-98232"
+  ],
+  "product": "Linux kernel",
+  "disclosed": "2026-09-04",
+  "news": "2026-11-30",
+  "updated": "2026-12-02",
+  "verdict": "cycle",
+  "tile_line": "Root from a rigged USB device; needs physical access.",
+  "tldr": "A Linux kernel bug lets a rigged USB device, once plugged in, get commands run as root; no login or click needed. Drivesec showed it but shared no code; no attacks seen. It hits kernels 6.5 and later, plus RHEL 9. Update the kernel.",
+  "summary": "When the kernel scans a new USB storage device that claims Command Duration Limits (CDL) support, `scsi_cdl_enable()` trusts length fields in the device's reply, so the device can read up to 64 bytes of kernel stack and overwrite one stack byte; Drivesec chained this into root on a stock Debian 6.12.22+bpo kernel with a Cynthion USB board, an attack that is probabilistic but doesn't crash the machine when it misses. On the Android builds Drivesec checked (Android GKI and the Samsung Galaxy A16 kernel) it is only a leak, and Red Hat adds that a crafted virtual device attached to a VM guest can trigger it too. Sashiko AI Review first reported the bug on the linux-scsi mailing list (the fix links that report; we couldn't open it to confirm its date), Drivesec found it independently and sent the fix there on 4 Sep, and fixed stable kernels came out on 25 Sep and 3 Oct, two months before the write-up on 30 Nov.",
+  "status": {
+    "exploit": "demonstrated",
+    "attacks": "none",
+    "kev": null,
+    "no_login": false,
+    "needs": "physical access to a USB port and a custom USB device",
+    "scare": 1.3
+  },
+  "status_cite": {
+    "exploit": [
+      1
+    ],
+    "attacks": [
+      1,
+      12
+    ],
+    "kev": [
+      12
+    ],
+    "no_login": [
+      1,
+      2
+    ]
+  },
+  "affected": [
+    {
+      "label": "A kernel with CDL support, unpatched",
+      "text": "The bug is in CDL support, added in 6.5; Red Hat also lists RHEL 9's 5.14 kernel as affected. Upstream fixed it in 6.6.158, 6.12.112, 6.18.54, 7.2.8 and 7.3. Debian 12's and Ubuntu 22.04's default kernels and RHEL 6, 7 and 8 aren't affected. Distro kernels backport fixes, so compare with your distro's version under Update. On Debian, `uname -v` shows the package version.",
+      "cmd": "uname -r",
+      "cite": [
+        1,
+        2,
+        9,
+        10,
+        11,
+        8
+      ]
+    },
+    {
+      "label": "USB mass storage driver present",
+      "text": "The kernel needs `usb-storage` or `uas` built in or loaded automatically. Drivesec's checker counts it as present if `/sys/module/usb_storage` or `/sys/module/uas` exists, or either module is installed for the running kernel.",
+      "cite": [
+        1,
+        8
+      ]
+    },
+    {
+      "label": "Unknown USB devices are accepted",
+      "text": "The attacker needs brief physical access to a USB port and a custom USB device; Drivesec used a Cynthion board. No login, mount or click is needed: the bug fires during the kernel's automatic scan of the device. USB allow-listing stops that scan for devices that aren't authorised. Drivesec's checker reads the setting with this command; a 0 means the kernel doesn't authorise new devices by default, 1 (the kernel default) means it does, and 2 means only devices on internal ports are authorised by default.",
+      "cmd": "cat /sys/bus/usb/devices/usb*/authorized_default",
+      "cite": [
+        1,
+        8,
+        13
+      ]
+    }
+  ],
+  "do": [
+    {
+      "label": "Update the kernel and reboot",
+      "text": "Fixed: Debian 13 in 6.12.113-1 (DSA-6568-1) and Debian 12's optional linux-6.12 kernel in 6.12.113-1~deb12u1; Ubuntu 26.04 in 7.0.0-42.42, 24.04 in 6.8.0-149.149 and 22.04's 6.8 HWE kernel in 6.8.0-149.149~22.04.1; RHEL 10.3 in 6.12.0-264.19.1.el10_3 and RHEL 10.2 EUS in 6.12.0-211.76.1.el10_2 (both 23 Nov), RHEL 9 in 5.14.0-741.24.1.el9_9 (20 Nov) and RHEL 9.8 EUS in 5.14.0-687.69.1.el9_8 (24 Nov). A few Ubuntu kernels for NVIDIA and Xilinx hardware are still pending. For a device with its own vendor kernel, Drivesec says to look for the vendor's advisory for CVE-2026-98232 or for fix commit 3d676e458fe0 in its source.",
+      "cite": [
+        11,
+        10,
+        9,
+        1,
+        3
+      ],
+      "versions": [
+        "linux-kernel"
+      ]
+    },
+    {
+      "label": "Public USB ports first",
+      "text": "Drivesec names Linux systems with USB ports strangers can reach: car infotainment and telematics units, EV chargers, point-of-sale terminals, kiosks, in-flight entertainment, industrial HMIs and smart-home hubs. That's where we'd act first: Drivesec doesn't rank them, this is our advice. If you make or run such devices, ask the vendor whether its kernel has the fix.",
+      "cite": [
+        1
+      ]
+    },
+    {
+      "label": "Can't update yet? Limit USB",
+      "text": "From Drivesec: where mass storage isn't needed, don't build or auto-load `usb-storage` and `uas`, which removes the attack surface. Or use USB allow-listing (USBGuard, or `authorized_default` set to 0) so the kernel doesn't scan devices that aren't authorised.",
+      "cite": [
+        1,
+        13
+      ]
+    },
+    {
+      "label": "About Drivesec's checker",
+      "text": "Drivesec publishes a checker script and says to download it, read it, then run it. It compares upstream version numbers only, so it can flag a distro kernel with the fix backported (Drivesec says to check your vendor's advisory then), and from our reading of the script it reports any kernel older than 6.5 as not affected, including RHEL 9's 5.14 kernel, which Red Hat lists as affected and fixed.",
+      "cite": [
+        1,
+        8,
+        9
+      ]
+    },
+    {
+      "label": "Why it isn't Patch now",
+      "text": "Someone has to be at the machine with a custom USB device, and the attack doesn't always work the first time. Drivesec showed it working but published no exploit code, we found no reports of attacks, and it isn't on CISA's list of exploited bugs. Red Hat rates it Important (8.4) and Ubuntu Medium. We'd change the verdict if exploit code is published or attacks are reported.",
+      "cite": [
+        1,
+        12,
+        9,
+        10
+      ]
+    }
+  ],
+  "fixed_in": {
+    "linux-kernel": {
+      "Debian 13": "6.12.113-1",
+      "Ubuntu 26.04": "7.0.0-42.42",
+      "Ubuntu 24.04": "6.8.0-149.149",
+      "RHEL 10.3": "6.12.0-264.19.1.el10_3",
+      "RHEL 10.2": "6.12.0-211.76.1.el10_2",
+      "RHEL 9": "5.14.0-741.24.1.el9_9"
+    }
+  },
+  "sources": [
+    {
+      "title": "Drivesec: usb2shell write-up, who is affected, root demo on Debian, Android, mitigations, timeline",
+      "url": "https://usb2shell.com/",
+      "date": "30 Nov"
+    },
+    {
+      "title": "CVE record (kernel CNA): CVE-2026-98232, since 6.5, fixed versions, reachable during USB scan",
+      "url": "https://www.cve.org/CVERecord?id=CVE-2026-98232",
+      "date": "6 Oct"
+    },
+    {
+      "title": "Linux kernel (GitHub mirror): the fix by Drivesec, reported by Sashiko AI Review",
+      "url": "https://github.com/torvalds/linux/commit/3d676e458fe0c566f5a62753dc696b6a862fc412",
+      "date": "4 Sep"
+    },
+    {
+      "title": "kernel.org: 7.2.8 changelog, includes the fix",
+      "url": "https://cdn.kernel.org/pub/linux/kernel/v7.x/ChangeLog-7.2.8",
+      "date": "25 Sep"
+    },
+    {
+      "title": "kernel.org: 6.18.54 changelog, includes the fix",
+      "url": "https://cdn.kernel.org/pub/linux/kernel/v6.x/ChangeLog-6.18.54",
+      "date": "25 Sep"
+    },
+    {
+      "title": "kernel.org: 6.12.112 changelog, includes the fix",
+      "url": "https://cdn.kernel.org/pub/linux/kernel/v6.x/ChangeLog-6.12.112",
+      "date": "3 Oct"
+    },
+    {
+      "title": "kernel.org: 6.6.158 changelog, includes the fix",
+      "url": "https://cdn.kernel.org/pub/linux/kernel/v6.x/ChangeLog-6.6.158",
+      "date": "3 Oct"
+    },
+    {
+      "title": "Drivesec: usb2shell-check.sh, the checker script",
+      "url": "https://usb2shell.com/tools/usb2shell-check.sh"
+    },
+    {
+      "title": "Red Hat: CVE data, Important 8.4, physical or virtual device, fixed for RHEL 9, 9.8 EUS, 10.2 EUS and 10.3, RHEL 6 to 8 not affected",
+      "url": "https://access.redhat.com/hydra/rest/securitydata/cve/CVE-2026-98232.json"
+    },
+    {
+      "title": "Ubuntu: priority Medium, fixed for 24.04, 26.04 and 22.04's 6.8 kernels, 22.04's 5.15 kernel not affected",
+      "url": "https://ubuntu.com/security/CVE-2026-98232"
+    },
+    {
+      "title": "Debian tracker: fixed in Debian 13 6.12.113-1 and linux-6.12 6.12.113-1~deb12u1, Debian 12's linux not affected",
+      "url": "https://security-tracker.debian.org/tracker/CVE-2026-98232"
+    },
+    {
+      "title": "CISA KEV catalog: not listed",
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"
+    },
+    {
+      "title": "Linux kernel docs: USB authorization, authorized_default",
+      "url": "https://docs.kernel.org/usb/authorization.html"
+    }
+  ],
+  "changes": [
+    {
+      "date": "2026-12-02",
+      "text": "Published."
+    }
+  ]
+}
