@@ -6,7 +6,8 @@
   "latest_from": [
     "https://learn.microsoft.com/en-us/deployedge/microsoft-edge-relnotes-security",
     "https://github.com/brave/brave-browser/releases",
-    "https://blogs.opera.com/desktop/changelog-for-140/"
+    "https://blogs.opera.com/desktop/changelog-for-140/",
+    "https://blogs.opera.com/desktop/changelog-for-141/"
   ],
   "filter": "chromium",
   "checked": "2026-12-03",
@@ -51,12 +52,16 @@
       "url": "https://blogs.opera.com/desktop/changelog-for-141/"
     },
     {
-      "title": "Chromium: CVE-2026-125350 fix (libxslt), merged to main 7 Nov 2026",
+      "title": "Chromium: fix for bugs 582442907 and 572578603 (libxslt), merged to main 7 Nov 2026",
       "url": "https://chromium-review.googlesource.com/c/chromium/src/+/8762073"
     },
     {
       "title": "Chromium: 158.0.8127.3 tagged 27 Oct 2026",
       "url": "https://chromium.googlesource.com/chromium/src/+/refs/tags/158.0.8127.3"
+    },
+    {
+      "title": "Chrome releases: bug 572578603 is CVE-2026-125350, use after free in XML",
+      "url": "https://chromereleases.googleblog.com/2026/11/stable-channel-update-for-desktop_018223192.html"
     }
   ]
 }
