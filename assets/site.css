@@ -506,3 +506,14 @@ table.data td:nth-child(n+2):not(:last-child) { white-space: nowrap; }
   .list--topics .list__head span:nth-child(4) { text-align: center; }
   .list--topics .row__verdict { justify-content: center; }
 }
+/* Topics: deadlines, one row per date (same rhythm as the audience rows) */
+.deadlines__note { margin: 0; padding: 14px 20px 0; color: var(--ink-2); font-size: 0.9375rem; }
+.deadlines { list-style: none; margin: 0; padding: 4px 20px 8px; }
+.dl { display: grid; grid-template-columns: minmax(0, 1fr); grid-template-areas: "when" "who" "text"; gap: 2px; padding: 12px 0; }
+.dl + .dl { border-top: 1.5px solid var(--rule); }
+.dl__when { grid-area: when; font: 700 0.875rem/1.35 var(--mono); color: var(--ink); white-space: nowrap; }
+.dl__who { grid-area: who; font-weight: 700; color: var(--ink); line-height: 1.35; }
+.dl__text { grid-area: text; color: var(--ink-2); font-size: 0.9375rem; }
+@media (min-width: 720px) {
+  .dl { grid-template-columns: 8.5rem 13rem minmax(0, 1fr); grid-template-areas: "when who text"; gap: 16px; align-items: start; }
+}

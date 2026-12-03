@@ -607,6 +607,11 @@
       "title": "OpenSSH 10.6 release notes: hybrid post-quantum ssh-mldsa44-ed25519 signatures",
       "url": "https://www.openssh.org/txt/release-10.6",
       "date": "6 Oct"
+    },
+    {
+      "title": "UK NCSC: timelines for migration to post-quantum cryptography, 2028, 2031 and 2035",
+      "url": "https://www.ncsc.gov.uk/guidance/pqc-migration-timelines",
+      "date": "20 Mar 2025"
     }
   ],
   "changes": [
@@ -614,6 +619,90 @@
       "date": "2026-12-03",
       "text": "Published.",
       "level": 0.9
+    }
+  ],
+  "deadlines_note": "No one has said when the undisclosed discoveries could be used. These are the dates set so far, earliest first. The UK dates are NCSC targets, not rules.",
+  "deadlines": [
+    {
+      "when": "2027",
+      "who": "US national security systems",
+      "text": "All new commercial equipment must support quantum-resistant algorithms.",
+      "cite": [
+        4
+      ]
+    },
+    {
+      "when": "2028",
+      "who": "UK organisations",
+      "text": "Finish discovery and assessment, and have an initial migration plan.",
+      "cite": [
+        36
+      ]
+    },
+    {
+      "when": "2 Jan 2030",
+      "who": "US federal agencies",
+      "text": "Support TLS 1.3, under Executive Order 14306 and OMB memo M-26-15.",
+      "cite": [
+        17
+      ]
+    },
+    {
+      "when": "2030",
+      "who": "US national security systems",
+      "text": "Legacy systems phased out.",
+      "cite": [
+        4
+      ]
+    },
+    {
+      "when": "31 Dec 2030",
+      "who": "US federal agencies",
+      "text": "Post-quantum key establishment on high-value assets and high-impact systems. EO 14412 also directs a proposed rule that would bind federal contractors by this date.",
+      "cite": [
+        18
+      ]
+    },
+    {
+      "when": "After 2030",
+      "who": "Anyone following NIST",
+      "text": "RSA, elliptic-curve and other quantum-vulnerable public-key algorithms are deprecated.",
+      "cite": [
+        17
+      ]
+    },
+    {
+      "when": "1 Jan 2031",
+      "who": "UK high-value and critical systems",
+      "text": "Highest-priority migration done; the NCSC repeated this date on 2 Dec 2026.",
+      "cite": [
+        36,
+        32
+      ]
+    },
+    {
+      "when": "31 Dec 2031",
+      "who": "US federal agencies",
+      "text": "Post-quantum signatures on high-value assets and high-impact systems.",
+      "cite": [
+        18
+      ]
+    },
+    {
+      "when": "2035",
+      "who": "UK organisations",
+      "text": "Migration complete.",
+      "cite": [
+        36
+      ]
+    },
+    {
+      "when": "After 2035",
+      "who": "Anyone following NIST",
+      "text": "RSA, elliptic-curve and other quantum-vulnerable public-key algorithms are disallowed.",
+      "cite": [
+        17
+      ]
     }
   ]
 }

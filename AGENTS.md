@@ -76,6 +76,7 @@ Copy the shape of an existing file (`content/nginx2root.json` is a good model).
 | `change_if` | Topics, required: one or two sentences under the meter on what would move the level ("We'd move this to Plan now for everyone if …") |
 | `audiences[]` | Topics, at least one: `who`, `level` (0-4, topic zones), `text`, `cite`. Widest audience first; `status.scare` must equal its level |
 | `claims[]` | Topics, at least one: `claim` (shown in quotes), `state` (`confirmed`, `false`, `misleading`, `unconfirmed` or `inference`), `text` (why), `cite` |
+| `deadlines[]` | Topics, optional: dates set so far, earliest first, shown as "Deadlines": `when` ("2027", "31 Dec 2030", "After 2035"), `who` it binds, `text`, `cite`. Optional `deadlines_note` above the list, e.g. that no one has dated the threat itself |
 | `incident` | Incidents only: `checks`, each of `confirmed`, `taken`, `reach`, `entry`, `contained` as `{"state": "yes" \| "part" \| "no", "cite": [...]}`. They set the "How bad is it?" checklist and must agree with `status.scare` (Minor, Notable, Serious, Severe). `entry` also gives the badge's "Entry point known / named / unknown" |
 | `orgs` | Optional: the organisations a page is about, spelled out and linked: `[{"name": "Office of the Director of National Intelligence (ODNI)", "url": "https://www.dni.gov/"}]`. Shown at the top of the page; use it on every incident |
 | `related` | Optional: slugs of our own pages to link under "Clean up" (or "What to do"), for example the CVE page an incident is tied to |
