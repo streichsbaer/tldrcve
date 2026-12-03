@@ -1,0 +1,35 @@
+{
+  "id": "mysql2",
+  "name": "mysql2",
+  "about": "The newest release of mysql2, the MySQL driver for Node.js. It fixes every mysql2 bug we cover.",
+  "feed": "npm:mysql2:major",
+  "latest_from": [
+    "https://registry.npmjs.org/mysql2",
+    "https://github.com/sidorares/node-mysql2/releases"
+  ],
+  "filter": "mysql2",
+  "checked": "2026-12-01",
+  "lines": [
+    {
+      "line": "3",
+      "key": "3",
+      "latest": "3.26.0",
+      "released": "2026-11-30"
+    }
+  ],
+  "older": "Versions before 3.25.0 have the NO_BACKSLASH_ESCAPES escaping bug. Check with `npm ls mysql2`.",
+  "sources": [
+    {
+      "title": "npm registry: mysql2 releases and dates",
+      "url": "https://registry.npmjs.org/mysql2"
+    },
+    {
+      "title": "mysql2 GHSA-f763: patched in 3.25.0",
+      "url": "https://github.com/sidorares/node-mysql2/security/advisories/GHSA-f763-mv98-7rv9"
+    },
+    {
+      "title": "mysql2 3.26.0 release notes, 30 Nov 2026",
+      "url": "https://github.com/sidorares/node-mysql2/releases/tag/v3.26.0"
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "id": "wp-rocket",
+  "name": "WP Rocket",
+  "about": "The newest WP Rocket release. It fixes every WP Rocket bug we cover.",
+  "feed": null,
+  "latest_from": [
+    "https://wp-rocket.me/changelog/"
+  ],
+  "filter": "wp rocket",
+  "checked": "2026-12-02",
+  "lines": [
+    {
+      "line": "3.24",
+      "key": "3.24",
+      "latest": "3.24.3",
+      "released": "2026-11-26"
+    }
+  ],
+  "older": "WP Rocket's changelog shows a single release line. Anything before 3.24.2 lacks the CVE-2026-125812 fix; update to the latest. Check with `wp plugin get wp-rocket --field=version`.",
+  "sources": [
+    {
+      "title": "WP Rocket: changelog, 3.24.3 on 26 Nov, 3.24.2 with a security fix on 19 Nov",
+      "url": "https://wp-rocket.me/changelog/"
+    },
+    {
+      "title": "WP Rocket: advisory for CVE-2026-125812, fixed in 3.24.2",
+      "url": "https://wp-rocket.me/docs/wp-rocket-security-advisory-and-mitigation-steps-for-cve-2026-125812/"
+    }
+  ]
+}
