@@ -51,7 +51,7 @@
     folds.forEach(function (d) { d.addEventListener("toggle", sync); });
   });
 
-  // How we rate: CVE pages and incident pages as tabs (#incidents opens the second).
+  // How we rate: CVE, incident and topic pages as tabs (#incidents or #topics opens that one).
   var tabs = document.querySelector("[data-tabs]");
   if (tabs) {
     var panels = document.querySelectorAll("[data-tabpanel]");
@@ -62,7 +62,8 @@
     tabs.querySelectorAll("[data-tab]").forEach(function (b) {
       b.addEventListener("click", function () { show(b.dataset.tab); history.replaceState(null, "", "#" + b.dataset.tab); });
     });
-    show(location.hash === "#incidents" ? "incidents" : "cves");
+    var hash = location.hash.slice(1);
+    show(/^[a-z]+$/.test(hash) && tabs.querySelector('[data-tab="' + hash + '"]') ? hash : "cves");
   }
 
   // All CVEs: search, sort and release-date filter.
@@ -72,7 +73,8 @@
     var rows = Array.prototype.slice.call(ol.children);
     var input = list.querySelector("[data-list-filter]");
     var empty = list.querySelector(".list__empty");
-    var state = { q: "", sort: "scare", days: "" };
+    var sort0 = list.querySelector('[data-sort][aria-pressed="true"]');  // Topics opens on "Most recent"
+    var state = { q: "", sort: sort0 ? sort0.dataset.sort : "scare", days: "" };
 
     var q0 = new URLSearchParams(location.search).get("q");
     if (q0) { input.value = q0; state.q = q0.trim().toLowerCase(); }
@@ -88,7 +90,7 @@
       });
       var shown = 0;
       sorted.forEach(function (r) {
-        var hit = !state.q ? !r.dataset.incident : r.dataset.search.indexOf(state.q) !== -1;
+        var hit = !state.q ? !r.dataset.incident && !r.dataset.topic : r.dataset.search.indexOf(state.q) !== -1;
         if (hit && state.days) {
           var age = (now - new Date(r.dataset.disclosed + "T00:00:00Z").getTime()) / 864e5;
           hit = age <= parseInt(state.days, 10);
@@ -262,7 +264,7 @@
       var li = item("suggest__item", [
         el("span", "suggest__name", p.name),
         meta(p),
-        el("span", "verdict verdict--" + (p.kind === "incident" ? "incident" : p.verdict), p.verdict_label)
+        el("span", "verdict verdict--" + (p.kind === "incident" || p.kind === "topic" ? p.kind : p.verdict), p.verdict_label)
       ], function () { location.href = "/" + p.slug + "/"; });
       li.id = "q-opt-" + i;
       list.appendChild(li);

@@ -1,0 +1,511 @@
+{
+  "slug": "post-quantum",
+  "kind": "topic",
+  "name": "Post-quantum",
+  "aliases": [
+    "post-quantum cryptography",
+    "pqc",
+    "quantum",
+    "ml-kem",
+    "ml-dsa",
+    "kyber",
+    "dilithium",
+    "x25519mlkem768",
+    "mlkem768x25519-sha256",
+    "lattice",
+    "anthropic lattice",
+    "nsa advisory",
+    "cnsa 2.0",
+    "super intelligence",
+    "harvest now decrypt later",
+    "store now decrypt later",
+    "rsa",
+    "elliptic curve",
+    "x25519",
+    "p-256",
+    "ed25519",
+    "eo 14412",
+    "nist ir 8547"
+  ],
+  "cves": [],
+  "product": "Cryptography",
+  "orgs": [
+    {
+      "name": "National Security Agency (NSA)",
+      "url": "https://www.nsa.gov/"
+    },
+    {
+      "name": "Cybersecurity and Infrastructure Security Agency (CISA)",
+      "url": "https://www.cisa.gov/"
+    },
+    {
+      "name": "Office of the National Cyber Director (ONCD)",
+      "url": "https://www.whitehouse.gov/oncd/"
+    },
+    {
+      "name": "Anthropic",
+      "url": "https://www.anthropic.com/"
+    }
+  ],
+  "disclosed": "2026-11-30",
+  "news": "2026-12-02",
+  "updated": "2026-12-03",
+  "tile_line": "Unnamed AI crypto finds; lattice attack is impractical.",
+  "tldr": "US agencies say AI firms found unnamed weaknesses in some cryptography in use, but see no immediate, widespread threat. Anthropic's lattice attack is quantum-only and impractical. Browsers already use post-quantum key exchange; keep updating.",
+  "summary": "NSA tells national security systems to move to post-quantum cryptography \"immediately\", and NIST's final IR 8547 deprecates RSA and elliptic-curve cryptography after 2030 and disallows it after 2035. NSA's advisory lists elliptic curves other than P-384 and P-521, and EdDSA, as not approved for national security systems; cryptographer Filippo Valsorda reads that as a sign that 256-bit curves like X25519 are weaker than thought, which NSA hasn't said.",
+  "status": {
+    "scare": 0.9
+  },
+  "change_if": "We'd move everyone to Track it, and sysadmins to Plan now, if the government or a researcher shows a practical attack on algorithms in everyday use (X25519, P-256, Ed25519 or RSA) or on ML-KEM or ML-DSA. We'd lower the sysadmin and organisation rows if the disclosed discoveries turn out not to affect deployed systems.",
+  "audiences": [
+    {
+      "who": "Everyone",
+      "level": 0.9,
+      "text": "Current Chrome, Edge, Firefox and Safari, and Apple's 26 systems, already use hybrid post-quantum key exchange by default. The agencies see no immediate, widespread threat. Keep updating; there's nothing to switch on.",
+      "cite": [
+        22,
+        23,
+        1
+      ]
+    },
+    {
+      "who": "Sysadmins",
+      "level": 1.8,
+      "text": "OpenSSH 10.0+ and OpenSSL 3.5+ already default to hybrid post-quantum key exchange. Check that yours support it, then watch for the government or researchers naming affected algorithms.",
+      "cite": [
+        19,
+        20,
+        24
+      ]
+    },
+    {
+      "who": "Organisations and developers",
+      "level": 2.6,
+      "text": "NIST will deprecate RSA, elliptic-curve and other quantum-vulnerable public-key cryptography after 2030 and disallow it after 2035, and eight large tech companies say to migrate as soon as possible. We'd start the inventory now: finding every key and certificate is slow.",
+      "cite": [
+        17,
+        5
+      ]
+    },
+    {
+      "who": "US federal agencies",
+      "level": 2.9,
+      "text": "Hard dates: post-quantum key establishment on high-value assets and high-impact systems by 31 Dec 2030, signatures by 31 Dec 2031, and TLS 1.3 by 2 Jan 2030.",
+      "cite": [
+        18,
+        17
+      ]
+    },
+    {
+      "who": "National security systems",
+      "level": 3.6,
+      "text": "NSA tells owners, operators and vendors to \"immediately accelerate the transition to post-quantum cryptography\", following CNSA 2.0 and its new six-step advisory.",
+      "cite": [
+        2,
+        3
+      ]
+    }
+  ],
+  "claims": [
+    {
+      "claim": "AI companies found weaknesses in cryptography that's in use",
+      "state": "confirmed",
+      "text": "ONCD, NSA and CISA say \"American SI companies have disclosed discoveries that impact the security of some cryptography currently in use\" (SI is their term for super intelligence), but that these \"do not present an immediate and widespread threat\". None of the 2 Dec statements say which algorithms or which companies.",
+      "cite": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "claim": "It's a nothingburger",
+      "state": "misleading",
+      "text": "The same agencies want upgrades done \"expeditiously\", NSA tells national security systems to move \"immediately\", and eight large tech companies back migrating \"as soon as possible\".",
+      "cite": [
+        1,
+        2,
+        5
+      ]
+    },
+    {
+      "claim": "Anthropic cracked post-quantum encryption",
+      "state": "false",
+      "text": "Its 30 Nov paper gives quantum algorithms, so they need a large quantum computer, and says they \"are not practical for the parameter sets of ML-KEM and ML-DSA\". CIRG, a group of cryptographers who reviewed it, says it \"falls far short of compromising the current NIST standards\" and that Anthropic said it found no improvement in classical attacks. CIRG adds that this is separate from recent classical, slightly subexponential-time attacks on structured lattices that build on OpenAI's refutation of the Exponential Time Hypothesis; we found no source saying those break ML-KEM or ML-DSA. Cloudflare estimates a straightforward implementation needs \"at least billions of logical quantum bits\". Asked whether it's a first crack for ML-KEM, cryptographer John Schanck: \"The answer is no.\"",
+      "cite": [
+        10,
+        11,
+        12,
+        14
+      ]
+    },
+    {
+      "claim": "The lattice paper is what the government warned about",
+      "state": "unconfirmed",
+      "text": "No primary source links them. The government says the discoveries affect cryptography \"currently in use\"; the lattice paper's reviewers say it doesn't affect deployed systems, and NSA's advice is to move to the lattice-based ML-KEM and ML-DSA. Our reading: probably two separate things.",
+      "cite": [
+        1,
+        11,
+        12,
+        3
+      ]
+    },
+    {
+      "claim": "The lattice result is only theory, so it doesn't matter",
+      "state": "misleading",
+      "text": "It threatens no deployed system, but CIRG says \"it is reasonable to expect that the attack will be improved in the near future\", recommends the highest security level each application can support, and warns that delaying the move to post-quantum would prolong reliance on systems a quantum computer could break far more easily. Scott Aaronson: \"astronomical constants can be and often are astronomically improved.\"",
+      "cite": [
+        11,
+        13
+      ]
+    },
+    {
+      "claim": "NSA's advisory says P-256 and Ed25519 are broken",
+      "state": "misleading",
+      "text": "It lists \"elliptic curves other than P-384 or P-521 for ECDH or ECDSA, EdDSA\" as examples of algorithms \"not approved in CNSA 2.0 or CNSA 1.0\", NSA's approved lists for national security systems. The CNSA 1.0 table in the same advisory, from 2016, lists only P-384 for ECDH and ECDSA. It also says to remove \"all weaker elliptic-curve\" options from TLS, but never says why they're listed or that they're broken.",
+      "cite": [
+        3
+      ]
+    },
+    {
+      "claim": "256-bit elliptic curves like X25519 are now broken",
+      "state": "inference",
+      "text": "That's Filippo Valsorda's reading of the advisory: P-256 and X25519/Ed25519 \"are likely broken or significantly weaker than we thought\"; he argues the attack must be classical because no quantum progress is mentioned. NSA hasn't named algorithms. A classical elliptic-curve attack first released on 28 Oct 2026 and updated on 2 Dec by researchers at Ruhr University Bochum and MPI-SP puts its crossover with the standard attack \"far beyond\" P-256 and Ed25519 sizes, and no source ties it to the advisory. Even if X25519 fell, hybrid X25519MLKEM768 still has its ML-KEM half, which no one claims is broken (our reading).",
+      "cite": [
+        15,
+        3,
+        16,
+        11
+      ]
+    },
+    {
+      "claim": "RSA is broken",
+      "state": "unconfirmed",
+      "text": "No source says so. NSA's advisory still names 3072-bit RSA as an interim CNSA 1.0 option and as a base size for roots. Cloudflare's CEO replied \"Assume anything that uses RSA or Elliptic Curve cryptography\" when asked what's affected, without detail.",
+      "cite": [
+        3,
+        8
+      ]
+    },
+    {
+      "claim": "NSA is against hybrid key exchange",
+      "state": "false",
+      "text": "Its advisory says \"If needing a hybrid key exchange, configure according to IETF RFC 10024 specifications.\" Valsorda notes this goes \"against all its previous recommendations\". CIRG also encourages hybrids.",
+      "cite": [
+        3,
+        15,
+        11
+      ]
+    },
+    {
+      "claim": "Nine companies, including SpaceX, signed the joint statement",
+      "state": "unconfirmed",
+      "text": "Sources conflict. Anthropic's and OpenAI's copies list eight: Amazon, Anthropic, Apple, Cloudflare, Google, Microsoft, OpenAI and Oracle. Cloudflare's copy on X, quoted by its CEO, adds SpaceX.",
+      "cite": [
+        5,
+        6,
+        7
+      ]
+    }
+  ],
+  "timeline": [
+    {
+      "date": "2026-06-22",
+      "who": "record",
+      "text": "Executive Order 14412 is signed: US agencies must move high-value assets and high-impact systems to post-quantum key establishment by 31 Dec 2030 and signatures by 31 Dec 2031.",
+      "cite": [
+        18
+      ]
+    },
+    {
+      "date": "2026-10-27",
+      "who": "record",
+      "text": "NIST publishes IR 8547 as final: quantum-vulnerable public-key cryptography is deprecated after 2030 and disallowed after 2035.",
+      "cite": [
+        17
+      ]
+    },
+    {
+      "date": "2026-11-16",
+      "who": "record",
+      "text": "Anthropic privately shares lattice results with several cryptographers, according to CIRG.",
+      "cite": [
+        11
+      ]
+    },
+    {
+      "date": "2026-11-30",
+      "who": "record",
+      "text": "Anthropic publishes four lattice papers and a Lean formalization. It says an internal research Claude model found the results and that the algorithms are not practical for ML-KEM and ML-DSA.",
+      "cite": [
+        9,
+        10,
+        12
+      ]
+    },
+    {
+      "date": "2026-11-30",
+      "who": "record",
+      "text": "CIRG's initial assessment: the attack \"falls far short of compromising the current NIST standards\".",
+      "cite": [
+        11
+      ]
+    },
+    {
+      "date": "2026-12-01",
+      "who": "record",
+      "text": "Cloudflare: the research \"is purely theoretical, and does not impact the security of deployed cryptosystems\".",
+      "cite": [
+        12
+      ]
+    },
+    {
+      "date": "2026-12-02",
+      "who": "record",
+      "text": "ONCD, NSA and CISA say SI companies disclosed discoveries affecting some cryptography in use, but see no immediate, widespread threat.",
+      "cite": [
+        1
+      ]
+    },
+    {
+      "date": "2026-12-02",
+      "who": "record",
+      "text": "NSA tells national security systems to move to post-quantum cryptography immediately: \"This threat, alongside the existing concerns about quantum computing, presents a significant threat to cryptographic systems protecting sensitive information.\" It publishes a six-step advisory.",
+      "cite": [
+        2,
+        3
+      ]
+    },
+    {
+      "date": "2026-12-02",
+      "who": "record",
+      "text": "Amazon, Anthropic, Apple, Cloudflare, Google, Microsoft, OpenAI and Oracle back the government's guidance and urge migrating to NIST's post-quantum standards as soon as possible.",
+      "cite": [
+        5,
+        6
+      ]
+    },
+    {
+      "date": "2026-12-03",
+      "who": "record",
+      "text": "Cloudflare's CEO: \"Yes, we were briefed on something.\" The copy of the joint statement he quotes also lists SpaceX.",
+      "cite": [
+        7
+      ]
+    }
+  ],
+  "do": [
+    {
+      "label": "Keep browsers and phones updated",
+      "who": "Everyone",
+      "text": "Chrome and Edge 131+, Firefox 132+ (145+ on Android) and Safari 26+ use hybrid post-quantum key exchange (X25519MLKEM768) by default, and Apple turns it on system-wide in iOS 26 and macOS Tahoe 26. Nothing to switch on.",
+      "cite": [
+        22,
+        23
+      ]
+    },
+    {
+      "label": "Check SSH",
+      "who": "Sysadmins",
+      "text": "OpenSSH has used post-quantum key exchange by default since 9.0, and `mlkem768x25519-sha256` since 10.0 (9 Apr 2025); since 10.1 it warns when a connection isn't post-quantum. `ssh -Q kex` lists the key exchange algorithms your client supports. If you see the warning, OpenSSH says to update the server or check whether `KexAlgorithms` has disabled the post-quantum ones.",
+      "cmd": "ssh -Q kex",
+      "cite": [
+        19,
+        20,
+        21
+      ]
+    },
+    {
+      "label": "Check TLS",
+      "who": "Sysadmins",
+      "text": "OpenSSL 3.5 (8 Apr 2025) offers X25519MLKEM768 by default. `openssl list -tls-groups` lists the groups your build implements; look for `X25519MLKEM768`. We'd leave the default group list alone rather than pin a classical-only one. On macOS Tahoe 26, Apple's `nscurl --tls-diagnostics https://test.example` (your host in place of test.example) shows `X25519MLKEM768` when the server supports it.",
+      "cmd": "openssl list -tls-groups",
+      "cite": [
+        24,
+        25,
+        23
+      ]
+    },
+    {
+      "label": "WireGuard: pre-shared key",
+      "who": "Sysadmins",
+      "text": "WireGuard's author points to its 256-bit pre-shared key option: if you can share keys offline, the protocol's security \"comes down to breaking that 256-bit ChaCha20 key, which isn't going to happen.\" He has begun investigating a WireGuard v2.",
+      "cite": [
+        27
+      ]
+    },
+    {
+      "label": "Inventory your cryptography",
+      "who": "Organisations and developers",
+      "text": "List where you use RSA, ECDH, ECDSA, EdDSA and Diffie-Hellman for key exchange, signatures and certificates, including firmware signing and vendor products. NIST deprecates these after 2030 and disallows them after 2035. NSA's advisory works as a checklist outside government too, in our view.",
+      "cite": [
+        17,
+        3,
+        2
+      ]
+    },
+    {
+      "label": "Key exchange first, then signatures",
+      "who": "Organisations and developers",
+      "text": "Recorded traffic is at risk of later decryption unless post-quantum key agreement was used; for signatures, OpenSSH notes \"there is no risk to existing traffic\". We'd rely on library defaults over hard-coded lists: Go 1.24 enables X25519MLKEM768 when `Config.CurvePreferences` is nil. CIRG recommends designing systems so algorithms can be replaced quickly.",
+      "cite": [
+        19,
+        26,
+        11
+      ]
+    },
+    {
+      "label": "Know your dates",
+      "who": "US federal agencies",
+      "text": "EO 14412: post-quantum key establishment on high-value assets and high-impact systems by 31 Dec 2030, signatures by 31 Dec 2031. NIST's IR 8547 adds that, under Executive Order 14306 and OMB memo M-26-15, agencies must support TLS 1.3 by 2 Jan 2030. EO 14412 also directs the FAR Council to publish a proposed rule requiring covered contractors to comply with NIST's FIPS, including post-quantum algorithms, by 31 Dec 2030.",
+      "cite": [
+        18,
+        17
+      ]
+    },
+    {
+      "label": "Follow NSA's six steps",
+      "who": "National security systems",
+      "text": "In order: inventory, TLS 1.3 with approved profiles, post-quantum CAs and roots, certificates and code signing, software and firmware updates, then isolate and monitor what can't be fixed. CNSA 2.0 means ML-KEM-1024 and ML-DSA-87. NSA requires new commercial NSS to support quantum-resistant algorithms by 2027, with legacy systems phased out by 2030.",
+      "cite": [
+        3,
+        4
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "CISA: ONCD, NSA and CISA joint statement on SI discoveries",
+      "url": "https://www.cisa.gov/news-events/news/joint-statement-recent-advances-cryptographic-and-cybersecurity-capabilities",
+      "date": "2 Dec"
+    },
+    {
+      "title": "NSA: press release, immediate transition for national security systems",
+      "url": "https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation/",
+      "date": "2 Dec"
+    },
+    {
+      "title": "NSA: advisory \"Immediate Actions to Push Toward Post-Quantum\" (PDF)",
+      "url": "https://media.defense.gov/2026/Dec/01/2004039413/-1/-1/0/CSA_Immediate_Actions_Push_Toward_PQC.PDF",
+      "date": "2 Dec"
+    },
+    {
+      "title": "NSA: post-quantum resource hub, 2027 and 2030 NSS dates",
+      "url": "https://www.nsa.gov/Cybersecurity/Post-Quantum-Cryptography-Resource-Hub/"
+    },
+    {
+      "title": "Anthropic: joint statement, eight companies",
+      "url": "https://www.anthropic.com/news/joint-statement-post-quantum-cryptography",
+      "date": "2 Dec"
+    },
+    {
+      "title": "OpenAI: same joint statement, eight companies",
+      "url": "https://openai.com/index/joint-statement-post-quantum-cryptography/",
+      "date": "2 Dec"
+    },
+    {
+      "title": "Matthew Prince on X: briefed; quoted copy lists SpaceX",
+      "url": "https://twitter.com/eastdakota/status/2128329678633287903",
+      "date": "3 Dec"
+    },
+    {
+      "title": "Matthew Prince on X: reply on RSA and elliptic curves",
+      "url": "https://twitter.com/eastdakota/status/2128333858798186982",
+      "date": "3 Dec"
+    },
+    {
+      "title": "Anthropic: lattice papers and formalization, not practical for ML-KEM/ML-DSA",
+      "url": "https://github.com/anthropics/formal-math/tree/main/lattices",
+      "date": "30 Nov"
+    },
+    {
+      "title": "Anthropic: Galactic quasi-polynomial quantum algorithms (PDF)",
+      "url": "https://github.com/anthropics/formal-math/blob/main/lattices/papers/01-quasi-polynomial-quantum-algorithms.pdf",
+      "date": "30 Nov"
+    },
+    {
+      "title": "CIRG: initial assessment of Anthropic's lattice findings",
+      "url": "https://cirg.org/statements/1/",
+      "date": "30 Nov"
+    },
+    {
+      "title": "Cloudflare: post-quantum cryptography is still safe",
+      "url": "https://blog.cloudflare.com/pq-is-still-safe/",
+      "date": "1 Dec"
+    },
+    {
+      "title": "Scott Aaronson: analysis of the lattice result",
+      "url": "https://scottaaronson.blog/?p=10405",
+      "date": "30 Nov"
+    },
+    {
+      "title": "John Schanck on Bluesky: why ML-KEM isn't cracked",
+      "url": "https://bsky.app/profile/susurrusus.bsky.social/post/3n3mscq4nck2q",
+      "date": "1 Dec"
+    },
+    {
+      "title": "Filippo Valsorda: his reading of the NSA advisory",
+      "url": "https://words.filippo.io/nsa-advisory/",
+      "date": "2 Dec"
+    },
+    {
+      "title": "Ruhr University Bochum et al.: subexponential elliptic-curve attack, impractical at deployed sizes",
+      "url": "https://github.com/bochum-crypto/subexponential-ecdl",
+      "date": "2 Dec"
+    },
+    {
+      "title": "NIST: IR 8547 final, deprecated after 2030, disallowed after 2035",
+      "url": "https://csrc.nist.gov/pubs/ir/8547/final",
+      "date": "27 Oct"
+    },
+    {
+      "title": "White House: Executive Order 14412",
+      "url": "https://www.whitehouse.gov/presidential-actions/2026/06/securing-the-nation-against-advanced-cryptographic-attacks/",
+      "date": "22 Jun"
+    },
+    {
+      "title": "OpenSSH: post-quantum cryptography",
+      "url": "https://www.openssh.org/pq.html"
+    },
+    {
+      "title": "OpenSSH: release notes (10.0, 10.1)",
+      "url": "https://www.openssh.org/releasenotes.html"
+    },
+    {
+      "title": "OpenBSD manual: ssh(1), -Q kex",
+      "url": "https://man.openbsd.org/ssh"
+    },
+    {
+      "title": "Cloudflare docs: post-quantum defaults by browser",
+      "url": "https://developers.cloudflare.com/ssl/post-quantum-cryptography/pqc-support/"
+    },
+    {
+      "title": "Apple: quantum-secure TLS in iOS 26 and macOS Tahoe 26, nscurl check",
+      "url": "https://support.apple.com/en-us/122756",
+      "date": "18 Jun"
+    },
+    {
+      "title": "OpenSSL: 3.5 release notes, X25519MLKEM768 default",
+      "url": "https://openssl-library.org/news/openssl-3.5-notes/"
+    },
+    {
+      "title": "OpenSSL: openssl-list(1), -tls-groups",
+      "url": "https://docs.openssl.org/3.5/man1/openssl-list/"
+    },
+    {
+      "title": "Go: 1.24 release notes, X25519MLKEM768 default",
+      "url": "https://go.dev/doc/go1.24"
+    },
+    {
+      "title": "WireGuard mailing list: Jason A. Donenfeld on pre-shared keys and v2",
+      "url": "https://lists.zx2c4.com/pipermail/wireguard/2026-December/009817.html",
+      "date": "2 Dec"
+    }
+  ],
+  "changes": [
+    {
+      "date": "2026-12-03",
+      "text": "Published.",
+      "level": 0.9
+    }
+  ]
+}

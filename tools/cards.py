@@ -27,6 +27,7 @@ BROWSERS = [
 ]
 VERDICT_COLORS = {"now": ("#b3261e", "#ffe1dc"), "if": ("#8a5a00", "#fff0c2"),
                   "cycle": ("#22663f", "#dff3e4"), "watch": ("#4b5563", "#eceef1")}
+TOPIC_COLORS = ("#0b5d66", "#d7eff1")  # --topic and --topic-bg in site.css
 METER = ["#8fd19e", "#ffd84d", "#ff9f43", "#ff5e57"]
 
 CSS = """
@@ -67,7 +68,23 @@ def header(right):
             f'<span class="url">{html.escape(right)}</span></div>')
 
 
+def topic_card(c):
+    """A topic: the Topic badge, the action meter in topic zones and the tile line. No CVE line unless it has CVEs."""
+    scare = c["status"]["scare"]
+    label, _ = build.zone_for(c)
+    filled = next((i + 1 for i, (limit, _, _) in enumerate(build.TOPIC_ZONES) if scare < limit), len(build.TOPIC_ZONES))
+    meter = "".join(f'<i style="background:{METER[i] if i < filled else "#fff"}"></i>' for i in range(4))
+    ids = " · ".join([c["product"], *c["cves"][:2]]) + (f" +{len(c['cves']) - 2} more" if len(c["cves"]) > 2 else "")
+    return f"""{header("tldrcve.com/" + c["slug"])}
+<div class="main"><div class="ids">{html.escape(ids)}</div><h1>{html.escape(c["name"])}</h1>
+<p class="line">{html.escape(c["tile_line"])}</p></div>
+<div class="bottom"><span class="verdict" style="color:{TOPIC_COLORS[0]};background:{TOPIC_COLORS[1]}">Topic</span>
+<span class="meter">{meter}</span><span class="zone">{html.escape(label)}</span></div>"""
+
+
 def page_card(c):
+    if build.is_topic(c):
+        return topic_card(c)
     fg, bg = ("#5b3fa0", "#ece6f8") if build.is_incident(c) else VERDICT_COLORS[c["verdict"]]
     scare = c["status"]["scare"]
     label, _ = build.zone_for(c)
@@ -142,11 +159,13 @@ def shoot(browser, html_file, png, profile):
 
 def documents(all_c):
     n_inc = sum(1 for c in all_c if build.is_incident(c))
-    n_cve = len(all_c) - n_inc
+    n_cve = sum(1 for c in all_c if not build.is_incident(c) and not build.is_topic(c))
     cards = {"default": default_card(n_cve, n_inc), **{c["slug"]: page_card(c) for c in all_c}}
     talked = "The ones people are actually talking about, in plain English."
     cards["cves"] = text_card("tldrcve.com/cves", None, count(n_cve, "CVE"), talked)
     cards["incidents"] = text_card("tldrcve.com/incidents", None, count(n_inc, "incident"), talked)
+    cards["topics"] = text_card("tldrcve.com/topics", None, count(sum(1 for c in all_c if build.is_topic(c)), "topic"),
+                                "What's true, and how much you should do.")
     cards["how-we-rate"] = text_card("tldrcve.com/how-we-rate", "How we rate", "The scare-o-meter",
                                      "Attacks, exploits and exposure count. A scary CVSS score alone doesn't.")
     cards["versions"] = text_card("tldrcve.com/versions", "Safe versions", "Latest safe versions",

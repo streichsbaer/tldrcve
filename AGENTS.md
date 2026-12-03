@@ -13,6 +13,7 @@ tldrcve.com explains the vulnerabilities people are talking about in plain Engli
 | `assets/` | `site.css`, `site.js`, and `og/` (link-preview images) |
 | `versions/<product>.json` | Latest safe version per product line, shared by every page that embeds it. Edit once, every page updates |
 | `/incidents/` | The Incidents list, built from pages with `"kind": "incident"`. They are left out of All CVEs, but its search finds them |
+| `/topics/` | The Topics list, built from pages with `"kind": "topic"`, newest update first. Also left out of All CVEs; its search finds them |
 | `calendar.json` | Scheduled release and patch days (Patch Tuesday, Chrome, Firefox, Oracle, PHP…), each with a source that states the date or the rule, and a `note`: one line on whose schedule it is and what it means for readers ("Google's scheduled stable release day. Chrome updates itself; relaunch it to finish."). Mark unannounced dates `"expected": true` |
 | `weeks/<yyyy>-w<nn>.json` | One file per weekly review (`week`, `tldr`, optional `intro`). `tldr` follows the page TL;DR rules (≤ 256 chars, plain, every claim on the week's pages) and shows in the week's TL;DR panel and page description; `intro` is its "More details". The rest of `/week/…` is built from the data: new pages, changes, safe releases and the next 30 days (calendar, pending fixes, CISA deadlines). On the Monday after a week ends, freeze it with `python3 build.py --freeze-week YYYY-Www` so its page stops changing; the build prints a reminder |
 | `watch/<id>.json` | Vulnerabilities we evaluated but haven't written a page for, with the facts, sources, what would change our mind, and a recheck date |
@@ -54,6 +55,9 @@ The build warns about:
 - a missing `needs` field when `no_login` is false
 - a page not tied to any Safe versions product and without `versions_skip`
 - a calendar event without an https source or a `note`, or an `expected` date that has passed
+- a topic without `change_if`, `audiences`, `claims` or `status.scare`, or with a `verdict`
+- a claim state outside the five below, a claim or audience without a cite, or a cite out of range
+- a topic whose `status.scare` differs from `audiences[0].level`
 
 A change is only done when `--strict` passes.
 
@@ -68,12 +72,15 @@ Copy the shape of an existing file (`content/nginx2root.json` is a good model).
 | Field | What it is |
 |---|---|
 | `slug` | URL path, kebab-case |
-| `kind` | Optional: `vulnerability` (default) or `incident`. An incident already happened to someone (a vendor-side compromise, a breach). Its page shows an "Incident" badge instead of a patch verdict, "How bad is it?" with the incident meter, "Were you hit?" only when there's something readers can check, and "Clean up" instead of "What to do". Incidents are listed under Incidents, not All CVEs. See How we rate |
+| `kind` | Optional: `vulnerability` (default) or `incident`. An incident already happened to someone (a vendor-side compromise, a breach). Its page shows an "Incident" badge instead of a patch verdict, "How bad is it?" with the incident meter, "Were you hit?" only when there's something readers can check, and "Clean up" instead of "What to do". Incidents are listed under Incidents, not All CVEs. `topic`: a big, ongoing story that isn't one CVE or incident (post-quantum crypto), at an evergreen slug. Its page shows a "Topic" badge and its level instead of a verdict, "How much should you do?" with the action meter (Relax, Track it, Plan now, Act now), a row per audience, "What's true?", "What's confirmed" and "What to do". No `verdict`, `affected`, `fixed_in`, `incident` or `versions_skip`; `status` holds only `scare`. Topics are listed under Topics (`/topics/`) and on the homepage, and are in `/feed.xml` and `/all/feed.xml`, not in All CVEs (its search finds them). See How we rate |
+| `change_if` | Topics, required: one or two sentences under the meter on what would move the level ("We'd move this to Plan now for everyone if …") |
+| `audiences[]` | Topics, at least one: `who`, `level` (0-4, topic zones), `text`, `cite`. Widest audience first; `status.scare` must equal its level |
+| `claims[]` | Topics, at least one: `claim` (shown in quotes), `state` (`confirmed`, `false`, `misleading`, `unconfirmed` or `inference`), `text` (why), `cite` |
 | `incident` | Incidents only: `checks`, each of `confirmed`, `taken`, `reach`, `entry`, `contained` as `{"state": "yes" \| "part" \| "no", "cite": [...]}`. They set the "How bad is it?" checklist and must agree with `status.scare` (Minor, Notable, Serious, Severe). `entry` also gives the badge's "Entry point known / named / unknown" |
 | `orgs` | Optional: the organisations a page is about, spelled out and linked: `[{"name": "Office of the Director of National Intelligence (ODNI)", "url": "https://www.dni.gov/"}]`. Shown at the top of the page; use it on every incident |
 | `related` | Optional: slugs of our own pages to link under "Clean up" (or "What to do"), for example the CVE page an incident is tied to |
 | `root_cause` | Incidents only: `tags` (one or more of `vendor-flaw`, `supply-chain`, `known-bug`, `zero-day`, `stolen-login`, `misconfig`, `unknown`), optional `text` and `cite`. |
-| `timeline` | Optional, mainly for incidents: "What's confirmed", `date`, `text`, `cite` and `who`: `record` (on the record), `official` (unnamed official), `anonymous` (anonymous source) or `press` (press report only). Label every line by who says it |
+| `timeline` | Optional, mainly for incidents and topics: "What's confirmed", `date`, `text`, `cite` and `who`: `record` (on the record), `official` (unnamed official), `anonymous` (anonymous source) or `press` (press report only). Label every line by who says it |
 | `name` | Display name or nickname, **≤ 18 chars** (one line on every card) |
 | `aliases` | Lowercase search terms: products, nicknames, related CVE IDs |
 | `cves` | CVE IDs; `[]` if none assigned yet |
@@ -83,7 +90,7 @@ Copy the shape of an existing file (`content/nginx2root.json` is a good model).
 | `disclosed` | `YYYY-MM-DD`, when the bug was made public (drives the All CVEs date filter) |
 | `news` | Optional: when it became news, if later than `disclosed` (the date on All CVEs tiles; "Latest" on the homepage is ordered by the newest `changes[]` entry that isn't `minor`) |
 | `updated` | `YYYY-MM-DD` of the last edit |
-| `verdict` | `now`, `if`, `cycle` or `watch` (see below) |
+| `verdict` | `now`, `if`, `cycle` or `watch` (see below). Not on topics |
 | `tile_line` | The reason for the verdict, about 55 chars max. It sits next to the verdict badge and on the link card, so never repeat the verdict or the action ("Exploited, no login. In CISA KEV.", not "Patch now.") |
 | `tldr` | **Required, ≤ 256 chars.** The answer, in up to three short, plain sentences, in this order: what it is, how scary (exploit, attacks, KEV), who is affected, what to do. Don't open with the page's nickname ("NoisyTCP: …"; the title is right above); the product as the subject ("SGLang, a popular AI model server, …") is fine. No commands, lists of several fixed versions, or dates that go stale (KEV due dates); one affected range or one version to update to is fine. Used at the top of the page and as the meta description, the feed item and the "Copy TL;DR" text. Every claim must already be on the page; update it whenever the verdict, status or fix changes. When it corrects something the page said before, add a `changes[]` entry so feed readers see the correction |
 | `summary` | **More details**, under the TL;DR: 1-3 sentences with only what the TL;DR leaves out, such as how the bug works, who found it, numbers, where sources disagree, related bugs, useful trivia and the one setting or command that matters most. Never repeat the TL;DR, but don't drop facts either: each one belongs in the TL;DR, here, or a section below |
@@ -93,14 +100,14 @@ Copy the shape of an existing file (`content/nginx2root.json` is a good model).
 | `status.cisa_alert` | Optional `true`: CISA alert, but not on KEV |
 | `status.no_login` | Optional `true`/`false`; leave out when it depends |
 | `status.needs` | Required when `no_login` is `false`: exactly what access the attacker needs |
-| `status.scare` | 0-4: 0-1 Shrug, 1-2 Keep an eye on it, 2-3 Check today, 3-4 Drop everything |
+| `status.scare` | 0-4: 0-1 Shrug, 1-2 Keep an eye on it, 2-3 Check today, 3-4 Drop everything. Topics: 0-1 Relax, 1-2 Track it, 2-3 Plan now, 3-4 Act now |
 | `affected[]` | Conditions that must **all** be true: `label`, `text`, optional `cmd`, `cite`. Optional on incidents: leave it out when readers have nothing to check |
-| `do[]` | Steps: `label`, `text`, optional `cmd`, `cite`, optional `pending: {"expected": "YYYY-MM-DD"}`, optional `versions: ["php"]` to show that product's latest safe versions in the step |
+| `do[]` | Steps: `label`, `text`, optional `cmd`, `cite`, optional `pending: {"expected": "YYYY-MM-DD"}`, optional `versions: ["php"]` to show that product's latest safe versions in the step. Topics: optional `who`, an audience name shown as a tag |
 | `fixed_in` | Optional: first fixed version per product line, e.g. `{"php": {"8.5": "8.5.13"}}`. Keys match `versions/<product>.json`. Leave it out when there is no fix |
-| `versions_skip` | Optional: why the page has no Safe versions product, e.g. fixes exist only as distro packages. Every other page must be tied to one: `fixed_in` when a fix is released, or an `unfixed` entry in `versions/<product>.json` while it's pending |
+| `versions_skip` | Optional: why the page has no Safe versions product, e.g. fixes exist only as distro packages. Every other page except topics must be tied to one: `fixed_in` when a fix is released, or an `unfixed` entry in `versions/<product>.json` while it's pending |
 | `bugs` | Optional, makes the page a release roundup: one entry per advisory with `cve`, `project`, `severity`, `url`; critical and high ones also get `title`, `text`, `verdict` and optional `page` (slug of the bug's own page, which then links back). Leave a bug's CVE out of `cves` when it has its own page |
 | `sources[]` | `title` ("Publisher: what it supports"), `url`, optional `date`. `cite` numbers are 1-based indexes into this list |
-| `changes[]` | `date` and `text`, newest first; the last entry is "Published." One entry per page per day: add to today's entry rather than starting a second one. Every entry becomes an RSS/JSON Feed item ("What changed" plus the current TL;DR; CVE pages in `/feed.xml`, incidents in `/incidents/feed.xml`, both in `/all/feed.xml`) and moves the page up in "Latest", **unless** it has `"minor": true`. Leave `minor` off when the verdict or scare level changes, exploit, attack or KEV status changes, a fix is released or the advice changes, who is affected changes, or it corrects something a reader could have acted on. Set it for wording, sources, aliases and rechecks that changed nothing |
+| `changes[]` | `date` and `text`, newest first; the last entry is "Published." One entry per page per day: add to today's entry rather than starting a second one. Every entry becomes an RSS/JSON Feed item ("What changed" plus the current TL;DR; CVE and topic pages in `/feed.xml`, incidents in `/incidents/feed.xml`, all in `/all/feed.xml`) and moves the page up in "Latest", **unless** it has `"minor": true`. Topics: add `level` (0-4) to the entry when the level changes; the newest four show as "Level history" under the meter. Leave `minor` off when the verdict or scare level changes, exploit, attack or KEV status changes, a fix is released or the advice changes, who is affected changes, or it corrects something a reader could have acted on. Set it for wording, sources, aliases and rechecks that changed nothing |
 
 ### Card, TL;DR and More details
 
