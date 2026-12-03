@@ -6,10 +6,11 @@
   "latest_from": [
     "https://learn.microsoft.com/en-us/deployedge/microsoft-edge-relnotes-security",
     "https://github.com/brave/brave-browser/releases",
-    "https://blogs.opera.com/desktop/changelog-for-140/"
+    "https://blogs.opera.com/desktop/changelog-for-140/",
+    "https://blogs.opera.com/desktop/changelog-for-141/"
   ],
   "filter": "chromium",
-  "checked": "2026-11-27",
+  "checked": "2026-12-03",
   "lines": [
     {
       "line": "Edge",
@@ -19,12 +20,14 @@
     {
       "line": "Brave",
       "key": "brave",
-      "latest": "1.100.59"
+      "latest": "1.100.62",
+      "released": "2026-12-02"
     },
     {
       "line": "Opera 140",
       "key": "opera",
-      "latest": "140.0.6074.36"
+      "latest": "140.0.6074.36",
+      "note": "Opera 141 (27 Nov) runs Chromium 158.0.8127.3, which predates Chrome's fix, and its changelog doesn't list the fix Opera 140 added. We'd stay on 140 until Opera says 141 has it."
     }
   ],
   "sources": [
@@ -43,6 +46,22 @@
     {
       "title": "Opera: changelog for 140, CVE cherry-pick",
       "url": "https://blogs.opera.com/desktop/changelog-for-140/"
+    },
+    {
+      "title": "Opera 141 changelog: 141.0.6089.33 promoted to stable on Chromium 158.0.8127.3; no CVE-2026-125350 fix listed",
+      "url": "https://blogs.opera.com/desktop/changelog-for-141/"
+    },
+    {
+      "title": "Chromium: fix for bugs 582442907 and 572578603 (libxslt), merged to main 7 Nov 2026",
+      "url": "https://chromium-review.googlesource.com/c/chromium/src/+/8762073"
+    },
+    {
+      "title": "Chromium: 158.0.8127.3 tagged 27 Oct 2026",
+      "url": "https://chromium.googlesource.com/chromium/src/+/refs/tags/158.0.8127.3"
+    },
+    {
+      "title": "Chrome releases: bug 572578603 is CVE-2026-125350, use after free in XML",
+      "url": "https://chromereleases.googleblog.com/2026/11/stable-channel-update-for-desktop_018223192.html"
     }
   ]
 }

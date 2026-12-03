@@ -7,12 +7,13 @@
     "https://learn.microsoft.com/en-us/officeupdates/update-history-microsoft365-apps-by-date"
   ],
   "filter": "outlook",
-  "checked": "2026-11-27",
+  "checked": "2026-12-03",
   "lines": [
     {
       "line": "Current Channel",
       "key": "Current Channel",
-      "latest": "2611 (20625.20142)"
+      "latest": "2611 (20625.20174)",
+      "released": "2026-12-01"
     },
     {
       "line": "Monthly Enterprise 2610",

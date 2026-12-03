@@ -9,7 +9,7 @@
     "https://grafana.com/docs/grafana/latest/upgrade-guide/when-to-upgrade/"
   ],
   "filter": "grafana",
-  "checked": "2026-11-25",
+  "checked": "2026-12-03",
   "lines": [
     {
       "line": "13.3",

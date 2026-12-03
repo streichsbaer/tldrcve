@@ -7,7 +7,7 @@
     "https://builds.dotnet.microsoft.com/dotnet/release-metadata/releases-index.json"
   ],
   "filter": ".net",
-  "checked": "2026-11-22",
+  "checked": "2026-12-03",
   "lines": [
     {
       "line": "11",

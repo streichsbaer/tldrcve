@@ -7,7 +7,7 @@
     "https://github.com/envoyproxy/envoy/releases"
   ],
   "filter": "envoy",
-  "checked": "2026-11-22",
+  "checked": "2026-12-03",
   "lines": [
     {
       "line": "1.40",

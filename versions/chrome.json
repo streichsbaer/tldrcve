@@ -7,12 +7,13 @@
     "https://chromereleases.googleblog.com/"
   ],
   "filter": "chrome",
-  "checked": "2026-11-26",
+  "checked": "2026-12-03",
   "lines": [
     {
       "line": "158",
       "key": "158",
-      "latest": "158.0.8127.88"
+      "latest": "158.0.8127.107",
+      "released": "2026-12-01"
     },
     {
       "line": "157",
@@ -22,12 +23,14 @@
     {
       "line": "Extended Stable 156",
       "key": "156",
-      "latest": "156.0.8078.114"
+      "latest": "156.0.8078.129",
+      "released": "2026-12-01"
     },
     {
       "line": "ChromeOS",
       "key": "chromeos",
-      "latest": "158.0.8127.98"
+      "latest": "158.0.8127.123",
+      "released": "2026-12-02"
     }
   ],
   "older": "Chrome for Android: 157.0.8103.50 or later.",

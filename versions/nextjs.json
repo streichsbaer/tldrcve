@@ -8,8 +8,14 @@
     "https://github.com/vercel/next.js/releases"
   ],
   "filter": "next.js",
-  "checked": "2026-11-24",
+  "checked": "2026-12-03",
   "lines": [
+    {
+      "line": "16.5",
+      "key": "16.5",
+      "latest": "16.5.0",
+      "released": "2026-12-02"
+    },
     {
       "line": "16.4",
       "key": "16.4",

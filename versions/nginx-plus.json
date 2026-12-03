@@ -7,7 +7,7 @@
     "https://docs.nginx.com/nginx/releases/"
   ],
   "filter": "nginx plus",
-  "checked": "2026-11-24",
+  "checked": "2026-12-03",
   "lines": [
     {
       "line": "37.x (CR)",

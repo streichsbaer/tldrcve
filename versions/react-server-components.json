@@ -8,7 +8,7 @@
     "https://github.com/react/react/security/advisories"
   ],
   "filter": "react",
-  "checked": "2026-11-22",
+  "checked": "2026-12-03",
   "lines": [
     {
       "line": "19.3",

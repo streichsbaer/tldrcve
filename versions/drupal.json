@@ -8,7 +8,7 @@
     "https://www.drupal.org/security/core"
   ],
   "filter": "drupal",
-  "checked": "2026-11-26",
+  "checked": "2026-12-03",
   "lines": [
     {
       "line": "11.4",
