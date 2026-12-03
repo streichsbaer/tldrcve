@@ -32,8 +32,9 @@ EXPLOIT_LABELS = {"public": ("yes", "Public exploit code is out"), "demonstrated
 ATTACK_LABELS = {"seen": ("yes", "Attacks seen in the wild"), "none": ("no", "No attacks seen yet")}
 
 # Page kinds. A vulnerability page asks "am I exposed, what do I patch?"; an incident page asks "was I hit, what do I
-# clean up?" for something that already happened to someone (a vendor-side compromise, a breach).
-KINDS = ("vulnerability", "incident")
+# clean up?" for something that already happened to someone (a vendor-side compromise, a breach); a topic page asks
+# "what's true, and how much should I do?" about a big, ongoing story that isn't one CVE or one incident.
+KINDS = ("vulnerability", "incident", "topic")
 # What sets an incident's place on the meter. Each page gives a state (yes, part, no) and a cite for every check.
 INCIDENT_CHECKS = [
     ("confirmed", {"yes": "Confirmed on the record", "part": "Confirmed only by unnamed sources", "no": "Not confirmed"}),
@@ -91,6 +92,23 @@ INCIDENT_ZONES = [
     (3, "Serious", "Sensitive data exposed, others may be hit, or still unexplained."),
     (4.01, "Severe", "Wide reach, money or secrets taken, or still open."),
 ]
+# Topic pages use it as an action meter: "how much should you do?".
+TOPIC_ZONES = [
+    (1, "Relax", "Nothing for you to do. Read it to know what's true."),
+    (2, "Track it", "No action needed yet. Watch for changes."),
+    (3, "Plan now", "Start the work: it takes time."),
+    (4.01, "Act now", "Change something today."),
+]
+# What's true? Each claim on a topic page gets one of these states and a cite.
+CLAIM_STATES = {"confirmed": "Confirmed", "false": "False", "misleading": "Misleading", "unconfirmed": "Unconfirmed",
+                "inference": "Inference"}
+CLAIM_HELP = {
+    "confirmed": "A primary source says it: the vendor, the standards body, the researcher or an official body.",
+    "false": "Sources say the opposite, or it rests on a misreading.",
+    "misleading": "Partly true, but the way it's told leads to the wrong conclusion. We say what's missing.",
+    "unconfirmed": "Nobody has shown it either way. Treat it as a rumour.",
+    "inference": "Not shown directly, but experts or officials reason it's likely. We say who.",
+}
 METER_COLORS = ["var(--m1)", "var(--m2)", "var(--m3)", "var(--m4)"]
 
 FONTS = (
@@ -143,9 +161,14 @@ def zone(scare: float, zones: list = None):
     return zones[-1][1], zones[-1][2]
 
 
+def zones_of(c: dict) -> list:
+    """The meter's zones for a page: patch urgency, how bad an incident is, or how much a topic asks of you."""
+    return {"incident": INCIDENT_ZONES, "topic": TOPIC_ZONES}.get(c.get("kind"), ZONES)
+
+
 def zone_for(c: dict):
-    """The meter's label for a page: patch urgency, or for incidents how bad it is."""
-    return zone(c["status"]["scare"], INCIDENT_ZONES if c.get("kind") == "incident" else ZONES)
+    """The meter's label for a page: patch urgency, for incidents how bad it is, for topics how much to do."""
+    return zone(c["status"]["scare"], zones_of(c))
 
 
 def product_full(c: dict) -> str:
@@ -186,7 +209,7 @@ def page(title: str, description: str, body: str, current: str = "", path: str =
     description = plain(description)
     seo = social_tags(title, description, path)
     data_link = f'\n  <link rel="alternate" type="application/json" title="This page as JSON" href="{data}">' if data else ""
-    cur = {k: ' aria-current="page"' if k == current else "" for k in ("cves", "incidents", "versions", "week", "how")}
+    cur = {k: ' aria-current="page"' if k == current else "" for k in ("cves", "incidents", "topics", "versions", "week", "how")}
     return f"""<!doctype html>
 <html lang="en" class="no-js">
 <head>
@@ -212,6 +235,7 @@ def page(title: str, description: str, body: str, current: str = "", path: str =
       <nav class="site-nav" id="site-nav" aria-label="Main">
         <a href="/cves/"{cur["cves"]}>All CVEs</a>
         <a href="/incidents/"{cur["incidents"]}>Incidents</a>
+        <a href="/topics/"{cur["topics"]}>Topics</a>
         <a href="/versions/"{cur["versions"]}>Safe versions</a>
         <a href="/week/"{cur["week"]}>Weekly</a>
         <a href="/how-we-rate/"{cur["how"]}>How we rate</a>
@@ -237,7 +261,7 @@ def _xy(r: float, deg: float):
     return 100 + r * math.cos(a), 100 - r * math.sin(a)
 
 
-def gauge(scare: float, zones: list = None) -> str:
+def gauge(scare: float, zones: list = None, name: str = "Scare-o-meter") -> str:
     r = 78
     arcs = []
     for i, color in enumerate(METER_COLORS):
@@ -247,12 +271,12 @@ def gauge(scare: float, zones: list = None) -> str:
     nx, ny = _xy(64, 180 - 45 * max(0.0, min(4.0, scare)))
     label, hint = zone(scare, zones)
     return f"""<div class="meter">
-          <svg class="meter__svg" viewBox="0 0 200 112" role="img" aria-label="Scare-o-meter: {label}">
+          <svg class="meter__svg" viewBox="0 0 200 112" role="img" aria-label="{name}: {label}">
             <g fill="none" stroke-width="20">{"".join(arcs)}</g>
             <line x1="100" y1="100" x2="{nx:.2f}" y2="{ny:.2f}" class="meter__needle"/>
             <circle cx="100" cy="100" r="9" class="meter__hub"/>
           </svg>
-          <p class="meter__name">Scare-o-meter</p>
+          <p class="meter__name">{name}</p>
           <p class="meter__label">{label}</p>
           <p class="meter__hint">{html.escape(hint).replace(". ", ".<br>")}</p>
         </div>"""
@@ -264,7 +288,8 @@ def mini_meter(scare: float, zones: list = None) -> str:
     filled = next((i + 1 for i, (limit, _, _) in enumerate(zones) if scare < limit), len(zones))
     segs = "".join(f'<span class="{"on" if i < filled else ""}"></span>' for i in range(4))
     label, _ = zone(scare, zones)
-    return f'<span class="mini-meter" data-level="{filled}" role="img" aria-label="{"How bad" if zones is INCIDENT_ZONES else "Scare-o-meter"}: {label}">{segs}</span>'
+    name = "How bad" if zones is INCIDENT_ZONES else "How much to do" if zones is TOPIC_ZONES else "Scare-o-meter"
+    return f'<span class="mini-meter" data-level="{filled}" role="img" aria-label="{name}: {label}">{segs}</span>'
 
 
 # ---------- Brief page ----------
@@ -349,6 +374,10 @@ def is_incident(c: dict) -> bool:
     return c.get("kind") == "incident"
 
 
+def is_topic(c: dict) -> bool:
+    return c.get("kind") == "topic"
+
+
 def badge(c: dict, lg: bool = False) -> str:
     """The verdict badge, or "Incident" plus its entry-point status for incident pages."""
     size = " verdict--lg" if lg else ""
@@ -356,11 +385,14 @@ def badge(c: dict, lg: bool = False) -> str:
         entry = c.get("incident", {}).get("checks", {}).get("entry", {}).get("state")
         tag = entry_tag(entry) if entry and lg else ""
         return f'<span class="verdict verdict--incident{size}">Incident</span>{tag}'
+    if is_topic(c):  # on the page itself, the action level sits next to the badge
+        tag = f'<span class="tag tag--soft">{zone_for(c)[0]}</span>' if lg else ""
+        return f'<span class="verdict verdict--topic{size}">Topic</span>{tag}'
     return f'<span class="verdict verdict--{c["verdict"]}{size}">{VERDICTS[c["verdict"]]}</span>'
 
 
 def badge_text(c: dict) -> str:
-    return "Incident" if is_incident(c) else VERDICTS[c["verdict"]]
+    return "Incident" if is_incident(c) else "Topic" if is_topic(c) else VERDICTS[c["verdict"]]
 
 
 def timeline_pane(c: dict) -> str:
@@ -455,9 +487,10 @@ def fold_items(entries: list) -> str:
         hint = '<span class="fold__hint">command</span>' if e.get("cmd") else ""
         if e.get("pending"):
             hint = pending_badge(e["pending"]) + hint
+        who = f' <span class="tag tag--soft tag--who">{html.escape(e["who"])}</span>' if e.get("who") else ""  # topics: for whom
         out.append(
             f"""      <details class="fold">
-        <summary><span class="fold__num">{i}</span><span class="fold__title">{text(e["label"])}</span>{hint}</summary>
+        <summary><span class="fold__num">{i}</span><span class="fold__title">{text(e["label"])}{who}</span>{hint}</summary>
         <div class="fold__body">{body}{cmd}</div>
       </details>"""
         )
@@ -484,11 +517,12 @@ def versions_embed(pids: list) -> str:
 
 def toolbar(c: dict) -> str:
     url = f"{SITE_URL}/{c['slug']}/"
-    post = quote(f"{c['name']}{cve_paren(c)}: {badge_text(c)}. Are you affected?")
+    post = quote(f"{c['name']}: {scare_label(c)}. What's true, and what to do?" if is_topic(c)
+                 else f"{c['name']}{cve_paren(c)}: {badge_text(c)}. Are you affected?")
     x = f"https://x.com/intent/post?text={post}&url={quote(url, safe='')}"
     li = f"https://www.linkedin.com/sharing/share-offsite/?url={quote(url, safe='')}"
     return f"""    <div class="toolbar">
-      <a class="back" href="{"/incidents/" if is_incident(c) else "/cves/"}">{ICONS["back"]}{"Incidents" if is_incident(c) else "All CVEs"}</a>
+      <a class="back" href="{back_link(c)[0]}">{ICONS["back"]}{back_link(c)[1]}</a>
       <div class="share" role="group" aria-label="Share">
         <button class="icon-btn" type="button" data-copy="tldr-text" aria-label="Copy TL;DR and link" data-tip="Copy TL;DR">{ICONS["copy"]}</button>
         <button class="icon-btn" type="button" data-copy-link="{html.escape(url)}" aria-label="Copy link" data-tip="Copy link">{ICONS["link"]}</button>
@@ -497,6 +531,64 @@ def toolbar(c: dict) -> str:
       </div>
       <p id="tldr-text" class="visually-hidden">{html.escape(plain(c["tldr"]))} {html.escape(url)}</p>
     </div>"""
+
+
+def back_link(c: dict) -> tuple:
+    """Where the toolbar's back link goes: the page's own list."""
+    return ("/incidents/", "Incidents") if is_incident(c) else ("/topics/", "Topics") if is_topic(c) else ("/cves/", "All CVEs")
+
+
+def long_date(iso: str) -> str:
+    d = date.fromisoformat(iso)
+    return f"{d.day} {d.strftime('%b')} {d.year}"
+
+
+def level_history(c: dict) -> str:
+    """Topics: the last few action levels, from changes[] entries that carry a "level", newest first."""
+    moves = [ch for ch in c["changes"] if "level" in ch][:4]
+    if not moves:
+        return ""
+    items = " · ".join(f'<span><strong>{zone(ch["level"], TOPIC_ZONES)[0]}</strong> {"since" if i == 0 else "from"} '
+                       f'<time datetime="{ch["date"]}">{long_date(ch["date"])}</time></span>' for i, ch in enumerate(moves))
+    return f'\n          <p class="level-history"><span class="level-history__name">Level history</span> {items}</p>'
+
+
+def topic_meter_pane(c: dict) -> str:
+    """Topics: the action meter for the widest audience, what would move it, and one row per audience."""
+    rows = "\n".join(
+        f"""        <li class="aud">
+          <span class="aud__who">{html.escape(a.get("who", ""))}</span>
+          <span class="aud__level">{mini_meter(a.get("level", 0), TOPIC_ZONES)}<strong>{zone(a.get("level", 0), TOPIC_ZONES)[0]}</strong></span>
+          <span class="aud__text">{text(a.get("text", ""))}{cite_marks(a)}</span>
+        </li>""" for a in c.get("audiences", []))
+    return f"""    <section class="pane" aria-labelledby="h-scare">
+      <div class="pane__head"><h2 id="h-scare">How much should you do?</h2><span class="pane__meta">updated {nice_date(c["updated"])}</span></div>
+      <div class="scare scare--topic">
+        {gauge(c["status"]["scare"], TOPIC_ZONES, "Action meter")}
+        <div class="topic-why">
+          <p class="change-if"><strong>What would change it:</strong> {text(c.get("change_if", ""))}</p>{level_history(c)}
+        </div>
+      </div>
+      <h3 class="aud-head" id="h-aud">Who should do what</h3>
+      <ul class="audiences" aria-labelledby="h-aud">
+{rows}
+      </ul>
+    </section>"""
+
+
+def claims_pane(c: dict) -> str:
+    """Topics: "What's true?", each claim in quotes with its state and why."""
+    items = "\n".join(
+        f"""        <li class="claim">
+          <span class="claim__state claim__state--{html.escape(cl.get("state", ""))}">{html.escape(CLAIM_STATES.get(cl.get("state"), str(cl.get("state"))))}</span>
+          <div class="claim__body"><p class="claim__q">“{text(cl.get("claim", ""))}”</p><p class="claim__text">{text(cl.get("text", ""))}{cite_marks(cl)}</p></div>
+        </li>""" for cl in c.get("claims", []))
+    return f"""    <section class="pane" aria-labelledby="h-claims">
+      <div class="pane__head"><h2 id="h-claims">What's true?</h2><a class="more-link" href="/how-we-rate/#topics">What the labels mean →</a></div>
+      <ul class="claims">
+{items}
+      </ul>
+    </section>"""
 
 
 def part_of(c: dict) -> str:
@@ -526,7 +618,6 @@ def tldr_pane(c: dict) -> str:
 
 
 def brief(c: dict) -> str:
-    v = c["verdict"]
     s = c["status"]
     kicker = [product_full(c), *(c["cves"] if len(c["cves"]) <= 3 and not c.get("bugs") else [*(["Release roundup"] if c.get("bugs") else []), cve_list(c)])]
     if s.get("aka"):
@@ -555,6 +646,16 @@ def brief(c: dict) -> str:
     </section>
 
 """
+    if is_topic(c):
+        scare_pane = topic_meter_pane(c) + "\n\n" + claims_pane(c)
+    else:
+        scare_pane = f"""    <section class="pane" aria-labelledby="h-scare">
+      <div class="pane__head"><h2 id="h-scare">{"How bad is it?" if inc else "How scary is it?"}</h2><span class="pane__meta">updated {nice_date(c["updated"])}</span></div>
+      <div class="scare">
+        {checklist(c)}
+        {gauge(s["scare"], zones_of(c))}
+      </div>
+    </section>"""
     related = ""
     if c.get("related"):
         links = ", ".join(f'<a href="/{r}/">{html.escape(PAGES[r]["name"])}</a>' for r in c["related"])
@@ -571,13 +672,7 @@ def brief(c: dict) -> str:
 
 {tldr_pane(c)}
 
-    <section class="pane" aria-labelledby="h-scare">
-      <div class="pane__head"><h2 id="h-scare">{"How bad is it?" if inc else "How scary is it?"}</h2><span class="pane__meta">updated {nice_date(c["updated"])}</span></div>
-      <div class="scare">
-        {checklist(c)}
-        {gauge(s["scare"], INCIDENT_ZONES if inc else None)}
-      </div>
-    </section>
+{scare_pane}
 
 {timeline_pane(c)}{root_cause_pane(c)}{bug_list(c)}
 {affected}    <section class="pane" aria-labelledby="h-do" data-folds>
@@ -588,7 +683,7 @@ def brief(c: dict) -> str:
 {fold_items(c["do"])}
     </section>
 
-    <p class="disclaimer">{"This page shows what's known so far. It can't tell you you weren't hit." if is_incident(c) else "This page shows you how to check. It can't tell you you're safe."}</p>
+    <p class="disclaimer">{"This page shows what's known so far. It can't tell you you weren't hit." if is_incident(c) else "This page shows what's known so far and what we'd do. It can't tell you you're safe." if is_topic(c) else "This page shows you how to check. It can't tell you you're safe."}</p>
     <details class="sources-fold" id="sources">
       <summary>Sources ({len(c["sources"])}) and changelog</summary>
       <ol class="sources">
@@ -645,7 +740,9 @@ def versions_checks(all_c: list) -> list:
                 elif vkey(lines[key]["latest"]) < vkey(fixed):
                     warnings.append(f'versions/{pid}.json: {key} latest {lines[key]["latest"]} is older than the fix {fixed} '
                                     f'on {c["slug"]}; run python3 tools/versions.py')
-    for c in all_c:  # every page is tied to a product on Safe versions, or says why not
+    for c in all_c:  # every page is tied to a product on Safe versions, or says why not (topics never are)
+        if is_topic(c):
+            continue
         covered = [pid for pid in VERSIONS if c["slug"] in {x["slug"] for x in product_pages(pid, all_c)}]
         if not covered and not c.get("versions_skip"):
             warnings.append(f'{c["slug"]}: not on Safe versions; add fixed_in (fix released) or an unfixed entry in '
@@ -1081,21 +1178,20 @@ def page_search(c: dict) -> str:
 
 
 def tile(c: dict, attrs: str = "", when: str = "") -> str:
-    v = c["verdict"]
     when = when or nice_date(news_date(c))
     return f"""      <li{attrs}>
         <a class="tile" href="/{c["slug"]}/">
           <span class="tile__meta"><span class="tile__product">{html.escape(product_short(c))}</span><span>· {when}</span></span>
           <span class="tile__name">{html.escape(c["name"])}</span>
           <span class="tile__line">{text(c["tile_line"])}</span>
-          <span class="tile__foot">{badge(c)}{roundup_tag(c)}{mini_meter(c["status"]["scare"], INCIDENT_ZONES if is_incident(c) else None)}</span>
+          <span class="tile__foot">{badge(c)}{roundup_tag(c)}{mini_meter(c["status"]["scare"], zones_of(c))}</span>
         </a>
       </li>"""
 
 
 def zones_list(zones: list = None) -> str:
     rows = "\n".join(
-        f'        <li>{mini_meter(i + 0.5)}<strong>{label}</strong><span>{hint}</span></li>'
+        f'        <li>{mini_meter(i + 0.5, zones)}<strong>{label}</strong><span>{hint}</span></li>'
         for i, (_, label, hint) in enumerate(zones or ZONES)
     )
     return f'      <ul class="zones">\n{rows}\n      </ul>'
@@ -1137,20 +1233,20 @@ def home(all_c: list) -> str:
 # ---------- All CVEs ----------
 
 def cves_page(all_c: list) -> str:
-    vulns = [c for c in all_c if not is_incident(c)]  # incidents have their own list,
-    incs = [c for c in all_c if is_incident(c)]       # but a search here finds them too
-    ordered = sorted(vulns, key=lambda c: c["status"]["scare"], reverse=True) + incs
+    vulns = [c for c in all_c if not is_incident(c) and not is_topic(c)]  # incidents have their own list and topics
+    incs = [c for c in all_c if is_incident(c)]                            # stand alone, but a search here finds both
+    topics = [c for c in all_c if is_topic(c)]
+    ordered = sorted(vulns, key=lambda c: c["status"]["scare"], reverse=True) + incs + topics
     rows = []
     for c in ordered:
-        v = c["verdict"]
         search = " ".join([c["name"], product_full(c), *c["cves"], *c.get("ghsa", []), *c.get("aliases", [])]).lower()
         rows.append(
-            f"""      <li class="row{" row--incident" if is_incident(c) else ""}" data-search="{html.escape(search)}" data-scare="{c["status"]["scare"]}" data-disclosed="{c["disclosed"]}"{' data-incident="1" hidden' if is_incident(c) else ""}>
+            f"""      <li class="row{" row--incident" if is_incident(c) else " row--topic" if is_topic(c) else ""}" data-search="{html.escape(search)}" data-scare="{c["status"]["scare"]}" data-disclosed="{c["disclosed"]}"{' data-incident="1" hidden' if is_incident(c) else ' data-topic="1" hidden' if is_topic(c) else ""}>
         <a href="/{c["slug"]}/">
-          <span class="row__meter">{mini_meter(c["status"]["scare"], INCIDENT_ZONES if is_incident(c) else None)}</span>
+          <span class="row__meter">{mini_meter(c["status"]["scare"], zones_of(c))}</span>
           <span class="row__main">
             <span class="row__name">{html.escape(c["name"])}{roundup_tag(c)}</span>
-            <span class="row__meta">{html.escape(product_short(c))} · {html.escape(cve_list(c) or "No CVE yet")}</span>
+            <span class="row__meta">{html.escape(product_short(c) + ("" if is_topic(c) and not c["cves"] else " · " + (cve_list(c) or "No CVE yet")))}</span>
           </span>
           <span class="row__line">{text(c["tile_line"])}</span>
           <span class="row__verdict">{badge(c)}</span>
@@ -1209,7 +1305,7 @@ def incidents_page(all_c: list) -> str:
                            *c.get("aliases", [])]).lower()
         rows.append(f"""      <li class="row" data-search="{html.escape(search)}" data-scare="{c["status"]["scare"]}" data-disclosed="{when}">
         <a href="/{c["slug"]}/">
-          <span class="row__meter">{mini_meter(c["status"]["scare"], INCIDENT_ZONES if is_incident(c) else None)}</span>
+          <span class="row__meter">{mini_meter(c["status"]["scare"], zones_of(c))}</span>
           <span class="row__main">
             <span class="row__name">{html.escape(c["name"])}{roundup_tag(c)}</span>
             <span class="row__meta">{html.escape(product_short(c))} · {html.escape(cve_list(c) or "No CVE")}</span>
@@ -1258,6 +1354,60 @@ def incidents_page(all_c: list) -> str:
                 body, current="incidents", path="/incidents/")
 
 
+# ---------- Topics ----------
+
+def topics_page(all_c: list) -> str:
+    topics = sorted((c for c in all_c if is_topic(c)), key=lambda c: (c["updated"], c["slug"]), reverse=True)
+    rows = []
+    for c in topics:
+        search = " ".join([c["name"], product_full(c), *(o["name"] for o in c.get("orgs", [])), *c["cves"],
+                           *c.get("aliases", []), *(a["who"] for a in c.get("audiences", []))]).lower()
+        ids = f' · {html.escape(cve_list(c))}' if c["cves"] else ""
+        rows.append(f"""      <li class="row" data-search="{html.escape(search)}" data-scare="{c["status"]["scare"]}" data-disclosed="{c["updated"]}">
+        <a href="/{c["slug"]}/">
+          <span class="row__meter">{mini_meter(c["status"]["scare"], TOPIC_ZONES)}</span>
+          <span class="row__main">
+            <span class="row__name">{html.escape(c["name"])}</span>
+            <span class="row__meta">{html.escape(product_short(c))}{ids}</span>
+          </span>
+          <span class="row__line">{text(c["tile_line"])}</span>
+          <span class="row__verdict"><span class="tag tag--soft">{scare_label(c)}</span></span>
+          <time class="row__date" datetime="{c["updated"]}">Updated {nice_date(c["updated"])}</time>
+        </a>
+      </li>""")
+    body = f"""  <main class="wrap list-page" data-list>
+    <header class="page-head">
+      <h1>Topics</h1>
+      <p>Big security stories that aren't one CVE: what's true, and how much you should do. <a href="/how-we-rate/#topics">How we rate them</a>.</p>
+    </header>
+
+    <div class="controls">
+      <div class="search search--inline" role="search">
+        <label for="list-q" class="visually-hidden">Filter</label>
+        {SEARCH_ICON}
+        <input id="list-q" type="search" placeholder="Filter by topic, product or audience" autocomplete="off" data-list-filter>
+      </div>
+      <div class="seg" role="group" aria-label="Sort by">
+        <button type="button" data-sort="recent" aria-pressed="true">Most recent</button>
+        <button type="button" data-sort="scare" aria-pressed="false">Most to do</button>
+      </div>
+    </div>
+
+    <div class="pane list list--incidents list--topics">
+      <div class="list__head" aria-hidden="true">
+        <span>Level</span><span>Topic</span><span>In short</span><span>How much to do</span><span>Last change</span>
+      </div>
+      <ol class="rows">
+{chr(10).join(rows)}
+      </ol>
+      <p class="list__empty"{"" if not topics else " hidden"}>{"No topics match. Try a different search." if topics else "No topics yet."}</p>
+    </div>
+  </main>
+"""
+    return page("Topics · tldrcve", "Big security stories that aren't one CVE: what's true, and how much you should do.",
+                body, current="topics", path="/topics/")
+
+
 # ---------- How we rate ----------
 
 def entry_tag(state: str) -> str:
@@ -1268,13 +1418,16 @@ def how_page() -> str:
     who = "\n".join(f'        <dt><span class="who who--{k}">{v}</span></dt><dd>{WHO_HELP[k]}</dd>' for k, v in WHO_LABELS.items())
     causes = "\n".join(f'        <dt>{v}</dt><dd>{ROOT_CAUSE_HELP[k]}</dd>' for k, v in ROOT_CAUSES.items())
     checks = "\n".join(f'        <dt>{words["yes"]}</dt><dd>{INCIDENT_CHECK_HELP[key]}</dd>' for key, words in INCIDENT_CHECKS)
+    claims = "\n".join(f'        <dt><span class="claim__state claim__state--{k}">{v}</span></dt><dd>{CLAIM_HELP[k]}</dd>'
+                       for k, v in CLAIM_STATES.items())
     body = f"""  <main class="wrap prose-page">
     <header class="page-head">
       <h1>How we rate</h1>
-      <p>We rate CVEs and incidents differently. Pick one:</p>
+      <p>We rate CVEs, incidents and topics differently. Pick one:</p>
       <div class="seg tabs" role="tablist" aria-label="Page kind" data-tabs>
         <button type="button" role="tab" data-tab="cves" aria-pressed="true">CVEs</button>
         <button type="button" role="tab" data-tab="incidents" aria-pressed="false">Incidents</button>
+        <button type="button" role="tab" data-tab="topics" aria-pressed="false">Topics</button>
       </div>
     </header>
 
@@ -1368,6 +1521,39 @@ def how_page() -> str:
     </section>
     </div>
 
+    <div class="tabpanel" data-tabpanel="topics" id="topics">
+    <section class="pane">
+      <div class="pane__head"><h2>Topics</h2></div>
+      <div class="pane__body intro">
+        <p>A topic is a big, ongoing security story that isn't one CVE or one incident, such as the move to post-quantum cryptography. We tell you what's actually true, how much you should do about it and what to do, and we keep the page up to date as the story moves. Instead of a patch verdict, a topic carries a <span class="verdict verdict--topic">Topic</span> badge.</p>
+      </div>
+    </section>
+
+    <section class="pane">
+      <div class="pane__head"><h2>The action meter</h2></div>
+      <div class="pane__body"><p>The same meter, but it answers "how much should you do?":</p></div>
+{zones_list(TOPIC_ZONES)}
+      <div class="pane__body">
+        <p>The page's level is the one for the widest audience, usually everyone. Under the meter we say what would move it up or down, and how it has moved so far. Headlines and hype don't move it.</p>
+      </div>
+    </section>
+
+    <section class="pane">
+      <div class="pane__head"><h2>Who should do what</h2></div>
+      <div class="pane__body intro">
+        <p>One story can ask very different things of different people. Each topic lists its audiences, widest first, each with its own level, so you can find yours at a glance: tracking it might be enough for you while a government agency has to act now. Steps under "What to do" say who they're for.</p>
+      </div>
+    </section>
+
+    <section class="pane">
+      <div class="pane__head"><h2>What's true?</h2></div>
+      <div class="pane__body"><p>We check the claims people are making. Each one gets a label and a source:</p></div>
+      <dl class="defs">
+{claims}
+      </dl>
+    </section>
+    </div>
+
     <section class="pane">
       <div class="pane__head"><h2>House rules</h2></div>
       <ul class="rules">
@@ -1380,7 +1566,7 @@ def how_page() -> str:
     </section>
   </main>
 """
-    return page("How we rate · tldrcve", "How tldrcve rates CVEs and incidents, and what each label means.",
+    return page("How we rate · tldrcve", "How tldrcve rates CVEs, incidents and topics, and what each label means.",
                 body, current="how", path="/how-we-rate/")
 
 
@@ -1445,6 +1631,48 @@ def card_checks(all_c: list) -> tuple:
             [f"link-preview image out of date for {', '.join(stale)}: {fix}"] if stale else [])
 
 
+def topic_checks(c: dict) -> list:
+    """A topic needs its answer (tldr, change_if), its action level, at least one audience and one claim, all cited."""
+    w, slug, n_src = [], c["slug"], len(c["sources"])
+    for key in ("tldr", "change_if", "audiences", "claims"):
+        if not c.get(key):
+            w.append(f"{slug}: topics need {key!r}")
+    scare = c.get("status", {}).get("scare")
+    if not isinstance(scare, (int, float)) or not 0 <= scare <= 4:
+        w.append(f"{slug}: topics need status.scare (0-4), the action level for the widest audience")
+    if "verdict" in c:
+        w.append(f"{slug}: topics have no verdict; the action meter (status.scare) replaces it")
+
+    def cited(e, where):
+        if not e.get("cite"):
+            w.append(f"{slug}.{where}: needs a cite")
+        elif any(not 1 <= x <= n_src for x in e["cite"]):
+            w.append(f"{slug}.{where}: cite out of range (1..{n_src})")
+    for i, a in enumerate(c.get("audiences", [])):
+        if not a.get("who") or not a.get("text"):
+            w.append(f"{slug}.audiences[{i}]: needs who and text")
+        if not isinstance(a.get("level"), (int, float)) or not 0 <= a["level"] <= 4:
+            w.append(f"{slug}.audiences[{i}]: level must be 0-4")
+        cited(a, f"audiences[{i}]")
+    for i, cl in enumerate(c.get("claims", [])):
+        if cl.get("state") not in CLAIM_STATES:
+            w.append(f'{slug}.claims[{i}]: state must be one of {", ".join(CLAIM_STATES)}')
+        if not cl.get("claim") or not cl.get("text"):
+            w.append(f"{slug}.claims[{i}]: needs claim and text")
+        cited(cl, f"claims[{i}]")
+    for section in ("do", "timeline"):
+        for i, e in enumerate(c.get(section, [])):
+            if e.get("cite"):
+                cited(e, f"{section}[{i}]")
+    if c.get("audiences") and isinstance(scare, (int, float)) and scare != c["audiences"][0].get("level"):
+        w.append(f'{slug}: status.scare {scare} differs from audiences[0].level {c["audiences"][0].get("level")} '
+                 f"(the first audience is the widest; the meter shows its level)")
+    for i, ch in enumerate(c["changes"]):
+        if "level" in ch and (not isinstance(ch["level"], (int, float)) or not 0 <= ch["level"] <= 4):
+            w.append(f"{slug}.changes[{i}]: level must be 0-4")
+    return w
+
+
 def editor_checks(all_c: list) -> list:
     """Warnings for things that go stale on a static site."""
     warnings = []
@@ -1471,6 +1699,8 @@ def editor_checks(all_c: list) -> list:
             tags = c.get("root_cause", {}).get("tags", [])
             if not tags or any(t not in ROOT_CAUSES for t in tags):
                 warnings.append(f'{c["slug"]}: incidents need root_cause.tags from {", ".join(ROOT_CAUSES)}')
+        if is_topic(c):
+            warnings += topic_checks(c)
         for r in c.get("related", []):
             if r not in PAGES:
                 warnings.append(f'{c["slug"]}: related page "{r}" does not exist')
@@ -1485,7 +1715,7 @@ def editor_checks(all_c: list) -> list:
         if c["updated"] > newest:
             warnings.append(f'{c["slug"]}: updated {c["updated"]} but the newest changelog entry is {newest}; log what changed')
         n_src = len(c["sources"])
-        wanted = ["exploit", "attacks", "kev"] + (["no_login"] if "no_login" in c["status"] else [])
+        wanted = [] if is_topic(c) else ["exploit", "attacks", "kev"] + (["no_login"] if "no_login" in c["status"] else [])
         for k in wanted:
             cs = c.get("status_cite", {}).get(k, [])
             if not cs:
@@ -1583,7 +1813,7 @@ def social_tags(title: str, description: str, path: str) -> str:
 
 def write_sitemap(all_c: list) -> None:
     newest = max(c["updated"] for c in all_c)
-    urls = [("/", newest), ("/cves/", newest), ("/incidents/", newest), ("/versions/", newest),
+    urls = [("/", newest), ("/cves/", newest), ("/incidents/", newest), ("/topics/", newest), ("/versions/", newest),
             ("/how-we-rate/", newest)]
     urls += [(f"/versions/{pid}/", v["checked"]) for pid, v in sorted(VERSIONS.items())]
     urls += [(f'/{c["slug"]}/', c["updated"]) for c in sorted(all_c, key=lambda c: c["slug"])]
@@ -1649,15 +1879,15 @@ def feed_entries(all_c: list, weeks: bool = True) -> list:
         nth = sum(1 for ch in c["changes"][:-neg_i] if ch["date"] == d)
         new = t == "Published."
         s = c["status"]
-        tags = [("type", "New page" if new else "Update"), ("verdict", badge_text(c)),
-                ("scare", scare_label(c)), ("exploit", EXPLOIT_LABELS[s["exploit"]][1]),
-                ("attacks", ATTACK_LABELS[s["attacks"]][1])]
+        tags = [("type", "New page" if new else "Update"), ("verdict", badge_text(c)), ("scare", scare_label(c))]
+        if not is_topic(c):  # topics have no exploit or attack status
+            tags += [("exploit", EXPLOIT_LABELS[s["exploit"]][1]), ("attacks", ATTACK_LABELS[s["attacks"]][1])]
         if s.get("kev"):
             tags.append(("kev", "On CISA's exploited list"))
         tags += [("product", c["product"])] + [("cve", x) for x in c["cves"]]
         out.append({
             "id": LEGACY_GUIDS.get(f'{c["slug"]}-{d}-{nth}', f'{c["slug"]}-{d}-{nth}'), "date": d, "url": f'{SITE_URL}/{c["slug"]}/', "page": c,
-            "title": f'{"" if new else "Update: "}{c["name"]} ({cve_list(c) or "no CVE yet"})',
+            "title": f'{"" if new else "Update: "}{c["name"]}' + ("" if is_topic(c) else f' ({cve_list(c) or "no CVE yet"})'),
             # A new page: the TL;DR, then More details. An update: what changed, then where things stand now.
             "text": plain(f'{c["tldr"]}\n\n{c["summary"]}' if new else f'What changed: {t}\n\nNow: {c["tldr"]}'),
             "html": (f'<p>{html.escape(plain(c["tldr"]))}</p>\n<p>{html.escape(plain(c["summary"]))}</p>' if new else
@@ -1730,6 +1960,9 @@ def write_feed(pages: list, prefix: str, title: str, about: str, weeks: bool) ->
         if c is None:
             return {"type": "weekly-review", "json": e["json"]}
         s = c["status"]
+        if is_topic(c):
+            return {"type": "new" if e["tags"][0][1] == "New page" else "update", "slug": c["slug"], "json": e["json"],
+                    "kind": "topic", "product": c["product"], "cves": c["cves"], "scare": s["scare"], "scare_label": scare_label(c)}
         return {"type": "new" if e["tags"][0][1] == "New page" else "update", "slug": c["slug"], "json": e["json"],
                 "product": c["product"], "cves": c["cves"], "verdict": c["verdict"], "scare": s["scare"],
                 "exploit": s["exploit"], "attacks": s["attacks"], "kev": s.get("kev"), "no_login": s.get("no_login")}
@@ -1759,7 +1992,7 @@ def write_redirects(all_c: list) -> None:
 # ---------- Data for agents: /llms.txt, /<slug>.json, /versions/<id>.json, /api/cves.json ----------
 
 def scare_label(c: dict) -> str:
-    """The meter's label: patch urgency for vulnerabilities, how bad it is for incidents."""
+    """The meter's label: patch urgency for vulnerabilities, how bad it is for incidents, how much to do for topics."""
     return zone_for(c)[0]
 
 
@@ -1777,17 +2010,26 @@ def page_data(c: dict) -> dict:
              "json": f"{SITE_URL}/versions/{pid}.json", "checked": VERSIONS[pid]["checked"],
              "lines": [{k: l[k] for k in ("line", "latest", "released", "note") if k in l} for l in VERSIONS[pid]["lines"]],
              **({"older": VERSIONS[pid]["older"]} if VERSIONS[pid].get("older") else {})} for pid in pids]
+    extra = {}
+    if is_topic(c):  # spell out each audience's level and each claim's state for readers of the raw data
+        extra = {"audiences": [{**a, "level_label": zone(a["level"], TOPIC_ZONES)[0]} for a in c.get("audiences", [])],
+                 "claims": [{**cl, "state_label": CLAIM_STATES.get(cl["state"], cl["state"])} for cl in c.get("claims", [])]}
     return {"url": f'{SITE_URL}/{c["slug"]}/', "json": f'{SITE_URL}/{c["slug"]}.json',
             "verdict_label": badge_text(c), "scare_label": scare_label(c),
-            **c, **({"safe_versions": safe} if safe else {})}
+            **c, **extra, **({"safe_versions": safe} if safe else {})}
 
 
 def index_row(c: dict) -> dict:
     s = c["status"]
     row = {k: c[k] for k in ("slug", "name", "cves", "product", "verdict") if k in c}
     row.update({"kind": c.get("kind", "vulnerability"), "verdict_label": badge_text(c), "tile_line": c["tile_line"], "scare": s["scare"],
-                "scare_label": scare_label(c), "exploit": s["exploit"], "attacks": s["attacks"],
-                "kev": s["kev"]})
+                "scare_label": scare_label(c)})
+    if is_topic(c):
+        row.update({"change_if": c.get("change_if", ""),
+                    "audiences": [{"who": a["who"], "level": a["level"], "level_label": zone(a["level"], TOPIC_ZONES)[0]}
+                                  for a in c.get("audiences", [])]})
+    else:
+        row.update({"exploit": s["exploit"], "attacks": s["attacks"], "kev": s["kev"]})
     row.update({k: c[k] for k in ("tldr", "ghsa", "also_in", "aliases") if c.get(k)})
     if "no_login" in s:
         row["no_login"] = s["no_login"]
@@ -1822,6 +2064,7 @@ def write_data(all_c: list) -> None:
         "site": SITE_URL, "updated": max(c["updated"] for c in all_c),
         "about": "Every page on tldrcve.com, newest update first. Each page's full data is at its json URL.",
         "verdicts": VERDICTS, "scare_labels": [z[1] for z in ZONES], "incident_scare_labels": [z[1] for z in INCIDENT_ZONES],
+        "topic_scare_labels": [z[1] for z in TOPIC_ZONES], "claim_states": CLAIM_STATES,
         "pages": [index_row(c) for c in by_update],
         "safe_versions": [{"id": pid, "name": v["name"], "checked": v["checked"], "url": f"{SITE_URL}/versions/{pid}/",
                            "json": f"{SITE_URL}/versions/{pid}.json"} for pid, v in VERSIONS.items()],
@@ -1844,12 +2087,18 @@ def write_data(all_c: list) -> None:
         "`sources`, and text uses `backticks` for code and [label](/path/) for links to this site. "
         "Every CVE or GHSA ID also works as a URL, e.g. https://tldrcve.com/CVE-2026-125396 redirects to its page.",
         "",
+        "Topic pages (`kind: topic`) track a big, ongoing story instead of one CVE or incident. They have no verdict; "
+        "their level (0-4) says how much to do: " + ", ".join(f"{z[1]} below {z[0]}" for z in TOPIC_ZONES[:-1])
+        + f", then {TOPIC_ZONES[-1][1]}. `audiences` gives a level per audience (the first is the widest and sets the "
+        "page's level), `claims` checks what's being said (state: " + ", ".join(f"`{k}`" for k in CLAIM_STATES)
+        + "), and `change_if` says what would move the level.",
+        "",
         "## Data",
         "",
         f"- [All pages as JSON]({SITE_URL}/api/cves.json): verdict, scare level, exploit, attacks and KEV status for every page, with links to each page's JSON",
         f"- Each page as JSON: add `.json` to the page path, e.g. {SITE_URL}/upload2shell.json",
         f"- Safe versions as JSON: {SITE_URL}/versions/<product>.json, e.g. {SITE_URL}/versions/ghostscript.json",
-        f"- RSS feeds: [CVEs]({SITE_URL}/feed.xml), [incidents]({SITE_URL}/incidents/feed.xml) and "
+        f"- RSS feeds: [CVEs and topics]({SITE_URL}/feed.xml), [incidents]({SITE_URL}/incidents/feed.xml) and "
         f"[both]({SITE_URL}/all/feed.xml). Each has new pages (TL;DR and details) and material updates (what changed, then the "
         "current TL;DR; wording and source fixes are left out), each with its preview image and categories "
         "(type, verdict, scare, exploit, attacks, CISA KEV, product, CVE) for filtering; the CVE and combined feeds also "
@@ -1878,6 +2127,7 @@ def write_data(all_c: list) -> None:
               f"- [Home]({SITE_URL}/): latest pages",
               f"- [All CVEs]({SITE_URL}/cves/): every CVE page, filterable by product and date",
               f"- [Incidents]({SITE_URL}/incidents/): attacks that already happened: how bad, who says so, what to clean up",
+              f"- [Topics]({SITE_URL}/topics/): big, ongoing stories that aren't one CVE: what's true, and how much to do",
               f"- [How we rate]({SITE_URL}/how-we-rate/): what the verdicts and scare levels mean",
               f"- [Source on GitHub]({REPO_URL}): content files, corrections welcome", ""]
     (OUT / "llms.txt").write_text("\n".join(lines))
@@ -1941,6 +2191,9 @@ def main() -> None:
     missing = [c["slug"] for c in all_c if not c.get("tldr")]
     if missing:
         sys.exit(f"every page needs a tldr (the TL;DR panel, meta description, feed item and X post): {', '.join(missing)}")
+    no_level = [c["slug"] for c in all_c if is_topic(c) and not isinstance(c.get("status", {}).get("scare"), (int, float))]
+    if no_level:  # the meter, tiles and cards can't be drawn without it
+        sys.exit(f"every topic needs status.scare (0-4, the action level for its widest audience): {', '.join(no_level)}")
     if "--freeze-week" in sys.argv:
         i = sys.argv.index("--freeze-week")
         if i + 1 >= len(sys.argv) or not WEEK_RE.match(sys.argv[i + 1]):
@@ -1979,7 +2232,7 @@ def main() -> None:
     write_fingerprinted()
     shutil.copyfile(ASSETS / "icons" / "favicon.ico", OUT / "favicon.ico")  # browsers ask for /favicon.ico
     pages = {"index.html": home(all_c), "cves/index.html": cves_page(all_c), "how-we-rate/index.html": how_page(),
-             "incidents/index.html": incidents_page(all_c),
+             "incidents/index.html": incidents_page(all_c), "topics/index.html": topics_page(all_c),
              "404.html": not_found_page(), "versions/index.html": versions_index(all_c)}
     pages.update({f"versions/{pid}/index.html": versions_page(v, all_c) for pid, v in VERSIONS.items()})
     pages.update({f'{c["slug"]}/index.html': brief(c) for c in all_c})

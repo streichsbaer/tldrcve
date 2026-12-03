@@ -24,6 +24,9 @@
   --cycle: #22663f; --cycle-bg: #dff3e4;
   --watch: #4b5563; --watch-bg: #eceef1;
   --incident: #5b3fa0; --incident-bg: #ece6f8;
+  --topic: #0b5d66; --topic-bg: #d7eff1;  /* topic badge */
+  --warn: #a23f00; --warn-bg: #ffe4cf;    /* claim: misleading */
+  --info: #1f4fb8; --info-bg: #e1e9fb;    /* claim: inference */
 
   --focus: #2457c5;
   --display: "Schibsted Grotesk", "Instrument Sans", system-ui, sans-serif;
@@ -39,6 +42,7 @@
     --pane-border: #4a463c; --pane-shadow: #000;
     --now: #ffb4a8; --now-bg: #4a1d17; --if: #ffd27a; --if-bg: #3d2e0b;
     --cycle: #8fd9a8; --cycle-bg: #173322; --watch: #c3c9d2; --watch-bg: #2a2e34; --incident: #cdb9ff; --incident-bg: #2c2340;
+    --topic: #7fd3dc; --topic-bg: #13343a; --warn: #ffb27a; --warn-bg: #43260f; --info: #a9c1ff; --info-bg: #1d2a47;
     --focus: #8fb0ff;
     color-scheme: dark;
   }
@@ -49,6 +53,7 @@
   --pane-border: #4a463c; --pane-shadow: #000;
   --now: #ffb4a8; --now-bg: #4a1d17; --if: #ffd27a; --if-bg: #3d2e0b;
   --cycle: #8fd9a8; --cycle-bg: #173322; --watch: #c3c9d2; --watch-bg: #2a2e34; --incident: #cdb9ff; --incident-bg: #2c2340;
+    --topic: #7fd3dc; --topic-bg: #13343a; --warn: #ffb27a; --warn-bg: #43260f; --info: #a9c1ff; --info-bg: #1d2a47;
   --focus: #8fb0ff;
   color-scheme: dark;
 }
@@ -83,12 +88,13 @@ sup.cite a:hover { color: var(--brand); }
 .wordmark__cve { font: 600 1rem/1 var(--mono); color: var(--brand); letter-spacing: 0.04em; }
 .site-nav { display: flex; gap: 20px; font-size: 0.9375rem; font-weight: 500; }
 .site-nav a { text-decoration: none; color: var(--ink-2); white-space: nowrap; }
-/* Phones: a menu button opens the nav as a list. Without JavaScript the links simply wrap under the logo. */
+/* Phones and narrow tablets (the six links need about 642px): a menu button opens the nav as a list.
+   Without JavaScript the links simply wrap under the logo. */
 .nav-toggle { display: none; place-items: center; width: 40px; height: 40px; margin-right: -8px; border: 0; border-radius: 10px; background: none; color: var(--ink); cursor: pointer; }
 .nav-toggle__close { display: none; }
 .site-header.is-open .nav-toggle__open { display: none; }
 .site-header.is-open .nav-toggle__close { display: inline; }
-@media (max-width: 560px) {
+@media (max-width: 680px) {
   .site-header .wrap { flex-wrap: wrap; row-gap: 6px; }
   .no-js .site-nav { gap: 6px 14px; width: 100%; font-size: 0.875rem; flex-wrap: wrap; }
   html:not(.no-js) .nav-toggle { display: inline-grid; }
@@ -448,3 +454,55 @@ table.data td:nth-child(n+2):not(:last-child) { white-space: nowrap; }
 .prose-page .pane p { max-width: none; }
 .pane__body.intro { display: grid; gap: 10px; padding-top: 14px; }
 .prose-page .pane li { max-width: none; }
+
+/* ---------- Topics ---------- */
+.verdict--topic { color: var(--topic); background: var(--topic-bg); }
+.tag.tag--who { margin-left: 6px; padding: 0.35em 0.5em; font-size: 0.625rem; vertical-align: 2px; white-space: normal; }
+/* Action meter: gauge first on phones, on the right from 720px like the scare-o-meter. */
+.scare--topic .meter { border-top: 0; border-bottom: 2px solid var(--pane-border); }
+@media (min-width: 720px) {
+  .scare--topic .meter { grid-column: 2; grid-row: 1; border-bottom: 0; border-left: 2px solid var(--pane-border); }
+  .scare--topic .topic-why { grid-column: 1; grid-row: 1; }
+}
+.topic-why { padding: 18px 20px; display: grid; gap: 14px; align-content: center; color: var(--ink-2); }
+.topic-why p { margin: 0; }
+.change-if strong { color: var(--ink); }
+.level-history { font-size: 0.875rem; color: var(--muted); }
+.level-history__name, .aud-head { display: block; font: 700 0.6875rem/1 var(--sans); letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
+.level-history__name { margin-bottom: 6px; }
+.level-history strong { color: var(--ink-2); }
+.level-history time { font: 400 0.8125rem var(--mono); }
+/* One row per audience: who, its level, what to do. Two lines on phones, one row from 720px. */
+.aud-head { margin: 0; padding: 16px 20px 4px; border-top: 2px solid var(--pane-border); }
+.audiences { list-style: none; margin: 0; padding: 0 20px 8px; }
+.aud { display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "who level" "text text"; gap: 4px 12px; align-items: center; padding: 12px 0; }
+.aud + .aud { border-top: 1.5px solid var(--rule); }
+.aud__who { grid-area: who; font-weight: 700; color: var(--ink); line-height: 1.35; }
+.aud__level { grid-area: level; display: inline-flex; align-items: center; gap: 8px; white-space: nowrap; font-size: 0.9375rem; }
+.aud__level strong { color: var(--ink); }
+.aud__text { grid-area: text; color: var(--ink-2); font-size: 0.9375rem; }
+@media (min-width: 720px) {
+  .aud { grid-template-columns: 13rem 8.5rem minmax(0, 1fr); grid-template-areas: "who level text"; gap: 16px; align-items: start; }
+  .aud__who, .aud__level { min-height: 1.45rem; }
+}
+/* What's true? Each claim's state in its own colour, always with its word. */
+.claims { list-style: none; margin: 0; padding: 4px 20px 8px; }
+.claim { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; padding: 14px 0; }
+.claim + .claim { border-top: 1.5px solid var(--rule); }
+@media (min-width: 640px) { .claim { grid-template-columns: 8.5rem minmax(0, 1fr); gap: 16px; } .claim > .claim__state { margin-top: 2px; } }
+.claim__state { justify-self: start; align-self: start; display: inline-flex; align-items: center; font: 700 0.75rem/1 var(--mono); text-transform: uppercase; letter-spacing: 0.05em; padding: 0.45em 0.6em; border-radius: 6px; border: 1.5px solid currentColor; white-space: nowrap; }
+.claim__state--confirmed { color: var(--cycle); background: var(--cycle-bg); }
+.claim__state--false { color: var(--now); background: var(--now-bg); }
+.claim__state--misleading { color: var(--warn); background: var(--warn-bg); }
+.claim__state--unconfirmed { color: var(--watch); background: var(--watch-bg); }
+.claim__state--inference { color: var(--info); background: var(--info-bg); }
+.claim__body p { margin: 0; }
+.claim__q { font-weight: 700; color: var(--ink); }
+.claim__text { margin-top: 4px !important; color: var(--ink-2); font-size: 0.97rem; }
+.list--topics .row__verdict { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.list--topics .row__verdict .tag { white-space: nowrap; }
+@media (min-width: 761px) {
+  .list--topics .list__head, .list--topics .row a { grid-template-columns: 4.2rem minmax(0, 1.2fr) minmax(0, 1.6fr) 8rem 7.5rem; }
+  .list--topics .list__head span:nth-child(4) { text-align: center; }
+  .list--topics .row__verdict { justify-content: center; }
+}
