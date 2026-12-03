@@ -50,8 +50,8 @@
     },
     {
       "label": "Before Patch Level 1",
-      "text": "The CVE record lists every version before 6.2.2 Patch Level 1, plus 6.2.3 and 6.2.4 before their own Patch Level 1. That takes in 6.2.1, 6.1.x and older, which get no patch for this bug; the earlier patch for 6.2.1, 6.2.0 and 6.1.6 was for CVE-2026-61511, and this CVE record still lists those versions. The `generator` tag in your home page's source shows the version but not the patch level. Ostorlab says to confirm the patch level in the AdminCP, or check that the patch files were uploaded.",
-      "cmd": "curl -s https://<your-forum>/ | grep -o '<meta name=\"generator\"[^>]*>'",
+      "text": "The CVE record lists every version before 6.2.2 Patch Level 1, plus 6.2.3 and 6.2.4 before their own Patch Level 1. That takes in 6.2.1, 6.1.x and older, which get no patch for this bug; the earlier patch for 6.2.1, 6.2.0 and 6.1.6 was for CVE-2026-61511, and this CVE record still lists those versions. Ostorlab's command below reads the `generator` tag from your home page (replace `forum.example.com` with your forum's address); it shows the version but not the patch level. Ostorlab says to confirm the patch level in the AdminCP, or check that the patch files were uploaded.",
+      "cmd": "curl -s https://forum.example.com/ | grep -o '<meta name=\"generator\" content=\"[^\"]*\"'",
       "cite": [
         1,
         4,

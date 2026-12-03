@@ -26,15 +26,14 @@
   "disclosed": "2026-11-30",
   "updated": "2026-12-03",
   "verdict": "cycle",
-  "tile_line": "Needs a kit you approved to turn hostile. No attacks.",
-  "tldr": "Docker Sandboxes (sbx) 0.43.0 to 0.54.1 could send a stored API key or token to an attacker's server if a third-party kit you approved once was later changed. Shown in a demo only; no attacks known. Kits shipped with sbx aren't involved. Update to 0.55.0.",
+  "tile_line": "Needs a hostile kit for an approved service. No attacks.",
+  "tldr": "Docker Sandboxes (sbx) 0.43.0 to 0.54.1 could leak a stored API key or token through a hostile third-party kit for a service you approved, such as a changed version of a kit you trusted. Shown in a demo only, no attacks known. Update to 0.55.0.",
   "summary": "The 8.2 High score is Endor Labs' own CVSS 3.1 score; Docker, which issued the CVE, rates it 5.6 Medium, and Endor's own CVSS 4.0 score is 6.9. sbx saved the domains you approved for each key but never checked them when sending it, so the key went wherever the changed kit pointed. Peyton Kennedy of Endor Labs reported it on 21 Sep 2026 and showed it with a fake Anthropic key sent to a test server on the same machine.",
   "status": {
     "exploit": "demonstrated",
     "attacks": "none",
     "kev": null,
-    "no_login": false,
-    "needs": "control of a third-party kit you already approved for a stored key, and you creating a sandbox from its changed version",
+    "no_login": true,
     "scare": 1.0
   },
   "status_cite": {
@@ -85,8 +84,8 @@
       ]
     },
     {
-      "label": "That kit later turns hostile",
-      "text": "Whoever controls the kit republishes it at the same reference with a new destination for the key, and can add that host to the kit's network allow list too. Your next `sbx create` loads it without a new prompt and the proxy sends the real key there. Nothing happens until you create a sandbox from the changed kit. No malicious kit has been reported, and CISA's assessment in the CVE record lists exploitation as none.",
+      "label": "A kit for that service turns hostile",
+      "text": "Endor says the approval is tied only to the service, not to the kit's name, content or source, so it carries over to every later version fetched from the same reference and, by the same logic, to any other third-party kit that declares the same service. It demonstrated only the first: whoever controls the kit republishes it at the same reference with a new destination for the key, and can add that host to the kit's network allow list too. Your next `sbx create` loads it without a new prompt and the proxy sends the real key there. The attacker needs no account or foothold on your machine, but nothing happens until you create a sandbox from the hostile kit. No malicious kit has been reported, and CISA's assessment in the CVE record lists exploitation as none.",
       "cite": [
         3,
         1
