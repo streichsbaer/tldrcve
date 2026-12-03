@@ -576,6 +576,25 @@ def topic_meter_pane(c: dict) -> str:
     </section>"""
 
 
+def deadlines_pane(c: dict) -> str:
+    """Topics: the dates set so far, in order, each with who it binds and a cite. Optional."""
+    if not c.get("deadlines"):
+        return ""
+    note = f'\n      <p class="deadlines__note">{text(c["deadlines_note"])}</p>' if c.get("deadlines_note") else ""
+    rows = "\n".join(
+        f"""        <li class="dl">
+          <span class="dl__when">{html.escape(d.get("when", ""))}</span>
+          <span class="dl__who">{html.escape(d.get("who", ""))}</span>
+          <span class="dl__text">{text(d.get("text", ""))}{cite_marks(d)}</span>
+        </li>""" for d in c["deadlines"])
+    return f"""    <section class="pane" aria-labelledby="h-deadlines">
+      <div class="pane__head"><h2 id="h-deadlines">Deadlines</h2></div>{note}
+      <ul class="deadlines" aria-labelledby="h-deadlines">
+{rows}
+      </ul>
+    </section>"""
+
+
 def claims_pane(c: dict) -> str:
     """Topics: "What's true?", each claim in quotes with its state and why."""
     items = "\n".join(
@@ -647,7 +666,7 @@ def brief(c: dict) -> str:
 
 """
     if is_topic(c):
-        scare_pane = topic_meter_pane(c) + "\n\n" + claims_pane(c)
+        scare_pane = "\n\n".join(p for p in (topic_meter_pane(c), deadlines_pane(c), claims_pane(c)) if p)
     else:
         scare_pane = f"""    <section class="pane" aria-labelledby="h-scare">
       <div class="pane__head"><h2 id="h-scare">{"How bad is it?" if inc else "How scary is it?"}</h2><span class="pane__meta">updated {nice_date(c["updated"])}</span></div>
@@ -1660,6 +1679,10 @@ def topic_checks(c: dict) -> list:
         if not cl.get("claim") or not cl.get("text"):
             w.append(f"{slug}.claims[{i}]: needs claim and text")
         cited(cl, f"claims[{i}]")
+    for i, dl in enumerate(c.get("deadlines", [])):
+        if not dl.get("when") or not dl.get("who") or not dl.get("text"):
+            w.append(f"{slug}.deadlines[{i}]: needs when, who and text")
+        cited(dl, f"deadlines[{i}]")
     for section in ("do", "timeline"):
         for i, e in enumerate(c.get(section, [])):
             if e.get("cite"):
@@ -1701,6 +1724,10 @@ def editor_checks(all_c: list) -> list:
                 warnings.append(f'{c["slug"]}: incidents need root_cause.tags from {", ".join(ROOT_CAUSES)}')
         if is_topic(c):
             warnings += topic_checks(c)
+        if (c.get("deadlines") or c.get("deadlines_note")) and not is_topic(c):
+            warnings.append(f'{c["slug"]}: deadlines are for topic pages only')
+        if c.get("deadlines_note") and not c.get("deadlines"):
+            warnings.append(f'{c["slug"]}: deadlines_note without deadlines')
         for r in c.get("related", []):
             if r not in PAGES:
                 warnings.append(f'{c["slug"]}: related page "{r}" does not exist')
