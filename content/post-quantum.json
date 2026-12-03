@@ -126,11 +126,12 @@
     {
       "claim": "It's a nothingburger",
       "state": "misleading",
-      "text": "The same agencies want upgrades done \"expeditiously\", NSA tells national security systems to move \"immediately\", and eight large tech companies back migrating \"as soon as possible\".",
+      "text": "The same agencies want upgrades done \"expeditiously\", NSA tells national security systems to move \"immediately\", and eight large tech companies back migrating \"as soon as possible\". Cloudflare moved its own deadline to be fully post-quantum from 2029 to 2027.",
       "cite": [
         1,
         2,
-        5
+        5,
+        37
       ]
     },
     {
@@ -203,6 +204,17 @@
       "cite": [
         3,
         8
+      ]
+    },
+    {
+      "claim": "Older protocols are no longer secure",
+      "state": "misleading",
+      "text": "Elon Musk posted this on 3 Dec, linking NSA's release; it had about 45,000 likes that day. NSA's press release names no affected algorithm, and the joint government statement says the discoveries \"do not present an immediate and widespread threat\". NSA's own advisory still lists 3072-bit RSA and P-384 as interim CNSA 1.0 options, and allows TLS 1.2 where TLS 1.3 isn't possible.",
+      "cite": [
+        38,
+        2,
+        1,
+        3
       ]
     },
     {
@@ -357,6 +369,14 @@
       "cite": [
         34
       ]
+    },
+    {
+      "date": "2026-12-03",
+      "who": "record",
+      "text": "Cloudflare moves its own deadline to be fully post-quantum from 2029 to 2027: \"AI-accelerated research has given us a second reason, and a reason to move faster.\" It names no broken algorithm.",
+      "cite": [
+        37
+      ]
     }
   ],
   "do": [
@@ -394,6 +414,16 @@
       ]
     },
     {
+      "who": "Sysadmins",
+      "label": "Don't panic-change things",
+      "text": "Our advice: don't switch off classical key exchange or rotate every credential before an agency or a researcher names an affected algorithm. Hybrid key exchange already pairs ML-KEM with a classical algorithm, and the agencies see no immediate, widespread threat. OpenSSL 3.5 still offers plain X25519 by default alongside X25519MLKEM768, and OpenSSH says servers without post-quantum key exchange may need upgrading; in our view, turning off the classical options would cut off those systems.",
+      "cite": [
+        19,
+        24,
+        1
+      ]
+    },
+    {
       "label": "WireGuard: pre-shared key",
       "who": "Sysadmins",
       "text": "WireGuard's author points to its 256-bit pre-shared key option: if you can share keys offline, the protocol's security \"comes down to breaking that 256-bit ChaCha20 key, which isn't going to happen.\" He has begun investigating a WireGuard v2.",
@@ -414,11 +444,12 @@
     {
       "label": "Key exchange first, then signatures",
       "who": "Organisations and developers",
-      "text": "Recorded traffic is at risk of later decryption unless post-quantum key agreement was used; for signatures, OpenSSH notes \"there is no risk to existing traffic\". We'd rely on library defaults over hard-coded lists: Go 1.24 enables X25519MLKEM768 when `Config.CurvePreferences` is nil. CIRG recommends designing systems so algorithms can be replaced quickly.",
+      "text": "Recorded traffic is at risk of later decryption unless post-quantum key agreement was used; for signatures, OpenSSH notes \"there is no risk to existing traffic\". We'd rely on library defaults over hard-coded lists: Go 1.24 enables X25519MLKEM768 when `Config.CurvePreferences` is nil. CIRG recommends designing systems so algorithms can be replaced quickly. Cloudflare says authentication once could come second, but AI-accelerated research changed that, and it is \"hitting the gas on post-quantum authentication\": 73% of human connections to it use post-quantum encryption, but they \"still use classical certificates to prove who’s on the other end\".",
       "cite": [
         19,
         26,
-        11
+        11,
+        37
       ]
     },
     {
@@ -612,6 +643,16 @@
       "title": "UK NCSC: timelines for migration to post-quantum cryptography, 2028, 2031 and 2035",
       "url": "https://www.ncsc.gov.uk/guidance/pqc-migration-timelines",
       "date": "20 Mar 2025"
+    },
+    {
+      "title": "Cloudflare: fully post-quantum in 2027, moved from 2029; post-quantum certificates (MTCs) early 2027",
+      "url": "https://blog.cloudflare.com/project-quantum-leap/",
+      "date": "3 Dec"
+    },
+    {
+      "title": "Elon Musk on X: \"Older protocols are no longer secure\", linking NSA's release",
+      "url": "https://x.com/elonmusk/status/2128358091607642482",
+      "date": "3 Dec"
     }
   ],
   "changes": [
@@ -621,7 +662,7 @@
       "level": 0.9
     }
   ],
-  "deadlines_note": "No one has said when the undisclosed discoveries could be used. These are the dates set so far, earliest first. The UK dates are NCSC targets, not rules.",
+  "deadlines_note": "No one has said when the undisclosed discoveries could be used. These are the dates set so far, earliest first. The UK dates are NCSC targets, not rules; Cloudflare's is its own plan.",
   "deadlines": [
     {
       "when": "2027",
@@ -629,6 +670,14 @@
       "text": "All new commercial equipment must support quantum-resistant algorithms.",
       "cite": [
         4
+      ]
+    },
+    {
+      "when": "2027",
+      "who": "Cloudflare's own network",
+      "text": "Fully post-quantum across its products and infrastructure, moved up from 2029; its first Merkle Tree Certificates, post-quantum certificates for the web, are planned for early 2027.",
+      "cite": [
+        37
       ]
     },
     {
