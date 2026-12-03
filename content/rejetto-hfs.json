@@ -187,7 +187,7 @@
       "date": "24 Nov"
     },
     {
-      "title": "HFS 0.57.27 source: the same Math.random() cookie key",
+      "title": "HFS 0.57.27 source: the same randomId(30) cookie key as 3.2.0",
       "url": "https://github.com/rejetto/hfs/blob/v0.57.27/src/index.ts"
     }
   ],
