@@ -84,7 +84,7 @@
     },
     {
       "line": "Ubuntu",
-      "note": "Nfs2root (CVE-2026-99362) is fixed in Debian 13, Debian 12, RHEL 8, RHEL 9, RHEL 10.2 and RHEL 10.3. Ubuntu's fixes are in progress for 26.04 and 26.10, and its other releases are still listed as vulnerable.",
+      "note": "Nfs2root (CVE-2026-99362) is fixed in Debian 13, Debian 12, RHEL 8, RHEL 9, RHEL 10.2 and RHEL 10.3. Ubuntu's fixes are in progress for 26.04 and 26.10, and 16.04 to 24.04 are still listed as vulnerable.",
       "pages": [
         "nfs2root"
       ]
