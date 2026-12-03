@@ -4,7 +4,8 @@
   "about": "The newest DSM build on each line, as Synology lists them for a DS920+. Available versions vary by model. Each one fixes every DSM bug we cover.",
   "feed": null,
   "latest_from": [
-    "https://www.synology.com/en-global/releaseNote/DSM"
+    "https://www.synology.com/en-global/releaseNote/DSM",
+    "https://www.synology.com/api/releaseNote/findChangeLog?identify=DSM&lang=en-global&model=DS920%2B"
   ],
   "filter": "synology",
   "checked": "2026-12-03",
@@ -50,8 +51,8 @@
   "older": "DSM 6.2's last update is 6.2.4-25556 Update 8 (3 Dec 2024). Synology rates DSM 6.2 Moderate in SA-24:20; the CVE record doesn't say whether it has CVE-2024-10441.",
   "sources": [
     {
-      "title": "Synology: DSM release notes (DS920+)",
-      "url": "https://www.synology.com/en-global/releaseNote/DSM"
+      "title": "Synology: DSM release notes for the DS920+ (the data behind the release notes page)",
+      "url": "https://www.synology.com/api/releaseNote/findChangeLog?identify=DSM&lang=en-global&model=DS920%2B"
     },
     {
       "title": "Synology SA-24:20: fixed versions per line",

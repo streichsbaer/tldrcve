@@ -34,11 +34,11 @@
   "product": "Linux kernel",
   "disclosed": "2026-08-17",
   "news": "2026-11-25",
-  "updated": "2026-11-28",
+  "updated": "2026-12-03",
   "verdict": "if",
   "tile_line": "Root, no login, on NFS servers open to untrusted hosts.",
   "tldr": "A Linux kernel NFS server bug lets anyone who can reach port 2049 get root, no login needed. OpenSec showed it working but keeps its exploit private; no attacks seen. If you serve NFSv4.1 or 4.2 to untrusted hosts, firewall 2049 until you can update.",
-  "summary": "The client shrinks its session's reply cache to the minimum, then pads a request so the server copies 80 bytes into a zero-length buffer, 61 of them past the end of the kernel heap object and 40 chosen by the client; replaying the request returns 3.8 KB of kernel heap memory and the KASLR offset. Jérémy Jean of ANSSI wrote the fix (dated 17 Aug) and Chuck Lever signed it off for the kernel, and OpenSec's automated harness Antara found the bug on its own (reported 22 Sep); the fix reached the main kernel on 26 Oct and the first stable kernels on 6 Nov, and Debian and Red Hat have shipped fixes since, though not yet for RHEL 6, 7 or 9, or Ubuntu.",
+  "summary": "The client shrinks its session's reply cache to the minimum, then pads a request so the server copies 80 bytes into a zero-length buffer, 61 of them past the end of the kernel heap object and 40 chosen by the client; replaying the request returns 3.8 KB of kernel heap memory and the KASLR offset. Jérémy Jean of ANSSI wrote the fix (dated 17 Aug) and Chuck Lever signed it off for the kernel, and OpenSec's automated harness Antara found the bug on its own (reported 22 Sep); the fix reached the main kernel on 26 Oct and the first stable kernels on 6 Nov, and Debian and Red Hat have shipped fixes since, though not yet for RHEL 6 or Ubuntu.",
   "status": {
     "exploit": "demonstrated",
     "attacks": "none",
@@ -110,11 +110,12 @@
   "do": [
     {
       "label": "Update the kernel and reboot",
-      "text": "Fixed so far: Debian 13 in 6.12.117-1, Debian 12 in 6.1.192-3 (and its optional linux-6.12 kernel in 6.12.117-1~deb12u1), RHEL 8 in 4.18.0-553.190.1.el8_10 (26 Nov) and RHEL 10.2 in 6.12.0-211.78.1.el10_2 (27 Nov). Red Hat also fixed its older RHEL 8.6 (AUS and EUS Long-Life) and RHEL 10.0 EUS streams; it still lists RHEL 6, 7 and 9 as affected, and its data doesn't list RHEL 10 (10.3) either way. Ubuntu lists its main kernel as vulnerable on 16.04, 18.04, 20.04, 22.04, 24.04, 26.04 and 26.10, with fixes in progress for 26.04 (7.0.0-45.45) and 26.10 (7.3.0-12.13); Ubuntu gives no date for them. On other distros, OpenSec's advice is to install the kernel update that lists CVE-2026-99362.",
+      "text": "Fixed so far: Debian 13 in 6.12.117-1, Debian 12 in 6.1.192-3 (and its optional linux-6.12 kernel in 6.12.117-1~deb12u1), RHEL 8 in 4.18.0-553.190.1.el8_10 (26 Nov), RHEL 10.2 in 6.12.0-211.78.1.el10_2 (27 Nov), RHEL 9 in 5.14.0-741.29.1.el9_9 and RHEL 10.3 in 6.12.0-264.22.1.el10_3 (both 1 Dec). Red Hat also fixed RHEL 7 Extended Life and its older 8.4, 8.6, 8.8, 9.2, 9.4, 9.6, 9.8 and 10.0 streams; it still lists RHEL 6 as affected. Ubuntu lists its main kernel as vulnerable on 16.04, 18.04, 20.04, 22.04, 24.04, 26.04 and 26.10, with fixes in progress for 26.04 (7.0.0-45.45) and 26.10 (7.3.0-12.13); Ubuntu gives no date for them. On other distros, OpenSec's advice is to install the kernel update that lists CVE-2026-99362.",
       "cite": [
         11,
         14,
-        9,
+        15,
+        16,
         10,
         8,
         2,
@@ -159,7 +160,9 @@
       "Debian 13": "6.12.117-1",
       "Debian 12": "6.1.192-3",
       "RHEL 10.2": "6.12.0-211.78.1.el10_2",
-      "RHEL 8": "4.18.0-553.190.1.el8_10"
+      "RHEL 8": "4.18.0-553.190.1.el8_10",
+      "RHEL 10.3": "6.12.0-264.22.1.el10_3",
+      "RHEL 9": "5.14.0-741.29.1.el9_9"
     }
   },
   "sources": [
@@ -224,11 +227,25 @@
       "date": "22 Nov"
     },
     {
-      "title": "Red Hat: CVE data, 9.4, fixed for RHEL 8, 8.6, 10.0 EUS and 10.2 EUS, RHEL 6, 7, 9 affected",
+      "title": "Red Hat: CVE data, 9.4, fixed for RHEL 7 ELS, 8, 9, 10.2, 10.3 and older update streams, RHEL 6 affected",
       "url": "https://access.redhat.com/hydra/rest/securitydata/cve/CVE-2026-99362.json"
+    },
+    {
+      "title": "Red Hat RHSA-2026:105696: RHEL 9 kernel 5.14.0-741.29.1.el9_9, issued 1 Dec",
+      "url": "https://access.redhat.com/errata/RHSA-2026:105696",
+      "date": "1 Dec"
+    },
+    {
+      "title": "Red Hat RHSA-2026:105695: RHEL 10.3 kernel 6.12.0-264.22.1.el10_3, issued 1 Dec",
+      "url": "https://access.redhat.com/errata/RHSA-2026:105695",
+      "date": "1 Dec"
     }
   ],
   "changes": [
+    {
+      "date": "2026-12-03",
+      "text": "Red Hat released fixes for RHEL 9 (5.14.0-741.29.1.el9_9) and RHEL 10.3 (6.12.0-264.22.1.el10_3), plus RHEL 7 Extended Life and more of its older streams. RHEL 6 and Ubuntu still have no fix."
+    },
     {
       "date": "2026-11-28",
       "text": "Red Hat released fixes for RHEL 8 and 10.2 (and its older 8.6 and 10.0 streams), and Debian fixed Debian 12's default kernel in 6.1.192-3. RHEL 6, 7 and 9 and Ubuntu still have no fix. Red Hat's score is a verified 9.4; this page said 9.8 before."
