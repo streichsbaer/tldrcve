@@ -1,0 +1,200 @@
+{
+  "slug": "rejetto-hfs",
+  "name": "Rejetto HFS",
+  "aliases": [
+    "hfs",
+    "rejetto",
+    "http file server",
+    "httpfileserver",
+    "hfs 3",
+    "session forgery",
+    "math.random",
+    "cookie_sign_keys",
+    "server_code",
+    "rce",
+    "remote code execution",
+    "mythos",
+    "horizon3",
+    "cve-2026-61500"
+  ],
+  "cves": [
+    "CVE-2026-61500"
+  ],
+  "product": "Rejetto HFS",
+  "disclosed": "2026-07-13",
+  "news": "2026-11-30",
+  "updated": "2026-12-03",
+  "verdict": "if",
+  "tile_line": "Exploited, no login. Only with an admin account.",
+  "tldr": "Rejetto HFS, a web file server, lets attackers with no login forge an admin session and run code on the machine. Exploit code is public and CISA lists it as exploited. Only HFS 3 before 3.2.1 with an admin account is at risk. Update to 3.2.1 or later.",
+  "summary": "HFS signed its session cookies with a key made by `Math.random()`, and each login attempt leaked output from the same generator, so a handful of login responses is enough to rebuild the key and forge an admin cookie; an admin can then run code through HFS's own features. Horizon3.ai found it with Anthropic's Mythos model; HFS shipped the fix on 13 Jul, Horizon3 published details on 30 Sep, and in early Oct VulnCheck reported probing from a single IP. VulnCheck counted about 100 HFS servers facing the internet.",
+  "status": {
+    "exploit": "public",
+    "attacks": "seen",
+    "kev": {
+      "added": "2026-11-30",
+      "due": "2026-12-03"
+    },
+    "no_login": true,
+    "scare": 2.8
+  },
+  "affected": [
+    {
+      "label": "HFS 3 before 3.2.1",
+      "text": "The CVE record lists 3.0.0 through 3.2.0; HFS's 3.2.1 release (13 Jul 2026) says all previous versions, which includes the 0.x builds HFS 3 shipped as before 3.0.0. To see your version, run the HFS program with `--version`. The classic HFS 2 is a different program and isn't hit by this bug, though it has older bugs of its own on CISA's KEV list (CVE-2014-6287, CVE-2024-23692).",
+      "cmd": "hfs --version",
+      "cite": [
+        2,
+        3,
+        14,
+        10,
+        8,
+        5,
+        12,
+        13
+      ]
+    },
+    {
+      "label": "An account with admin rights",
+      "text": "The attack forges a session for an existing account that can log in and has admin rights, such as the `admin` account that HFS's `create-admin` command makes; Horizon3's chain first checks that this account exists, and VulnCheck's exploit targets `admin` unless told another name. Without such an account, HFS allows admin access only from the machine itself (`localhost_admin`, on by default), so if you manage HFS from another machine, you have one. Check the Accounts page in the admin panel.",
+      "cite": [
+        5,
+        6,
+        9
+      ]
+    },
+    {
+      "label": "Attackers can reach HFS",
+      "text": "No login is needed, only HTTP requests to the server. By default `admin_net` is empty, so HFS doesn't limit which addresses an admin session can come from: anyone who can reach its web port can try it.",
+      "cite": [
+        1,
+        5,
+        9
+      ]
+    }
+  ],
+  "do": [
+    {
+      "label": "Update HFS",
+      "text": "Update to 3.2.1 or later; the newest is 3.4.2 (24 Nov), which also fixes two Medium bugs. 3.2.1 replaced the `Math.random()` key with 32 random bytes.",
+      "versions": [
+        "hfs"
+      ],
+      "cite": [
+        3,
+        6,
+        11
+      ]
+    },
+    {
+      "label": "Can't update yet?",
+      "text": "eSecurityPlanet suggests setting a strong `COOKIE_SIGN_KEYS` environment variable; HFS then signs cookies with it instead of the weak generated key. We'd also set `admin_net` to `localhost`: HFS then refuses admin access from any other address, even with a valid admin session. From our reading of the code, that doesn't help if HFS sits behind a reverse proxy on the same machine and its `proxies` setting isn't set, since every request then looks local.",
+      "cite": [
+        8,
+        9
+      ]
+    },
+    {
+      "label": "Look for a break-in",
+      "text": "Updating doesn't undo an attack. eSecurityPlanet says to check for admin access you don't recognise and changes to `server_code`, the setting CISA names for running code. VulnCheck's public exploit instead installs a plugin through the admin API, runs commands with it as the account HFS runs under, then removes the plugin, so a clean plugin list proves little. If your HFS was reachable before you updated, we'd check accounts and settings for anything you didn't add and treat the machine as compromised if you find any.",
+      "cite": [
+        8,
+        1,
+        6
+      ]
+    }
+  ],
+  "fixed_in": {
+    "hfs": {
+      "3": "3.2.1"
+    }
+  },
+  "sources": [
+    {
+      "title": "CISA KEV catalog: CVE-2026-61500 added 30 Nov 2026, due 3 Dec; no login, forged admin cookie, code via server_code",
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-61500",
+      "date": "30 Nov"
+    },
+    {
+      "title": "CVE record: VulnCheck, HFS 3.0.0 through 3.2.0, Math.random() signing key, admin cookie forgery, code execution",
+      "url": "https://www.cve.org/CVERecord?id=CVE-2026-61500",
+      "date": "13 Jul"
+    },
+    {
+      "title": "HFS 3.2.1 release: security fixes for all previous versions; credits Horizon3.ai with Claude and Anthropic Research",
+      "url": "https://github.com/rejetto/hfs/releases/tag/v3.2.1",
+      "date": "13 Jul"
+    },
+    {
+      "title": "VulnCheck advisory: HFS >= 3.0.0, < 3.2.1, Critical 9.3",
+      "url": "https://www.vulncheck.com/advisories/rejetto-hfs-session-forgery-via-predictable-signing-key",
+      "date": "13 Jul"
+    },
+    {
+      "title": "Horizon3.ai: the attack chain, found with Anthropic's Mythos; checks that the admin user exists",
+      "url": "https://horizon3.ai/attack-research/disclosures/anthropic-mythos-rejetto-hfs-rce/",
+      "date": "30 Sep"
+    },
+    {
+      "title": "VulnCheck: public exploit; forges a session for admin, installs a plugin, runs commands; 3.2.1 uses randomBytes(32)",
+      "url": "https://github.com/vulncheck-oss/initial-access-community/tree/main/feed/cve-2026-61500"
+    },
+    {
+      "title": "BleepingComputer: VulnCheck saw probing from a single IP in early Oct",
+      "url": "https://www.bleepingcomputer.com/news/security/rejetto-hfs-servers-now-actively-scanned-for-critical-rce-flaw/",
+      "date": "5 Oct"
+    },
+    {
+      "title": "eSecurityPlanet: VulnCheck counted about 100 internet-facing HFS servers; COOKIE_SIGN_KEYS workaround",
+      "url": "https://www.esecurityplanet.com/cybersecurity-threats/news-rejetto-hfs-cve-2026-61500-exploitation/",
+      "date": "6 Oct"
+    },
+    {
+      "title": "HFS 3.2.0 source: COOKIE_SIGN_KEYS, create-admin makes admin, localhost_admin on, admin_net empty by default",
+      "url": "https://github.com/rejetto/hfs/tree/v3.2.0/src"
+    },
+    {
+      "title": "HFS source: --version prints the version",
+      "url": "https://github.com/rejetto/hfs/blob/v3.2.0/src/const.ts"
+    },
+    {
+      "title": "HFS 3.4.2 release: important security update, two Medium advisories",
+      "url": "https://github.com/rejetto/hfs/releases/tag/v3.4.2",
+      "date": "24 Nov"
+    },
+    {
+      "title": "CISA KEV catalog: CVE-2014-6287 (Rejetto HFS), added 25 Mar 2022",
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2014-6287"
+    },
+    {
+      "title": "CISA KEV catalog: CVE-2024-23692 (Rejetto HFS), added 9 Jul 2024",
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2024-23692"
+    },
+    {
+      "title": "HFS releases on GitHub: 0.57.27 on 6 Dec 2025, then 3.0.0 on 20 Dec 2025",
+      "url": "https://github.com/rejetto/hfs/releases"
+    }
+  ],
+  "changes": [
+    {
+      "date": "2026-12-03",
+      "text": "Published."
+    }
+  ],
+  "status_cite": {
+    "exploit": [
+      6
+    ],
+    "attacks": [
+      1,
+      7
+    ],
+    "kev": [
+      1
+    ],
+    "no_login": [
+      1,
+      2
+    ]
+  }
+}
