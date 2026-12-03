@@ -61,32 +61,36 @@
     {
       "who": "Everyone",
       "level": 0.9,
-      "text": "Current Chrome, Edge, Firefox and Safari, and Apple's 26 systems, already use hybrid post-quantum key exchange by default. The agencies see no immediate, widespread threat. Keep updating; there's nothing to switch on. Cloudflare's CEO calls it urgent to move encrypted systems; we read that as work for the people who run them, in the rows below.",
+      "text": "Current Chrome, Edge, Firefox and Safari, and Apple's 26 systems, already use hybrid post-quantum key exchange by default. The agencies see no immediate, widespread threat. Keep updating; there's nothing to switch on. Cloudflare's CEO calls it urgent to move encrypted systems; we read that as work for the people who run them, in the rows below. The UK's NCSC says most users and systems should take \"a measured approach\".",
       "cite": [
         22,
         23,
         1,
-        7
+        7,
+        32
       ]
     },
     {
       "who": "Sysadmins",
-      "level": 1.8,
-      "text": "OpenSSH 10.0+ and OpenSSL 3.5+ already default to hybrid post-quantum key exchange. Check that yours support it, then watch for the government or researchers naming affected algorithms. Filippo Valsorda warns that connections without post-quantum key exchange \"might be retroactively compromised much sooner than anticipated\".",
+      "level": 1.9,
+      "text": "OpenSSH 10.0+ and OpenSSL 3.5+ already default to hybrid post-quantum key exchange. Check that yours support it, then watch for the government or researchers naming affected algorithms. Filippo Valsorda warns that connections without post-quantum key exchange \"might be retroactively compromised much sooner than anticipated\". Security researcher Thomas Ptacek says cryptographers he talks to see the transition timelines as having \"very definitely and abruptly changed\".",
       "cite": [
         19,
         20,
         24,
-        15
+        15,
+        34
       ]
     },
     {
       "who": "Organisations and developers",
-      "level": 2.6,
-      "text": "NIST will deprecate RSA, elliptic-curve and other quantum-vulnerable public-key cryptography after 2030 and disallow it after 2035, and eight large tech companies say to migrate as soon as possible. We'd start the inventory now: finding every key and certificate is slow.",
+      "level": 2.8,
+      "text": "NIST will deprecate RSA, elliptic-curve and other quantum-vulnerable public-key cryptography after 2030 and disallow it after 2035, eight large tech companies say to migrate as soon as possible, and the UK's NCSC wants organisations with high-value data or critical systems to finish the highest-priority work by 1 Jan 2031. We'd start the inventory now: finding every key and certificate is slow. Cloudflare's CEO: \"this is no longer a drill.\"",
       "cite": [
         17,
-        5
+        5,
+        32,
+        29
       ]
     },
     {
@@ -141,10 +145,23 @@
       ]
     },
     {
+      "claim": "Anthropic showed post-quantum is weak, so there's no point moving",
+      "state": "misleading",
+      "text": "The lattice attack needs a large quantum computer and is impractical at ML-KEM's sizes, CIRG says to keep migrating, and NSA allows hybrid key exchange, which pairs ML-KEM with a classical algorithm. Browsers and OpenSSH already use these hybrids.",
+      "cite": [
+        10,
+        11,
+        3,
+        22,
+        19
+      ]
+    },
+    {
       "claim": "The lattice paper is what the government warned about",
       "state": "unconfirmed",
-      "text": "No primary source links them. The government says the discoveries affect cryptography \"currently in use\"; the lattice paper's reviewers say it doesn't affect deployed systems, and NSA's advice is to move to the lattice-based ML-KEM and ML-DSA. Our reading: probably two separate things.",
+      "text": "Cloudflare's CEO, who says he was briefed, answered a question about the lattice review with \"Two completely separate things.\" The government hasn't said either way. Its statement says the discoveries affect cryptography \"currently in use\"; the lattice paper's reviewers say it doesn't affect deployed systems, and NSA's advice is to move to the lattice-based ML-KEM and ML-DSA.",
       "cite": [
+        28,
         1,
         11,
         12,
@@ -189,6 +206,18 @@
       ]
     },
     {
+      "claim": "NSA says the AI discoveries threaten RSA and elliptic curves",
+      "state": "misleading",
+      "text": "Neither NSA's press release nor the joint government statement names an algorithm: NSA speaks of \"some cryptographic systems currently in use\", the joint statement of \"some cryptography currently in use\". The RSA and elliptic-curve link comes from Cloudflare's CEO and from Filippo Valsorda's reading of NSA's approval list, not from NSA.",
+      "cite": [
+        2,
+        1,
+        8,
+        15,
+        3
+      ]
+    },
+    {
       "claim": "NSA is against hybrid key exchange",
       "state": "false",
       "text": "Its advisory says \"If needing a hybrid key exchange, configure according to IETF RFC 10024 specifications.\" Valsorda notes this goes \"against all its previous recommendations\". CIRG also encourages hybrids.",
@@ -200,11 +229,13 @@
     },
     {
       "claim": "Nine companies, including SpaceX, signed the joint statement",
-      "state": "unconfirmed",
-      "text": "Sources conflict. Anthropic's and OpenAI's copies list eight: Amazon, Anthropic, Apple, Cloudflare, Google, Microsoft, OpenAI and Oracle. Cloudflare's copy on X, quoted by its CEO, adds SpaceX.",
+      "state": "false",
+      "text": "Anthropic's and OpenAI's copies list eight: Amazon, Anthropic, Apple, Cloudflare, Google, Microsoft, OpenAI and Oracle. Cloudflare's account first posted a version that added SpaceX, which its CEO quoted, then posted the eight-company text about ten minutes later; neither company has explained it. Our reading: a corrected draft.",
       "cite": [
         5,
         6,
+        30,
+        31,
         7
       ]
     }
@@ -261,6 +292,14 @@
       ]
     },
     {
+      "date": "2026-12-01",
+      "who": "record",
+      "text": "The UK's NCSC: Anthropic's papers are \"significant theoretical work\", but \"it does not represent a threat\" to ML-KEM and ML-DSA; its advice is unchanged.",
+      "cite": [
+        33
+      ]
+    },
+    {
       "date": "2026-12-02",
       "who": "record",
       "text": "ONCD, NSA and CISA say SI companies disclosed discoveries affecting some cryptography in use, but see no immediate, widespread threat.",
@@ -287,11 +326,36 @@
       ]
     },
     {
+      "date": "2026-12-02",
+      "who": "record",
+      "text": "The UK's NCSC says NSA's advisory reflects its own advice: organisations with high-value data or critical systems should finish their highest-priority post-quantum work by 1 Jan 2031; most users should take \"a measured approach\".",
+      "cite": [
+        32
+      ]
+    },
+    {
       "date": "2026-12-03",
       "who": "record",
       "text": "Cloudflare's CEO: \"Yes, we were briefed on something. Yes, it's a big deal. No, we can't give you all the details yet. But it is urgent to move encrypted systems to post-quantum (maybe more appropriately called post-AI) standards.\" The copy of the joint statement he quotes also lists SpaceX.",
       "cite": [
         7
+      ]
+    },
+    {
+      "date": "2026-12-03",
+      "who": "record",
+      "text": "Cloudflare's CEO, replying to a question about the lattice review: \"Two completely separate things.\" Later: \"We're not doomed, the researchers have been responsible and we have time before any potential techniques are released, but this is no longer a drill.\"",
+      "cite": [
+        28,
+        29
+      ]
+    },
+    {
+      "date": "2026-12-03",
+      "who": "record",
+      "text": "Security researcher Thomas Ptacek, posting about the joint statement: unlike the lattice paper, cryptographers he talks to take \"this one deadly seriously; not in a 'OH SHIT OH SHIT OH SHIT' sense, but in a 'the transition timelines have very definitely and abruptly changed' sense\".",
+      "cite": [
+        34
       ]
     }
   ],
@@ -308,12 +372,14 @@
     {
       "label": "Check SSH",
       "who": "Sysadmins",
-      "text": "OpenSSH has used post-quantum key exchange by default since 9.0, and `mlkem768x25519-sha256` since 10.0 (9 Apr 2025); since 10.1 it warns when a connection isn't post-quantum. `ssh -Q kex` lists the key exchange algorithms your client supports. If you see the warning, OpenSSH says to update the server or check whether `KexAlgorithms` has disabled the post-quantum ones.",
+      "text": "OpenSSH has used post-quantum key exchange by default since 9.0, and `mlkem768x25519-sha256` since 10.0 (9 Apr 2025); since 10.1 it warns when a connection isn't post-quantum. `ssh -Q kex` lists the key exchange algorithms your client supports. If you see the warning, OpenSSH says to update the server or check whether `KexAlgorithms` has disabled the post-quantum ones. For keys, OpenSSH 10.6 (6 Oct 2026) added hybrid post-quantum `ssh-mldsa44-ed25519` signatures, and Filippo Valsorda's advice is to update to 10.6 and rotate to those keys; we'd check first that every server and service you log in to accepts them.",
       "cmd": "ssh -Q kex",
       "cite": [
         19,
         20,
-        21
+        21,
+        35,
+        15
       ]
     },
     {
@@ -501,6 +567,46 @@
       "title": "WireGuard mailing list: Jason A. Donenfeld on pre-shared keys and v2",
       "url": "https://lists.zx2c4.com/pipermail/wireguard/2026-December/009817.html",
       "date": "2 Dec"
+    },
+    {
+      "title": "Matthew Prince on X: the briefing and the lattice papers are \"two completely separate things\"",
+      "url": "https://x.com/eastdakota/status/2128344665791598969",
+      "date": "3 Dec"
+    },
+    {
+      "title": "Matthew Prince on X: \"We're not doomed… but this is no longer a drill\"",
+      "url": "https://x.com/eastdakota/status/2128381823898337691",
+      "date": "3 Dec"
+    },
+    {
+      "title": "Cloudflare on X, 03:23 UTC: a version of the joint statement listing SpaceX",
+      "url": "https://x.com/Cloudflare/status/2128329287031800088",
+      "date": "3 Dec"
+    },
+    {
+      "title": "Cloudflare on X, 03:33 UTC: the eight-company joint statement",
+      "url": "https://x.com/Cloudflare/status/2128331729010115041",
+      "date": "3 Dec"
+    },
+    {
+      "title": "UK NCSC: urgent action in line with its timelines, highest priority by 1 Jan 2031; a measured approach for most users",
+      "url": "https://www.ncsc.gov.uk/news/ncsc-advises-urgent-action-on-migration-to-post-quantum-cryptography",
+      "date": "2 Dec"
+    },
+    {
+      "title": "UK NCSC: Anthropic's papers are no threat to ML-KEM and ML-DSA; advice unchanged",
+      "url": "https://www.ncsc.gov.uk/news/ncsc-statement-on-recent-post-quantum-cryptography-research",
+      "date": "1 Dec"
+    },
+    {
+      "title": "Thomas Ptacek on X: \"the transition timelines have very definitely and abruptly changed\"",
+      "url": "https://x.com/tqbf/status/2128333682893259207",
+      "date": "3 Dec"
+    },
+    {
+      "title": "OpenSSH 10.6 release notes: hybrid post-quantum ssh-mldsa44-ed25519 signatures",
+      "url": "https://www.openssh.org/txt/release-10.6",
+      "date": "6 Oct"
     }
   ],
   "changes": [
