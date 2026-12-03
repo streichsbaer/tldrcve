@@ -7,7 +7,7 @@
     "https://nodejs.org/dist/index.json"
   ],
   "filter": "node",
-  "checked": "2026-12-01",
+  "checked": "2026-12-03",
   "lines": [
     {
       "line": "26",

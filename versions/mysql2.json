@@ -8,13 +8,13 @@
     "https://github.com/sidorares/node-mysql2/releases"
   ],
   "filter": "mysql2",
-  "checked": "2026-12-01",
+  "checked": "2026-12-03",
   "lines": [
     {
       "line": "3",
       "key": "3",
-      "latest": "3.26.0",
-      "released": "2026-11-30"
+      "latest": "3.26.1",
+      "released": "2026-12-03"
     }
   ],
   "older": "Versions before 3.25.0 have the NO_BACKSLASH_ESCAPES escaping bug. Check with `npm ls mysql2`.",

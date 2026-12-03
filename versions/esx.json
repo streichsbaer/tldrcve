@@ -8,7 +8,7 @@
     "https://techdocs.broadcom.com/us/en/vmware-cis/vsphere/vsphere/8-0/release-notes/esxi-update-and-patch-release-notes/vsphere-esxi-80u3m-release-notes.html"
   ],
   "filter": "esx",
-  "checked": "2026-12-01",
+  "checked": "2026-12-03",
   "lines": [
     {
       "line": "9.1",

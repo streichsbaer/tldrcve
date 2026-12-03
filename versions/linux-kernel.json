@@ -9,7 +9,7 @@
     "https://access.redhat.com/hydra/rest/securitydata/csaf.json?package=kernel"
   ],
   "filter": "linux",
-  "checked": "2026-11-28",
+  "checked": "2026-12-03",
   "lines": [
     {
       "line": "Debian 13",
@@ -39,7 +39,8 @@
     {
       "line": "RHEL 10.3",
       "key": "RHEL 10.3",
-      "latest": "6.12.0-264.21.1.el10_3"
+      "latest": "6.12.0-264.22.1.el10_3",
+      "released": "2026-12-01"
     },
     {
       "line": "RHEL 10.2",
@@ -49,7 +50,8 @@
     {
       "line": "RHEL 9",
       "key": "RHEL 9",
-      "latest": "5.14.0-741.28.1.el9_9"
+      "latest": "5.14.0-741.29.1.el9_9",
+      "released": "2026-12-01"
     },
     {
       "line": "RHEL 8",

@@ -7,12 +7,12 @@
     "https://github.com/sgl-project/sglang/releases"
   ],
   "filter": "sglang",
-  "checked": "2026-11-24",
+  "checked": "2026-12-03",
   "lines": [],
   "unfixed": [
     {
       "line": "All versions",
-      "note": "No release fixes these CVEs yet (newest is 0.5.23). Partial fixes are merged but unreleased.",
+      "note": "No release fixes all of these CVEs, and no vendor, CERT/CC or CVE source names a fixed version. The newest release is 1.0.0 (1 Dec 2026), published without release notes.",
       "pages": [
         "sglang"
       ]
@@ -26,6 +26,10 @@
     {
       "title": "SGLang GitHub: releases",
       "url": "https://github.com/sgl-project/sglang/releases"
+    },
+    {
+      "title": "PyPI: sglang 1.0.0, uploaded 1 Dec 2026",
+      "url": "https://pypi.org/project/sglang/1.0.0/"
     }
   ]
 }

@@ -10,7 +10,7 @@
     "https://networkingdocs.hpe.com/documentation/us/en/software/session-smart-router/docs/release_notes_128t_7.0/"
   ],
   "filter": "juniper",
-  "checked": "2026-11-26",
+  "checked": "2026-12-03",
   "lines": [
     {
       "line": "7.2",

@@ -7,13 +7,13 @@
     "https://roller.apache.org/downloads/downloads.html"
   ],
   "filter": "roller",
-  "checked": "2026-11-27",
+  "checked": "2026-12-03",
   "lines": [
     {
       "line": "6.1",
       "key": "6.1",
-      "latest": "6.1.7",
-      "released": "2026-11-11"
+      "latest": "6.1.8",
+      "released": "2026-12-02"
     }
   ],
   "older": "Apache fixes only the current release line. On anything older, upgrade to the newest 6.1 release.",

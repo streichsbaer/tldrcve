@@ -7,7 +7,7 @@
     "https://httpd.apache.org/security/vulnerabilities_24.html"
   ],
   "filter": "apache",
-  "checked": "2026-11-22",
+  "checked": "2026-12-03",
   "lines": [
     {
       "line": "2.4",

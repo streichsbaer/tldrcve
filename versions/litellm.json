@@ -8,8 +8,14 @@
     "https://github.com/BerriAI/litellm/releases"
   ],
   "filter": "litellm",
-  "checked": "2026-11-29",
+  "checked": "2026-12-03",
   "lines": [
+    {
+      "line": "1.112",
+      "key": "1.112",
+      "latest": "1.112.1",
+      "released": "2026-12-02"
+    },
     {
       "line": "1.111",
       "key": "1.111",
@@ -31,8 +37,8 @@
     {
       "line": "1.108 (LTS)",
       "key": "1.108",
-      "latest": "1.108.21",
-      "released": "2026-11-28"
+      "latest": "1.108.23",
+      "released": "2026-12-02"
     },
     {
       "line": "1.106",
