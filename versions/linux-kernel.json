@@ -50,8 +50,7 @@
     {
       "line": "RHEL 9",
       "key": "RHEL 9",
-      "latest": "5.14.0-741.29.1.el9_9",
-      "released": "2026-12-01"
+      "latest": "5.14.0-741.29.1.el9_9"
     },
     {
       "line": "RHEL 8",

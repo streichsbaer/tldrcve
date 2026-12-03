@@ -64,8 +64,8 @@
   },
   "affected": [
     {
-      "label": "Kernel 3.16 or later, unpatched",
-      "text": "The bug came in with kernel 3.16 (2014). Upstream fixed it in 5.10.275, 5.15.226, 6.1.193, 6.6.163, 6.12.117, 6.18.61, 7.3.2 and 7.4-rc1. Distro kernels backport fixes, so compare with your distro's version under Update.",
+      "label": "A kernel with the bug, unpatched",
+      "text": "The bug came in with kernel 3.16 (2014), but distros backport code into older-numbered kernels: Red Hat has fixed it in RHEL 7's 3.10 kernel and lists RHEL 6 as affected. Upstream fixed it in 5.10.275, 5.15.226, 6.1.193, 6.6.163, 6.12.117, 6.18.61, 7.3.2 and 7.4-rc1; compare with your distro's fixed version under Update.",
       "cmd": "uname -r",
       "cite": [
         2,
@@ -75,7 +75,8 @@
         6,
         7,
         8,
-        1
+        1,
+        14
       ]
     },
     {
@@ -110,7 +111,7 @@
   "do": [
     {
       "label": "Update the kernel and reboot",
-      "text": "Fixed so far: Debian 13 in 6.12.117-1, Debian 12 in 6.1.192-3 (and its optional linux-6.12 kernel in 6.12.117-1~deb12u1), RHEL 8 in 4.18.0-553.190.1.el8_10 (26 Nov), RHEL 10.2 in 6.12.0-211.78.1.el10_2 (27 Nov), RHEL 9 in 5.14.0-741.29.1.el9_9 and RHEL 10.3 in 6.12.0-264.22.1.el10_3 (both 1 Dec). Red Hat also fixed RHEL 7 Extended Life and its older 8.4, 8.6, 8.8, 9.2, 9.4, 9.6, 9.8 and 10.0 streams; it still lists RHEL 6 as affected. Ubuntu lists its main kernel as vulnerable on 16.04, 18.04, 20.04, 22.04, 24.04, 26.04 and 26.10, with fixes in progress for 26.04 (7.0.0-45.45) and 26.10 (7.3.0-12.13); Ubuntu gives no date for them. On other distros, OpenSec's advice is to install the kernel update that lists CVE-2026-99362.",
+      "text": "Fixed so far: Debian 13 in 6.12.117-1, Debian 12 in 6.1.192-3 (and its optional linux-6.12 kernel in 6.12.117-1~deb12u1), RHEL 8 in 4.18.0-553.190.1.el8_10 (26 Nov), RHEL 10.2 in 6.12.0-211.78.1.el10_2 (27 Nov), RHEL 9 in 5.14.0-741.29.1.el9_9 (issued 1 Dec; 2 Dec in Red Hat's CVE data) and RHEL 10.3 in 6.12.0-264.22.1.el10_3 (1 Dec). Red Hat also fixed RHEL 7 Extended Life and its older 8.4, 8.6, 8.8, 9.2, 9.4, 9.6, 9.8 and 10.0 streams; it still lists RHEL 6 as affected. Ubuntu lists its main kernel as vulnerable on 16.04, 18.04, 20.04, 22.04, 24.04, 26.04 and 26.10, with fixes in progress for 26.04 (7.0.0-45.45) and 26.10 (7.3.0-12.13); Ubuntu gives no date for them. On other distros, OpenSec's advice is to install the kernel update that lists CVE-2026-99362.",
       "cite": [
         11,
         14,

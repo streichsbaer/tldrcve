@@ -12,7 +12,7 @@
   "unfixed": [
     {
       "line": "All versions",
-      "note": "No vendor, CERT/CC or CVE source says any release fixes these CVEs. SGLang has shipped hardening since: 0.5.21 (2 Oct) limits what SafeUnpickler loads, 0.5.22 (19 Oct) requires admin auth on the LoRA tensor route, and 1.0.0 (1 Dec, no release notes) redacts keys from /server_info.",
+      "note": "No vendor, CERT/CC or CVE source says any release fixes these CVEs. SGLang has shipped hardening since: 0.5.21 (2 Oct) limits what SafeUnpickler loads, 0.5.22 (19 Oct) puts the LoRA tensor route behind the admin key when one is set, and 1.0.0 (1 Dec, no release notes) redacts keys from /server_info.",
       "pages": [
         "sglang"
       ]
