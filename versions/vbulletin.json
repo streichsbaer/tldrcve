@@ -1,0 +1,47 @@
+{
+  "id": "vbulletin",
+  "name": "vBulletin (self-hosted)",
+  "about": "The newest patch level for each self-hosted vBulletin release that vBulletin still patches. Each one fixes every vBulletin bug we cover. vBulletin Cloud is patched by vBulletin.",
+  "feed": null,
+  "latest_from": [
+    "https://forum.vbulletin.com/forum/vbulletin-announcements/vbulletin-announcements_aa",
+    "https://members.vbulletin.com/patches.php"
+  ],
+  "filter": "vbulletin",
+  "checked": "2026-12-03",
+  "lines": [
+    {
+      "line": "6.2.4",
+      "key": "6.2.4",
+      "latest": "6.2.4 Patch Level 1",
+      "released": "2026-11-19"
+    },
+    {
+      "line": "6.2.3",
+      "key": "6.2.3",
+      "latest": "6.2.3 Patch Level 1",
+      "released": "2026-11-19"
+    },
+    {
+      "line": "6.2.2",
+      "key": "6.2.2",
+      "latest": "6.2.2 Patch Level 1",
+      "released": "2026-11-19"
+    }
+  ],
+  "older": "6.2.1 and older, including 6.1.x, get no patch for CVE-2026-137330: upgrade to 6.2.4 Patch Level 1. Your home page's generator tag shows the version but not the patch level.",
+  "sources": [
+    {
+      "title": "Duarte Santos (researcher): fixed in 6.2.4, 6.2.3 and 6.2.2 Patch Level 1, patch released 19 Nov 2026; older versions upgrade to 6.2.4 Patch Level 1",
+      "url": "https://vbulletin2shell.com/"
+    },
+    {
+      "title": "vBulletin: security patch released for self-hosted 6.2.4, 6.2.3 and 6.2.2 (title only; the forum blocks automated readers)",
+      "url": "https://forum.vbulletin.com/forum/vbulletin-announcements/vbulletin-announcements_aa/4513670-security-patch-released-for-self-hosted-vbulletin-6-2-4-6-2-3-and-6-2-2"
+    },
+    {
+      "title": "CVE record: CVE-2026-137330 fixed in 6.2.2, 6.2.3 and 6.2.4 Patch Level 1",
+      "url": "https://www.cve.org/CVERecord?id=CVE-2026-137330"
+    }
+  ]
+}

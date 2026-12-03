@@ -1,0 +1,71 @@
+{
+  "id": "typo3",
+  "name": "TYPO3 CMS",
+  "about": "The newest TYPO3 release on each line that still gets security fixes. 14.3 and 13.4 are free LTS releases; 12.4, 11.5 and 10.4 get fixes only as paid ELTS releases.",
+  "feed": "endoflife:typo3",
+  "latest_from": [
+    "https://get.typo3.org/release-notes",
+    "https://news.typo3.com/security"
+  ],
+  "filter": "typo3",
+  "checked": "2026-12-03",
+  "lines": [
+    {
+      "line": "14.3 LTS",
+      "key": "14",
+      "latest": "14.3.12",
+      "released": "2026-11-17"
+    },
+    {
+      "line": "13.4 LTS",
+      "key": "13",
+      "latest": "13.4.40",
+      "released": "2026-11-17"
+    },
+    {
+      "line": "12.4 ELTS",
+      "key": "12",
+      "latest": "12.4.52",
+      "released": "2026-11-17",
+      "note": "Paid ELTS release: free community support ended on 30 Apr 2026, and the newest free 12.4 release on Packagist is 12.4.45."
+    },
+    {
+      "line": "11.5 ELTS",
+      "key": "11",
+      "latest": "11.5.57",
+      "released": "2026-11-17",
+      "note": "Paid ELTS release. The newest free 11.5 release on Packagist is 11.5.41."
+    },
+    {
+      "line": "10.4 ELTS",
+      "key": "10",
+      "latest": "10.4.63",
+      "released": "2026-11-17",
+      "note": "Paid ELTS release. The newest free 10.4 release on Packagist is 10.4.37."
+    }
+  ],
+  "older": "Without an ELTS subscription, 12.4, 11.5 and 10.4 get no more fixes: move to 13.4 or 14.3. TYPO3 says no more free updates are available once community support ends.",
+  "sources": [
+    {
+      "title": "TYPO3 release news: 14.3.12 LTS, 13.4.40 LTS, 12.4.52 ELTS, 11.5.57 ELTS and 10.4.63 ELTS, 17 Nov 2026",
+      "url": "https://news.typo3.com/article/typo3-14312-13440-12452-11557-and-10463-security-releases-published",
+      "date": "17 Nov"
+    },
+    {
+      "title": "TYPO3 12.4.52 ELTS release notes: community support until 30 Apr 2026, extend with ELTS",
+      "url": "https://get.typo3.org/release-notes/12.4.52"
+    },
+    {
+      "title": "TYPO3 ELTS: once free community support expires, no more free updates; upgrade or purchase ELTS",
+      "url": "https://typo3.com/elts"
+    },
+    {
+      "title": "Packagist typo3/cms-form: newest public releases 14.3.12, 13.4.40, 12.4.45, 11.5.41, 10.4.37",
+      "url": "https://packagist.org/packages/typo3/cms-form"
+    },
+    {
+      "title": "endoflife.date: TYPO3 latest release per major version",
+      "url": "https://endoflife.date/typo3"
+    }
+  ]
+}

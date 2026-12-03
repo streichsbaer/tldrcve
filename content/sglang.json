@@ -26,11 +26,11 @@
   ],
   "product": "SGLang",
   "disclosed": "2026-07-30",
-  "updated": "2026-11-24",
+  "updated": "2026-12-03",
   "verdict": "if",
   "tile_line": "Exploited, no fix yet. Risky if the port is reachable.",
-  "tldr": "SGLang, a popular AI model server, has bugs that let anyone who reaches its port run code or steal API keys, mostly with no login. NEAR AI says an unnamed SGLang bug was used to break into a server. No fixed release yet: keep it off untrusted networks.",
-  "summary": "NEAR AI reported it on 9 Nov 2026 and has patched its own inference servers; SGLang itself hasn't released a fix.",
+  "tldr": "SGLang, a popular AI model server, has bugs that let anyone who reaches its port run code or steal API keys. NEAR AI says an unnamed SGLang bug was used in a break-in. No official fix; 1.0.0 blocks some, not all. Keep it off untrusted networks.",
+  "summary": "NEAR AI reported the break-in on 9 Nov 2026 and has patched its own servers, but hasn't said which bug was used, so it's unknown whether 1.0.0 stops it. 1.0.0 still leaves the dumper (CVE-2026-15971) and image URL (CVE-2026-15974) bugs open, and no SGLang release note names any of these CVEs as fixed. CVE-2026-15978 doesn't name its two endpoints; we take them to be /init_weights_update_group and /update_weights_from_distributed, which 1.0.0 locks behind the admin key.",
   "status": {
     "exploit": "demonstrated",
     "attacks": "seen",
@@ -41,60 +41,95 @@
   "affected": [
     {
       "label": "You run SGLang (any version)",
-      "text": "The CVE record for CVE-2026-15969 lists v0.5.15 and earlier, but no fixed version has been named. As of 24 Nov 2026 the advisories still list no patched version, and v0.5.23 (2 Nov) is the newest release. With no fixed release, treat every version as affected as a precaution.",
+      "text": "The CVE records list v0.5.15 and earlier, and neither they nor CERT/CC name a fixed version. 1.0.0 went up on PyPI on 1 Dec 2026 without release notes; the newest GitHub release is still v0.5.23. 1.0.0 blocks some of these bugs but not the dumper or image URL ones, so treat every version as affected.",
       "cmd": "pip show sglang",
       "cite": [
+        2,
         3,
         6,
         7,
-        8
+        17,
+        18,
+        5,
+        19,
+        20
       ]
     },
     {
-      "label": "Its HTTP port is reachable by attackers",
-      "text": "By default SGLang listens only on 127.0.0.1, port 30000. You're exposed if it was started with --host 0.0.0.0, published from a container or Kubernetes, or put behind a proxy that forwards every route. API keys alone don't close it: the LoRA tensor route has no auth check when LoRA is on, and /server_info can leak the keys. Admin routes are open when no keys are set. Changes merged on 7 and 14 Nov stop /server_info leaking keys and make admin routes need an admin key (the current docs already describe this), but no release includes them yet.",
+      "label": "Its ports are reachable by attackers",
+      "text": "By default SGLang listens only on 127.0.0.1, port 30000. You're exposed if it was started with --host 0.0.0.0, published from a container or Kubernetes, or put behind a proxy that forwards every route. Before 1.0.0, admin routes are open when no keys are set and /server_info hands the keys to anyone who can call it. In 1.0.0 the risky admin routes refuse every request unless an admin key is set, but inference routes stay open unless --api-key is set, and the dumper's own port (DUMPER_SERVER_PORT) has no auth at all.",
       "cmd": "ss -ltnp | grep 30000",
       "cite": [
         4,
         5,
         11,
-        12
+        12,
+        16,
+        17
       ]
     }
   ],
   "do": [
     {
       "label": "Keep SGLang off untrusted networks",
-      "text": "Bind it to 127.0.0.1 or a private network, segment inference hosts, and firewall the port. If clients must reach it, put a reverse proxy in front that allows only the inference routes you use and blocks everything else, including /server_info.",
+      "text": "Bind it to 127.0.0.1 or a private network, segment inference hosts, and firewall the port. If clients must reach it, put a reverse proxy in front that allows only the inference routes you use. This is the only step that covers every bug, including the ones 1.0.0 leaves open.",
       "cite": [
         2,
         4,
-        8
+        17,
+        18
       ]
     },
     {
-      "label": "Set separate user and admin API keys",
-      "text": "Start with both --api-key and --admin-api-key, and block /server_info, which gives the admin key to anyone holding the user key. This doesn't fix the LoRA tensor bug, so it's no substitute for network limits.",
+      "label": "Update to 1.0.0 (our advice)",
+      "text": "SGLang hasn't called any release a fix, but we'd update: 1.0.0 has every released hardening change. 0.5.21 limits what SafeUnpickler loads, 0.5.22 puts the LoRA tensor route behind the admin key when one is set, 0.5.23 drops the unsafe torch.load fallback for .bin checkpoints, and 1.0.0 hides the keys in /server_info and locks the LoRA, weight update and main-port dumper routes behind the admin key. That last change breaks tools that call those routes without the key.",
       "cite": [
-        4,
-        5
+        7,
+        11,
+        12,
+        13,
+        15,
+        16,
+        14
       ]
     },
     {
-      "label": "Turn off pickle IPC and unused features",
-      "text": "Set SGLANG_USE_PICKLE_IPC to false (it defaults to true). Don't enable LoRA, the dumper (DUMPER_SERVER_PORT), remote weight updates or distributed weight routes unless you need them. Prefer safetensors and refuse untrusted .bin/.pt checkpoints.",
+      "label": "Set an admin key and an API key",
+      "text": "In 1.0.0, set --admin-api-key (or SGLANG_ADMIN_API_KEY) so the risky admin routes accept only that key, and --api-key so inference and /server_info need a key too. On older versions, also block /server_info at your proxy: it gives the keys to anyone allowed to call it.",
+      "cite": [
+        5,
+        11,
+        12,
+        16
+      ]
+    },
+    {
+      "label": "Leave the dumper and pickle IPC off",
+      "text": "Don't set DUMPER_SERVER_PORT: even in 1.0.0 it starts a separate HTTP server on all interfaces with no auth, and its filter still runs through Python eval(). Set SGLANG_USE_PICKLE_IPC to false (it defaults to true). Don't enable LoRA or remote weight updates unless you need them, and refuse untrusted .bin/.pt checkpoints.",
       "cite": [
         2,
-        4
+        4,
+        17
+      ]
+    },
+    {
+      "label": "Multimodal: restrict image URLs",
+      "text": "The image URL bug (SSRF and local file read) is open in 1.0.0. Changes that block private addresses and limit local file reads were merged on 28 Nov and 2 Dec 2026, after 1.0.0 was cut, and aren't released. Until then, SGLang's 1.0.0 docs say to use --allowed-media-domains with a list of trusted hosts and --no-allow-local-media-files.",
+      "cite": [
+        5,
+        18,
+        19,
+        20,
+        21
       ]
     },
     {
       "label": "Was it exposed? Rotate keys, check logs",
-      "text": "/server_info returns the API keys and SSL key password, so rotate them. Make sure API keys and prompts aren't written to logs; NEAR AI lost two customers' API keys that way. Watch for an upstream fix and update when one ships.",
+      "text": "Before 1.0.0, /server_info returns the API keys and SSL key password, so rotate them. Make sure API keys and prompts aren't written to logs; NEAR AI lost two customers' API keys that way. Watch for an official fix.",
       "cite": [
         1,
         4,
-        8
+        11
       ]
     }
   ],
@@ -119,16 +154,17 @@
       "date": "30 Jul"
     },
     {
-      "title": "SGLang docs: server argument defaults",
-      "url": "https://docs.sglang.io/advanced_features/server_arguments.html"
+      "title": "SGLang 1.0.0 docs: server arguments, defaults, admin key, media flags",
+      "url": "https://github.com/sgl-project/sglang/blob/v1.0.0/docs/docs/advanced_features/server_arguments.mdx"
     },
     {
-      "title": "SGLang GitHub: releases",
+      "title": "SGLang GitHub: releases (newest v0.5.23)",
       "url": "https://github.com/sgl-project/sglang/releases"
     },
     {
-      "title": "HOL Guard: CVE-2026-15969, no fixed version",
-      "url": "https://hol.org/guard/security/cves/CVE-2026-15969"
+      "title": "PyPI: sglang 1.0.0, uploaded 1 Dec 2026",
+      "url": "https://pypi.org/project/sglang/1.0.0/",
+      "date": "1 Dec"
     },
     {
       "title": "Cloud Security Alliance: research note on the breach",
@@ -144,17 +180,66 @@
       "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"
     },
     {
-      "title": "SGLang PR #48518: /server_info stops leaking keys (merged 7 Nov, unreleased)",
+      "title": "SGLang PR #48518: /server_info stops showing keys (merged 7 Nov, in 1.0.0)",
       "url": "https://github.com/sgl-project/sglang/pull/48518",
       "date": "7 Nov"
     },
     {
-      "title": "SGLang PR #49896: admin routes need an admin key (merged 14 Nov, unreleased)",
+      "title": "SGLang PR #49896: risky admin routes need an admin key (merged 14 Nov, in 1.0.0)",
       "url": "https://github.com/sgl-project/sglang/pull/49896",
       "date": "14 Nov"
+    },
+    {
+      "title": "SGLang 0.5.21 release notes: Security, SafeUnpickler restricted",
+      "url": "https://github.com/sgl-project/sglang/releases/tag/v0.5.21",
+      "date": "2 Oct"
+    },
+    {
+      "title": "SGLang 0.5.22 release notes: Security, admin auth for the LoRA tensor route",
+      "url": "https://github.com/sgl-project/sglang/releases/tag/v0.5.22",
+      "date": "19 Oct"
+    },
+    {
+      "title": "SGLang 0.5.23 release notes: Security, no unsafe torch.load fallback",
+      "url": "https://github.com/sgl-project/sglang/releases/tag/v0.5.23",
+      "date": "2 Nov"
+    },
+    {
+      "title": "SGLang 1.0.0 code: auth level per route",
+      "url": "https://github.com/sgl-project/sglang/blob/v1.0.0/python/sglang/srt/utils/auth_levels.json"
+    },
+    {
+      "title": "SGLang 1.0.0 code: dumper server on 0.0.0.0, filter uses eval()",
+      "url": "https://github.com/sgl-project/sglang/blob/v1.0.0/python/sglang/srt/debug_utils/dumper.py"
+    },
+    {
+      "title": "GitHub: 1.0.0 cut from main on 18 Nov, compared with main",
+      "url": "https://github.com/sgl-project/sglang/compare/main...v1.0.0"
+    },
+    {
+      "title": "SGLang PR #51738: block SSRF through media URLs (merged 28 Nov, unreleased)",
+      "url": "https://github.com/sgl-project/sglang/pull/51738",
+      "date": "28 Nov"
+    },
+    {
+      "title": "SGLang PR #45558: allowlist for local media reads (merged 2 Dec, unreleased)",
+      "url": "https://github.com/sgl-project/sglang/pull/45558",
+      "date": "2 Dec"
+    },
+    {
+      "title": "CVE.org: CVE-2026-15974 record, SSRF via image_url",
+      "url": "https://www.cve.org/CVERecord?id=CVE-2026-15974"
+    },
+    {
+      "title": "CVE.org: CVE-2026-15978 record, two unnamed endpoints",
+      "url": "https://www.cve.org/CVERecord?id=CVE-2026-15978"
     }
   ],
   "changes": [
+    {
+      "date": "2026-12-03",
+      "text": "SGLang 1.0.0 (1 Dec) locks the LoRA tensor and weight update routes behind an admin key and hides keys in /server_info, but leaves the dumper and image URL bugs open; still no official fix. New steps: update to 1.0.0 (our advice), set an admin key, leave DUMPER_SERVER_PORT unset, restrict media URLs. Correction: since 0.5.22 the LoRA tensor route needs the admin key when one is set; we said it had no auth check."
+    },
     {
       "date": "2026-11-24",
       "text": "NEAR AI has patched its own servers; SGLang still has no release with a fix (newest v0.5.23), and its partial fixes are merged but unreleased.",

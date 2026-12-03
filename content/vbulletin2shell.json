@@ -1,0 +1,182 @@
+{
+  "slug": "vbulletin2shell",
+  "name": "vBulletin2Shell",
+  "aliases": [
+    "vbulletin",
+    "vbulletin 6",
+    "vbulletin2shell",
+    "vbulletin cloud",
+    "php object injection",
+    "deserialization",
+    "unserialize",
+    "attach=config",
+    "contententry_editor",
+    "bbcode",
+    "private messages",
+    "rce",
+    "remote code execution",
+    "duarte santos",
+    "cve-2026-137330",
+    "cve-2026-137328",
+    "cve-2026-137329"
+  ],
+  "cves": [
+    "CVE-2026-137330",
+    "CVE-2026-137328",
+    "CVE-2026-137329"
+  ],
+  "product": "vBulletin",
+  "disclosed": "2026-12-01",
+  "updated": "2026-12-03",
+  "verdict": "now",
+  "tile_line": "Public one-request exploit, no login. No attacks yet.",
+  "tldr": "vBulletin, the forum software, lets anyone with no login run commands on a self-hosted forum with one request. A working exploit is public; no attacks reported yet. vBulletin Cloud is safe. Patch your version, or upgrade to 6.2.4 Patch Level 1.",
+  "summary": "A guest's request to `/ajax/render/contententry_editor` can hand vBulletin's BBCode parser fake attachment settings, which reach PHP's `unserialize()` with no class restriction; classes bundled with vBulletin turn that into any command, and the patch makes `unserialize()` refuse all objects. The same 19 Nov patch fixes two no-login leaks of private messages (CVE-2026-137328, CVE-2026-137329), and the researcher, Duarte Santos, says four more vBulletin bugs are reported and still private. vBulletin's earlier code-execution bugs through `ajax/render` routes, CVE-2019-16759 and CVE-2020-17496, are both on CISA's KEV list; another no-login one, CVE-2026-61511, was fixed in 6.2.2.",
+  "status": {
+    "exploit": "public",
+    "attacks": "none",
+    "kev": null,
+    "no_login": true,
+    "scare": 3.2
+  },
+  "affected": [
+    {
+      "label": "Self-hosted vBulletin",
+      "text": "vBulletin Cloud is already safe: vBulletin patches it automatically, so Cloud admins don't need to do anything.",
+      "cite": [
+        2,
+        7
+      ]
+    },
+    {
+      "label": "Before Patch Level 1",
+      "text": "The CVE record lists every version before 6.2.2 Patch Level 1, plus 6.2.3 and 6.2.4 before their own Patch Level 1. That takes in 6.2.1, 6.1.x and older, which get no patch for this bug; the earlier patch for 6.2.1, 6.2.0 and 6.1.6 was for CVE-2026-61511, and this CVE record still lists those versions. The `generator` tag in your home page's source shows the version but not the patch level. Ostorlab says to confirm the patch level in the AdminCP, or check that the patch files were uploaded.",
+      "cmd": "curl -s https://<your-forum>/ | grep -o '<meta name=\"generator\"[^>]*>'",
+      "cite": [
+        1,
+        4,
+        2,
+        7,
+        10
+      ]
+    },
+    {
+      "label": "Attackers can reach it",
+      "text": "No login: one POST request from a guest, with no session, is enough. The researcher names no setting that turns it off; guests can render almost any template through this route. Ostorlab says a forum with attachments or the content editor turned off may not expose it; we wouldn't rely on that.",
+      "cite": [
+        1,
+        2,
+        7
+      ]
+    }
+  ],
+  "do": [
+    {
+      "label": "Patch or upgrade",
+      "text": "On 6.2.4, 6.2.3 or 6.2.2, download the patch for your version from `members.vbulletin.com/patches.php` and upload its files to your server. On anything older, upgrade to 6.2.4 Patch Level 1. The same patch fixes the private-message leaks (CVE-2026-137328, 7.5; CVE-2026-137329, 6.5).",
+      "versions": [
+        "vbulletin"
+      ],
+      "cite": [
+        2,
+        3,
+        7,
+        5,
+        6
+      ]
+    },
+    {
+      "label": "Can't patch yet?",
+      "text": "Block `POST` requests to `/ajax/render/contententry_editor` at your WAF or reverse proxy. vBulletin also accepts the route as a `routestring` parameter, so block `routestring=ajax/render/contententry_editor` in the query string and the request body too. Ostorlab calls this a stopgap, not a fix.",
+      "cite": [
+        2,
+        7
+      ]
+    },
+    {
+      "label": "Look for a break-in",
+      "text": "Patching doesn't undo an attack. The exploit runs commands as the web server user, which can read the forum's config file and, through it, the database: private messages, email addresses and password hashes. If your forum was unpatched after the exploit went public on 1 Dec, we'd check the web server's access logs for requests to that route from addresses you don't recognise and the forum folder for files you didn't add. If you find any, we'd treat the server as compromised and change the database password.",
+      "cite": [
+        2
+      ]
+    }
+  ],
+  "fixed_in": {
+    "vbulletin": {
+      "6.2.4": "6.2.4 Patch Level 1",
+      "6.2.3": "6.2.3 Patch Level 1",
+      "6.2.2": "6.2.2 Patch Level 1"
+    }
+  },
+  "sources": [
+    {
+      "title": "CVE record: VulnCheck, vBulletin before 6.2.2, 6.2.3 and 6.2.4 Patch Level 1, no-login object injection via contententry_editor, 9.8 / 9.3",
+      "url": "https://www.cve.org/CVERecord?id=CVE-2026-137330",
+      "date": "2 Dec"
+    },
+    {
+      "title": "Duarte Santos (researcher): write-up and one-request exploit; fixed versions, Cloud safe, WAF stopgap, generator tag, timeline",
+      "url": "https://vbulletin2shell.com/",
+      "date": "1 Dec"
+    },
+    {
+      "title": "vBulletin: security patch released for self-hosted 6.2.4, 6.2.3 and 6.2.2 (we could only confirm the title; the forum blocks automated readers)",
+      "url": "https://forum.vbulletin.com/forum/vbulletin-announcements/vbulletin-announcements_aa/4513670-security-patch-released-for-self-hosted-vbulletin-6-2-4-6-2-3-and-6-2-2"
+    },
+    {
+      "title": "VulnCheck advisory: < 6.2.2 PL1, 6.2.3 before PL1, 6.2.4 before PL1",
+      "url": "https://www.vulncheck.com/advisories/vbulletin-before-6.2.2-patch-level-1-6.2.3-patch-level-1-and-6.2.4-patch-level-1-unauthenticated-rce-via-php-object-injection-vbulletin2shell",
+      "date": "2 Dec"
+    },
+    {
+      "title": "CVE record: CVE-2026-137328, no-login private message disclosure, 7.5, same versions",
+      "url": "https://www.cve.org/CVERecord?id=CVE-2026-137328",
+      "date": "2 Dec"
+    },
+    {
+      "title": "CVE record: CVE-2026-137329, no-login search results disclosure, 6.5, same versions",
+      "url": "https://www.cve.org/CVERecord?id=CVE-2026-137329",
+      "date": "2 Dec"
+    },
+    {
+      "title": "Ostorlab: 6.1.x and earlier in range, no patch for 6.2.1 and earlier, AdminCP patch level, no attacks reported, not on KEV",
+      "url": "https://blog.ostorlab.co/vbulletin2shell-vbulletin-bbcode-rce-cve-2026-137330.html",
+      "date": "2 Dec"
+    },
+    {
+      "title": "Cyber Kendra: no attacks reported as of 3 Dec; Previdian's honeypots saw no attempts as of 2 Dec",
+      "url": "https://www.cyberkendra.com/2026/12/vbulletin2shell-cve-2026-137330-rce.html",
+      "date": "3 Dec"
+    },
+    {
+      "title": "CISA KEV catalog (2026.11.30): CVE-2026-137330 not listed; vBulletin's CVE-2019-16759 and CVE-2020-17496 (ajax/render routes) listed",
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"
+    },
+    {
+      "title": "CVE record: CVE-2026-61511, no-login code execution via the ajax/render route, 6.2.2 unaffected; links vBulletin's patch for 6.2.1, 6.2.0 and 6.1.6",
+      "url": "https://www.cve.org/CVERecord?id=CVE-2026-61511"
+    }
+  ],
+  "changes": [
+    {
+      "date": "2026-12-03",
+      "text": "Published."
+    }
+  ],
+  "status_cite": {
+    "exploit": [
+      2
+    ],
+    "attacks": [
+      7,
+      8
+    ],
+    "kev": [
+      9
+    ],
+    "no_login": [
+      1,
+      2
+    ]
+  }
+}
