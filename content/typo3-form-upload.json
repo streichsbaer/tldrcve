@@ -25,7 +25,7 @@
   "news": "2026-11-30",
   "updated": "2026-12-03",
   "verdict": "if",
-  "tile_line": "Exploited, no login. XSS only with HTML uploads, no CSP.",
+  "tile_line": "Exploited. XSS needs HTML uploads without TYPO3's CSP.",
   "tldr": "A TYPO3 form bug leaks the hidden folder where uploads are stored, so attackers can find files they upload. CISA lists it as exploited; it leads to XSS only if a public form accepts HTML-type files and that folder lacks TYPO3's CSP. Update TYPO3.",
   "summary": "When saving an upload failed, for example because the file name was too long, TYPO3 showed the raw error with the 'unguessable' folder name; a second bug fixed the same day (CVE-2026-125163) let upload fields with no file types set accept any file except PHP-related ones, HTML and SVG included. TYPO3 rates the leak Medium (6.3), neither advisory mentions changing existing files, and neither TYPO3 nor CISA says who is exploiting it or how. The same releases fix eight other bugs, including a Critical installer flaw (CVE-2026-119623) that TYPO3 doesn't call exploited.",
   "status": {
@@ -51,34 +51,13 @@
     },
     {
       "label": "A public form with an upload",
-      "text": "Installing the Form Framework isn't enough: the site needs a form with a FileUpload or ImageUpload field that visitors can submit. No login is needed to use it. Forms built in the form editor are saved in `1:/form_definitions/` by default (`fileadmin/form_definitions/` on the default storage); forms shipped inside extensions live elsewhere. From the folder that holds `fileadmin/`, this lists forms there with an upload field:",
+      "text": "Installing the Form Framework isn't enough: the site needs a form with a FileUpload or ImageUpload field that visitors can submit. No login is needed to use it. Forms built in the form editor are saved in `1:/form_definitions/` by default (`fileadmin/form_definitions/` on the default storage); forms shipped inside extensions live elsewhere. TYPO3 names no file type for the leak itself, so a field that accepts only PDF or JPEG files counts too; the file types and the CSP decide only whether it leads to XSS (see What to do). From the folder that holds `fileadmin/`, this lists forms there with an upload field:",
       "cmd": "grep -rlE 'type: .?(File|Image)Upload' fileadmin/form_definitions/",
       "cite": [
         1,
         3,
         11,
         15
-      ]
-    },
-    {
-      "label": "It accepts HTML-type files",
-      "text": "The leak alone only reveals the folder; the XSS also needs a field that accepts files browsers run, such as HTML or SVG. The form editor only offers Word, Excel, PDF and OpenDocument types for FileUpload and JPEG, PNG and BMP for ImageUpload, and new fields start with PDF or JPEG. Before the fix, though, a field with no type selected, or a hand-written form definition without `allowedMimeTypes`, accepted any file except PHP-related ones (CVE-2026-125163). Check each upload field's allowed types in the form editor.",
-      "cite": [
-        1,
-        4,
-        9,
-        10
-      ]
-    },
-    {
-      "label": "No CSP on the upload folder",
-      "text": "For the XSS, the upload folder must also lack a Content-Security-Policy. TYPO3 recommends a restrictive Content-Security-Policy on the upload folder (by default `1:/user_upload/`). The `fileadmin/.htaccess` that TYPO3's installer puts in place sends one on Apache with `mod_headers`; nginx and other web servers need it set by hand. To check, request any file in that folder on your site and look for the header (no output means no CSP):",
-      "cmd": "curl -sI https://example.com/fileadmin/user_upload/<a-file> | grep -i content-security-policy",
-      "cite": [
-        1,
-        9,
-        12,
-        13
       ]
     }
   ],
@@ -98,18 +77,24 @@
       ]
     },
     {
-      "label": "Set the CSP on uploads",
-      "text": "TYPO3 advises it for every install. If you can't update yet, we'd do this first: the XSS only works where the folder lacks it. On nginx and other non-Apache servers, add it by hand: TYPO3's Apache file sends `default-src 'self'; script-src 'none'; style-src 'none'; object-src 'none'; sandbox;` for most files, with looser rules for PDF and SVG.",
+      "label": "Check what upload fields accept",
+      "text": "The leak alone only reveals the folder; the XSS also needs a field that accepts files browsers run, such as HTML or SVG. By default the form editor only offers Word, Excel, PDF and OpenDocument types for FileUpload and JPEG, PNG and BMP for ImageUpload, and new fields start with PDF or JPEG. Before the fix, though, a field with no type selected, or a hand-written form definition without `allowedMimeTypes`, accepted any file except PHP-related ones (CVE-2026-125163). Check each upload field's allowed types in the form editor. After the update, a field with no allowed types refuses all uploads, so set at least one type on each FileUpload and ImageUpload field. TYPO3 offers the toggle `security.form.allowUnrestrictedFileUploadMimeTypes` to restore the old behaviour and doesn't recommend it.",
       "cite": [
         1,
-        12
+        4,
+        9,
+        10
       ]
     },
     {
-      "label": "Check upload fields after",
-      "text": "After the update, an upload field with no allowed types refuses all uploads, so set at least one type on each FileUpload and ImageUpload field. TYPO3 offers the toggle `security.form.allowUnrestrictedFileUploadMimeTypes` to restore the old behaviour and doesn't recommend it.",
+      "label": "Set the CSP on uploads",
+      "text": "The XSS also needs the upload folder (by default `1:/user_upload/`) to lack the restrictive Content-Security-Policy TYPO3 recommends. TYPO3 advises it for every install. If you can't update yet, we'd do this first. The `fileadmin/.htaccess` that TYPO3's installer puts in place sends it on Apache with `mod_headers`: `default-src 'self'; script-src 'none'; style-src 'none'; object-src 'none'; sandbox;` for most files, with looser rules for PDF and SVG. On nginx and other web servers, add it by hand. To check, request a file in that folder that exists and isn't a PDF or SVG (replace the address below with one on your site) and compare the header with TYPO3's. No output means no CSP, or that the request failed: run it once without the `| grep` part and check for a 200 response.",
+      "cmd": "curl -sI https://example.com/fileadmin/user_upload/example.jpg | grep -i content-security-policy",
       "cite": [
-        4
+        1,
+        9,
+        12,
+        13
       ]
     },
     {

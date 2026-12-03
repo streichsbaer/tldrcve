@@ -28,9 +28,9 @@
   "disclosed": "2026-07-30",
   "updated": "2026-12-03",
   "verdict": "if",
-  "tile_line": "Exploited, no fix yet. Risky if the port is reachable.",
-  "tldr": "SGLang, a popular AI model server, has bugs that let anyone who reaches its port run code or steal API keys. NEAR AI says an unnamed SGLang bug was used in a break-in. No official fix; 1.0.0 blocks some, not all. Keep it off untrusted networks.",
-  "summary": "NEAR AI reported the break-in on 9 Nov 2026 and has patched its own servers, but hasn't said which bug was used, so it's unknown whether 1.0.0 stops it. 1.0.0 still leaves the dumper (CVE-2026-15971) and image URL (CVE-2026-15974) bugs open, and no SGLang release note names any of these CVEs as fixed. CVE-2026-15978 doesn't name its two endpoints; we take them to be /init_weights_update_group and /update_weights_from_distributed, which 1.0.0 locks behind the admin key.",
+  "tile_line": "Exploited, no fix yet. Risky if its ports are reachable.",
+  "tldr": "SGLang, a popular AI model server, has bugs that let attackers who reach it run code or steal secrets; NEAR AI says an unnamed one was used in a break-in. There's no official fix: 1.0.0 blocks some, not all. Keep SGLang off untrusted networks.",
+  "summary": "NEAR AI reported the break-in on 9 Nov 2026 and has patched its own servers, but hasn't said which bug was used, so it's unknown whether 1.0.0 stops it. 1.0.0 still leaves the dumper (CVE-2026-15971) and image URL (CVE-2026-15974) bugs open, and no SGLang release note names any of these CVEs as fixed. CVE-2026-15978 doesn't name its two endpoints; in 1.0.0 every route that sets up a weight-transfer group or sends or loads weights needs the admin key.",
   "status": {
     "exploit": "demonstrated",
     "attacks": "seen",
@@ -40,8 +40,8 @@
   },
   "affected": [
     {
-      "label": "You run SGLang (any version)",
-      "text": "The CVE records list v0.5.15 and earlier, and neither they nor CERT/CC name a fixed version. 1.0.0 went up on PyPI on 1 Dec 2026 without release notes; the newest GitHub release is still v0.5.23. 1.0.0 blocks some of these bugs but not the dumper or image URL ones, so treat every version as affected.",
+      "label": "You run SGLang",
+      "text": "The CVE records list v0.5.15 and earlier, and neither they nor CERT/CC name a fixed version. 1.0.0 went up on PyPI on 1 Dec 2026 without release notes; the newest GitHub release is still v0.5.23. 1.0.0 blocks some of these bugs but not the dumper or image URL ones. No source gives a range past v0.5.15; as a precaution, we treat every version, 1.0.0 included, as affected.",
       "cmd": "pip show sglang",
       "cite": [
         2,
@@ -57,8 +57,8 @@
     },
     {
       "label": "Its ports are reachable by attackers",
-      "text": "By default SGLang listens only on 127.0.0.1, port 30000. You're exposed if it was started with --host 0.0.0.0, published from a container or Kubernetes, or put behind a proxy that forwards every route. Before 1.0.0, admin routes are open when no keys are set and /server_info hands the keys to anyone who can call it. In 1.0.0 the risky admin routes refuse every request unless an admin key is set, but inference routes stay open unless --api-key is set, and the dumper's own port (DUMPER_SERVER_PORT) has no auth at all.",
-      "cmd": "ss -ltnp | grep 30000",
+      "text": "By default SGLang listens only on 127.0.0.1, port 30000. You're exposed if it was started with --host 0.0.0.0, published from a container or Kubernetes, or put behind a proxy that forwards every route. Before 1.0.0, admin routes are open when no keys are set and /server_info hands the keys to anyone who can call it. In 1.0.0 the risky admin routes refuse every request unless an admin key is set, but inference routes stay open unless --api-key is set, and the dumper's own port (DUMPER_SERVER_PORT) has no auth at all and listens on all interfaces. Our check, on Linux: this lists every listening TCP port. Look for SGLang's (30000 unless --port was changed, plus DUMPER_SERVER_PORT's if set to a number) and whether it listens on 127.0.0.1 or on 0.0.0.0 or another address; run it as root to see process names.",
+      "cmd": "ss -ltnp",
       "cite": [
         4,
         5,
@@ -72,12 +72,13 @@
   "do": [
     {
       "label": "Keep SGLang off untrusted networks",
-      "text": "Bind it to 127.0.0.1 or a private network, segment inference hosts, and firewall the port. If clients must reach it, put a reverse proxy in front that allows only the inference routes you use. This is the only step that covers every bug, including the ones 1.0.0 leaves open.",
+      "text": "Bind it to 127.0.0.1 or a private network, segment inference hosts, and firewall its ports, including the dumper's if DUMPER_SERVER_PORT is set to a port number: that dumper server listens on all interfaces whatever --host says. If clients must reach it, put a reverse proxy in front that allows only the inference routes you use; that doesn't stop the image URL bug, which comes in through /v1/chat/completions. The researcher also advises blocking outbound access the inference workers don't need. Our view: keeping untrusted clients away from every SGLang port is the only step that covers all six bugs, including the ones 1.0.0 leaves open.",
       "cite": [
         2,
         4,
         17,
-        18
+        18,
+        21
       ]
     },
     {
@@ -125,7 +126,7 @@
     },
     {
       "label": "Was it exposed? Rotate keys, check logs",
-      "text": "Before 1.0.0, /server_info returns the API keys and SSL key password, so rotate them. Make sure API keys and prompts aren't written to logs; NEAR AI lost two customers' API keys that way. Watch for an official fix.",
+      "text": "Before 1.0.0, /server_info returns the API key, the admin key and the SSL key file password, and SGLang's startup log and request and crash dumps carry the same values. NEAR AI says two customers' API keys were exposed in logs. If the port was reachable, we'd rotate all three and delete or lock down old logs and dumps. Watch for an official fix.",
       "cite": [
         1,
         4,
@@ -238,7 +239,7 @@
   "changes": [
     {
       "date": "2026-12-03",
-      "text": "SGLang 1.0.0 (1 Dec) locks the LoRA tensor and weight update routes behind an admin key and hides keys in /server_info, but leaves the dumper and image URL bugs open; still no official fix. New steps: update to 1.0.0 (our advice), set an admin key, leave DUMPER_SERVER_PORT unset, restrict media URLs. Correction: since 0.5.22 the LoRA tensor route needs the admin key when one is set; we said it had no auth check."
+      "text": "SGLang 1.0.0 (1 Dec) locks the LoRA tensor and weight update routes behind an admin key and hides keys in /server_info, but leaves the dumper and image URL bugs open; still no official fix. New steps: update to 1.0.0 (our advice), set an admin key, leave DUMPER_SERVER_PORT unset, restrict media URLs. Corrections: since 0.5.22 the LoRA tensor route needs the admin key when one is set; we said it had no auth check. The TL;DR no longer says anyone who reaches the port can run code, since 1.0.0 refuses the risky admin routes without an admin key. The port check now lists every listening port: SGLang's port can be changed and the dumper has its own, which a firewall must cover too. A proxy that allows only inference routes doesn't stop the image URL bug. Rotate the admin key and SSL key file password as well; old logs and dumps can hold the keys. We no longer guess which two endpoints CVE-2026-15978 means."
     },
     {
       "date": "2026-11-24",

@@ -67,7 +67,7 @@
     },
     {
       "label": "You use GeoDjango's RasterField",
-      "text": "A model with `django.contrib.gis.db.models.RasterField`. It exists only on PostGIS; geometry fields aren't affected.",
+      "text": "A model with `django.contrib.gis.db.models.RasterField`. It exists only on PostGIS; geometry fields aren't affected. This search is ours: it lists Python files that mention it.",
       "cmd": "grep -rn \"RasterField\" --include=\"*.py\" .",
       "cite": [
         1
@@ -144,7 +144,7 @@
       "severity": "high",
       "url": "https://www.djangoproject.com/weblog/2026/dec/02/security-releases/",
       "title": "Django4Shell: file write via RasterField",
-      "text": "Only with GeoDjango's RasterField (PostGIS) editable in the admin, a ModelForm or a writable serializer. A crafted raster value with a non-default driver makes GDAL write a file where the attacker chooses; Django says this \"could enable remote code execution\" depending on the driver. A public exploit logs in as staff; no attacks reported.",
+      "text": "Only when untrusted input is assigned to GeoDjango's RasterField (PostGIS), for example through the admin, a ModelForm or a writable serializer. A crafted raster value with a non-default driver makes GDAL write a file where the attacker chooses; Django says this \"could enable remote code execution\" depending on the driver. A public exploit logs in as staff; no attacks reported.",
       "verdict": "if"
     },
     {
