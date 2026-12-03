@@ -1,0 +1,30 @@
+{
+  "id": "hfs",
+  "name": "Rejetto HFS",
+  "about": "The newest HFS release. It fixes every HFS bug we cover.",
+  "feed": "github:rejetto/hfs:major",
+  "latest_from": [
+    "https://github.com/rejetto/hfs/releases"
+  ],
+  "filter": "hfs",
+  "checked": "2026-12-03",
+  "lines": [
+    {
+      "line": "3",
+      "key": "3",
+      "latest": "3.4.2",
+      "released": "2026-11-24"
+    }
+  ],
+  "older": "Anything before 3.2.1, including the 0.x builds, lacks the CVE-2026-61500 fix; update to the latest. The admin panel's menu shows your version.",
+  "sources": [
+    {
+      "title": "HFS releases on GitHub: 3.4.2 on 24 Nov 2026",
+      "url": "https://github.com/rejetto/hfs/releases"
+    },
+    {
+      "title": "HFS 3.2.1 release: the fix the CVE record and CISA point to",
+      "url": "https://github.com/rejetto/hfs/releases/tag/v3.2.1"
+    }
+  ]
+}
