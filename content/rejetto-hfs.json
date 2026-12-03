@@ -27,7 +27,7 @@
   "verdict": "if",
   "tile_line": "Exploited, no login. Only with an admin account.",
   "tldr": "Rejetto HFS, a web file server, lets attackers with no login forge an admin session and run code on the machine. Exploit code is public and CISA lists it as exploited. Only HFS 3 before 3.2.1 with an admin account is at risk. Update to 3.2.1 or later.",
-  "summary": "HFS signed its session cookies with a key made by `Math.random()`, and each login attempt leaked output from the same generator, so a handful of login responses is enough to rebuild the key and forge an admin cookie; an admin can then run code through HFS's own features. Horizon3.ai found it with Anthropic's Mythos model; HFS shipped the fix on 13 Jul, Horizon3 published details on 30 Sep, and in early Oct VulnCheck reported probing from a single IP. VulnCheck counted about 100 HFS servers facing the internet.",
+  "summary": "HFS signed its session cookies with a key made by `Math.random()`, and each login attempt for an existing account leaked output from the same generator, so a handful of login responses is enough to rebuild the key and forge an admin cookie; an admin can then run code through HFS's own features. Horizon3.ai found it with Anthropic's Mythos model; HFS shipped the fix on 13 Jul, Horizon3 published details on 30 Sep, and in early Oct VulnCheck reported probing from a single IP. VulnCheck counted about 100 HFS servers facing the internet.",
   "status": {
     "exploit": "public",
     "attacks": "seen",
@@ -41,12 +41,13 @@
   "affected": [
     {
       "label": "HFS 3 before 3.2.1",
-      "text": "The CVE record lists 3.0.0 through 3.2.0; HFS's 3.2.1 release (13 Jul 2026) says all previous versions, which includes the 0.x builds HFS 3 shipped as before 3.0.0. To see your version, run the HFS program with `--version`. The classic HFS 2 is a different program and isn't hit by this bug, though it has older bugs of its own on CISA's KEV list (CVE-2014-6287, CVE-2024-23692).",
-      "cmd": "hfs --version",
+      "text": "The CVE record lists 3.0.0 through 3.2.0; HFS's 3.2.1 release (13 Jul 2026) says all previous versions, which includes the 0.x builds HFS 3 shipped as before 3.0.0. The admin panel shows your version under the HFS name in its menu. The classic HFS 2 is a different program and isn't hit by this bug, though it has older bugs of its own on CISA's KEV list (CVE-2014-6287, CVE-2024-23692).",
       "cite": [
         2,
+        4,
         3,
         14,
+        17,
         10,
         8,
         5,
@@ -60,7 +61,8 @@
       "cite": [
         5,
         6,
-        9
+        9,
+        15
       ]
     },
     {
@@ -76,19 +78,20 @@
   "do": [
     {
       "label": "Update HFS",
-      "text": "Update to 3.2.1 or later; the newest is 3.4.2 (24 Nov), which also fixes two Medium bugs. 3.2.1 replaced the `Math.random()` key with 32 random bytes.",
+      "text": "Update to 3.2.1 or later; the newest is 3.4.2 (24 Nov), which also fixes a Medium bug (GHSA-g8r5-vvvr-rvvh). 3.2.1 replaced the `Math.random()` key with 32 random bytes.",
       "versions": [
         "hfs"
       ],
       "cite": [
         3,
         6,
-        11
+        11,
+        16
       ]
     },
     {
       "label": "Can't update yet?",
-      "text": "eSecurityPlanet suggests setting a strong `COOKIE_SIGN_KEYS` environment variable; HFS then signs cookies with it instead of the weak generated key. We'd also set `admin_net` to `localhost`: HFS then refuses admin access from any other address, even with a valid admin session. From our reading of the code, that doesn't help if HFS sits behind a reverse proxy on the same machine and its `proxies` setting isn't set, since every request then looks local.",
+      "text": "We'd set a long random `COOKIE_SIGN_KEYS` environment variable: HFS's code signs cookies with it instead of the weak generated key, and eSecurityPlanet suggests the same. We'd also set `admin_net` to `localhost`: HFS then refuses admin access from any other address, even with a valid admin session. From our reading of the code, that doesn't help if HFS sits behind a reverse proxy on the same machine and its `proxies` setting isn't set, since every request then looks local.",
       "cite": [
         8,
         9
@@ -154,11 +157,11 @@
       "url": "https://github.com/rejetto/hfs/tree/v3.2.0/src"
     },
     {
-      "title": "HFS source: --version prints the version",
-      "url": "https://github.com/rejetto/hfs/blob/v3.2.0/src/const.ts"
+      "title": "HFS source: the admin panel menu shows the version",
+      "url": "https://github.com/rejetto/hfs/blob/v3.2.0/admin/src/MainMenu.ts"
     },
     {
-      "title": "HFS 3.4.2 release: important security update, two Medium advisories",
+      "title": "HFS 3.4.2 release: important security update, 24 Nov 2026",
       "url": "https://github.com/rejetto/hfs/releases/tag/v3.4.2",
       "date": "24 Nov"
     },
@@ -173,6 +176,19 @@
     {
       "title": "HFS releases on GitHub: 0.57.27 on 6 Dec 2025, then 3.0.0 on 20 Dec 2025",
       "url": "https://github.com/rejetto/hfs/releases"
+    },
+    {
+      "title": "HFS admin home page: to reach admin from another computer, you must create an account with admin permission",
+      "url": "https://github.com/rejetto/hfs/blob/v3.2.0/admin/src/HomePage.ts"
+    },
+    {
+      "title": "HFS GHSA-g8r5: Medium, patched in 3.4.2",
+      "url": "https://github.com/rejetto/hfs/security/advisories/GHSA-g8r5-vvvr-rvvh",
+      "date": "24 Nov"
+    },
+    {
+      "title": "HFS 0.57.27 source: the same Math.random() cookie key",
+      "url": "https://github.com/rejetto/hfs/blob/v0.57.27/src/index.ts"
     }
   ],
   "changes": [

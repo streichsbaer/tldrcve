@@ -16,7 +16,7 @@
       "released": "2026-11-24"
     }
   ],
-  "older": "Anything before 3.2.1, including the 0.x builds, lacks the CVE-2026-61500 fix; update to the latest. Check with `hfs --version`.",
+  "older": "Anything before 3.2.1, including the 0.x builds, lacks the CVE-2026-61500 fix; update to the latest. The admin panel's menu shows your version.",
   "sources": [
     {
       "title": "HFS releases on GitHub: 3.4.2 on 24 Nov 2026",
