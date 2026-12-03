@@ -61,21 +61,23 @@
     {
       "who": "Everyone",
       "level": 0.9,
-      "text": "Current Chrome, Edge, Firefox and Safari, and Apple's 26 systems, already use hybrid post-quantum key exchange by default. The agencies see no immediate, widespread threat. Keep updating; there's nothing to switch on.",
+      "text": "Current Chrome, Edge, Firefox and Safari, and Apple's 26 systems, already use hybrid post-quantum key exchange by default. The agencies see no immediate, widespread threat. Keep updating; there's nothing to switch on. Cloudflare's CEO calls it urgent to move encrypted systems; we read that as work for the people who run them, in the rows below.",
       "cite": [
         22,
         23,
-        1
+        1,
+        7
       ]
     },
     {
       "who": "Sysadmins",
       "level": 1.8,
-      "text": "OpenSSH 10.0+ and OpenSSL 3.5+ already default to hybrid post-quantum key exchange. Check that yours support it, then watch for the government or researchers naming affected algorithms.",
+      "text": "OpenSSH 10.0+ and OpenSSL 3.5+ already default to hybrid post-quantum key exchange. Check that yours support it, then watch for the government or researchers naming affected algorithms. Filippo Valsorda warns that connections without post-quantum key exchange \"might be retroactively compromised much sooner than anticipated\".",
       "cite": [
         19,
         20,
-        24
+        24,
+        15
       ]
     },
     {
@@ -287,7 +289,7 @@
     {
       "date": "2026-12-03",
       "who": "record",
-      "text": "Cloudflare's CEO: \"Yes, we were briefed on something.\" The copy of the joint statement he quotes also lists SpaceX.",
+      "text": "Cloudflare's CEO: \"Yes, we were briefed on something. Yes, it's a big deal. No, we can't give you all the details yet. But it is urgent to move encrypted systems to post-quantum (maybe more appropriately called post-AI) standards.\" The copy of the joint statement he quotes also lists SpaceX.",
       "cite": [
         7
       ]
