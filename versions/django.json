@@ -1,0 +1,59 @@
+{
+  "id": "django",
+  "name": "Django",
+  "about": "The newest Django release on each supported line. Each one fixes every Django bug we cover.",
+  "feed": "pypi:Django",
+  "latest_from": [
+    "https://www.djangoproject.com/download/",
+    "https://docs.djangoproject.com/en/dev/releases/security/"
+  ],
+  "filter": "django",
+  "checked": "2026-12-03",
+  "lines": [
+    {
+      "line": "6.1",
+      "key": "6.1",
+      "latest": "6.1.4",
+      "released": "2026-12-02",
+      "note": "Security fixes until December 2027."
+    },
+    {
+      "line": "6.0",
+      "key": "6.0",
+      "latest": "6.0.11",
+      "released": "2026-12-02",
+      "note": "Security fixes until April 2027."
+    },
+    {
+      "line": "5.2 LTS",
+      "key": "5.2",
+      "latest": "5.2.20",
+      "released": "2026-12-02",
+      "note": "Security fixes until April 2028."
+    }
+  ],
+  "older": "Django 5.1 and older get no fixes: 4.2 LTS support ended on 7 Apr 2026 and 5.1 on 3 Dec 2025.",
+  "unfixed": [
+    {
+      "line": "5.1 and older",
+      "note": "End of life: Django ships no fixes and didn't evaluate these series.",
+      "pages": [
+        "django-2026-12-02"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "Django: supported versions, latest releases and end of support",
+      "url": "https://www.djangoproject.com/download/"
+    },
+    {
+      "title": "Django: 2 Dec 2026 security releases 6.1.4, 6.0.11 and 5.2.20",
+      "url": "https://www.djangoproject.com/weblog/2026/dec/02/security-releases/"
+    },
+    {
+      "title": "PyPI: Django release history (feed)",
+      "url": "https://pypi.org/project/Django/#history"
+    }
+  ]
+}

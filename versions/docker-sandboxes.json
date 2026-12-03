@@ -1,0 +1,30 @@
+{
+  "id": "docker-sandboxes",
+  "name": "Docker Sandboxes (sbx)",
+  "about": "The newest release of `sbx`, Docker's CLI for running AI coding agents in sandboxes. It fixes every sbx bug we cover.",
+  "feed": "github:docker/sbx-releases:major",
+  "latest_from": [
+    "https://github.com/docker/sbx-releases/releases"
+  ],
+  "filter": "docker sandboxes",
+  "checked": "2026-12-03",
+  "lines": [
+    {
+      "line": "0.x",
+      "key": "0",
+      "latest": "0.55.0",
+      "released": "2026-11-30"
+    }
+  ],
+  "older": "Versions 0.43.0 to 0.54.1 lack the CVE-2026-136998 fix. Check with `sbx version`.",
+  "sources": [
+    {
+      "title": "Docker: sbx releases on GitHub, 0.55.0 on 30 Nov 2026",
+      "url": "https://github.com/docker/sbx-releases/releases"
+    },
+    {
+      "title": "Docker: sbx 0.55.0 release notes, fixes CVE-2026-136998",
+      "url": "https://github.com/docker/sbx-releases/releases/tag/v0.55.0"
+    }
+  ]
+}
