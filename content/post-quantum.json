@@ -218,6 +218,17 @@
       ]
     },
     {
+      "claim": "P-256 is broken",
+      "state": "unconfirmed",
+      "text": "Cryptographer Bruce Schneier added to his 3 Dec post that he'd heard \"from a reliable source that ECC P-256 was broken\", reminding readers that cryptographers have a different definition of \"broken\", and that he doesn't know the details but \"other things are safe (for now)\". Earlier in the post, reading NSA's advisory as implying a break to elliptic-curve systems, he wrote: \"Almost certainly not a break that exposes operational systems, but one that significantly weakens the current parameters.\" His source is unnamed. No agency or vendor has said P-256 is broken: NIST's 3 Dec statement names no algorithm, Chrome's distrust of P-256 CA keys gives no reason, and Mozilla calls P-256 \"weaker\".",
+      "cite": [
+        48,
+        42,
+        44,
+        49
+      ]
+    },
+    {
       "claim": "Chrome is dropping P-256 because it's broken",
       "state": "unconfirmed",
       "text": "Google doesn't say why it picked P-256 or what changed; it says it is moving \"at a further accelerated pace to reflect increased urgency\", and links NSA's advisory only to explain CNSA 1.0. Mozilla calls P-256 one of the \"weaker cryptosystems\" it is evaluating ways to move the web away from, but sets no date and doesn't say broken. The distrust covers CA keys only; for server keys Google strongly encourages moving off P-256.",
@@ -430,6 +441,14 @@
       "text": "Mozilla says it understands there has been \"a substantial advance in classical cryptanalysis of at least one widely deployed public-key cryptosystem\". Its cryptography team assumes such a system \"could now be within reach of well-resourced state actors\", which would present an \"immediate but narrow threat\" to high-value targets. It names no algorithm.",
       "cite": [
         44
+      ]
+    },
+    {
+      "date": "2026-12-03",
+      "who": "record",
+      "text": "NIST says it \"remains confident in the security of our post-quantum cryptography standards\" after assessing Anthropic's results, and \"will soon release a revised and more aggressive deprecation timeline\" for quantum-vulnerable algorithms. It gives no date and names no algorithm.",
+      "cite": [
+        49
       ]
     }
   ],
@@ -771,12 +790,22 @@
     {
       "title": "LibreSSL source (OpenBSD), usr.bin/openssl/s_client.c: chain lines show subject and issuer only",
       "url": "https://github.com/openbsd/src/blob/master/usr.bin/openssl/s_client.c"
+    },
+    {
+      "title": "Bruce Schneier: NSA urging transition to post-quantum cryptography, with his edit on P-256",
+      "url": "https://www.schneier.com/blog/archives/2026/12/nsa-urging-transition-to-post-quantum-cryptography.html",
+      "date": "3 Dec"
+    },
+    {
+      "title": "NIST: statement on recent research; a revised, more aggressive deprecation timeline coming",
+      "url": "https://www.nist.gov/pqc/nist-statement-implications-recent-research-cryptographic-security",
+      "date": "3 Dec"
     }
   ],
   "changes": [
     {
       "date": "2026-12-04",
-      "text": "Tailscale 1.106 adds post-quantum key exchange when both devices run it; new step for sysadmins. Coinbase calls a \"Code Red\" on post-quantum work. Chrome plans to distrust ECDSA P-256 CA keys from 15 Mar 2027: new Website operators row (Plan now), deadline, step and claim; TL;DR updated. Mozilla says it understands there has been a substantial classical (not quantum) cryptanalysis advance against at least one widely deployed public-key system; added to claims, timeline and the TLS step. Cited OpenSSL's source for the chain check's version notes. Corrected how we quoted Mozilla on RSA-4096; cited LibreSSL's source.",
+      "text": "Tailscale 1.106 adds post-quantum key exchange when both devices run it; new step for sysadmins. Coinbase calls a \"Code Red\" on post-quantum work. Chrome plans to distrust ECDSA P-256 CA keys from 15 Mar 2027: new Website operators row (Plan now), deadline, step and claim; TL;DR updated. Mozilla says it understands there has been a substantial classical (not quantum) cryptanalysis advance against at least one widely deployed public-key system; added to claims, timeline and the TLS step. Cited OpenSSL's source for the chain check's version notes. Corrected how we quoted Mozilla on RSA-4096; cited LibreSSL's source. New claim: Schneier's unnamed source says P-256 is broken (unconfirmed). NIST says a revised, more aggressive deprecation timeline is coming soon; added to the timeline and the deadlines note.",
       "level": 0.9
     },
     {
@@ -785,7 +814,7 @@
       "level": 0.9
     }
   ],
-  "deadlines_note": "No one has said when the undisclosed discoveries could be used. These are the dates set so far, earliest first. The UK dates are NCSC targets, not rules; Cloudflare's is its own plan; Chrome's is its own browser policy.",
+  "deadlines_note": "No one has said when the undisclosed discoveries could be used. These are the dates set so far, earliest first. The UK dates are NCSC targets, not rules; Cloudflare's is its own plan; Chrome's is its own browser policy. NIST says it will soon publish a revised, more aggressive deprecation timeline, so its dates below may move earlier.",
   "deadlines": [
     {
       "when": "2027",
