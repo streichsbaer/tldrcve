@@ -25,7 +25,10 @@
     "p-256",
     "ed25519",
     "eo 14412",
-    "nist ir 8547"
+    "nist ir 8547",
+    "tailscale",
+    "wireguard",
+    "coinbase"
   ],
   "cves": [],
   "product": "Cryptography",
@@ -49,7 +52,7 @@
   ],
   "disclosed": "2026-11-30",
   "news": "2026-12-02",
-  "updated": "2026-12-03",
+  "updated": "2026-12-04",
   "tile_line": "Unnamed AI crypto finds; lattice attack is impractical.",
   "tldr": "US agencies say AI firms found unnamed weaknesses in some cryptography in use, but see no immediate, widespread threat. Anthropic's lattice attack is quantum-only and impractical. Browsers already use post-quantum key exchange; keep updating.",
   "summary": "NSA tells national security systems to move to post-quantum cryptography \"immediately\", and NIST's final IR 8547 deprecates RSA and elliptic-curve cryptography after 2030 and disallows it after 2035. NSA's advisory lists elliptic curves other than P-384 and P-521, and EdDSA, as not approved for national security systems; cryptographer Filippo Valsorda reads that as a sign that 256-bit curves like X25519 are weaker than thought, which NSA hasn't said.",
@@ -377,6 +380,14 @@
       "cite": [
         37
       ]
+    },
+    {
+      "date": "2026-12-03",
+      "who": "record",
+      "text": "Coinbase CEO Brian Armstrong posts his note to staff calling a \"Code Red\" to speed up the company's post-quantum work, to keep customers' trust and in case new findings shorten the timeline. He writes that \"there is no immediate threat\" and that Coinbase and cryptocurrency are safe.",
+      "cite": [
+        41
+      ]
     }
   ],
   "do": [
@@ -424,11 +435,20 @@
       ]
     },
     {
-      "label": "WireGuard: pre-shared key",
+      "label": "Plain WireGuard: pre-shared key",
       "who": "Sysadmins",
       "text": "WireGuard's author points to its 256-bit pre-shared key option: if you can share keys offline, the protocol's security \"comes down to breaking that 256-bit ChaCha20 key, which isn't going to happen.\" He has begun investigating a WireGuard v2.",
       "cite": [
         27
+      ]
+    },
+    {
+      "label": "Tailscale: update every device",
+      "who": "Sysadmins",
+      "text": "Tailscale 1.106 (1.106.3, 2 Dec 2026) adds post-quantum key exchange: two devices that both run 1.106 or later automatically add an ML-KEM-768 key agreement to the WireGuard handshake, against traffic recorded now and decrypted later. If either device runs an older version, the connection falls back to plain WireGuard, so update every device. Nothing to switch on.",
+      "cite": [
+        39,
+        40
       ]
     },
     {
@@ -653,9 +673,29 @@
       "title": "Elon Musk on X: \"Older protocols are no longer secure\", linking NSA's release",
       "url": "https://x.com/elonmusk/status/2128358091607642482",
       "date": "3 Dec"
+    },
+    {
+      "title": "Tailscale: post-quantum key exchange in v1.106",
+      "url": "https://tailscale.com/blog/pqc-key-exchange",
+      "date": "3 Dec"
+    },
+    {
+      "title": "Tailscale changelog: v1.106.3, WireGuard handshakes include ML-KEM-768",
+      "url": "https://tailscale.com/changelog",
+      "date": "2 Dec"
+    },
+    {
+      "title": "Brian Armstrong on X: his note to Coinbase staff calling a \"Code Red\" on post-quantum",
+      "url": "https://x.com/brian_armstrong/status/2128548577576104301",
+      "date": "3 Dec"
     }
   ],
   "changes": [
+    {
+      "date": "2026-12-04",
+      "text": "Tailscale 1.106 adds post-quantum key exchange when both devices run it; new step for sysadmins. Coinbase calls a \"Code Red\" on post-quantum work.",
+      "level": 0.9
+    },
     {
       "date": "2026-12-03",
       "text": "Published.",
