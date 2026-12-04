@@ -32,7 +32,9 @@
     "p-256 distrust",
     "chrome",
     "secp256r1",
-    "certificate chain"
+    "certificate chain",
+    "mozilla",
+    "classical cryptanalysis"
   ],
   "cves": [],
   "product": "Cryptography",
@@ -132,11 +134,12 @@
     {
       "claim": "AI companies found weaknesses in cryptography that's in use",
       "state": "confirmed",
-      "text": "ONCD, NSA and CISA say \"American SI companies have disclosed discoveries that impact the security of some cryptography currently in use\" (SI is their term for super intelligence), but that these \"do not present an immediate and widespread threat\". None of the 2 Dec statements say which algorithms or which companies.",
+      "text": "ONCD, NSA and CISA say \"American SI companies have disclosed discoveries that impact the security of some cryptography currently in use\" (SI is their term for super intelligence), but that these \"do not present an immediate and widespread threat\". None of the 2 Dec statements say which algorithms or which companies. Mozilla says the details weren't disclosed to it, but it understands there has been \"a substantial advance in classical cryptanalysis of at least one widely deployed public-key cryptosystem\".",
       "cite": [
         1,
         2,
-        3
+        3,
+        44
       ]
     },
     {
@@ -205,12 +208,13 @@
     {
       "claim": "256-bit elliptic curves like X25519 are now broken",
       "state": "inference",
-      "text": "That's Filippo Valsorda's reading of the advisory: P-256 and X25519/Ed25519 \"are likely broken or significantly weaker than we thought\"; he argues the attack must be classical because no quantum progress is mentioned. NSA hasn't named algorithms. A classical elliptic-curve attack first released on 28 Oct 2026 and updated on 2 Dec by researchers at Ruhr University Bochum and MPI-SP puts its crossover with the standard attack \"far beyond\" P-256 and Ed25519 sizes, and no source ties it to the advisory. Even if X25519 fell, hybrid X25519MLKEM768 still has its ML-KEM half, which no one claims is broken (our reading).",
+      "text": "That's Filippo Valsorda's reading of the advisory: P-256 and X25519/Ed25519 \"are likely broken or significantly weaker than we thought\"; he argues the attack must be classical because no quantum progress is mentioned. NSA hasn't named algorithms. Mozilla, also without details, doesn't say which systems are affected, but calls P-256, Curve25519 and RSA-2048 \"weaker\", says the P-384 and RSA-4096 it mainly uses in Firefox components \"are not believed to be at immediate risk from the latest advance\", and plans to offer P-384 ahead of X25519 and P-256 where hybrid post-quantum key exchange isn't available (no date given). A classical elliptic-curve attack first released on 28 Oct 2026 and updated on 2 Dec by researchers at Ruhr University Bochum and MPI-SP puts its crossover with the standard attack \"far beyond\" P-256 and Ed25519 sizes, and no source ties it to the advisory. Even if X25519 fell, hybrid X25519MLKEM768 still has its ML-KEM half, which no one claims is broken (our reading).",
       "cite": [
         15,
         3,
         16,
-        11
+        11,
+        44
       ]
     },
     {
@@ -225,10 +229,11 @@
     {
       "claim": "RSA is broken",
       "state": "unconfirmed",
-      "text": "No source says so. NSA's advisory still names 3072-bit RSA as an interim CNSA 1.0 option and as a base size for roots. Cloudflare's CEO replied \"Assume anything that uses RSA or Elliptic Curve cryptography\" when asked what's affected, without detail.",
+      "text": "No source says so. NSA's advisory still names 3072-bit RSA as an interim CNSA 1.0 option and as a base size for roots. Cloudflare's CEO replied \"Assume anything that uses RSA or Elliptic Curve cryptography\" when asked what's affected, without detail. Mozilla calls RSA-2048 \"weaker\" and says only RSA-4096 isn't believed to be at immediate risk.",
       "cite": [
         3,
-        8
+        8,
+        44
       ]
     },
     {
@@ -418,6 +423,14 @@
       "cite": [
         42
       ]
+    },
+    {
+      "date": "2026-12-03",
+      "who": "record",
+      "text": "Mozilla says it understands there has been \"a substantial advance in classical cryptanalysis of at least one widely deployed public-key cryptosystem\". Its cryptography team assumes such a system \"could now be within reach of well-resourced state actors\", which would present an \"immediate but narrow threat\" to high-value targets. It names no algorithm.",
+      "cite": [
+        44
+      ]
     }
   ],
   "do": [
@@ -446,12 +459,13 @@
     {
       "label": "Check TLS",
       "who": "Sysadmins",
-      "text": "OpenSSL 3.5 (8 Apr 2025) offers X25519MLKEM768 by default. `openssl list -tls-groups` lists the groups your build implements; look for `X25519MLKEM768`. We'd leave the default group list alone rather than pin a classical-only one. On macOS Tahoe 26, Apple's `nscurl --tls-diagnostics https://test.example` (your host in place of test.example) shows `X25519MLKEM768` when the server supports it.",
+      "text": "OpenSSL 3.5 (8 Apr 2025) offers X25519MLKEM768 by default. `openssl list -tls-groups` lists the groups your build implements; look for `X25519MLKEM768`. Where your build offers X25519MLKEM768, we'd leave the default group list alone rather than pin a classical-only one. On macOS Tahoe 26, Apple's `nscurl --tls-diagnostics https://test.example` (your host in place of test.example) shows `X25519MLKEM768` when the server supports it. Where X25519MLKEM768 can't be deployed, Mozilla recommends enabling P-384 for key exchange, which even TLS 1.2 servers support and which \"may offer better protection in the interim\".",
       "cmd": "openssl list -tls-groups",
       "cite": [
         24,
         25,
-        23
+        23,
+        44
       ]
     },
     {
@@ -487,7 +501,9 @@
       "text": "Chrome's planned cutoff on 15 Mar 2027 is about the CA keys in your chain, not your own server's key, though Google \"strongly\" encourages moving server keys off P-256 and adopting X25519MLKEM768. A replacement must come from a CA without a P-256 key, \"ideally one that is CNSA 1.0 compliant\". Our command lists the certificates your server sends (use your host in place of example.com). Ignore certificate 0, your own; each later one is a CA. By our checks, a P-256 CA key shows as `prime256v1` on its `a:PKEY` line in OpenSSL 3.5 and later, or as `id-ecPublicKey, 256 (bit)` in OpenSSL 3.0 to 3.4; OpenSSL 1.1.1 and macOS's built-in LibreSSL don't print that line. Many servers don't send the root: if the last issuer (`i:`) isn't listed, look up its key by name. Our advice: if your certificates renew automatically, watch for your CA or host moving you to a new chain; check certificates bought and installed by hand first.",
       "cmd": "openssl s_client -connect example.com:443 -servername example.com -showcerts </dev/null 2>/dev/null | grep -E ' s:| i:|PKEY'",
       "cite": [
-        42
+        42,
+        45,
+        46
       ]
     },
     {
@@ -739,15 +755,23 @@
       "date": "3 Dec"
     },
     {
-      "title": "Mozilla: post-quantum transition, moving away from \"weaker cryptosystems like P-256\"",
+      "title": "Mozilla: accelerating its post-quantum transition; \"a substantial advance in classical cryptanalysis\"",
       "url": "https://blog.mozilla.org/en/mozilla/post-quantum-transition/",
       "date": "3 Dec"
+    },
+    {
+      "title": "OpenSSL 3.4 source, apps/s_client.c: key line printed as type and bit size",
+      "url": "https://github.com/openssl/openssl/blob/openssl-3.4/apps/s_client.c"
+    },
+    {
+      "title": "OpenSSL 3.5 source, apps/s_client.c: key line printed with the curve name",
+      "url": "https://github.com/openssl/openssl/blob/openssl-3.5/apps/s_client.c"
     }
   ],
   "changes": [
     {
       "date": "2026-12-04",
-      "text": "Tailscale 1.106 adds post-quantum key exchange when both devices run it; new step for sysadmins. Coinbase calls a \"Code Red\" on post-quantum work. Chrome plans to distrust ECDSA P-256 CA keys from 15 Mar 2027: new Website operators row (Plan now), deadline, step and claim; TL;DR updated.",
+      "text": "Tailscale 1.106 adds post-quantum key exchange when both devices run it; new step for sysadmins. Coinbase calls a \"Code Red\" on post-quantum work. Chrome plans to distrust ECDSA P-256 CA keys from 15 Mar 2027: new Website operators row (Plan now), deadline, step and claim; TL;DR updated. Mozilla says it understands there has been a substantial classical (not quantum) cryptanalysis advance against at least one widely deployed public-key system; added to claims, timeline and the TLS step. Cited OpenSSL's source for the chain check's version notes.",
       "level": 0.9
     },
     {
