@@ -229,7 +229,7 @@
     {
       "claim": "RSA is broken",
       "state": "unconfirmed",
-      "text": "No source says so. NSA's advisory still names 3072-bit RSA as an interim CNSA 1.0 option and as a base size for roots. Cloudflare's CEO replied \"Assume anything that uses RSA or Elliptic Curve cryptography\" when asked what's affected, without detail. Mozilla calls RSA-2048 \"weaker\" and says only RSA-4096 isn't believed to be at immediate risk.",
+      "text": "No source says so. NSA's advisory still names 3072-bit RSA as an interim CNSA 1.0 option and as a base size for roots. Cloudflare's CEO replied \"Assume anything that uses RSA or Elliptic Curve cryptography\" when asked what's affected, without detail. Mozilla calls RSA-2048 \"weaker\" and says the RSA-4096 and P-384 it mainly uses aren't believed to be at immediate risk.",
       "cite": [
         3,
         8,
@@ -503,7 +503,8 @@
       "cite": [
         42,
         45,
-        46
+        46,
+        47
       ]
     },
     {
@@ -766,12 +767,16 @@
     {
       "title": "OpenSSL 3.5 source, apps/s_client.c: key line printed with the curve name",
       "url": "https://github.com/openssl/openssl/blob/openssl-3.5/apps/s_client.c"
+    },
+    {
+      "title": "LibreSSL source (OpenBSD), usr.bin/openssl/s_client.c: chain lines show subject and issuer only",
+      "url": "https://github.com/openbsd/src/blob/master/usr.bin/openssl/s_client.c"
     }
   ],
   "changes": [
     {
       "date": "2026-12-04",
-      "text": "Tailscale 1.106 adds post-quantum key exchange when both devices run it; new step for sysadmins. Coinbase calls a \"Code Red\" on post-quantum work. Chrome plans to distrust ECDSA P-256 CA keys from 15 Mar 2027: new Website operators row (Plan now), deadline, step and claim; TL;DR updated. Mozilla says it understands there has been a substantial classical (not quantum) cryptanalysis advance against at least one widely deployed public-key system; added to claims, timeline and the TLS step. Cited OpenSSL's source for the chain check's version notes.",
+      "text": "Tailscale 1.106 adds post-quantum key exchange when both devices run it; new step for sysadmins. Coinbase calls a \"Code Red\" on post-quantum work. Chrome plans to distrust ECDSA P-256 CA keys from 15 Mar 2027: new Website operators row (Plan now), deadline, step and claim; TL;DR updated. Mozilla says it understands there has been a substantial classical (not quantum) cryptanalysis advance against at least one widely deployed public-key system; added to claims, timeline and the TLS step. Cited OpenSSL's source for the chain check's version notes. Corrected how we quoted Mozilla on RSA-4096; cited LibreSSL's source.",
       "level": 0.9
     },
     {
