@@ -28,7 +28,11 @@
     "nist ir 8547",
     "tailscale",
     "wireguard",
-    "coinbase"
+    "coinbase",
+    "p-256 distrust",
+    "chrome",
+    "secp256r1",
+    "certificate chain"
   ],
   "cves": [],
   "product": "Cryptography",
@@ -54,7 +58,7 @@
   "news": "2026-12-02",
   "updated": "2026-12-04",
   "tile_line": "Unnamed AI crypto finds; lattice attack is impractical.",
-  "tldr": "US agencies say AI firms found unnamed weaknesses in some cryptography in use, but see no immediate, widespread threat. Anthropic's lattice attack is quantum-only and impractical. Browsers already use post-quantum key exchange; keep updating.",
+  "tldr": "US agencies say AI firms found unnamed weaknesses in some cryptography, but see no immediate, widespread threat. Browsers already use post-quantum key exchange. Chrome plans to distrust P-256 CA keys from 15 Mar 2027: site owners, check your chain.",
   "summary": "NSA tells national security systems to move to post-quantum cryptography \"immediately\", and NIST's final IR 8547 deprecates RSA and elliptic-curve cryptography after 2030 and disallows it after 2035. NSA's advisory lists elliptic curves other than P-384 and P-521, and EdDSA, as not approved for national security systems; cryptographer Filippo Valsorda reads that as a sign that 256-bit curves like X25519 are weaker than thought, which NSA hasn't said.",
   "status": {
     "scare": 0.9
@@ -83,6 +87,15 @@
         24,
         15,
         34
+      ]
+    },
+    {
+      "who": "Website operators",
+      "level": 2.4,
+      "text": "Chrome intends to stop trusting certificate authority (CA) keys on ECDSA P-256 from 15 Mar 2027, and to show a full-page warning on sites whose certificate chain includes one. Check your chain and, if needed, get a replacement certificate from your CA or host before then. Google says it has contacted every CA with an affected key. Let's Encrypt says its ECDSA roots and intermediates use 384-bit keys.",
+      "cite": [
+        42,
+        43
       ]
     },
     {
@@ -198,6 +211,15 @@
         3,
         16,
         11
+      ]
+    },
+    {
+      "claim": "Chrome is dropping P-256 because it's broken",
+      "state": "unconfirmed",
+      "text": "Google doesn't say why it picked P-256 or what changed; it says it is moving \"at a further accelerated pace to reflect increased urgency\", and links NSA's advisory only to explain CNSA 1.0. Mozilla calls P-256 one of the \"weaker cryptosystems\" it is evaluating ways to move the web away from, but sets no date and doesn't say broken. The distrust covers CA keys only; for server keys Google strongly encourages moving off P-256.",
+      "cite": [
+        42,
+        44
       ]
     },
     {
@@ -388,6 +410,14 @@
       "cite": [
         41
       ]
+    },
+    {
+      "date": "2026-12-03",
+      "who": "record",
+      "text": "Google's Chrome Security Team says Chrome intends to stop trusting ECDSA P-256 CA keys from 15 Mar 2027, and expects post-quantum Merkle Tree Certificates to be available \"very early next year\" (early 2027).",
+      "cite": [
+        42
+      ]
     }
   ],
   "do": [
@@ -449,6 +479,15 @@
       "cite": [
         39,
         40
+      ]
+    },
+    {
+      "label": "Check your certificate chain for a P-256 CA",
+      "who": "Website operators",
+      "text": "Chrome's planned cutoff on 15 Mar 2027 is about the CA keys in your chain, not your own server's key, though Google \"strongly\" encourages moving server keys off P-256 and adopting X25519MLKEM768. A replacement must come from a CA without a P-256 key, \"ideally one that is CNSA 1.0 compliant\". Our command lists the certificates your server sends (use your host in place of example.com). Ignore certificate 0, your own; each later one is a CA. By our checks, a P-256 CA key shows as `prime256v1` on its `a:PKEY` line in OpenSSL 3.5 and later, or as `id-ecPublicKey, 256 (bit)` in OpenSSL 3.0 to 3.4; OpenSSL 1.1.1 and macOS's built-in LibreSSL don't print that line. Many servers don't send the root: if the last issuer (`i:`) isn't listed, look up its key by name. Our advice: if your certificates renew automatically, watch for your CA or host moving you to a new chain; check certificates bought and installed by hand first.",
+      "cmd": "openssl s_client -connect example.com:443 -servername example.com -showcerts </dev/null 2>/dev/null | grep -E ' s:| i:|PKEY'",
+      "cite": [
+        42
       ]
     },
     {
@@ -688,12 +727,27 @@
       "title": "Brian Armstrong on X: his note to Coinbase staff calling a \"Code Red\" on post-quantum",
       "url": "https://x.com/brian_armstrong/status/2128548577576104301",
       "date": "3 Dec"
+    },
+    {
+      "title": "Google Chrome Security Team: Chrome intends to stop trusting ECDSA P-256 CA keys from 15 Mar 2027",
+      "url": "https://blog.google/security/keeping-https-connections-safe-in-chrome/",
+      "date": "3 Dec"
+    },
+    {
+      "title": "Let's Encrypt: its ECDSA roots and intermediates use 384-bit keys",
+      "url": "https://letsencrypt.org/2026/12/03/crypto-algorithms",
+      "date": "3 Dec"
+    },
+    {
+      "title": "Mozilla: post-quantum transition, moving away from \"weaker cryptosystems like P-256\"",
+      "url": "https://blog.mozilla.org/en/mozilla/post-quantum-transition/",
+      "date": "3 Dec"
     }
   ],
   "changes": [
     {
       "date": "2026-12-04",
-      "text": "Tailscale 1.106 adds post-quantum key exchange when both devices run it; new step for sysadmins. Coinbase calls a \"Code Red\" on post-quantum work.",
+      "text": "Tailscale 1.106 adds post-quantum key exchange when both devices run it; new step for sysadmins. Coinbase calls a \"Code Red\" on post-quantum work. Chrome plans to distrust ECDSA P-256 CA keys from 15 Mar 2027: new Website operators row (Plan now), deadline, step and claim; TL;DR updated.",
       "level": 0.9
     },
     {
@@ -702,7 +756,7 @@
       "level": 0.9
     }
   ],
-  "deadlines_note": "No one has said when the undisclosed discoveries could be used. These are the dates set so far, earliest first. The UK dates are NCSC targets, not rules; Cloudflare's is its own plan.",
+  "deadlines_note": "No one has said when the undisclosed discoveries could be used. These are the dates set so far, earliest first. The UK dates are NCSC targets, not rules; Cloudflare's is its own plan; Chrome's is its own browser policy.",
   "deadlines": [
     {
       "when": "2027",
@@ -718,6 +772,14 @@
       "text": "Fully post-quantum across its products and infrastructure, moved up from 2029; its first Merkle Tree Certificates, post-quantum certificates for the web, are planned for early 2027.",
       "cite": [
         37
+      ]
+    },
+    {
+      "when": "15 Mar 2027",
+      "who": "Website operators",
+      "text": "Chrome intends to stop trusting CA keys on ECDSA P-256; sites whose chain includes one would get a full-page warning.",
+      "cite": [
+        42
       ]
     },
     {
