@@ -1,0 +1,71 @@
+{
+  "id": "doordash-ai-breach",
+  "title": "DoorDash breach by attackers using AI tools",
+  "cves": [],
+  "product": "DoorDash",
+  "disclosed": "2026-12-04",
+  "evaluated": "2026-12-05",
+  "decision": "watch",
+  "recheck": "2026-12-12",
+  "why": "Contact details were taken, but DoorDash says no payment cards, full bank details or passwords were, it hasn't said how many people were hit or how the attackers got in, and readers have nothing to check beyond watching for phishing.",
+  "page_if": [
+    "DoorDash or a regulator filing gives the number of people affected and it's large",
+    "passwords, payment data or government IDs turn out to be affected",
+    "DoorDash or researchers explain how the attackers got in, and it applies beyond DoorDash",
+    "readers get something to check or do"
+  ],
+  "facts": [
+    {
+      "text": "DoorDash says that in November it found that unauthorized actors used automated AI tools to get information about its users; it shut the access down, investigated and patched the affected systems, and lists \"We closed the vulnerability\" among its steps. It doesn't say what the tools or the vulnerability were.",
+      "cite": [
+        2,
+        1
+      ]
+    },
+    {
+      "text": "The vast majority of the data was contact information: names, email addresses, phone numbers and delivery addresses or drop-off locations. For a relatively small subset of Dashers, delivery counts, first delivery date and certain referral bonus amounts may have been accessed.",
+      "cite": [
+        2,
+        1
+      ]
+    },
+    {
+      "text": "DoorDash says no full bank account information, payment card information or passwords were accessed, and for Dashers no government-issued ID numbers or driver's licence information either. It says passwords don't need changing.",
+      "cite": [
+        2,
+        1
+      ]
+    },
+    {
+      "text": "DoorDash hasn't said how many users were affected; it says it notified affected users directly and has no evidence of the attackers' identity or motive, or that the data has been used to cause harm.",
+      "cite": [
+        2,
+        1
+      ]
+    },
+    {
+      "text": "It has contacted law enforcement and hired an independent cybersecurity firm, and tells users to be careful with emails, texts and calls they weren't expecting, especially ones asking for a password or sign-in code.",
+      "cite": [
+        2,
+        1
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "Help Net Security: DoorDash's statement, data accessed and not, no count, no attribution",
+      "url": "https://www.helpnetsecurity.com/2026/12/04/doordash-data-breach-ai-tools/",
+      "date": "4 Dec"
+    },
+    {
+      "title": "DoorDash help center: what to know about the November 2026 security incident, data accessed and not, Q&A (text supplied by the user on 5 Dec; returns 403 to our fetcher)",
+      "url": "https://help.doordash.com/en-us/dashers/article/dx-november-2026-security-incident"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-05",
+      "text": "Evaluated: watch. Contact data only, no count, nothing for readers to check beyond phishing caution. Facts checked against DoorDash's own notice."
+    }
+  ]
+}

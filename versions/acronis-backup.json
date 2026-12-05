@@ -1,0 +1,60 @@
+{
+  "id": "acronis-backup",
+  "name": "Acronis Backup for cPanel & WHM and Plesk",
+  "about": "The newest builds of Acronis's backup plugin for cPanel & WHM and extension for Plesk. They fix every Acronis bug we cover.",
+  "feed": null,
+  "latest_from": [
+    "https://www.acronis.com/en-gb/support/updates/changes.html?p=41411",
+    "https://www.acronis.com/en-us/support/updates/changes.html?p=40884",
+    "https://security-advisory.acronis.com/advisories/SEC-12645"
+  ],
+  "filter": "acronis",
+  "checked": "2026-12-05",
+  "lines": [
+    {
+      "line": "cPanel & WHM 1.9.3",
+      "key": "cpanel-1.9.3",
+      "latest": "1.9.3.1031",
+      "released": "2026-11-30",
+      "note": "1.9.3 HF4."
+    },
+    {
+      "line": "Plesk 1.8",
+      "key": "plesk-1.8",
+      "latest": "1.8.12-659",
+      "released": "2026-12-02"
+    }
+  ],
+  "older": "cPanel & WHM builds before 1.9.3.1031 and Plesk builds before 1.8.12-659 lack the CVE-2026-87887 fix.",
+  "unfixed": [
+    {
+      "line": "cPanel & WHM 1.9.4",
+      "note": "No fixed build yet; Acronis says to downgrade to 1.9.3.",
+      "pages": [
+        "acronis-backup-plugin"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "Acronis SEC-12645: fixed builds 1.9.3.1031 and 1.8.12-659, 1.9.4 fix in preparation",
+      "url": "https://security-advisory.acronis.com/advisories/SEC-12645"
+    },
+    {
+      "title": "Acronis UPD-2611-c372-1368: cPanel & WHM 1.9.3 HF4, 3 Dec 2026",
+      "url": "https://security-advisory.acronis.com/updates/UPD-2611-c372-1368"
+    },
+    {
+      "title": "Acronis UPD-2612-32e5-ab54: Plesk 1.8.12, 3 Dec 2026",
+      "url": "https://security-advisory.acronis.com/updates/UPD-2612-32e5-ab54"
+    },
+    {
+      "title": "Acronis release notes, cPanel & WHM plugin: 1.9.3 HF4 build 1031, 30 Nov 2026",
+      "url": "https://www.acronis.com/en-gb/support/updates/changes.html?p=41411"
+    },
+    {
+      "title": "Acronis release notes, Plesk extension: 1.8.12 build 659, 2 Dec 2026",
+      "url": "https://www.acronis.com/en-us/support/updates/changes.html?p=40884"
+    }
+  ]
+}
