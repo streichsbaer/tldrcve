@@ -1,0 +1,213 @@
+{
+  "slug": "acronis-backup-plugin",
+  "name": "Acronis cPanel bug",
+  "aliases": [
+    "acronis",
+    "acronis backup",
+    "acronis backup plugin",
+    "acronis cyber protect",
+    "cpanel",
+    "whm",
+    "cpanel & whm",
+    "plesk",
+    "acronis backup extension for plesk",
+    "sec-12645",
+    "sec-10986",
+    "web hosting",
+    "msp",
+    "information disclosure",
+    "improper authorization",
+    "cwe-863",
+    "cve-2026-87887",
+    "cve-2026-87886"
+  ],
+  "cves": [
+    "CVE-2026-87887"
+  ],
+  "product": "Acronis Backup plugin",
+  "disclosed": "2026-12-03",
+  "updated": "2026-12-05",
+  "verdict": "now",
+  "tile_line": "Exploited, no login. In CISA KEV.",
+  "tldr": "A bug in Acronis's backup plugin for cPanel & WHM and Plesk lets attackers with no login read sensitive information. Acronis says it's exploited in targeted attacks on cPanel, and CISA lists it. Update it; on 1.9.4, with no fix yet, go back to 1.9.3.",
+  "summary": "Acronis calls it \"sensitive information disclosure due to improper authorization\" and says nothing about what leaks or how; heise notes that neither Acronis nor CISA says what the attacks look like or gives indicators. Acronis says it sees no signs of attacks on the Plesk extension. In September Acronis disclosed CVE-2026-87886, a local privilege escalation in the same plugins (and Acronis's DirectAdmin plugin), which was also exploited against cPanel & WHM installs and is on CISA's list too.",
+  "status": {
+    "exploit": "none",
+    "attacks": "seen",
+    "kev": {
+      "added": "2026-12-03",
+      "due": "2026-12-17"
+    },
+    "no_login": true,
+    "scare": 3.0
+  },
+  "status_cite": {
+    "exploit": [
+      1
+    ],
+    "attacks": [
+      1,
+      2
+    ],
+    "kev": [
+      2
+    ],
+    "no_login": [
+      1,
+      3
+    ]
+  },
+  "affected": [
+    {
+      "label": "An unfixed plugin build",
+      "text": "Acronis lists the Backup plugin for cPanel & WHM before build 1.9.3.1031, every 1.9.4 build so far (the CVE record says up to 1.9.4.1022), and the Backup extension for Plesk before build 1.8.12-659, all on Linux. On RPM-based cPanel servers, this command prints the installed package; going by the name of Acronis's own package file, build 1.9.3.1031 shows up starting with `acronis-backup-cpanel-1.9.3-1031`. The plugin also runs on Ubuntu, where this command doesn't apply and Acronis gives no check of its own. On Plesk, `plesk bin extension -l` lists installed extensions, and Extensions > Updates offers an upgrade when a newer build is out.",
+      "cmd": "rpm -q acronis-backup-cpanel",
+      "cite": [
+        1,
+        3,
+        12,
+        5,
+        6
+      ]
+    },
+    {
+      "label": "Attackers can reach it",
+      "text": "The attack needs no login and no user action, over the network (CVSS `AV:N/PR:N/UI:N`). Acronis doesn't say which part of the plugin is reachable or how.",
+      "cite": [
+        1,
+        3
+      ]
+    }
+  ],
+  "do": [
+    {
+      "label": "Update on cPanel 1.9.3",
+      "text": "Update the Acronis Backup plugin to build 1.9.3.1031 (1.9.3 HF4, released 30 Nov and announced 3 Dec 2026). It needs Acronis Cyber Cloud and the protection agent at version C26.02. Acronis says it should be installed immediately by all users.",
+      "versions": [
+        "acronis-backup"
+      ],
+      "cite": [
+        1,
+        13,
+        4
+      ]
+    },
+    {
+      "label": "On 1.9.4: go back to 1.9.3",
+      "text": "Acronis is \"currently preparing a fixed build\" for 1.9.4 and gives no date. Until then it says to downgrade to the fixed 1.9.3 build with this command, run as root. The command is for RPM-based servers; Acronis gives none for Ubuntu.",
+      "cmd": "rpm -Uvh --oldpackage 'https://dl.acronis.com/u/ci/cpanel/stable/rpm/acronis-backup-cpanel-1.9.3-1031.el7.x86_64.rpm'",
+      "cite": [
+        1,
+        12
+      ]
+    },
+    {
+      "label": "Update on Plesk",
+      "text": "Update the extension to build 1.8.12-659, which needs Plesk 18.0.51 or newer. Plesk's extension catalog still showed 1.8.11 when we checked (5 Dec 2026); Acronis says to install it from the command line if the catalog doesn't have it yet, with `plesk bin extension -g` and the package from `download.acronis.com/plesk-extension/`, as its install guide describes.",
+      "versions": [
+        "acronis-backup"
+      ],
+      "cite": [
+        1,
+        14,
+        5,
+        7
+      ]
+    },
+    {
+      "label": "Look for a break-in",
+      "text": "Updating doesn't undo an attack. Acronis says to check for unexpected changes to protection plans and unknown pre/post commands in Backup Options. Pre/post commands are commands the backup runs, so we'd read an unknown one as a sign someone changed your setup; if you find one, we'd treat the server as compromised. Acronis doesn't say what information leaks, so it doesn't say what to rotate.",
+      "cite": [
+        1,
+        9
+      ]
+    },
+    {
+      "label": "Why it's Patch now",
+      "text": "Acronis says it's exploited, CISA lists it, no login is needed, and Acronis doesn't say which setups are exposed, so you can't rule yours out. CISA gives US federal agencies until 17 Dec 2026.",
+      "cite": [
+        1,
+        2,
+        3
+      ]
+    }
+  ],
+  "fixed_in": {
+    "acronis-backup": {
+      "cpanel-1.9.3": "1.9.3.1031",
+      "plesk-1.8": "1.8.12-659"
+    }
+  },
+  "sources": [
+    {
+      "title": "Acronis SEC-12645: exploited in limited, targeted attacks on cPanel & WHM, fixed builds, 1.9.4 downgrade command, what to check",
+      "url": "https://security-advisory.acronis.com/advisories/SEC-12645",
+      "date": "3 Dec"
+    },
+    {
+      "title": "CISA KEV catalog: CVE-2026-87887 added 3 Dec 2026, due 17 Dec",
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-87887",
+      "date": "3 Dec"
+    },
+    {
+      "title": "CVE record: affected builds, 1.9.4 up to 1.9.4.1022, CVSS 7.5 AV:N/PR:N/UI:N",
+      "url": "https://www.cve.org/CVERecord?id=CVE-2026-87887",
+      "date": "3 Dec"
+    },
+    {
+      "title": "Acronis UPD-2611-c372-1368: cPanel & WHM plugin 1.9.3 HF4, install immediately",
+      "url": "https://security-advisory.acronis.com/updates/UPD-2611-c372-1368",
+      "date": "3 Dec"
+    },
+    {
+      "title": "Acronis: installing and updating the Backup extension for Plesk, command line and catalog",
+      "url": "https://www.acronis.com/en/support/documentation/Plesk/installation-update-uninstallation.html"
+    },
+    {
+      "title": "Plesk: extension command-line utility, -l lists installed extensions",
+      "url": "https://docs.plesk.com/en-US/obsidian/cli-linux/using-command-line-utilities/extension-extensions.71031/"
+    },
+    {
+      "title": "Plesk extension catalog: Acronis Backup, version shown",
+      "url": "https://www.plesk.com/extensions/acronis-backup/"
+    },
+    {
+      "title": "Acronis UPD-2612-32e5-ab54: Plesk extension 1.8.12, no signs of active exploitation",
+      "url": "https://security-advisory.acronis.com/updates/UPD-2612-32e5-ab54",
+      "date": "3 Dec"
+    },
+    {
+      "title": "heise: neither Acronis nor CISA describes the attacks or gives indicators",
+      "url": "https://www.heise.de/news/Angriffe-auf-Acronis-Backup-fuer-cPanel-WHM-und-Plesk-11549272.html",
+      "date": "4 Dec"
+    },
+    {
+      "title": "Acronis SEC-10986: CVE-2026-87886, local privilege escalation in the same plugins, exploited against cPanel & WHM",
+      "url": "https://security-advisory.acronis.com/advisories/SEC-10986",
+      "date": "17 Sep"
+    },
+    {
+      "title": "CISA KEV catalog: CVE-2026-87886 added 16 Sep 2026",
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-87886",
+      "date": "16 Sep"
+    },
+    {
+      "title": "Acronis: cPanel & WHM plugin system requirements, supported operating systems including Ubuntu",
+      "url": "https://www.acronis.com/en/support/documentation/WHMCPanel/system-requirements.html"
+    },
+    {
+      "title": "Acronis release notes, cPanel & WHM plugin: 1.9.3 HF4 build 1031 on 30 Nov 2026, needs C26.02; 1.9.4 build 1022",
+      "url": "https://www.acronis.com/en-gb/support/updates/changes.html?p=41411"
+    },
+    {
+      "title": "Acronis release notes, Plesk extension: 1.8.12 build 659 on 2 Dec 2026, needs Plesk 18.0.51 or newer",
+      "url": "https://www.acronis.com/en-us/support/updates/changes.html?p=40884"
+    }
+  ],
+  "changes": [
+    {
+      "date": "2026-12-05",
+      "text": "Published."
+    }
+  ]
+}

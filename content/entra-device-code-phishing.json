@@ -1,0 +1,239 @@
+{
+  "slug": "entra-device-code-phishing",
+  "kind": "incident",
+  "name": "Entra device phish",
+  "aliases": [
+    "entra id",
+    "azure ad",
+    "microsoft 365",
+    "m365",
+    "device code phishing",
+    "device code flow",
+    "primary refresh token",
+    "prt",
+    "rogue device",
+    "device registration",
+    "roadtools",
+    "graphspy",
+    "microsoft authentication broker",
+    "storm-2372",
+    "huntress",
+    "adobe nda lure",
+    "mh-",
+    "10.0.19041.928"
+  ],
+  "cves": [],
+  "product": "Microsoft Entra ID",
+  "disclosed": "2026-12-03",
+  "updated": "2026-12-05",
+  "verdict": "if",
+  "tile_line": "Rogue devices in 305 orgs. Password resets don't evict.",
+  "tldr": "A phishing campaign planted 468 attacker devices in the Microsoft Entra ID tenants of 305 organisations in November, Huntress reports, and it's ongoing. A password reset doesn't remove that access. Check your tenant for the devices and delete any.",
+  "summary": "Victims get a fake NDA protected by Adobe and approve a device code on Microsoft's real sign-in page; the attacker's script then registers a Windows device with the tokens and gets a Primary Refresh Token, which kept working after password changes and in some cases let it into Exchange, OneDrive and SharePoint. The devices report the default Windows build of ROADtools, an open-source Entra toolkit. Huntress hasn't tied it to a known group; Microsoft described a similar chain in February 2025 for Storm-2372, which it now ties to Midnight Blizzard, and hadn't answered The Register's questions.",
+  "incident": {
+    "checks": {
+      "confirmed": {
+        "state": "yes",
+        "cite": [
+          1,
+          2
+        ]
+      },
+      "taken": {
+        "state": "part",
+        "cite": [
+          1
+        ]
+      },
+      "reach": {
+        "state": "yes",
+        "cite": [
+          1,
+          2
+        ]
+      },
+      "entry": {
+        "state": "yes",
+        "cite": [
+          1,
+          3
+        ]
+      },
+      "contained": {
+        "state": "no",
+        "cite": [
+          1,
+          2
+        ]
+      }
+    }
+  },
+  "root_cause": {
+    "tags": [
+      "stolen-login"
+    ],
+    "text": "No software flaw: users were tricked into approving a device code sign-in, which handed the attacker tokens for the Microsoft Authentication Broker app. With those, the attacker registered its own device in the tenant, a normal Entra feature, and got a Primary Refresh Token. Huntress says a password reset doesn't revoke a token obtained this way.",
+    "cite": [
+      1,
+      2,
+      3
+    ]
+  },
+  "timeline": [
+    {
+      "date": "2025-02-14",
+      "who": "record",
+      "text": "Microsoft says Storm-2372 has switched to the Microsoft Authentication Broker client ID in device code phishing, so it can register its own device in Entra ID and get a Primary Refresh Token.",
+      "cite": [
+        3
+      ]
+    },
+    {
+      "date": "2026-12-03",
+      "who": "record",
+      "text": "Huntress reports 468 attacker devices registered in November in 305 organisations' tenants, tied to 326 accounts, and says the campaign is ongoing. It tracks two more clusters with other device names and tools; Help Net calls them related, while The Register says it's unclear whether the same attackers are behind them.",
+      "cite": [
+        1,
+        2
+      ]
+    },
+    {
+      "date": "2026-12-04",
+      "who": "press",
+      "text": "The Register says Microsoft hasn't answered whether it's aware of the campaign or plans changes.",
+      "cite": [
+        2
+      ]
+    }
+  ],
+  "status": {
+    "exploit": "none",
+    "attacks": "seen",
+    "kev": null,
+    "no_login": false,
+    "needs": "A user in your organisation who enters the attacker's device code on Microsoft's sign-in page and approves the sign-in.",
+    "scare": 3.3
+  },
+  "status_cite": {
+    "exploit": [
+      1
+    ],
+    "attacks": [
+      1,
+      2
+    ],
+    "kev": [
+      6
+    ],
+    "no_login": [
+      1,
+      3
+    ]
+  },
+  "affected": [
+    {
+      "label": "Your org uses Entra ID",
+      "text": "Microsoft 365 work accounts sign in through Entra ID. The attack needs one of your users to approve the attacker's device code; Huntress counted 326 hit accounts in November.",
+      "cite": [
+        1,
+        2
+      ]
+    },
+    {
+      "label": "A rogue device is listed",
+      "text": "Huntress says every rogue device reported Windows build `10.0.19041.928`, the ROADtools default, and had no hardware IDs; Help Net reports the names as `MH-` plus 16 uppercase hexadecimal characters, while The Register says most were, and Huntress tracks two more clusters with other naming patterns. So check the build as well as the name. The articles we could read give no query from Huntress, so this is our own check, built on Microsoft's documented device fields: it lists matching devices with Microsoft Graph PowerShell, after `Connect-MgGraph -Scopes Device.Read.All` with an account that can read devices (Global Reader can).",
+      "cmd": "Get-MgDevice -All -Property displayName,operatingSystemVersion,registrationDateTime | Where-Object { $_.DisplayName -cmatch '^MH-[0-9A-F]{16}$' -or $_.OperatingSystemVersion -eq '10.0.19041.928' } | Format-Table DisplayName, OperatingSystemVersion, RegistrationDateTime",
+      "cite": [
+        1,
+        2,
+        4,
+        5,
+        7
+      ]
+    }
+  ],
+  "do": [
+    {
+      "label": "Delete the device",
+      "text": "Huntress says to delete the rogue device in Entra ID, revoke the user's sessions and reset the account's credentials: \"A password reset alone doesn't remove the access; the device has to be deleted.\" Microsoft's own advice for device code phishing is to revoke the user's refresh tokens (`revokeSignInSessions`).",
+      "cite": [
+        1,
+        3
+      ]
+    },
+    {
+      "label": "Check the account",
+      "text": "Huntress says to review the hit account's authentication methods and mailbox rules, and to look through Entra audit logs for device registrations you don't recognise.",
+      "cite": [
+        2,
+        1
+      ]
+    },
+    {
+      "label": "Block device code sign-in",
+      "text": "Microsoft recommends blocking device code flow wherever possible and allowing it only where needed, with Conditional Access; that needs Entra ID P1 or higher, Help Net notes.",
+      "cite": [
+        3,
+        1
+      ]
+    },
+    {
+      "label": "Limit device registration",
+      "text": "Huntress recommends limiting who can register or join devices and how many each user can add, and requiring MFA to register one. Microsoft also points to enrollment restrictions against this technique.",
+      "cite": [
+        1,
+        3
+      ]
+    }
+  ],
+  "versions_skip": "No software flaw: attackers phished sign-in tokens and used a normal Entra ID feature to register devices. There's nothing to install.",
+  "sources": [
+    {
+      "title": "Help Net Security: Huntress's numbers, the lure, PRT, ROADtools build, MH- names, Defender visibility, what to do",
+      "url": "https://www.helpnetsecurity.com/2026/12/04/microsoft-entra-id-device-code-phishing/",
+      "date": "4 Dec"
+    },
+    {
+      "title": "The Register: Huntress says the campaign is ongoing, how the PRT survives a password change, what to check, Microsoft didn't answer",
+      "url": "https://www.theregister.com/security/2026/12/04/microsoft-365-phishers-make-themselves-at-home-in-hundreds-of-corporate-networks/5314595",
+      "date": "4 Dec"
+    },
+    {
+      "title": "Microsoft Threat Intelligence: Storm-2372 device code phishing, Authentication Broker device registration (update 14 Feb 2025), mitigations; tied to Midnight Blizzard (update 31 Jul 2026)",
+      "url": "https://www.microsoft.com/en-us/security/blog/2025/02/13/storm-2372-conducts-device-code-phishing-campaign/",
+      "date": "13 Feb 2025"
+    },
+    {
+      "title": "Microsoft Learn: Get-MgDevice, -All and -Property, Device.Read.All",
+      "url": "https://learn.microsoft.com/en-us/powershell/module/microsoft.graph.identity.directorymanagement/get-mgdevice?view=graph-powershell-1.0"
+    },
+    {
+      "title": "Microsoft Learn: list devices, displayName and operatingSystemVersion properties, Global Reader role",
+      "url": "https://learn.microsoft.com/en-us/graph/api/device-list?view=graph-rest-1.0"
+    },
+    {
+      "title": "CISA KEV catalog: no CVE involved, so nothing listed",
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"
+    },
+    {
+      "title": "Microsoft Learn: device resource, displayName, operatingSystemVersion and registrationDateTime",
+      "url": "https://learn.microsoft.com/en-us/graph/api/resources/device?view=graph-rest-1.0"
+    }
+  ],
+  "changes": [
+    {
+      "date": "2026-12-05",
+      "text": "Published."
+    }
+  ],
+  "orgs": [
+    {
+      "name": "Microsoft (Entra ID)",
+      "url": "https://www.microsoft.com/en-us/security/business/identity-access/microsoft-entra-id"
+    },
+    {
+      "name": "Huntress, the security firm that found the campaign",
+      "url": "https://www.huntress.com/"
+    }
+  ]
+}
