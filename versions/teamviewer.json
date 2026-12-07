@@ -1,0 +1,56 @@
+{
+  "id": "teamviewer",
+  "name": "TeamViewer",
+  "about": "The fixed TeamViewer client on each line. Each one fixes every TeamViewer bug we cover.",
+  "feed": null,
+  "latest_from": [
+    "https://community.teamviewer.com/English/categories/change-logs-en",
+    "https://www.teamviewer.com/en/resources/trust-center/security-bulletins/"
+  ],
+  "filter": "teamviewer",
+  "checked": "2026-12-07",
+  "lines": [
+    {
+      "line": "15.84",
+      "key": "15.84",
+      "latest": "15.84.7",
+      "released": "2026-12-07",
+      "note": "Full Client, Host and QuickSupport on Windows, Linux and macOS; Portable and the ARM client on Windows"
+    },
+    {
+      "line": "15.64 (Windows 7 and 8)",
+      "key": "15.64",
+      "latest": "15.64.12"
+    },
+    {
+      "line": "14.7",
+      "key": "14.7",
+      "latest": "14.7.48883"
+    },
+    {
+      "line": "13.2",
+      "key": "13.2",
+      "latest": "13.2.36233",
+      "note": "Windows; 13.2.154025 on Linux, 13.2.154024 on macOS"
+    }
+  ],
+  "older": "Phone apps: QuickSupport 15.84.325 (Android) and 15.84.419 (iOS), Host 15.84.326 (Android) or later.",
+  "sources": [
+    {
+      "title": "TeamViewer: security bulletin TV-2026-1017, fixed versions per client and platform",
+      "url": "https://www.teamviewer.com/en/resources/trust-center/security-bulletins/tv-2026-1017/"
+    },
+    {
+      "title": "TeamViewer Community: Windows hotfix 15.84.7",
+      "url": "https://community.teamviewer.com/English/discussion/152389/windows-hotfix-v15-84-7"
+    },
+    {
+      "title": "TeamViewer Community: macOS hotfix 15.84.7",
+      "url": "https://community.teamviewer.com/English/discussion/152387/macos-hotfix-v15-84-7"
+    },
+    {
+      "title": "TeamViewer Community: Linux hotfix 15.84.7",
+      "url": "https://community.teamviewer.com/English/discussion/152385/linux-hotfix-v15-84-7"
+    }
+  ]
+}

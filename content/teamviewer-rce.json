@@ -1,0 +1,148 @@
+{
+  "slug": "teamviewer-rce",
+  "name": "TeamViewer RCE",
+  "aliases": [
+    "teamviewer",
+    "teamviewer remote",
+    "teamviewer tensor",
+    "teamviewer one",
+    "quicksupport",
+    "quick support",
+    "teamviewer host",
+    "teamviewer portable",
+    "tv-2026-1017",
+    "remote desktop",
+    "remote access",
+    "rce",
+    "vulnerability chain"
+  ],
+  "cves": [
+    "CVE-2026-125690"
+  ],
+  "product": "TeamViewer",
+  "disclosed": "2026-12-07",
+  "updated": "2026-12-07",
+  "verdict": "if",
+  "tile_line": "No login needed. No exploit or attacks yet.",
+  "tldr": "A chain of flaws in TeamViewer clients could let an attacker with no login run code on your device over the network. No exploit is public and no attacks are known. Update every client to the latest version (15.84.7 on desktop); if you can't yet, stop it.",
+  "summary": "TeamViewer rates it 10.0 out of 10, says it came in through its bug bounty and is holding back technical details until users have had time to update. As an extra measure on its side, devices on an affected version now accept connections only from partners that have connected to them before; TeamViewer says this doesn't replace the update and doesn't say whether an attack has to go through its servers. TeamViewer DEX, Frontline and Engage aren't affected.",
+  "status": {
+    "exploit": "none",
+    "attacks": "none",
+    "kev": null,
+    "no_login": true,
+    "scare": 2.7
+  },
+  "status_cite": {
+    "exploit": [
+      1
+    ],
+    "attacks": [
+      1
+    ],
+    "kev": [
+      6
+    ],
+    "no_login": [
+      2
+    ]
+  },
+  "affected": [
+    {
+      "label": "A TeamViewer client without the fix",
+      "text": "Desktop Full Client, Host and QuickSupport before 15.84.7 on Windows, Linux and macOS, and Portable and the ARM client before 15.84.7 on Windows. Older lines have their own fixes: 15.64.12 (Windows 7 and 8), 14.7.48883 and 13.2 (13.2.36233 on Windows, 13.2.154025 on Linux, 13.2.154024 on macOS). Phone apps are affected too, for example QuickSupport for Android before 15.84.325 and for iOS before 15.84.419, Host for Android before 15.84.326. To see your version, click Help, About TeamViewer in the app.",
+      "cite": [
+        1,
+        2,
+        5
+      ]
+    },
+    {
+      "label": "It's running",
+      "text": "TeamViewer's fallback for devices it can't update yet is stopping the TeamViewer apps and services, including the background service, so a client that isn't running is likely out of reach. That's our reading; TeamViewer hasn't said how the attack works.",
+      "cite": [
+        1
+      ]
+    }
+  ],
+  "do": [
+    {
+      "label": "Update TeamViewer",
+      "text": "On desktop, go to 15.84.7 or the latest version, which TeamViewer recommends. Auto-update only checks weekly by default, so don't wait for it: click Help, Check for new version (in the Classic interface, the ≡ menu, Check for new version). The 14.7 and 13.2 Full Client fixes come only as in-product updates. Phone apps update from Google Play and the App Store.",
+      "versions": [
+        "teamviewer"
+      ],
+      "cite": [
+        1,
+        3,
+        4
+      ]
+    },
+    {
+      "label": "Can't update yet: stop it",
+      "text": "TeamViewer says to stop the TeamViewer apps and services on affected devices until the update is in.",
+      "cite": [
+        1
+      ]
+    },
+    {
+      "label": "TeamViewer's own block isn't enough",
+      "text": "Until a device is updated, TeamViewer's servers only let partners that have connected to it before reach it; new connections work again after the update. TeamViewer says this \"does not replace the security update\".",
+      "cite": [
+        1
+      ]
+    },
+    {
+      "label": "Why it's not Patch now",
+      "text": "TeamViewer says there's no sign of exploitation and that the bug wasn't publicly known before its bulletin; no exploit code is public and it's not in CISA's list of exploited bugs. A public exploit or attacks would make it Patch now: TeamViewer itself warns the gap between a fix and the first attacks keeps getting shorter. TeamViewer will publish technical details later; we'll check again then, and by 10 Dec 2026 at the latest.",
+      "cite": [
+        1,
+        6
+      ]
+    }
+  ],
+  "fixed_in": {
+    "teamviewer": {
+      "15.84": "15.84.7",
+      "15.64": "15.64.12",
+      "14.7": "14.7.48883",
+      "13.2": "13.2.36233"
+    }
+  },
+  "sources": [
+    {
+      "title": "TeamViewer: security bulletin TV-2026-1017, no exploitation seen, fixed versions, server-side block, stop apps if you can't update",
+      "url": "https://www.teamviewer.com/en/resources/trust-center/security-bulletins/tv-2026-1017/",
+      "date": "7 Dec"
+    },
+    {
+      "title": "CVE record: CVE-2026-125690, unauthenticated remote code execution in TeamViewer Remote, Tensor and ONE clients",
+      "url": "https://www.cve.org/CVERecord?id=CVE-2026-125690",
+      "date": "7 Dec"
+    },
+    {
+      "title": "TeamViewer Community: Windows hotfix 15.84.7, released 7 Dec 2026, critical security update",
+      "url": "https://community.teamviewer.com/English/discussion/152389/windows-hotfix-v15-84-7",
+      "date": "7 Dec"
+    },
+    {
+      "title": "TeamViewer: Update TeamViewer, auto-update checks weekly by default, Check for new version",
+      "url": "https://www.teamviewer.com/en/global/support/knowledge-base/teamviewer-remote/update/update-teamviewer/"
+    },
+    {
+      "title": "TeamViewer Community: the client version is under Help, About TeamViewer",
+      "url": "https://community.teamviewer.com/English/discussion/119406/how-do-i-know-what-version-of-teamviewer-i-have",
+      "date": "2 Nov 2021"
+    },
+    {
+      "title": "CISA KEV catalog: not listed (checked 7 Dec 2026)",
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"
+    }
+  ],
+  "changes": [
+    {
+      "date": "2026-12-07",
+      "text": "Published."
+    }
+  ]
+}
