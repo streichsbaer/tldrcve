@@ -3,7 +3,7 @@
   "title": "DoorDash breach by attackers using AI tools",
   "cves": [],
   "product": "DoorDash",
-  "disclosed": "2026-12-04",
+  "disclosed": "2026-12-03",
   "evaluated": "2026-12-05",
   "decision": "watch",
   "recheck": "2026-12-12",
@@ -20,6 +20,12 @@
       "cite": [
         2,
         1
+      ]
+    },
+    {
+      "text": "DoorDash told CityNews the information was taken from its systems between 22 Oct and 25 Nov 2026, and that it found the breach in November. CityNews published the spokesperson's statement on 3 Dec; DoorDash didn't say how many Canadian accounts were affected.",
+      "cite": [
+        3
       ]
     },
     {
@@ -60,9 +66,18 @@
     {
       "title": "DoorDash help center: what to know about the November 2026 security incident, data accessed and not, Q&A (text supplied by the user on 5 Dec; returns 403 to our fetcher)",
       "url": "https://help.doordash.com/en-us/dashers/article/dx-november-2026-security-incident"
+    },
+    {
+      "title": "CityNews Toronto: DoorDash spokesperson statement; data taken between 22 Oct and 25 Nov 2026; customers emailed; reported to police (text supplied by the user on 7 Dec)",
+      "url": "https://toronto.citynews.ca/2026/12/03/doordash-says-some-customer-information-breached-in-cybersecurity-incident/",
+      "date": "3 Dec"
     }
   ],
   "history": [
+    {
+      "date": "2026-12-07",
+      "text": "Added the 22 Oct to 25 Nov 2026 access window from CityNews (text supplied by the user), and set disclosed to 3 Dec, the date of the earliest dated report (CityNews). Still no count or entry point; decision unchanged."
+    },
     {
       "date": "2026-12-05",
       "text": "Evaluated: watch. Contact data only, no count, nothing for readers to check beyond phishing caution. Facts checked against DoorDash's own notice."

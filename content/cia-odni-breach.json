@@ -11,16 +11,25 @@
     "us intelligence",
     "breach",
     "hack",
-    "unclassified"
+    "unclassified",
+    "artex",
+    "china",
+    "autumn-27",
+    "nga",
+    "national geospatial-intelligence agency",
+    "fbi",
+    "usda",
+    "ncic",
+    "national crime information center"
   ],
   "cves": [],
   "product": "CIA and ODNI",
   "disclosed": "2026-11-24",
-  "updated": "2026-11-25",
+  "updated": "2026-12-06",
   "verdict": "watch",
-  "tile_line": "Intelligence analysis system breached. Entry unknown.",
-  "tldr": "Attackers breached an unclassified system the CIA and the Office of the Director of National Intelligence (ODNI) use for open-source intelligence, reported on 24 Nov 2026. No entry point, product or CVE is named, so nothing known to patch yet.",
-  "summary": "The New York Times broke it, citing US officials and people familiar with the matter; it says the system pulls in public material, social media, satellite imagery and bought data, and that information at other federal agencies was likely exposed too. A source told CyberScoop it \"did not involve our classified networks or classified information\", but said there was a disruption; an ODNI representative says there were \"no disruptions to critical capabilities or classified systems\". The CIA declined to comment.",
+  "tile_line": "China suspected, per unnamed officials. Entry unknown.",
+  "tldr": "Attackers breached an unclassified CIA and ODNI intelligence system, reported 24 Nov 2026. Unnamed officials told the NYT China-affiliated hackers with the AI tool ARTEX were most likely behind it and FBI and USDA breaches. Entry unknown; nothing to patch.",
+  "summary": "The New York Times broke it, citing US officials and people familiar with the matter; it says the system pulls in public material, social media, satellite imagery and bought data, and that information at other federal agencies was likely exposed too. A source told CyberScoop it \"did not involve our classified networks or classified information\", but said there was a disruption; an ODNI representative says there were \"no disruptions to critical capabilities or classified systems\". The CIA declined to comment. ARTEX is an AI tool that automates finding and breaking into systems; Nextgov reported on 24 Nov that it is believed to have been used here, and on 4 Dec the NYT reported that officials are now more confident China-affiliated hackers were most likely behind the breach, and that compromises of the FBI's National Crime Information Center and the Agriculture Department also look likely to be the work of China-linked hackers using ARTEX, according to some of those officials and cybersecurity experts. The NYT says it isn't clear how significant any of the breaches were, and China's embassy pushes back. The tool alone doesn't point to anyone: Nextgov says it was built by a Chinese engineer known as Autumn-27 and has become a favourite of criminal hackers, Microsoft has seen six groups use it, including the China-linked Salt Typhoon and two linked to North Korea, and Amazon's CJ Moses says widely used software makes it harder to tell who is behind an intrusion. The NYT also reported that the National Geospatial-Intelligence Agency was affected at the same time.",
   "incident": {
     "checks": {
       "confirmed": {
@@ -37,9 +46,10 @@
         ]
       },
       "reach": {
-        "state": "part",
+        "state": "yes",
         "cite": [
-          2
+          2,
+          5
         ]
       },
       "entry": {
@@ -62,8 +72,10 @@
     "tags": [
       "unknown"
     ],
-    "text": "Not disclosed. Investigators haven't said who did it or what data was taken, and no report says how they got in.",
+    "text": "Not disclosed: no report says how they got in. Unnamed US officials told the NYT they are now more confident China-affiliated hackers using ARTEX were most likely behind it; no agency has said so on the record, China's embassy pushes back, and the FBI's Brett Leatherman said only that activity involving ARTEX on federal networks looked \"similar\" to what the industry was tracking.",
     "cite": [
+      9,
+      7,
       2
     ]
   },
@@ -110,6 +122,39 @@
       "cite": [
         4
       ]
+    },
+    {
+      "date": "2026-11-24",
+      "who": "press",
+      "text": "Nextgov reports that ARTEX, an AI tool that automatically finds and breaks into systems, is believed to have been used in the breach, without saying who believes it. It also says the NYT reported the National Geospatial-Intelligence Agency was affected at the same time.",
+      "cite": [
+        5
+      ]
+    },
+    {
+      "date": "2026-12-04",
+      "who": "official",
+      "text": "The NYT, citing US officials, reports they are now more confident China-affiliated hackers were most likely behind this breach, and that compromises of the FBI's National Crime Information Center and the Agriculture Department also appear likely to be the work of China-linked hackers using ARTEX, according to some of those officials and cybersecurity experts. It says it isn't clear how significant any of the breaches were.",
+      "cite": [
+        9,
+        6
+      ]
+    },
+    {
+      "date": "2026-12-04",
+      "who": "record",
+      "text": "China's embassy in Washington says Beijing opposes \"the dissemination of disinformation for political purposes and the use of cybersecurity issues to smear China\". The CIA declines to comment; the FBI and the Agriculture Department don't respond to the NYT.",
+      "cite": [
+        9
+      ]
+    },
+    {
+      "date": "2026-12-04",
+      "who": "record",
+      "text": "Asked about ARTEX and similar tools on federal networks, the FBI's Brett Leatherman tells Nextgov the activity looked \"similar\" to what the cyber industry was tracking. He doesn't name an attacker.",
+      "cite": [
+        7
+      ]
     }
   ],
   "status": {
@@ -134,19 +179,20 @@
   "do": [
     {
       "label": "Nothing to clean up yet",
-      "text": "None of the reports names a product, flaw or fix, so there's nothing known to install or change. All three reports list it among other recent federal incidents, but none says they're connected.",
+      "text": "None of the reports names a product, flaw or fix, so there's nothing known to install or change. The NYT's unnamed officials say China-affiliated hackers using ARTEX were most likely behind this breach and likely behind compromises at the FBI and USDA, but nobody has said how they got in.",
       "cite": [
         1,
         2,
-        4
+        9
       ]
     },
     {
       "label": "What would change this",
-      "text": "We'll update this page, and link the right vulnerability page, if officials or researchers name how the attackers got in, a product or CVE, or who did it. We'll check again by 1 Dec 2026.",
+      "text": "We'll update this page, and link the right vulnerability page, if officials or researchers name how the attackers got in or a product or CVE, or confirm on the record who did it. We'll check again by 13 Dec 2026.",
       "cite": [
         1,
-        2
+        2,
+        9
       ]
     }
   ],
@@ -170,9 +216,38 @@
       "title": "Investing.com: summarises the NYT and Bloomberg; an ODNI representative says no disruptions to critical capabilities or classified systems; Bloomberg's source says the issue is resolved",
       "url": "https://www.investing.com/news/economy-news/hackers-breach-unclassified-cia-and-odni-intelligence-system-reports-say-5049305",
       "date": "24 Nov"
+    },
+    {
+      "title": "Nextgov/FCW: CIA, ODNI system breach confirmed by a person familiar; ARTEX believed used; NYT says NGA also affected",
+      "url": "https://www.nextgov.com/cybersecurity/2026/11/cia-odni-unclassified-intelligence-system-hacked/417438/",
+      "date": "24 Nov"
+    },
+    {
+      "title": "Dustin Volz (New York Times) on Bluesky: sources say China-affiliated hackers using ARTEX are most likely responsible",
+      "url": "https://bsky.app/profile/dustinvolz.bsky.social/post/3n3un2bb45k2v",
+      "date": "4 Dec"
+    },
+    {
+      "title": "Nextgov/FCW: the FBI's Brett Leatherman says activity involving ARTEX on federal networks looked \"similar\" to what industry tracks; Microsoft saw six groups adopt ARTEX",
+      "url": "https://www.nextgov.com/cybersecurity/2026/12/fbi-cyber-chief-wants-companies-prepare-now-quantum-resistant-encryption/417575/",
+      "date": "4 Dec"
+    },
+    {
+      "title": "Nextgov/FCW: what ARTEX is; Amazon's CJ Moses says widely used tools make attribution harder and he hadn't seen ARTEX in the federal intrusions",
+      "url": "https://www.nextgov.com/cybersecurity/2026/12/artex-and-other-ai-hacking-tools-are-giving-government-defenders-less-time-react/417500/",
+      "date": "1 Dec"
+    },
+    {
+      "title": "New York Times: officials now more confident China-affiliated hackers were most likely behind the intelligence system breach; FBI NCIC and USDA compromises also likely China-linked with ARTEX; China denies; significance unclear (text supplied by the user on 7 Dec)",
+      "url": "https://www.nytimes.com/2026/12/04/us/politics/ai-china-computer-security.html",
+      "date": "4 Dec"
     }
   ],
   "changes": [
+    {
+      "date": "2026-12-06",
+      "text": "Unnamed officials told the NYT they are now more confident China-affiliated hackers using the AI tool ARTEX were most likely behind this breach, and tied FBI and USDA compromises to China-linked hackers too; China's embassy pushes back. Added to the TL;DR, root cause and timeline, with Nextgov's earlier ARTEX report and the FBI's comment."
+    },
     {
       "date": "2026-11-25",
       "text": "Published."
