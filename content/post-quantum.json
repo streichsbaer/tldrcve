@@ -34,7 +34,13 @@
     "secp256r1",
     "certificate chain",
     "mozilla",
-    "classical cryptanalysis"
+    "classical cryptanalysis",
+    "openai",
+    "joint statement",
+    "ai cryptography research",
+    "nsa restrictions",
+    "reuters",
+    "google"
   ],
   "cves": [],
   "product": "Cryptography",
@@ -54,6 +60,10 @@
     {
       "name": "Anthropic",
       "url": "https://www.anthropic.com/"
+    },
+    {
+      "name": "OpenAI",
+      "url": "https://openai.com/"
     }
   ],
   "disclosed": "2026-11-30",
@@ -135,12 +145,14 @@
     {
       "claim": "AI companies found weaknesses in cryptography that's in use",
       "state": "confirmed",
-      "text": "ONCD, NSA and CISA say \"American SI companies have disclosed discoveries that impact the security of some cryptography currently in use\" (SI is their term for super intelligence), but that these \"do not present an immediate and widespread threat\". None of the 2 Dec statements say which algorithms or which companies. Mozilla says the details weren't disclosed to it, but it understands there has been \"a substantial advance in classical cryptanalysis of at least one widely deployed public-key cryptosystem\".",
+      "text": "ONCD, NSA and CISA say \"American SI companies have disclosed discoveries that impact the security of some cryptography currently in use\" (SI is their term for super intelligence), but that these \"do not present an immediate and widespread threat\". None of the 2 Dec statements say which algorithms or which companies. Mozilla says the details weren't disclosed to it, but it understands there has been \"a substantial advance in classical cryptanalysis of at least one widely deployed public-key cryptosystem\". On 5 Dec Anthropic and OpenAI said their researchers separately found weaknesses \"in the underlying mathematics\" while testing unreleased models, that these are what the government referred to on 2 Dec, and that they don't affect NIST's post-quantum standards.",
       "cite": [
         1,
         2,
         3,
-        44
+        44,
+        54,
+        55
       ]
     },
     {
@@ -181,14 +193,14 @@
     },
     {
       "claim": "The lattice paper is what the government warned about",
-      "state": "unconfirmed",
-      "text": "Cloudflare's CEO, who says he was briefed, answered a question about the lattice review with \"Two completely separate things.\" The government hasn't said either way. Its statement says the discoveries affect cryptography \"currently in use\"; the lattice paper's reviewers say it doesn't affect deployed systems, and NSA's advice is to move to the lattice-based ML-KEM and ML-DSA.",
+      "state": "false",
+      "text": "Anthropic and OpenAI say the weaknesses their researchers found, which the government referred to on 2 Dec, \"are also unrelated to Anthropic's recent papers on lattice cryptography\". Cloudflare's CEO, who says he was briefed, had already called them \"Two completely separate things.\" The government itself hasn't said. The lattice paper's reviewers say it doesn't affect deployed systems.",
       "cite": [
+        54,
+        55,
         28,
-        1,
         11,
-        12,
-        3
+        12
       ]
     },
     {
@@ -198,6 +210,16 @@
       "cite": [
         11,
         13
+      ]
+    },
+    {
+      "claim": "NSA asked AI labs to pause cryptography research",
+      "state": "unconfirmed",
+      "text": "Two anonymous sources told Reuters that Google, OpenAI and Anthropic paused AI-powered cryptography research at NSA's request (Google in November, per both; Anthropic since October, per one), and that NSA is weighing security clearances for such work, limits on commercial AI users finding weaknesses, and a first look at significant findings. Reuters couldn't determine whether these would be formal requirements. It notes The Information reported an OpenAI pause, and the NYT that the OpenAI and Anthropic pauses came at NSA's behest. Anthropic and OpenAI's own statement mentions no pause, but cites cryptographer Shafi Goldwasser: slowing legitimate research won't keep adversaries from making similar discoveries. They say they consulted the government on what to disclose and when, restricted access to the findings, aren't publishing their methods, and are adding safeguards so their models don't help develop new attacks on widely used cryptography.",
+      "cite": [
+        56,
+        54,
+        55
       ]
     },
     {
@@ -463,6 +485,23 @@
       "text": "NIST says it \"remains confident in the security of our post-quantum cryptography standards\" after assessing Anthropic's results, and \"will soon release a revised and more aggressive deprecation timeline\" for quantum-vulnerable algorithms. It gives no date and names no algorithm.",
       "cite": [
         49
+      ]
+    },
+    {
+      "date": "2026-12-05",
+      "who": "record",
+      "text": "Anthropic and OpenAI say their researchers separately found the weaknesses the government referred to on 2 Dec, that these are unrelated to Anthropic's lattice papers, and that they're moving their own systems to post-quantum by the first half of 2027. They have restricted access to the findings and won't publish their methods.",
+      "cite": [
+        54,
+        55
+      ]
+    },
+    {
+      "date": "2026-12-06",
+      "who": "anonymous",
+      "text": "Two people familiar with the matter tell Reuters that NSA is weighing restrictions on AI-powered cryptography research by AI companies, and that Google, OpenAI and Anthropic have paused such research at NSA's request. NSA, Google, OpenAI and Anthropic did not immediately respond.",
+      "cite": [
+        56
       ]
     }
   ],
@@ -836,12 +875,27 @@
       "title": "OpenSSH portable: commit switching ssh-keygen's default key type to ECDSA P-384",
       "url": "https://github.com/openssh/openssh-portable/commit/5b63da24d393ec5f08ec4371e09b692fc86587a8",
       "date": "2026-12-03"
+    },
+    {
+      "title": "Anthropic: joint statement with OpenAI on recent advances in cryptography",
+      "url": "https://www.anthropic.com/news/joint-statement-cryptography",
+      "date": "5 Dec"
+    },
+    {
+      "title": "OpenAI: same joint statement with Anthropic",
+      "url": "https://openai.com/index/joint-statement-recent-advances-cryptography/",
+      "date": "5 Dec"
+    },
+    {
+      "title": "CNBC: Reuters report, NSA weighing restrictions on AI cryptography research; labs paused at NSA's request, per two anonymous sources",
+      "url": "https://www.cnbc.com/2026/12/06/nsa-ai-restrictions-cryptography.html",
+      "date": "6 Dec"
     }
   ],
   "changes": [
     {
       "date": "2026-12-07",
-      "text": "Upstream OpenSSH switched ssh-keygen's default key type from Ed25519 to ECDSA P-384 on 3 Dec 2026 (not yet released, no reason given); added to the SSH step."
+      "text": "Upstream OpenSSH switched ssh-keygen's default key type from Ed25519 to ECDSA P-384 on 3 Dec 2026 (not yet released, no reason given); added to the SSH step. Anthropic and OpenAI say their researchers separately found the weaknesses the government referred to on 2 Dec, that they are unrelated to Anthropic's lattice papers (our claim \"The lattice paper is what the government warned about\" is now False), and that they'll move their own systems to post-quantum by the first half of 2027; added to claims, timeline and deadlines. Two anonymous sources told Reuters that Google, OpenAI and Anthropic paused AI cryptography research at NSA's request and that NSA is weighing limits on it; new claim, \"NSA asked AI labs to pause cryptography research\" (unconfirmed), and timeline line."
     },
     {
       "date": "2026-12-06",
@@ -874,6 +928,15 @@
       "text": "Fully post-quantum across its products and infrastructure, moved up from 2029; its first Merkle Tree Certificates, post-quantum certificates for the web, are planned for early 2027.",
       "cite": [
         37
+      ]
+    },
+    {
+      "when": "First half of 2027",
+      "who": "Anthropic's and OpenAI's own systems",
+      "text": "Moved to post-quantum, brought forward from several years out; critical systems finish earlier.",
+      "cite": [
+        54,
+        55
       ]
     },
     {

@@ -1,0 +1,182 @@
+{
+  "slug": "exchange-owa-xss",
+  "name": "Exchange OWA XSS",
+  "aliases": [
+    "exchange",
+    "exchange server",
+    "exchange se",
+    "exchange subscription edition",
+    "owa",
+    "outlook on the web",
+    "outlook web access",
+    "xss",
+    "cross-site scripting",
+    "cwe-79",
+    "spoofing",
+    "zero-day",
+    "eomt",
+    "em service",
+    "emergency mitigation",
+    "exchange 2016",
+    "exchange 2019",
+    "cve-2026-42897",
+    "microsoft"
+  ],
+  "cves": [
+    "CVE-2026-145693"
+  ],
+  "product": "Exchange Server",
+  "disclosed": "2026-12-06",
+  "updated": "2026-12-07",
+  "verdict": "now",
+  "tile_line": "Exploited via email. No patch, only a mitigation.",
+  "tldr": "A crafted email can run an attacker's script when read in Outlook on the web on an on-premises Exchange Server, letting them read and send mail as the user. Microsoft sees attacks and has no patch yet. Check that its mitigation is in place.",
+  "summary": "Microsoft calls it a spoofing bug (cross-site scripting, CVSS 9.3). Its mitigation is the same one it shipped for CVE-2026-42897, an Exchange cross-site scripting bug from May 2026 that is on CISA's KEV list and that Microsoft has since patched. The mitigation relies on Content Security Policy, so it doesn't protect people using Internet Explorer or Edge in IE mode; it breaks OWA's Print Calendar, can break inline images in the reading pane, can make published calendars fail with error 500, and can set off OWACalendar.Proxy health alerts, which Microsoft says to ignore. Exchange Online isn't affected.",
+  "status": {
+    "exploit": "none",
+    "attacks": "seen",
+    "kev": null,
+    "no_login": true,
+    "scare": 3.2
+  },
+  "status_cite": {
+    "exploit": [
+      1
+    ],
+    "attacks": [
+      1,
+      2
+    ],
+    "no_login": [
+      1
+    ],
+    "kev": [
+      4
+    ]
+  },
+  "affected": [
+    {
+      "label": "On-premises Exchange Server",
+      "text": "Exchange Server Subscription Edition (SE) at any update level. Exchange 2016 and 2019 are out of support, and Microsoft says to consider them permanently vulnerable. Exchange Online isn't affected.",
+      "cite": [
+        2,
+        1
+      ]
+    },
+    {
+      "label": "Mail is read in Outlook on the web",
+      "text": "The attacker needs no account: they send a crafted email, and the script runs when a user views it in Outlook on the web (OWA). Microsoft's blog adds that \"certain interaction conditions\" must be met, without saying which.",
+      "cite": [
+        1,
+        2
+      ]
+    },
+    {
+      "label": "The mitigation isn't in place",
+      "text": "Microsoft's mitigation (ID `M2`, the same as for CVE-2026-42897) blocks the attack except for users on Internet Explorer or Edge in IE mode. This command lists the mitigations applied and blocked on each server; look for `M2` under applied, not blocked. Microsoft says servers that still have the May mitigation are covered, but see the first step: its sources disagree on which builds get it.",
+      "cmd": "Get-ExchangeServer | Format-List Name,MitigationsApplied,MitigationsBlocked",
+      "cite": [
+        1,
+        2,
+        3
+      ]
+    }
+  ],
+  "do": [
+    {
+      "label": "Check the mitigation applied",
+      "text": "Microsoft's blog says the Emergency Mitigation (EM) Service, on by default, applies it automatically on SE servers updated to June 2026 or later, and to confirm it with the Exchange Health Checker script (`aka.ms/ExchangeHealthChecker`), whose HTML report has a section on EM Service results. Microsoft's EM Service documentation disagrees: it lists `M2` for SE builds from RTM up to the June 2026 SU only, and Microsoft's fix for the May bug (build 15.02.2562.043) is that update. If your server runs a later update, don't assume the mitigation applied; check. If the EM Service is off, Microsoft says to turn it on.",
+      "cite": [
+        2,
+        3,
+        5,
+        6
+      ]
+    },
+    {
+      "label": "No EM Service: run EOMT",
+      "text": "The EM Service can't fetch new mitigations on builds older than June 2026, and some servers can't use it (disconnected or air-gapped). There, download the latest Exchange on-premises Mitigation Tool from `aka.ms/UnifiedEOMT` and run it in an elevated Exchange Management Shell, naming the May CVE as Microsoft says. For all servers at once: `Get-ExchangeServer | Where-Object { $_.ServerRole -ne \"Edge\" } | .\\EOMT.ps1 -CVE \"CVE-2026-42897\"`.",
+      "cmd": ".\\EOMT.ps1 -CVE \"CVE-2026-42897\"",
+      "cite": [
+        2,
+        1
+      ]
+    },
+    {
+      "label": "If it was skipped",
+      "text": "Two admins commenting on Microsoft's post (6 Dec 2026) report trouble on servers with current updates. One, on the November 2026 update, says EOMT version 26.07.21.1515 skips the server with \"Code fix applied for CVE-2026-42897\", and that `M2` was still in MitigationsBlocked after removing the May mitigation, following Microsoft's earlier guidance. The other says the mitigation isn't applied on current updates while the EOMT script is still old, quoting \"The applicability check for mitigations M2.* failed. Skipping mitigations\". One asks Microsoft for a tested procedure; Microsoft hadn't replied when we checked (7 Dec 2026). We think that fits the documentation's June 2026 limit. Until Microsoft answers, we'd treat such servers as unmitigated.",
+      "cite": [
+        2,
+        3
+      ]
+    },
+    {
+      "label": "Keep OWA off Internet Explorer",
+      "text": "The mitigation doesn't protect OWA opened in Internet Explorer or in Edge's IE mode, which don't support Content Security Policy. Our advice: make sure users open OWA in a current browser, not IE mode.",
+      "cite": [
+        1,
+        2
+      ]
+    },
+    {
+      "label": "Exchange 2016 and 2019",
+      "text": "Microsoft's blog says they're out of support and should be considered permanently vulnerable; its coming update is for SE only. Its EM Service documentation lists the same `M2` mitigation for 2016 and 2019 builds up to the June 2026 SU, so the sources differ on whether these servers can be mitigated. We'd plan the move to SE or Exchange Online, and until then treat OWA on these servers as exposed.",
+      "cite": [
+        2,
+        3
+      ]
+    },
+    {
+      "label": "Install the update when it ships",
+      "text": "Microsoft says it will release a security update for Exchange SE \"in the future\", with no date given. MSRC's entry lists no update yet, and calls the mitigation \"not a permanent security update\". We'll check again by 10 Dec 2026.",
+      "versions": [
+        "exchange"
+      ],
+      "cite": [
+        2,
+        1
+      ]
+    },
+    {
+      "label": "Why it's Patch now",
+      "text": "Microsoft says it's exploited, the attacker needs no login, the path is ordinary (an email read in OWA), every SE update level is affected and there's no patch. Microsoft hasn't said which setups the attacks hit, and its own sources disagree on which servers the mitigation reaches.",
+      "cite": [
+        1,
+        2
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "Microsoft (MSRC): CVE-2026-145693, Critical, exploited, CVSS vector, no update, mitigation FAQ",
+      "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-145693",
+      "date": "6 Dec"
+    },
+    {
+      "title": "Exchange Team blog: affected versions, Exchange Online not affected, mitigation options, known issues, update coming with no date (with admins' comments)",
+      "url": "https://techcommunity.microsoft.com/blog/exchange/addressing-the-exchange-server-december-2026-vulnerability-cve-2026-145693/4579588"
+    },
+    {
+      "title": "Microsoft Learn: Exchange Emergency Mitigation Service; mitigation M2 covers CVE-2026-42897 and CVE-2026-145693, up to the June 2026 SU; viewing applied mitigations",
+      "url": "https://learn.microsoft.com/en-us/exchange/exchange-emergency-mitigation-service"
+    },
+    {
+      "title": "CISA KEV catalog (2026.12.04): CVE-2026-145693 not listed; CVE-2026-42897, Exchange Server cross-site scripting, added 15 May 2026",
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"
+    },
+    {
+      "title": "Microsoft (MSRC): CVE-2026-42897, the May 2026 Exchange bug, fixed for SE in KB5094139 (build 15.02.2562.043)",
+      "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-42897"
+    },
+    {
+      "title": "Microsoft Learn: Exchange Server build numbers; SE June 2026 SU is 15.02.2562.043 (9 Jun 2026), November 2026 SU is 15.02.2562.057",
+      "url": "https://learn.microsoft.com/en-us/exchange/new-features/build-numbers-and-release-dates"
+    }
+  ],
+  "changes": [
+    {
+      "date": "2026-12-07",
+      "text": "Published."
+    }
+  ]
+}

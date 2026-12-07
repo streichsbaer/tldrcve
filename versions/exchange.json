@@ -1,0 +1,39 @@
+{
+  "id": "exchange",
+  "name": "Exchange Server",
+  "about": "On-premises Microsoft Exchange Server. No security update fixes the bug we cover yet.",
+  "feed": null,
+  "latest_from": [
+    "https://learn.microsoft.com/en-us/exchange/new-features/build-numbers-and-release-dates",
+    "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-145693"
+  ],
+  "filter": "exchange",
+  "checked": "2026-12-07",
+  "lines": [],
+  "unfixed": [
+    {
+      "line": "Subscription Edition",
+      "note": "No security update yet; Microsoft offers a mitigation and says an update is coming, no date given.",
+      "pages": [
+        "exchange-owa-xss"
+      ]
+    },
+    {
+      "line": "2016 and 2019",
+      "note": "Out of support: Microsoft says to consider them permanently vulnerable.",
+      "pages": [
+        "exchange-owa-xss"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "Exchange Team blog: SE update coming with no date; 2016 and 2019 permanently vulnerable",
+      "url": "https://techcommunity.microsoft.com/blog/exchange/addressing-the-exchange-server-december-2026-vulnerability-cve-2026-145693/4579588"
+    },
+    {
+      "title": "Microsoft (MSRC): CVE-2026-145693, no security update listed",
+      "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-145693"
+    }
+  ]
+}
