@@ -1,0 +1,323 @@
+{
+  "week": "2026-W49",
+  "tldr": "US agencies' 2 Dec warning that AI firms found unnamed weaknesses in some cryptography led the week; our post-quantum explainer covers it. Attacks are seen on five of the 14 new vulnerability pages, three in CISA's KEV. Three incidents got pages too.",
+  "intro": "CISA added Rejetto HFS and TYPO3's form upload bug to KEV on 30 Nov and Acronis's backup plugin for cPanel and Plesk on 3 Dec; Cacti and WP Rocket are exploited too, and Cacti has no fixed release yet. vBulletin2Shell has a public one-request exploit but no attacks yet. A phishing campaign planted rogue devices in the Entra ID tenants of 305 organisations. SoftwareOK's official downloads and Microsoft's agent-framework package on PyPI both shipped malware in November. Chrome plans to distrust ECDSA P-256 CA keys from 15 Mar 2027, and unnamed officials told the NYT that China-affiliated hackers were most likely behind [the CIA and ODNI breach](/cia-odni-breach/) and compromises at the FBI and USDA.",
+  "snapshot": {
+    "start": "2026-11-30",
+    "end": "2026-12-06",
+    "new": [
+      "entra-device-code-phishing",
+      "q-dir-desktopok-trojan",
+      "vbulletin2shell",
+      "agent-framework-pypi",
+      "acronis-backup-plugin",
+      "cacti-4http2root",
+      "rejetto-hfs",
+      "wp-rocket-rce",
+      "rabbitmq-oauth2-token",
+      "erlang-tls-client",
+      "django-2026-12-02",
+      "vite-dev-server",
+      "typo3-form-upload",
+      "edk2-pxe-boot",
+      "usb2shell",
+      "docker-sandboxes-kit-swap",
+      "mysql2-escaping",
+      "post-quantum"
+    ],
+    "changed": [
+      [
+        "2026-12-06",
+        "post-quantum",
+        "New claim: the theory that NSA has known about an elliptic-curve weakness since 2015 (unconfirmed)."
+      ],
+      [
+        "2026-12-06",
+        "cia-odni-breach",
+        "Unnamed officials told the NYT they are now more confident China-affiliated hackers using the AI tool ARTEX were most likely behind this breach, and tied FBI and USDA compromises to China-linked hackers too; China's embassy pushes back. Added to the TL;DR, root cause and timeline, with Nextgov's earlier ARTEX report and the FBI's comment."
+      ],
+      [
+        "2026-12-04",
+        "post-quantum",
+        "Tailscale 1.106 adds post-quantum key exchange when both devices run it; new step for sysadmins. Coinbase calls a \"Code Red\" on post-quantum work. Chrome plans to distrust ECDSA P-256 CA keys from 15 Mar 2027: new Website operators row (Plan now), deadline, step and claim; TL;DR updated. Mozilla says it understands there has been a substantial classical (not quantum) cryptanalysis advance against at least one widely deployed public-key system; added to claims, timeline and the TLS step. Cited OpenSSL's source for the chain check's version notes. Corrected how we quoted Mozilla on RSA-4096; cited LibreSSL's source. New claim: Schneier's unnamed source says P-256 is broken (unconfirmed). NIST says a revised, more aggressive deprecation timeline is coming soon; added to the timeline, the deadlines note and every place giving NIST's 2030 and 2035 dates. NIST remains confident in its post-quantum standards; added to two claims."
+      ],
+      [
+        "2026-12-03",
+        "sglang",
+        "SGLang 1.0.0 (1 Dec) locks the LoRA tensor and weight update routes behind an admin key and hides keys in /server_info, but leaves the dumper and image URL bugs open; still no official fix. New steps: update to 1.0.0 (our advice), set an admin key, leave DUMPER_SERVER_PORT unset, restrict media URLs. Corrections: since 0.5.22 the LoRA tensor route needs the admin key when one is set; we said it had no auth check. The TL;DR no longer says anyone who reaches the port can run code, since 1.0.0 refuses the risky admin routes without an admin key. The port check now lists every listening port: SGLang's port can be changed and the dumper has its own, which a firewall must cover too. A proxy that allows only inference routes doesn't stop the image URL bug. Rotate the admin key and SSL key file password as well; old logs and dumps can hold the keys. We no longer guess which two endpoints CVE-2026-15978 means."
+      ],
+      [
+        "2026-12-03",
+        "nfs2root",
+        "Red Hat released fixes for RHEL 9 (5.14.0-741.29.1.el9_9) and RHEL 10.3 (6.12.0-264.22.1.el10_3), plus RHEL 7 Extended Life and more of its older streams. RHEL 6 and Ubuntu still have no fix."
+      ],
+      [
+        "2026-12-02",
+        "openssl-encodeblock",
+        "OpenSSL 4.1.1 and 4.0.4 shipped on 1 Dec without this fix, though the CVE record still names them; the fix is still an open pull request. Debian's tracker also marks its OpenSSL 3.0, 3.5 and 3.6 packages vulnerable, so 3.x users shouldn't rule themselves out."
+      ],
+      [
+        "2026-12-02",
+        "azure-apim-secrets",
+        "Rechecked: still no public Microsoft advisory, CVE or KEV listing."
+      ],
+      [
+        "2026-11-30",
+        "php2shell",
+        "Added Palo Alto PAN-OS and Check Point gateways: both bundle PHP and report attacks on their web interfaces. The page should have said so since 21 Oct (PAN-OS affected; attacks reported from 27 Oct) and 12 Nov. Added their fixes, Check Point's indicators, and Fragnesia (CVE-2026-46300), the Linux root bug CISA says can be chained with PHP2Shell. \"Are you affected?\" is reworded so each item is one condition."
+      ],
+      [
+        "2026-11-30",
+        "brotli",
+        "Added ClickHouse: it bundles Brotli and reads Brotli-compressed requests, files and Parquet. The fixed Brotli 1.2.1 is in every 26.11 release and in 26.10.3.7, 26.9.27.3, 26.8.36.3 and 26.3.62.3. Unsupported lines such as 26.4 to 26.7 still bundle Brotli 1.0.9 and get no fix."
+      ]
+    ],
+    "releases": [
+      [
+        "2026-12-03",
+        "mysql2",
+        "mysql2",
+        "3",
+        "3.26.1"
+      ],
+      [
+        "2026-12-02",
+        "vite",
+        "Vite",
+        "8.4",
+        "8.4.1"
+      ],
+      [
+        "2026-12-02",
+        "nextjs",
+        "Next.js",
+        "16.5",
+        "16.5.0"
+      ],
+      [
+        "2026-12-02",
+        "litellm",
+        "LiteLLM",
+        "1.112",
+        "1.112.1"
+      ],
+      [
+        "2026-12-02",
+        "litellm",
+        "LiteLLM",
+        "1.108 (LTS)",
+        "1.108.23"
+      ],
+      [
+        "2026-12-02",
+        "istio",
+        "Istio",
+        "1.32",
+        "1.32.1"
+      ],
+      [
+        "2026-12-02",
+        "istio",
+        "Istio",
+        "1.31",
+        "1.31.5"
+      ],
+      [
+        "2026-12-02",
+        "istio",
+        "Istio",
+        "1.30",
+        "1.30.9"
+      ],
+      [
+        "2026-12-02",
+        "electron",
+        "Electron",
+        "45",
+        "45.6.0"
+      ],
+      [
+        "2026-12-02",
+        "electron",
+        "Electron",
+        "44",
+        "44.12.0"
+      ],
+      [
+        "2026-12-02",
+        "django",
+        "Django",
+        "6.1",
+        "6.1.4"
+      ],
+      [
+        "2026-12-02",
+        "django",
+        "Django",
+        "6.0",
+        "6.0.11"
+      ],
+      [
+        "2026-12-02",
+        "django",
+        "Django",
+        "5.2 LTS",
+        "5.2.20"
+      ],
+      [
+        "2026-12-02",
+        "chromium-browsers",
+        "Edge, Brave and Opera",
+        "Brave",
+        "1.100.62"
+      ],
+      [
+        "2026-12-02",
+        "chrome",
+        "Chrome",
+        "ChromeOS",
+        "158.0.8127.123"
+      ],
+      [
+        "2026-12-02",
+        "apache-roller",
+        "Apache Roller",
+        "6.1",
+        "6.1.8"
+      ],
+      [
+        "2026-12-02",
+        "acronis-backup",
+        "Acronis Backup for cPanel & WHM and Plesk",
+        "Plesk 1.8",
+        "1.8.12-659"
+      ],
+      [
+        "2026-12-01",
+        "microsoft-365-apps",
+        "Microsoft 365 Apps",
+        "Current Channel",
+        "2611 (20625.20174)"
+      ],
+      [
+        "2026-12-01",
+        "linux-kernel",
+        "Linux kernel",
+        "RHEL 10.3",
+        "6.12.0-264.22.1.el10_3"
+      ],
+      [
+        "2026-12-01",
+        "chrome",
+        "Chrome",
+        "158",
+        "158.0.8127.107"
+      ],
+      [
+        "2026-12-01",
+        "chrome",
+        "Chrome",
+        "Extended Stable 156",
+        "156.0.8078.129"
+      ],
+      [
+        "2026-11-30",
+        "docker-sandboxes",
+        "Docker Sandboxes (sbx)",
+        "0.x",
+        "0.55.0"
+      ],
+      [
+        "2026-11-30",
+        "acronis-backup",
+        "Acronis Backup for cPanel & WHM and Plesk",
+        "cPanel & WHM 1.9.3",
+        "1.9.3.1031"
+      ]
+    ],
+    "ahead": [
+      {
+        "date": "2026-12-08",
+        "kind": "patch-day",
+        "title": "Windows Patch Tuesday",
+        "product": "Microsoft Windows",
+        "note": "Windows monthly security updates come out on the second Tuesday of each month.",
+        "expected": false,
+        "url": "https://learn.microsoft.com/en-us/windows/deployment/update/release-cycle",
+        "source": "Microsoft: Windows monthly security update, second Tuesday of each month"
+      },
+      {
+        "date": "2026-12-08",
+        "kind": "release",
+        "title": "Chrome 159 stable",
+        "product": "Chrome",
+        "note": "Google's scheduled stable release day. Chrome updates itself; relaunch it to finish.",
+        "expected": false,
+        "url": "https://chromiumdash.appspot.com/schedule",
+        "source": "Chromium: release schedule"
+      },
+      {
+        "date": "2026-12-08",
+        "kind": "release",
+        "title": "Firefox 162",
+        "product": "Firefox",
+        "note": "Mozilla's scheduled release day. Update Firefox once it ships.",
+        "expected": false,
+        "url": "https://whattrainisitnow.com/release/?version=162",
+        "source": "Mozilla: Firefox 162 release schedule"
+      },
+      {
+        "date": "2026-12-14",
+        "kind": "deadline",
+        "title": "CISA deadline: TYPO3 form upload",
+        "product": "TYPO3 CMS",
+        "note": "CISA's fix-by date for US federal civilian agencies.",
+        "expected": false,
+        "url": "/typo3-form-upload/",
+        "source": "",
+        "match": "typo3 form upload typo3 cms cve-2026-125160 typo3 typo3 cms ext:form form framework typo3/cms-form fileupload imageupload typo3-core-sa-2026-029 typo3-core-sa-2026-032 information disclosure path disclosure xss cross-site scripting cve-2026-125163"
+      },
+      {
+        "date": "2026-12-15",
+        "kind": "patch-day",
+        "title": "Oracle Critical Security Patch Update",
+        "product": "Oracle",
+        "note": "Oracle's newer update stream, eight times a year, complementing the quarterly Critical Patch Updates.",
+        "expected": false,
+        "url": "https://www.oracle.com/security-alerts/",
+        "source": "Oracle: Critical Security Patch Update dates"
+      },
+      {
+        "date": "2026-12-17",
+        "kind": "deadline",
+        "title": "CISA deadline: Acronis cPanel bug",
+        "product": "Acronis Backup plugin",
+        "note": "CISA's fix-by date for US federal civilian agencies.",
+        "expected": false,
+        "url": "/acronis-backup-plugin/",
+        "source": "",
+        "match": "acronis cpanel bug acronis backup plugin cve-2026-87887 acronis acronis backup acronis backup plugin acronis cyber protect cpanel whm cpanel & whm plesk acronis backup extension for plesk sec-12645 sec-10986 web hosting msp information disclosure improper authorization cwe-863 cve-2026-87887 cve-2026-87886"
+      },
+      {
+        "date": "2026-12-17",
+        "kind": "release",
+        "title": "PHP releases",
+        "product": "PHP",
+        "note": "Not announced yet: PHP releases on a four-week cycle, and the last ones were on 19 Nov.",
+        "expected": true,
+        "url": "https://www.php.net/archive/2026.php#2026-11-18-1",
+        "source": "php.net: PHP's regular four-week release cycle"
+      },
+      {
+        "date": "2027-01-05",
+        "kind": "release",
+        "title": "Chrome 160 stable",
+        "product": "Chrome",
+        "note": "Google's scheduled stable release day. Chrome updates itself; relaunch it to finish.",
+        "expected": false,
+        "url": "https://chromiumdash.appspot.com/schedule",
+        "source": "Chromium: release schedule"
+      }
+    ]
+  }
+}

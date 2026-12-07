@@ -58,7 +58,7 @@
   ],
   "disclosed": "2026-11-30",
   "news": "2026-12-02",
-  "updated": "2026-12-04",
+  "updated": "2026-12-07",
   "tile_line": "Unnamed AI crypto finds; lattice attack is impractical.",
   "tldr": "US agencies say AI firms found unnamed weaknesses in some cryptography, but see no immediate, widespread threat. Browsers already use post-quantum key exchange. Chrome plans to distrust P-256 CA keys from 15 Mar 2027: site owners, check your chain.",
   "summary": "NSA tells national security systems to move to post-quantum cryptography \"immediately\", and NIST's final IR 8547 deprecates RSA and elliptic-curve cryptography after 2030 and disallows it after 2035; NIST says a revised, more aggressive timeline is coming, with no date given. NSA's advisory lists elliptic curves other than P-384 and P-521, and EdDSA, as not approved for national security systems; cryptographer Filippo Valsorda reads that as a sign that 256-bit curves like X25519 are weaker than thought, which NSA hasn't said.",
@@ -229,6 +229,17 @@
         42,
         44,
         49
+      ]
+    },
+    {
+      "claim": "NSA has known about this weakness since 2015",
+      "state": "unconfirmed",
+      "text": "A widely discussed 4 Dec blog post argues that the weakness behind NSA's advisory, which it takes to be in elliptic curves, is something NSA has known about since 2015, pointing to NSA's CNSA 1.0 list, which the post dates to 2015, requiring P-384 curves while still allowing 3072-bit RSA and Diffie-Hellman, and to NSA's advice that year not to spend on moving to elliptic curves. The author calls it a suspicion and a bet. It builds on Koblitz and Menezes's 2015 paper, which weighed theories about NSA's 2015 statement. No agency or vendor has said anything like it, and NSA's current advisory still lists P-384 as an approved classical option.",
+      "cite": [
+        50,
+        51,
+        3,
+        52
       ]
     },
     {
@@ -468,14 +479,15 @@
     {
       "label": "Check SSH",
       "who": "Sysadmins",
-      "text": "OpenSSH has used post-quantum key exchange by default since 9.0, and `mlkem768x25519-sha256` since 10.0 (9 Apr 2025); since 10.1 it warns when a connection isn't post-quantum. `ssh -Q kex` lists the key exchange algorithms your client supports. If you see the warning, OpenSSH says to update the server or check whether `KexAlgorithms` has disabled the post-quantum ones. For keys, OpenSSH 10.6 (6 Oct 2026) added hybrid post-quantum `ssh-mldsa44-ed25519` signatures, and Filippo Valsorda's advice is to update to 10.6 and rotate to those keys; we'd check first that every server and service you log in to accepts them.",
+      "text": "OpenSSH has used post-quantum key exchange by default since 9.0, and `mlkem768x25519-sha256` since 10.0 (9 Apr 2025); since 10.1 it warns when a connection isn't post-quantum. `ssh -Q kex` lists the key exchange algorithms your client supports. If you see the warning, OpenSSH says to update the server or check whether `KexAlgorithms` has disabled the post-quantum ones. For keys, OpenSSH 10.6 (6 Oct 2026) added hybrid post-quantum `ssh-mldsa44-ed25519` signatures, and Filippo Valsorda's advice is to update to 10.6 and rotate to those keys; we'd check first that every server and service you log in to accepts them. On 3 Dec 2026 upstream OpenSSH also switched `ssh-keygen`'s default key type from Ed25519 to ECDSA P-384 (and plain `-t ecdsa` from 256 to 384 bits); it isn't in a release yet, and the commit gives no reason.",
       "cmd": "ssh -Q kex",
       "cite": [
         19,
         20,
         21,
         35,
-        15
+        15,
+        53
       ]
     },
     {
@@ -804,9 +816,37 @@
       "title": "NIST: statement on recent research; a revised, more aggressive deprecation timeline coming",
       "url": "https://www.nist.gov/pqc/nist-statement-implications-recent-research-cryptographic-security",
       "date": "3 Dec"
+    },
+    {
+      "title": "Blog post: \"Did AI rediscover a cryptographic attack NSA had known since 2015?\", the author's theory",
+      "url": "https://an.dywa.ng/ecc.html",
+      "date": "4 Dec"
+    },
+    {
+      "title": "Koblitz and Menezes: \"A Riddle Wrapped in an Enigma\", weighing theories about NSA's 2015 statement on elliptic curves",
+      "url": "https://eprint.iacr.org/2015/1018",
+      "date": "2015"
+    },
+    {
+      "title": "Hacker News: discussion of the 2015 theory",
+      "url": "https://news.ycombinator.com/item?id=50762585",
+      "date": "4 Dec"
+    },
+    {
+      "title": "OpenSSH portable: commit switching ssh-keygen's default key type to ECDSA P-384",
+      "url": "https://github.com/openssh/openssh-portable/commit/5b63da24d393ec5f08ec4371e09b692fc86587a8",
+      "date": "2026-12-03"
     }
   ],
   "changes": [
+    {
+      "date": "2026-12-07",
+      "text": "Upstream OpenSSH switched ssh-keygen's default key type from Ed25519 to ECDSA P-384 on 3 Dec 2026 (not yet released, no reason given); added to the SSH step."
+    },
+    {
+      "date": "2026-12-06",
+      "text": "New claim: the theory that NSA has known about an elliptic-curve weakness since 2015 (unconfirmed)."
+    },
     {
       "date": "2026-12-04",
       "text": "Tailscale 1.106 adds post-quantum key exchange when both devices run it; new step for sysadmins. Coinbase calls a \"Code Red\" on post-quantum work. Chrome plans to distrust ECDSA P-256 CA keys from 15 Mar 2027: new Website operators row (Plan now), deadline, step and claim; TL;DR updated. Mozilla says it understands there has been a substantial classical (not quantum) cryptanalysis advance against at least one widely deployed public-key system; added to claims, timeline and the TLS step. Cited OpenSSL's source for the chain check's version notes. Corrected how we quoted Mozilla on RSA-4096; cited LibreSSL's source. New claim: Schneier's unnamed source says P-256 is broken (unconfirmed). NIST says a revised, more aggressive deprecation timeline is coming soon; added to the timeline, the deadlines note and every place giving NIST's 2030 and 2035 dates. NIST remains confident in its post-quantum standards; added to two claims.",
