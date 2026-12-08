@@ -21,10 +21,10 @@
   ],
   "product": "TeamViewer",
   "disclosed": "2026-12-07",
-  "updated": "2026-12-07",
+  "updated": "2026-12-08",
   "verdict": "if",
-  "tile_line": "No login needed. No exploit or attacks yet.",
-  "tldr": "A chain of flaws in TeamViewer clients could let an attacker with no login run code on your device over the network. No exploit is public and no attacks are known. Update every client to the latest version (15.84.7 on desktop); if you can't yet, stop it.",
+  "tile_line": "No login needed. No public exploit or attacks.",
+  "tldr": "A chain of flaws in TeamViewer clients could let an attacker with no login run code on your device over the network. No exploit is public and no attacks are known. Update every client (15.84.7 on the current desktop line); if you can't yet, stop it.",
   "summary": "TeamViewer rates it 10.0 out of 10, says it came in through its bug bounty and is holding back technical details until users have had time to update. As an extra measure on its side, devices on an affected version now accept connections only from partners that have connected to them before; TeamViewer says this doesn't replace the update and doesn't say whether an attack has to go through its servers. TeamViewer DEX, Frontline and Engage aren't affected.",
   "status": {
     "exploit": "none",
@@ -50,25 +50,18 @@
   "affected": [
     {
       "label": "A TeamViewer client without the fix",
-      "text": "Desktop Full Client, Host and QuickSupport before 15.84.7 on Windows, Linux and macOS, and Portable and the ARM client before 15.84.7 on Windows. Older lines have their own fixes: 15.64.12 (Windows 7 and 8), 14.7.48883 and 13.2 (13.2.36233 on Windows, 13.2.154025 on Linux, 13.2.154024 on macOS). Phone apps are affected too, for example QuickSupport for Android before 15.84.325 and for iOS before 15.84.419, Host for Android before 15.84.326. To see your version, click Help, About TeamViewer in the app.",
+      "text": "Desktop Full Client, Host and QuickSupport on Windows, Linux and macOS, and Portable and the ARM client on Windows, are affected unless they run 15.84.7 or later, or a fixed build on an older line: 15.64.12 (Windows 7 and 8), 14.7.48883, or 13.2.36233 on Windows, 13.2.154025 on Linux and 13.2.154024 on macOS. Phone and AR apps are affected too: QuickSupport for Android before 15.84.325 and for iOS before 15.84.419, Host for Android before 15.84.326, Assist AR (Pilot) for Android before 15.84.322 and for iOS before 15.84.425, Assist AR Smartglasses before 15.84.317, and the Android TeamViewerSDK before 15.84.316. On desktop, Help, About TeamViewer shows your version.",
       "cite": [
         1,
         2,
         5
-      ]
-    },
-    {
-      "label": "It's running",
-      "text": "TeamViewer's fallback for devices it can't update yet is stopping the TeamViewer apps and services, including the background service, so a client that isn't running is likely out of reach. That's our reading; TeamViewer hasn't said how the attack works.",
-      "cite": [
-        1
       ]
     }
   ],
   "do": [
     {
       "label": "Update TeamViewer",
-      "text": "On desktop, go to 15.84.7 or the latest version, which TeamViewer recommends. Auto-update only checks weekly by default, so don't wait for it: click Help, Check for new version (in the Classic interface, the ≡ menu, Check for new version). The 14.7 and 13.2 Full Client fixes come only as in-product updates. Phone apps update from Google Play and the App Store.",
+      "text": "On the current desktop line, go to 15.84.7 or later; on an older line, to the fixed build for your client and platform (listed above). Auto-update only checks weekly by default, so don't wait for it. In the current app, sign in, then click Help, Check for new version; in TeamViewer (Classic), open the ≡ menu, Check for new version. The 14.7 and 13.2 Full Client fixes come only as in-product updates. Phone apps update from Google Play and the App Store; the Android SDK comes through Maven.",
       "versions": [
         "teamviewer"
       ],
@@ -87,9 +80,10 @@
     },
     {
       "label": "TeamViewer's own block isn't enough",
-      "text": "Until a device is updated, TeamViewer's servers only let partners that have connected to it before reach it; new connections work again after the update. TeamViewer says this \"does not replace the security update\".",
+      "text": "Until a device is updated, TeamViewer's servers only let partners that have connected to it before reach it; new connections work again after the update. TeamViewer says this \"does not replace the security update\". It doesn't say whether incoming LAN connections, which don't go through its servers and are off by default, are affected.",
       "cite": [
-        1
+        1,
+        7
       ]
     },
     {
@@ -137,9 +131,17 @@
     {
       "title": "CISA KEV catalog: not listed (checked 7 Dec 2026)",
       "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"
+    },
+    {
+      "title": "TeamViewer: LAN connections, off by default, no TeamViewer servers involved",
+      "url": "https://www.teamviewer.com/en/global/support/knowledge-base/teamviewer-remote/remote-control/use-teamviewer-remote-in-lan/"
     }
   ],
   "changes": [
+    {
+      "date": "2026-12-08",
+      "text": "Clearer on who is affected: fixed builds on older lines aren't affected, and the Assist AR apps and Android SDK are. TeamViewer's server-side block covers connections through its servers; it doesn't say whether LAN connections are affected. We no longer say a client that isn't running is out of reach; TeamViewer hasn't said how the attack works."
+    },
     {
       "date": "2026-12-07",
       "text": "Published."

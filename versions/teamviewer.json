@@ -8,7 +8,7 @@
     "https://www.teamviewer.com/en/resources/trust-center/security-bulletins/"
   ],
   "filter": "teamviewer",
-  "checked": "2026-12-07",
+  "checked": "2026-12-08",
   "lines": [
     {
       "line": "15.84",
@@ -34,7 +34,7 @@
       "note": "Windows; 13.2.154025 on Linux, 13.2.154024 on macOS"
     }
   ],
-  "older": "Phone apps: QuickSupport 15.84.325 (Android) and 15.84.419 (iOS), Host 15.84.326 (Android) or later.",
+  "older": "Phone and AR apps: QuickSupport 15.84.325 (Android) and 15.84.419 (iOS), Host 15.84.326 (Android), Assist AR (Pilot) 15.84.322 (Android) and 15.84.425 (iOS), Assist AR Smartglasses 15.84.317, Android TeamViewerSDK 15.84.316, or later.",
   "sources": [
     {
       "title": "TeamViewer: security bulletin TV-2026-1017, fixed versions per client and platform",
