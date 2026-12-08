@@ -1,0 +1,224 @@
+{
+  "slug": "latitude-sh-incident",
+  "kind": "incident",
+  "name": "Latitude incident",
+  "aliases": [
+    "latitude.sh",
+    "latitude",
+    "latitudesh",
+    "megaport",
+    "mp1",
+    "bare metal",
+    "ssh",
+    "root password"
+  ],
+  "cves": [],
+  "product": "Latitude.sh",
+  "orgs": [
+    {
+      "name": "Latitude.sh, a bare-metal cloud host",
+      "url": "https://www.latitude.sh/"
+    },
+    {
+      "name": "Megaport, its owner",
+      "url": "https://www.megaport.com/"
+    }
+  ],
+  "disclosed": "2026-12-07",
+  "updated": "2026-12-08",
+  "verdict": "if",
+  "tile_line": "Unexplained incident; customers report SSH logins.",
+  "tldr": "Latitude.sh, a bare-metal cloud host, took its API offline and suspended VMs on 7 Dec 2026 over an incident it hasn't explained. Customers report unauthorized SSH logins. If you use it, change root passwords, check SSH keys, rotate secrets on servers.",
+  "summary": "Latitude.sh says running bare-metal servers aren't affected, but customers on a hosting forum report SSH access to bare metal too, and one says losses from an attacker hunting for private keys are close to $1 million; none of this is verified. Its owner Megaport entered an ASX trading halt on 8 Dec over a \"security incident\", after its shares fell 14%.",
+  "incident": {
+    "checks": {
+      "confirmed": {
+        "state": "yes",
+        "cite": [
+          1,
+          3,
+          4
+        ]
+      },
+      "taken": {
+        "state": "part",
+        "cite": [
+          4
+        ]
+      },
+      "reach": {
+        "state": "part",
+        "cite": [
+          4
+        ]
+      },
+      "entry": {
+        "state": "no",
+        "cite": [
+          1,
+          4
+        ]
+      },
+      "contained": {
+        "state": "no",
+        "cite": [
+          1
+        ]
+      }
+    }
+  },
+  "root_cause": {
+    "tags": [
+      "unknown"
+    ],
+    "text": "Latitude.sh hasn't said what happened or how, and calls its advice \"precautionary measures\". We read its advice to change root passwords, check SSH keys and rotate secrets as a sign that attackers may have reached customer servers; Latitude.sh hasn't confirmed that.",
+    "cite": [
+      1,
+      4
+    ]
+  },
+  "timeline": [
+    {
+      "date": "2026-12-07",
+      "who": "record",
+      "text": "15:16 UTC: Latitude.sh takes its API offline over \"an issue affecting our platform\". The dashboard, API, CLI and Terraform provider stop working; running servers stay online.",
+      "cite": [
+        1
+      ]
+    },
+    {
+      "date": "2026-12-07",
+      "who": "record",
+      "text": "20:50 UTC: virtual machines are turned off. At 21:16 UTC VM access is suspended until further notice; running bare-metal servers are not affected, Latitude.sh says.",
+      "cite": [
+        1
+      ]
+    },
+    {
+      "date": "2026-12-08",
+      "who": "record",
+      "text": "01:16 UTC: Latitude.sh tells all customers to change the root password, review SSH keys for unexpected entries, rotate secrets kept on their servers and monitor for suspicious activity. VM access stays suspended.",
+      "cite": [
+        1
+      ]
+    },
+    {
+      "date": "2026-12-08",
+      "who": "press",
+      "text": "Startup Fortune reports that customers on the LowEndTalk forum describe unauthorized SSH access to Latitude.sh VMs and bare-metal servers, and that one says losses are already close to $1 million. The reports are unverified.",
+      "cite": [
+        4
+      ]
+    },
+    {
+      "date": "2026-12-08",
+      "who": "record",
+      "text": "Megaport asks for an ASX trading halt pending an announcement about a \"security incident\", until it makes the announcement or trading starts on 10 Dec. Its shares fell 14.1% before the halt. Startup Fortune ties the halt to Latitude.sh.",
+      "cite": [
+        3,
+        2,
+        4
+      ]
+    }
+  ],
+  "status": {
+    "exploit": "none",
+    "attacks": "seen",
+    "kev": null,
+    "scare": 3.4
+  },
+  "status_cite": {
+    "exploit": [
+      1
+    ],
+    "attacks": [
+      2,
+      3,
+      4
+    ],
+    "kev": [
+      5
+    ]
+  },
+  "affected": [
+    {
+      "label": "You have servers at Latitude.sh",
+      "text": "Latitude.sh's advice is for all customers. It says running bare-metal servers aren't affected and VMs are suspended, but customers report SSH access to both.",
+      "cite": [
+        1,
+        4
+      ]
+    }
+  ],
+  "do": [
+    {
+      "label": "Change the root password",
+      "text": "Latitude.sh tells all customers to do this immediately.",
+      "cite": [
+        1
+      ]
+    },
+    {
+      "label": "Check SSH keys",
+      "text": "Latitude.sh says to review the SSH keys on your servers for entries you don't recognise.",
+      "cite": [
+        1
+      ]
+    },
+    {
+      "label": "Rotate secrets on your servers",
+      "text": "Latitude.sh says to rotate secrets kept on your servers. A forum poster says the attacker was hunting for private keys; if you kept wallet or validator keys there, we'd treat them as exposed and move funds to new keys.",
+      "cite": [
+        1,
+        4
+      ]
+    },
+    {
+      "label": "Watch for suspicious activity",
+      "text": "Monitor your Latitude.sh account and servers. The dashboard, API, CLI and Terraform provider are offline until Latitude.sh restores them; updates come on its status page.",
+      "cite": [
+        1
+      ]
+    },
+    {
+      "label": "What would change this",
+      "text": "Latitude.sh or Megaport saying how attackers got in and what they reached. Megaport expects to make an announcement before trading resumes on 10 Dec 2026; we'll check again then.",
+      "cite": [
+        3
+      ]
+    }
+  ],
+  "versions_skip": "Latitude.sh is a hosted service and names no software flaw; there's nothing to install.",
+  "sources": [
+    {
+      "title": "Latitude.sh status page: API offline, VMs suspended, what customers should do",
+      "url": "https://status.latitude.sh/",
+      "date": "8 Dec"
+    },
+    {
+      "title": "Capital Brief: Megaport trading halt over a security incident, shares down 14.1%, halt until an announcement or 10 Dec",
+      "url": "https://www.capitalbrief.com/briefing/megaport-sinks-14-enters-trading-halt-due-to-security-incident-b68a40ac-7ad5-4f17-936b-b8ae3283e93a/",
+      "date": "8 Dec"
+    },
+    {
+      "title": "Megaport on ASX: trading halt request, pending an announcement on a security incident, until it's released or trading starts on 10 Dec",
+      "url": "https://cdn-api.markitdigital.com/apiman-gateway/ASX/asx-research/1.0/file/2924-03172278-2A1715947?access_token=83ff96335c2d45a094df02a206a39ff4",
+      "date": "8 Dec"
+    },
+    {
+      "title": "Startup Fortune: Megaport halt tied to Latitude.sh, forum reports of SSH access to VMs and bare metal, loss claim",
+      "url": "https://startupfortune.com/megaport-shares-halted-after-a-security-breach-hits-its-latitudesh-cloud-unit/",
+      "date": "8 Dec"
+    },
+    {
+      "title": "CISA KEV catalog: no CVE named, so nothing listed",
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"
+    }
+  ],
+  "changes": [
+    {
+      "date": "2026-12-08",
+      "text": "Published."
+    }
+  ]
+}

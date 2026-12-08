@@ -1,0 +1,82 @@
+{
+  "id": "telegram-voice-message",
+  "title": "Telegram voice message runs code when played",
+  "cves": [],
+  "product": "Telegram",
+  "disclosed": "2026-12-07",
+  "evaluated": "2026-12-08",
+  "decision": "watch",
+  "recheck": "2026-12-11",
+  "why": "A researcher says playing a crafted Telegram voice message can take over the device, and Telegram's founder says it was an FFmpeg bug that updated apps already have the fix for. But there's no CVE, no write-up, no fixed Telegram version, and nothing from FFmpeg ties a specific fix to it, so readers have nothing to check beyond updating Telegram. The user has to press Play, so it isn't remote code execution in our terms.",
+  "page_if": [
+    "the researchers' write-up, or a CVE or FFmpeg commit tied to the bug",
+    "fixed Telegram versions per platform, or confirmation that other apps using FFmpeg are affected",
+    "public exploit code or reported attacks"
+  ],
+  "facts": [
+    {
+      "text": "Kirill Firsov (7 Dec 2026): playing a Telegram voice message can take control of your device, on all platforms including iOS and Android, in every version released before the fix; \"One Play click\". He posted a video, no technical details.",
+      "cite": [
+        1
+      ]
+    },
+    {
+      "text": "Pavel Durov (7 Dec 2026): it was an FFmpeg bug fixed in FFmpeg 8.1.2 this summer; Telegram's iOS and Android apps moved to it months ago, so updated apps are safe, and most apps that play audio or video use FFmpeg. He names no Telegram versions and doesn't mention desktop.",
+      "cite": [
+        2
+      ]
+    },
+    {
+      "text": "Sources disagree: Firsov says every version before \"the fix\" is affected, which suggests Telegram shipped one; Durov says the fix arrived months ago with FFmpeg.",
+      "cite": [
+        1,
+        2
+      ]
+    },
+    {
+      "text": "FFmpeg's security page lists two CVEs fixed in 8.1.2: CVE-2026-8461, an out-of-bounds write in the MagicYUV decoder that its CVE record says can in some cases lead to remote code execution, and CVE-2026-30999, a heap overflow that crashes it. Nothing ties either one to the Telegram bug.",
+      "cite": [
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "text": "Neither post names a CVE or gives technical details. We found no CVE or GHSA for the bug, no public exploit code and no reported attacks as of 8 Dec 2026.",
+      "cite": [
+        1,
+        2
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "Kirill Firsov on X: playing a voice message can take control of the device",
+      "url": "https://x.com/k_firsov/status/2129867812432732298",
+      "date": "7 Dec"
+    },
+    {
+      "title": "Pavel Durov on Telegram: an FFmpeg bug fixed in 8.1.2, updated apps are safe",
+      "url": "https://t.me/durov/581",
+      "date": "7 Dec"
+    },
+    {
+      "title": "FFmpeg: security page, CVEs fixed in 8.1.2",
+      "url": "https://ffmpeg.org/security.html"
+    },
+    {
+      "title": "CVE record: CVE-2026-8461, FFmpeg MagicYUV decoder out-of-bounds write",
+      "url": "https://www.cve.org/CVERecord?id=CVE-2026-8461"
+    },
+    {
+      "title": "CVE record: CVE-2026-30999, FFmpeg heap overflow, denial of service",
+      "url": "https://www.cve.org/CVERecord?id=CVE-2026-30999"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-08",
+      "text": "Evaluated: watch, no page yet. Getting attention on X (about 2,300 likes on the researcher's post as of 8 Dec 2026) and in security news; no Hacker News story."
+    }
+  ]
+}

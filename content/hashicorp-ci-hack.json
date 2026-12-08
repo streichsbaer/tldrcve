@@ -1,0 +1,247 @@
+{
+  "slug": "hashicorp-ci-hack",
+  "kind": "incident",
+  "name": "HashiCorp CI hack",
+  "aliases": [
+    "hashicorp",
+    "hcsec-2026-64",
+    "terraform",
+    "vault",
+    "packer",
+    "consul",
+    "terraform provider",
+    "terraform-provider-aws",
+    "terraform-provider-azurerm",
+    "terraform-provider-google",
+    "terraform registry",
+    "signing keys",
+    "release keys",
+    "ci",
+    "github actions",
+    "supply chain",
+    "ibm"
+  ],
+  "cves": [],
+  "product": "HashiCorp",
+  "orgs": [
+    {
+      "name": "HashiCorp, an IBM company (Terraform, Vault, Packer, Consul)",
+      "url": "https://www.hashicorp.com/"
+    }
+  ],
+  "disclosed": "2026-12-07",
+  "updated": "2026-12-08",
+  "verdict": "if",
+  "tile_line": "Signing keys reportedly stolen. No bad release found.",
+  "tldr": "Attackers used two HashiCorp bot accounts to steal CI secrets on 5 Dec 2026; researchers say release signing keys appear to be among them. No tampered release found. If you use Terraform, Vault or other HashiCorp tools, pin versions, pause auto-upgrades.",
+  "summary": "HashiCorp confirms \"potentially malicious activity\" in its CI systems and says it is rotating credentials and restricting new releases, but hasn't said which credentials were taken. Aikido and StepSecurity found malicious branches in 12 HashiCorp repositories, including Vault and the AWS, Azure and Google Terraform providers, with secrets leaving at least six, likely seven, according to Aikido; attempts on HashiCorp's internal CI Vault and self-hosted runners failed. StepSecurity says the secret names were in public workflow files, but the CI Vault address wasn't in HashiCorp's public code.",
+  "incident": {
+    "checks": {
+      "confirmed": {
+        "state": "yes",
+        "cite": [
+          1
+        ]
+      },
+      "taken": {
+        "state": "yes",
+        "cite": [
+          2,
+          3
+        ]
+      },
+      "reach": {
+        "state": "part",
+        "cite": [
+          1,
+          2,
+          3
+        ]
+      },
+      "entry": {
+        "state": "part",
+        "cite": [
+          2,
+          3
+        ]
+      },
+      "contained": {
+        "state": "part",
+        "cite": [
+          1,
+          3
+        ]
+      }
+    }
+  },
+  "root_cause": {
+    "tags": [
+      "unknown"
+    ],
+    "text": "The attackers worked through two long-lived HashiCorp bot accounts, `hc-github-team-secure-vault-core` and `hashibot-web`, pushing secret-stealing GitHub Actions workflows and test files to short-lived branches and pull requests. Nobody has said how they got control of those accounts.",
+    "cite": [
+      2,
+      3
+    ]
+  },
+  "timeline": [
+    {
+      "date": "2026-12-05",
+      "who": "record",
+      "text": "13:59 UTC: a branch named `probe-6223-vault-31` is pushed to HashiCorp's Vault repository and sends secrets out. Over the next hours the Vault bot account pushes similar workflows and test files to other repositories; some runs are held or cancelled, others succeed.",
+      "cite": [
+        2,
+        3
+      ]
+    },
+    {
+      "date": "2026-12-05",
+      "who": "record",
+      "text": "18:47 UTC onwards: a second bot account, `hashibot-web`, replaces a developer-portal preview script and config with ones that leak secrets, and adds a Packer workflow that dumps secrets.",
+      "cite": [
+        2,
+        3
+      ]
+    },
+    {
+      "date": "2026-12-05",
+      "who": "record",
+      "text": "HashiCorp identifies potentially malicious activity in its CI systems, starts an investigation and takes steps to contain it.",
+      "cite": [
+        1
+      ]
+    },
+    {
+      "date": "2026-12-07",
+      "who": "record",
+      "text": "Aikido and StepSecurity publish their findings. StepSecurity says that as of 16:23 UTC no affected project had published a release since the compromise.",
+      "cite": [
+        2,
+        3
+      ]
+    },
+    {
+      "date": "2026-12-07",
+      "who": "record",
+      "text": "18:51 UTC: HashiCorp publishes HCSEC-2026-64. It has found no evidence that published releases were compromised, is restricting new releases, and is identifying and rotating affected credentials, including signing credentials.",
+      "cite": [
+        1
+      ]
+    }
+  ],
+  "status": {
+    "exploit": "none",
+    "attacks": "seen",
+    "kev": null,
+    "scare": 3.2
+  },
+  "status_cite": {
+    "exploit": [
+      1,
+      2
+    ],
+    "attacks": [
+      1,
+      2,
+      3
+    ],
+    "kev": [
+      5
+    ]
+  },
+  "affected": [
+    {
+      "label": "You use HashiCorp software or Terraform providers",
+      "text": "Terraform, its official providers, Vault, Packer, Consul and other HashiCorp tools. Releases you already have aren't known to be affected: HashiCorp has found no compromised release, and the risk the researchers point to is a future release signed with stolen credentials.",
+      "cite": [
+        1,
+        2,
+        3
+      ]
+    }
+  ],
+  "do": [
+    {
+      "label": "Pin versions and commit the lock file",
+      "text": "HashiCorp says to pin Terraform dependencies with the dependency lock file, `.terraform.lock.hcl`. It records checksums, and Terraform refuses a provider package that doesn't match them, so the versions you already use stay protected.",
+      "cite": [
+        1,
+        2,
+        4
+      ]
+    },
+    {
+      "label": "Pause automatic upgrades",
+      "text": "HashiCorp says to avoid automated upgrades of Terraform, providers and other HashiCorp software until it has rotated its signing credentials. Aikido includes Dependabot, Renovate, `terraform init -upgrade` and `latest` image tags; StepSecurity says to pin to versions published before 5 Dec 2026.",
+      "cite": [
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "label": "Check a new release before you take it",
+      "text": "Get providers only from official channels such as the Terraform Registry. Aikido warns that a valid signature isn't enough because signing credentials may be among those taken: check that a new release has a matching tag, changelog and announcement.",
+      "cite": [
+        1,
+        2
+      ]
+    },
+    {
+      "label": "Search your logs",
+      "text": "HashiCorp lists these indicators: `154.192.25[.]245`, `32.197.127[.]15`, `84.75.40[.]249`, `euploading[.]com` and `app.lhr[.]life`. Aikido and StepSecurity list more, including branch names, workflow files and file hashes.",
+      "cite": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "label": "Using HashiCorp's GitHub Actions",
+      "text": "StepSecurity says to pin HashiCorp actions to the commit each tag points to now, not to the tag.",
+      "cite": [
+        3
+      ]
+    },
+    {
+      "label": "What would change this",
+      "text": "A release HashiCorp or researchers find tampered with would make this urgent for everyone who installed it. HashiCorp says it will update its bulletin; we'll check again by 10 Dec 2026.",
+      "cite": [
+        1
+      ]
+    }
+  ],
+  "versions_skip": "HashiCorp has found no compromised release, so there's nothing to update to; the advice is to stay on the versions you have.",
+  "sources": [
+    {
+      "title": "HashiCorp: HCSEC-2026-64, malicious activity in CI systems, no compromised releases found, precautions and indicators",
+      "url": "https://discuss.hashicorp.com/t/hcsec-2026-64-security-update-regarding-hashicorp-ci-systems/78844",
+      "date": "7 Dec"
+    },
+    {
+      "title": "Aikido: stolen HashiCorp release keys, the secrets and repositories, timeline, what users should do",
+      "url": "https://www.aikido.dev/blog/stolen-hashicorp-release-keys-users-at-risk",
+      "date": "7 Dec"
+    },
+    {
+      "title": "StepSecurity: HashiCorp CI bot compromise timeline, no release since the compromise, recommendations",
+      "url": "https://www.stepsecurity.io/blog/hashicorp-ci-bot-compromise-timeline",
+      "date": "7 Dec"
+    },
+    {
+      "title": "HashiCorp: Terraform dependency lock file, recorded checksums, init -upgrade",
+      "url": "https://developer.hashicorp.com/terraform/language/files/dependency-lock"
+    },
+    {
+      "title": "CISA KEV catalog: no CVE named, so nothing listed",
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"
+    }
+  ],
+  "changes": [
+    {
+      "date": "2026-12-08",
+      "text": "Published."
+    }
+  ]
+}
