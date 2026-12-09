@@ -16,7 +16,9 @@
     "out-of-bounds read",
     "information disclosure",
     "windows server",
-    "microsoft"
+    "microsoft",
+    "remote code execution",
+    "rce"
   ],
   "cves": [
     "CVE-2026-145705"
@@ -29,8 +31,8 @@
   "updated": "2026-12-09",
   "verdict": "if",
   "tile_line": "No login, IIS over HTTP/2. Exploit shown, not public.",
-  "tldr": "A crafted HTTP/2 request makes Windows' web server driver leak memory, including cached files such as an IIS site's web.config. Exploit shown, not public; no attacks yet. If you run IIS on HTTPS, install the 8 Dec Windows update.",
-  "summary": "Microsoft rates it an information leak (CVSS 7.5, \"Exploitation Less Likely\"). The researchers turned it into code execution on a site whose web.config holds an explicit machineKey: with the key they forged an ASP.NET ViewState and ran a command on a DNN site in about a second. The same bug can crash the server with a blue screen from one request. Microsoft credits six researchers, among them Pietro Foroni of HWG Sababa, who reported it on 21 Nov 2026 and built the exploit with Daniele Farronato (HWG Sababa) and Alessio Dalla Piazza (Equixly). It's a different bug from [NemesIIS](/nemesiis/), fixed the same day.",
+  "tldr": "A crafted HTTP/2 or HTTP/3 request makes Windows' web server driver leak memory, including cached files such as an IIS site's web.config. Exploit shown, not public; no attacks yet. If you run IIS on HTTPS, install the 8 Dec Windows update.",
+  "summary": "Microsoft rates it an information leak (CVSS 7.5, \"Exploitation Less Likely\"). The researchers turned it into code execution on a site whose web.config holds an explicit machineKey: with the key they forged an ASP.NET ViewState and ran a command on a DNN site in about a second. The same bug can crash the server with a blue screen from one request. Microsoft credits six researchers, among them Pietro Foroni of HWG Sababa, who found it (reported to Microsoft on 21 Nov 2026) and built the exploit with Daniele Farronato (HWG Sababa) and Alessio Dalla Piazza (Equixly). It's a different bug from [NemesIIS](/nemesiis/), fixed the same day.",
   "status": {
     "exploit": "demonstrated",
     "attacks": "none",
