@@ -1,0 +1,42 @@
+{
+  "id": "apereo-cas",
+  "name": "Apereo CAS",
+  "about": "The newest Apereo CAS release on each line that still gets security fixes. Each one fixes every CAS bug we cover.",
+  "feed": null,
+  "latest_from": [
+    "https://apereo.github.io/",
+    "https://repo1.maven.org/maven2/org/apereo/cas/cas-server-core/maven-metadata.xml"
+  ],
+  "filter": "cas",
+  "checked": "2026-12-09",
+  "lines": [
+    {
+      "line": "8.0",
+      "key": "8.0",
+      "latest": "8.0.5",
+      "released": "2026-12-04"
+    },
+    {
+      "line": "7.3 (security fixes only)",
+      "key": "7.3",
+      "latest": "7.3.9",
+      "released": "2026-12-04",
+      "note": "Apereo ends all fixes for 7.3 on 31 Dec 2026: plan the move to 8.0."
+    }
+  ],
+  "older": "Apereo considers every line older than 7.3 end-of-life, with no fixes: move to 8.0.",
+  "sources": [
+    {
+      "title": "Apereo CAS: 4 Dec 2026 security releases 7.3.9 and 8.0.5",
+      "url": "https://apereo.github.io/2026/12/04/vuln/"
+    },
+    {
+      "title": "Apereo CAS maintenance policy: 8.0 and 7.3 supported, the rest end-of-life",
+      "url": "https://apereo.github.io/cas/developer/Maintenance-Policy.html"
+    },
+    {
+      "title": "Maven Central: CAS releases",
+      "url": "https://repo1.maven.org/maven2/org/apereo/cas/cas-server-core/maven-metadata.xml"
+    }
+  ]
+}

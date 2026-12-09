@@ -1,0 +1,167 @@
+{
+  "slug": "apereo-cas-rce",
+  "name": "Apereo CAS RCE",
+  "aliases": [
+    "apereo",
+    "apereo cas",
+    "cas",
+    "central authentication service",
+    "sso",
+    "single sign-on",
+    "rce",
+    "remote code execution",
+    "spel",
+    "spel injection",
+    "spring expression language",
+    "crowdstrike",
+    "saml",
+    "oidc",
+    "oauth"
+  ],
+  "cves": [],
+  "orgs": [
+    {
+      "name": "Apereo Foundation (CAS project)",
+      "url": "https://apereo.github.io/"
+    }
+  ],
+  "product": "Apereo CAS",
+  "disclosed": "2026-09-08",
+  "news": "2026-12-07",
+  "updated": "2026-12-09",
+  "verdict": "now",
+  "tile_line": "Exploited, no login. No CVE, not in KEV.",
+  "tldr": "A crafted header lets anyone run commands on an Apereo CAS 7.3 login server without logging in. CrowdStrike ties break-ins at three companies in Oct 2026 to it. Update to 7.3.9 or 8.0.5; if you updated late, rotate the keys and secrets CAS holds.",
+  "summary": "Apereo fixed it on 8 Sep 2026 in 7.3.8.3, four days after it was reported, and says the flaw isn't tied to any feature or theme. CrowdStrike says an attacker using AI tools broke into a US logistics company and two insurers between 4 and 9 Oct, and took MFA seeds, SAML and OAuth signing keys, directory data and a TLS key; it didn't see the first way in, but watched the attacker get back into one server through an injection bug in CAS's theme handling, which it says \"strongly suggests\" was the entry point in all three cases and \"closely match[es]\" Apereo's 8 Sep notice. There's no CVE yet: CrowdStrike asked Apereo to request one. Separately, on 4 Dec Apereo fixed more bugs in 7.3 and 8.0 servers acting as SAML2, OAuth or OpenID Connect providers, with details held back.",
+  "status": {
+    "exploit": "none",
+    "attacks": "seen",
+    "kev": null,
+    "no_login": true,
+    "scare": 3.4
+  },
+  "status_cite": {
+    "exploit": [
+      3
+    ],
+    "attacks": [
+      3
+    ],
+    "no_login": [
+      1
+    ],
+    "kev": [
+      6
+    ]
+  },
+  "affected": [
+    {
+      "label": "CAS 7.3 before 7.3.8.3",
+      "text": "Apereo names 7.3 as the affected line and says its best effort shows the other maintained lines (8.0) aren't affected. It doesn't say whether lines older than 7.3 are, and it treats them as end-of-life, with no fixes. The version is the `cas.version` property in your CAS overlay's `gradle.properties`.",
+      "cite": [
+        1,
+        4
+      ]
+    },
+    {
+      "label": "Its login page is reachable",
+      "text": "The attacker sends the request to CAS's public login endpoint and needs no account. Apereo says \"You are affected if you simply run CAS\": no feature, extension or custom theme matters.",
+      "cite": [
+        1
+      ]
+    }
+  ],
+  "do": [
+    {
+      "label": "Update CAS",
+      "text": "Set `cas.version` in `gradle.properties` to the newest release on your line and rebuild; Apereo says patch releases are drop-in replacements. 7.3.8.3 fixes this bug, and 7.3.9 or 8.0.5 also fixes the 4 Dec bugs. Apereo ends all fixes for 7.3 on 31 Dec 2026. If you override CAS's own Java code, check your changes don't undo the fix.",
+      "cmd": "./gradlew clean build",
+      "versions": [
+        "apereo-cas"
+      ],
+      "cite": [
+        1,
+        2,
+        4,
+        5
+      ]
+    },
+    {
+      "label": "SAML2, OAuth or OIDC on 8.0",
+      "text": "The 4 Dec fixes cover 7.3 and 8.0 servers acting as a SAML2 identity provider or an OAuth or OpenID Connect provider. Apereo is holding back details, and lists no CVE or attacks for them. Update to 8.0.5.",
+      "cite": [
+        2
+      ]
+    },
+    {
+      "label": "Look for signs of a break-in",
+      "text": "CrowdStrike lists the attacker's server `84.75.40[.]95` (ports 8443 and 8444, and SSH over 443), the SSH key comment `root@blackfyre` and the token `KANAL-TEST-blackfyre`. In one case the attacker also wrote a Linux privilege-escalation and container-escape tool to `/tmp/poc` (SHA-256 `a69d65015a03d12c92875baf311ff000f7937089aeda55165d17fc1208dacc6b`). CrowdStrike also says to watch for unusual child processes of the CAS Java process.",
+      "cite": [
+        3
+      ]
+    },
+    {
+      "label": "Updated late? Rotate secrets",
+      "text": "CrowdStrike doesn't say to rotate anything. We would if a CAS 7.3 server ran without 7.3.8.3 after 8 Sep 2026, because in its cases the attacker took TOTP MFA seeds, SAML signing keys, OAuth/JWT signing material, Kerberos keytabs, directory and service-account passwords and a TLS private key: replace the signing keys, re-enroll MFA, and change the passwords and keys CAS could reach.",
+      "cite": [
+        3
+      ]
+    },
+    {
+      "label": "Limit what CAS can reach",
+      "text": "CrowdStrike says to allow CAS only the outbound connections it needs, and suggests running it in a minimal container and disabling or restricting interpreters such as JShell and Python where they aren't needed.",
+      "cite": [
+        3
+      ]
+    },
+    {
+      "label": "Why it's Patch now",
+      "text": "CrowdStrike reports break-ins at three companies, every CAS 7.3 server is exposed through its login page, and the attacker needs no account. It isn't on CISA's KEV list, and it has no CVE yet.",
+      "cite": [
+        1,
+        3,
+        6
+      ]
+    }
+  ],
+  "fixed_in": {
+    "apereo-cas": {
+      "7.3": "7.3.8.3"
+    }
+  },
+  "sources": [
+    {
+      "title": "Apereo CAS: 8 Sep 2026 disclosure, 7.3.x affected, fixed in 7.3.8.3",
+      "url": "https://apereo.github.io/2026/09/08/vuln/",
+      "date": "2026-09-08"
+    },
+    {
+      "title": "Apereo CAS: 4 Dec 2026 disclosure, SAML2 and OAuth/OIDC fixes in 7.3.9 and 8.0.5",
+      "url": "https://apereo.github.io/2026/12/04/vuln/",
+      "date": "2026-12-04"
+    },
+    {
+      "title": "CrowdStrike: LLM-assisted campaign against Apereo CAS, victims, what was taken, indicators",
+      "url": "https://www.crowdstrike.com/en-us/blog/crowdstrike-observed-llm-assisted-campaign-against-apereo-cas/",
+      "date": "2026-12-07"
+    },
+    {
+      "title": "Apereo CAS maintenance policy: 8.0 and 7.3 supported, older lines end-of-life",
+      "url": "https://apereo.github.io/cas/developer/Maintenance-Policy.html"
+    },
+    {
+      "title": "Maven Central: CAS releases 7.3.8.3, 7.3.9 and 8.0.5",
+      "url": "https://repo1.maven.org/maven2/org/apereo/cas/cas-server-core/maven-metadata.xml"
+    },
+    {
+      "title": "CISA: Known Exploited Vulnerabilities catalog (not listed)",
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"
+    }
+  ],
+  "changes": [
+    {
+      "date": "2026-12-09",
+      "text": "Published."
+    }
+  ]
+}
