@@ -127,6 +127,9 @@
       ]
     }
   ],
+  "related": [
+    "iis2bleed"
+  ],
   "versions_skip": "Fixes ship as .NET Framework updates for each Windows version (one KB per version), not as a single release we can list.",
   "sources": [
     {

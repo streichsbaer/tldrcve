@@ -1,0 +1,146 @@
+{
+  "slug": "iis2bleed",
+  "name": "iis2bleed",
+  "aliases": [
+    "iis2bleed",
+    "http.sys",
+    "httpsys",
+    "iis",
+    "internet information services",
+    "http/2",
+    "http/3",
+    "range request",
+    "machinekey",
+    "web.config",
+    "viewstate",
+    "out-of-bounds read",
+    "information disclosure",
+    "windows server",
+    "microsoft",
+    "remote code execution",
+    "rce"
+  ],
+  "cves": [
+    "CVE-2026-145705"
+  ],
+  "product": "Windows HTTP.sys",
+  "also_in": [
+    "IIS"
+  ],
+  "disclosed": "2026-12-08",
+  "updated": "2026-12-09",
+  "verdict": "if",
+  "tile_line": "No login, IIS over HTTP/2. Exploit shown, not public.",
+  "tldr": "A crafted HTTP/2 or HTTP/3 request makes Windows' web server driver leak memory, including cached files such as an IIS site's web.config. Exploit shown, not public; no attacks yet. If you run IIS on HTTPS, install the 8 Dec Windows update.",
+  "summary": "Microsoft rates it an information leak (CVSS 7.5, \"Exploitation Less Likely\"). The researchers turned it into code execution on a site whose web.config holds an explicit machineKey: with the key they forged an ASP.NET ViewState and ran a command on a DNN site in about a second. The same bug can crash the server with a blue screen from one request. Microsoft credits six researchers, among them Pietro Foroni of HWG Sababa, who found it (reported to Microsoft on 21 Nov 2026) and built the exploit with Daniele Farronato (HWG Sababa) and Alessio Dalla Piazza (Equixly). It's a different bug from [NemesIIS](/nemesiis/), fixed the same day.",
+  "status": {
+    "exploit": "demonstrated",
+    "attacks": "none",
+    "kev": null,
+    "no_login": true,
+    "scare": 2.6
+  },
+  "status_cite": {
+    "exploit": [
+      3
+    ],
+    "attacks": [
+      1
+    ],
+    "no_login": [
+      1,
+      3
+    ],
+    "kev": [
+      4
+    ]
+  },
+  "affected": [
+    {
+      "label": "Windows without the December update",
+      "text": "Microsoft lists Windows Server 2019, 2022 and 2025, Windows 10 (1809, 21H2, 22H2) and Windows 11 (24H2, 25H2, 26H1, 26H2). Fixed builds include Server 2019 10.0.17763.9623, Server 2022 10.0.20348.6016 and Server 2025 10.0.26100.34029.",
+      "cite": [
+        1,
+        2
+      ]
+    },
+    {
+      "label": "It serves HTTP/2 or HTTP/3",
+      "text": "IIS, or another app on http.sys, answers over HTTP/2 or HTTP/3; HTTP/1.1 isn't affected. The researchers say HTTP/2 is the default for HTTPS sites on IIS 10, and HTTP/3 is off on Server 2022 unless it was turned on. Their check below prints `2` when HTTP/2 is on. It doesn't test HTTP/3: they say to assume HTTP/3 is on as well on recent Windows versions. Behind a CDN it tests the CDN, not your server.",
+      "cmd": "curl -so /dev/null -w '%{http_version}\\n' --http2 https://your-site/",
+      "cite": [
+        3
+      ]
+    }
+  ],
+  "do": [
+    {
+      "label": "Install the December update",
+      "text": "Install the 8 Dec 2026 Windows security update for your version; Microsoft's advisory lists the update for each one. We'd plan a restart.",
+      "cite": [
+        1,
+        3
+      ]
+    },
+    {
+      "label": "Can't patch yet: turn off HTTP/2",
+      "text": "The researchers say turning off HTTP/2 and HTTP/3 is the only workaround that stops the leak and the crash. Set `EnableHttp2Tls`, `EnableHttp2Cleartext` and `EnableHttp3` to 0 under `HKLM\\SYSTEM\\CurrentControlSet\\Services\\HTTP\\Parameters` and reboot; note the current values first. It applies to every site and service on the machine. Their other steps (blocking `~` in URLs, stripping 8.3 short file names) only block the short-name route to web.config and page source; the leak of other cached files and the crash remain.",
+      "cite": [
+        3
+      ]
+    },
+    {
+      "label": "Change secrets if you were exposed",
+      "text": "Reading web.config needs it to have an 8.3 short name and ASP.NET not to handle every request (`runAllManagedModulesForAllRequests` not set to true). If such a server answered over HTTP/2 or HTTP/3 before you patched, the researchers say to change the secrets in the file, such as connection-string passwords, after closing the leak. If web.config has an explicit `<machineKey>`, which the code execution route needs, rotate it too.",
+      "cite": [
+        3
+      ]
+    },
+    {
+      "label": "Look for it in the logs",
+      "text": "The researchers say to look in IIS logs for 404s on short names such as `WEB~1.CON` followed by 206 replies to the same client. The 404s alone can come from ordinary short-name scanners; the 206s that follow are what point to this attack.",
+      "cite": [
+        3
+      ]
+    },
+    {
+      "label": "What would make it Patch now",
+      "text": "Attacks seen, a CISA KEV listing, or the exploit's release: the researchers say they'll publish it later, with no date, to give admins time to update. We'll check again by 11 Dec 2026.",
+      "cite": [
+        3,
+        4
+      ]
+    }
+  ],
+  "related": [
+    "nemesiis"
+  ],
+  "versions_skip": "Fixes ship as Windows security updates for each Windows version, not as a release we can list.",
+  "sources": [
+    {
+      "title": "Microsoft MSRC: CVE-2026-145705, HTTP.sys Information Disclosure Vulnerability",
+      "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-145705",
+      "date": "2026-12-08"
+    },
+    {
+      "title": "CVE record: CVE-2026-145705, affected and fixed Windows builds",
+      "url": "https://www.cve.org/CVERecord?id=CVE-2026-145705",
+      "date": "2026-12-08"
+    },
+    {
+      "title": "iis2bleed.com: the researchers' write-up, conditions, workarounds and detection",
+      "url": "https://iis2bleed.com/",
+      "date": "2026-12-08"
+    },
+    {
+      "title": "CISA: Known Exploited Vulnerabilities catalog (not listed)",
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"
+    }
+  ],
+  "changes": [
+    {
+      "date": "2026-12-09",
+      "text": "Published."
+    }
+  ]
+}
