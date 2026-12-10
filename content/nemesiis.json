@@ -27,25 +27,30 @@
     "IIS"
   ],
   "disclosed": "2026-12-08",
-  "updated": "2026-12-09",
-  "verdict": "if",
-  "tile_line": "No login, default IIS setups. Exploit shown, not public.",
-  "tldr": "A crafted web request can run code on IIS servers with classic ASP.NET (.NET Framework), no login needed; researchers say default setups are affected. Exploit shown, not public; no attacks yet. Install Microsoft's 8 Dec .NET Framework update and restart.",
-  "summary": "Microsoft calls it a .NET Framework remote code execution bug (CVSS 9.8) in ASP.NET's runtime compilation: characters in the URL path end up inside code ASP.NET generates and compiles. Adam Kues of Searchlight Cyber found it with help from OpenAI's models and reported it with OpenAI on 2 Dec 2026; Microsoft patched it six days later. Searchlight is holding back its technical write-up and showed the exploit working against several targets in a video. Microsoft says any third-party app using the same compilation pipeline can be affected.",
+  "updated": "2026-12-10",
+  "verdict": "now",
+  "tile_line": "Exploited, no login, default IIS. In CISA KEV.",
+  "tldr": "A crafted web request can run code on IIS servers with classic ASP.NET (.NET Framework), no login needed. It's exploited, public exploit code is out and it's in CISA KEV. Install Microsoft's 8 Dec .NET Framework update, restart, and check for break-ins.",
+  "summary": "Microsoft calls it a .NET Framework remote code execution bug (CVSS 9.8) in ASP.NET's runtime compilation: characters in the URL path end up inside code ASP.NET generates and compiles. Adam Kues of Searchlight Cyber found it with help from OpenAI's models and reported it with OpenAI on 2 Dec 2026; Microsoft patched it six days later. On 9 Dec Rapid7 and Palo Alto Networks' Unit 42 reported attacks, with public proof-of-concept code out (VulnCheck published some): attackers searched servers for ASP.NET machine keys and, in some cases, installed remote-access tools such as Cobalt Strike (Rapid7) and TDGate (Unit 42). Microsoft's advisory still showed \"Exploited: No\" when we checked on 10 Dec 2026; CISA lists it as exploited.",
   "status": {
-    "exploit": "demonstrated",
-    "attacks": "none",
-    "kev": null,
+    "exploit": "public",
+    "attacks": "seen",
+    "kev": {
+      "added": "2026-12-09",
+      "due": "2026-12-12"
+    },
     "no_login": true,
-    "scare": 2.9
+    "scare": 3.7
   },
   "status_cite": {
     "exploit": [
-      3
+      8,
+      9
     ],
     "attacks": [
-      1,
-      4
+      8,
+      9,
+      7
     ],
     "no_login": [
       1
@@ -77,10 +82,11 @@
   "do": [
     {
       "label": "Install the update, then restart",
-      "text": "Install the December 2026 .NET Framework security update for your Windows version (the KB Microsoft lists for it in the advisory), then restart the server. Microsoft says to do this on every affected Windows and Windows Server system. We'd start with servers reachable from the internet.",
+      "text": "Install the December 2026 .NET Framework security update for your Windows version (the KB Microsoft lists for it in the advisory), then restart the server. Rapid7 says to do it as an emergency, outside normal patch cycles. We'd start with servers reachable from the internet.",
       "cite": [
         1,
-        5
+        5,
+        8
       ]
     },
     {
@@ -111,19 +117,37 @@
     },
     {
       "label": "Legacy path handling",
-      "text": "watchTowr says legacy path handling is \"currently believed to be a requirement\", and Akamai's interim advice is to make apps target .NET Framework 4.6.2 or later to turn it off where they're compatible. Searchlight says default setups are affected, and neither Microsoft nor Searchlight names this setting. We'd patch rather than rely on it.",
+      "text": "watchTowr says legacy path handling is \"currently believed to be a requirement\", and Akamai's interim advice is to make apps target .NET Framework 4.6.2 or later to turn it off where they're compatible. Unit 42 lists turning it off, like WAF rules, only as temporary cover. Searchlight says default setups are affected. We'd patch rather than rely on it.",
       "cite": [
         3,
         4,
-        6
+        6,
+        9
       ]
     },
     {
-      "label": "What would make it Patch now",
-      "text": "Attacks seen, a CISA KEV listing, or public exploit code. Searchlight is holding back its write-up, with no date, because of \"the easy-to-exploit nature of the vulnerability\". We'll check again by 11 Dec 2026.",
+      "label": "Look for signs of a break-in",
+      "text": "Rapid7 says to check internet-facing servers for signs of a break-in, and Unit 42 gives hunting advice; we'd check even servers you've patched. Unit 42 says an attack can succeed even when IIS logs an HTTP 500 error, and to watch `w3wp.exe` for unexpected `vbc.exe` compiler runs, child shells or odd file writes. Rapid7 lists files named `C:\\Windows\\TEMP\\o_<6 chars>.txt`, `NEMESIIS` strings in `cmd.exe` command lines, `findstr` searches for `machineKey` and queries of the `AutoGenKeys` registry key, plus attacker IP addresses and a Cobalt Strike server (`38.33.137[.]165`) in its post.",
+      "cite": [
+        8,
+        9
+      ]
+    },
+    {
+      "label": "If you were hit, change the machine key",
+      "text": "Rapid7 says attackers went after the servers' ASP.NET machine keys \"to establish persistence after a patch\". It doesn't say to rotate them; we would on any server that shows signs of a break-in, along with treating the server as compromised.",
+      "cite": [
+        8
+      ]
+    },
+    {
+      "label": "Why it's Patch now",
+      "text": "Attackers are using it (Rapid7, Unit 42), CISA added it to KEV on 9 Dec 2026, public exploit code is out, and researchers say default IIS setups with ASP.NET are affected.",
       "cite": [
         3,
-        7
+        7,
+        8,
+        9
       ]
     }
   ],
@@ -163,11 +187,26 @@
       "date": "2026-12-08"
     },
     {
-      "title": "CISA: Known Exploited Vulnerabilities catalog (not listed)",
-      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"
+      "title": "CISA: Known Exploited Vulnerabilities catalog, added 9 Dec 2026",
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+      "date": "2026-12-09"
+    },
+    {
+      "title": "Rapid7: exploitation seen at customers, machine-key theft, Cobalt Strike, indicators",
+      "url": "https://www.rapid7.com/blog/post/etr-nemesiis-cve-2026-142748-critical-unauthenticated-remote-code-execution-in-microsoft-net-framework/",
+      "date": "2026-12-09"
+    },
+    {
+      "title": "Unit 42 (Palo Alto Networks): exploitation within hours, public PoCs, detection advice",
+      "url": "https://unit42.paloaltonetworks.com/nemesiis-cve-2026-142748/",
+      "date": "2026-12-09"
     }
   ],
   "changes": [
+    {
+      "date": "2026-12-10",
+      "text": "Now Patch now: attackers are using it (Rapid7, Unit 42), public exploit code is out, and CISA added it to KEV on 9 Dec 2026. Added signs of a break-in to look for and our advice to change the machine key on servers that were hit."
+    },
     {
       "date": "2026-12-09",
       "text": "Published."
