@@ -1,0 +1,126 @@
+{
+  "slug": "cisco-esa-antispam",
+  "name": "Cisco ESA root RCE",
+  "aliases": [
+    "cisco",
+    "secure email gateway",
+    "cisco secure email",
+    "esa",
+    "asyncos",
+    "ironport",
+    "anti-spam",
+    "antispam",
+    "code injection",
+    "cwe-95",
+    "rce",
+    "remote code execution"
+  ],
+  "cves": [
+    "CVE-2026-131530"
+  ],
+  "product": "Cisco Secure Email Gateway",
+  "disclosed": "2026-12-09",
+  "updated": "2026-12-11",
+  "verdict": "now",
+  "tile_line": "Exploited, one email, root. In CISA KEV.",
+  "tldr": "One crafted email can make a Cisco Secure Email Gateway run commands as root, with no login, whatever its configuration. Cisco sees attacks and it's in CISA KEV. Make sure its Anti-Spam engine is at 3.13.3-118 or later, then check for signs of compromise.",
+  "summary": "The bug is in the Anti-Spam engine: code hidden in certain email headers gets run. Cisco rates it Critical although its CVSS score is 6.5, because it chains weaknesses that each rate at most Medium into root access. Cisco found the bug itself, became aware of attacks in December 2026 and hasn't named the attackers. SecurityWeek counts it as the third exploited Secure Email Gateway bug since September, after CVE-2026-76461 and CVE-2026-76519.",
+  "status": {
+    "exploit": "none",
+    "attacks": "seen",
+    "kev": {
+      "added": "2026-12-09",
+      "due": "2026-12-12"
+    },
+    "no_login": true,
+    "scare": 3.6
+  },
+  "status_cite": {
+    "attacks": [
+      1
+    ],
+    "no_login": [
+      1
+    ],
+    "kev": [
+      3
+    ],
+    "exploit": [
+      1,
+      4
+    ]
+  },
+  "affected": [
+    {
+      "label": "Anti-Spam engine before 3.13.3-118",
+      "text": "On any physical or virtual Secure Email Gateway, \"regardless of device configuration\". The engine version decides it, not the AsyncOS version. This command shows the engine version on the CASE Core Files line (`multiscan` instead of `ironport` if you use that engine); Cisco's vulnerable example shows `3.13.3-107_1`. The Cloud Gateway already runs the fixed engine, and Secure Email and Web Manager isn't affected.",
+      "cmd": "antispamstatus ironport",
+      "cite": [
+        1
+      ]
+    }
+  ],
+  "do": [
+    {
+      "label": "Update the Anti-Spam engine",
+      "text": "Gateways with automatic service updates on get 3.13.3-118 by themselves, with no AsyncOS upgrade or restart. Otherwise force the update with Cisco's command (`antispamupdate multiscan force` for that engine), or turn automatic updates on under Security Services > Service Updates. Cisco says there are no workarounds.",
+      "cmd": "antispamupdate ironport force",
+      "cite": [
+        1
+      ]
+    },
+    {
+      "label": "Check for compromise",
+      "text": "Run this on every gateway in a cluster. A line starting \"System Security: Suspected compromise indicator was found\" means compromised; \"System Security: Security scan did not complete\" means contact Cisco TAC. Cisco warns attackers may hide evidence, so also check network and firewall logs off the device. If a virtual gateway was compromised, Cisco says to save forensic data first (upgrading or rebooting can destroy it), then rebuild it on a new VM and renew its credentials and keys; for a physical one, contact Cisco TAC with remote access turned on. Cisco says to restore every member of a cluster that has a compromised gateway, because the keys members use to log in to each other could be stolen.",
+      "cmd": "grep \"System Security\" system_logs",
+      "cite": [
+        1
+      ]
+    },
+    {
+      "label": "Cloud customers Cisco contacted",
+      "text": "Cisco says it contacted Secure Email Cloud customers whose gateways showed malicious activity, and recommends they renew credentials and keys.",
+      "cite": [
+        1,
+        4
+      ]
+    },
+    {
+      "label": "Why it's Patch now",
+      "text": "Cisco reports attacks, CISA added it to KEV on 9 Dec 2026, it needs no login, and every on-premises gateway with an older engine is affected whatever its configuration.",
+      "cite": [
+        1,
+        3
+      ]
+    }
+  ],
+  "versions_skip": "The fix is an Anti-Spam engine update (3.13.3-118) delivered through Cisco's service updates, not an AsyncOS release.",
+  "sources": [
+    {
+      "title": "Cisco: cisco-sa-esa-code-inj-8zUTerfW, Secure Email Gateway Anti-Spam engine code injection",
+      "url": "https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-esa-code-inj-8zUTerfW",
+      "date": "2026-12-09"
+    },
+    {
+      "title": "CVE record: CVE-2026-131530",
+      "url": "https://www.cve.org/CVERecord?id=CVE-2026-131530",
+      "date": "2026-12-09"
+    },
+    {
+      "title": "CISA: Known Exploited Vulnerabilities catalog, added 9 Dec 2026",
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+      "date": "2026-12-09"
+    },
+    {
+      "title": "SecurityWeek: Cisco warns of another exploited Secure Email Gateway vulnerability",
+      "url": "https://www.securityweek.com/cisco-warns-of-another-exploited-secure-email-gateway-vulnerability/",
+      "date": "2026-12-10"
+    }
+  ],
+  "changes": [
+    {
+      "date": "2026-12-11",
+      "text": "Published."
+    }
+  ]
+}

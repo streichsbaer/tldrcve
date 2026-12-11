@@ -1,0 +1,186 @@
+{
+  "slug": "fortimanager-auth-bypass",
+  "name": "FortiManager RCE",
+  "aliases": [
+    "fortimanager",
+    "fortianalyzer",
+    "fortimanager cloud",
+    "fortianalyzer cloud",
+    "fortinet",
+    "fg-ir-26-290",
+    "authentication bypass",
+    "improper authentication",
+    "cwe-287",
+    "rce",
+    "remote code execution",
+    "fg-ir-26-295",
+    "path traversal",
+    "cwe-22"
+  ],
+  "cves": [
+    "CVE-2026-147577",
+    "CVE-2026-149137"
+  ],
+  "product": "FortiManager",
+  "disclosed": "2026-12-09",
+  "updated": "2026-12-11",
+  "verdict": "now",
+  "tile_line": "One exploited, no login. In CISA KEV.",
+  "tldr": "Two bugs let anyone who can reach FortiManager or FortiAnalyzer over the network run commands without logging in. Fortinet sees attacks on one of them against FortiManager, and it's in CISA KEV. Update to the newest release on your line.",
+  "summary": "The exploited one, CVE-2026-147577, is an authentication bug in the web interface; Fortinet found it itself (Theo Leleu of its product security team) and says it \"was found being exploited in the wild on FortiManager\", reports no attacks on FortiAnalyzer and names no attacker. The second, CVE-2026-149137, published the same day, is a path traversal bug reachable with \"specially crafted packets\" and isn't known to be exploited. The fixed 8.0.3 and 7.6.9 builds came out on 30 Nov 2026, nine days before the advisories; together the two bugs cover every 8.0 version before 8.0.3 and every 7.6 version before 7.6.9. SecurityWeek gives that whole range for the exploited bug alone, wider than Fortinet's list for it.",
+  "status": {
+    "exploit": "none",
+    "attacks": "seen",
+    "kev": {
+      "added": "2026-12-10",
+      "due": "2026-12-13"
+    },
+    "no_login": true,
+    "scare": 3.5
+  },
+  "status_cite": {
+    "attacks": [
+      1
+    ],
+    "no_login": [
+      1,
+      2,
+      8
+    ],
+    "kev": [
+      3
+    ],
+    "exploit": [
+      7
+    ]
+  },
+  "affected": [
+    {
+      "label": "An older release",
+      "text": "FortiManager, FortiAnalyzer or their Cloud editions before 8.0.3, 7.6.9, 7.4.12 or 7.2.13. The exploited bug (CVE-2026-147577) affects 8.0.1 to 8.0.2 and 7.6.8; CVE-2026-149137 affects 8.0.0 to 8.0.1, 7.6.0 to 7.6.7, 7.4.0 to 7.4.11 and 7.2.0 to 7.2.12.",
+      "cite": [
+        1,
+        2,
+        8,
+        9
+      ]
+    },
+    {
+      "label": "Reachable over the network",
+      "text": "The attacker needs no login. For CVE-2026-147577 it sends crafted HTTP or HTTPS requests to the admin GUI; Fortinet's record for CVE-2026-149137 says only \"specially crafted packets\".",
+      "cite": [
+        1,
+        8
+      ]
+    }
+  ],
+  "do": [
+    {
+      "label": "Update",
+      "text": "Update to 8.0.3, 7.6.9, 7.4.12 or 7.2.13 or later, on both FortiManager and FortiAnalyzer.",
+      "versions": [
+        "fortimanager"
+      ],
+      "cite": [
+        1,
+        4,
+        5,
+        8,
+        9,
+        10,
+        11
+      ]
+    },
+    {
+      "label": "Can't update yet: lock down the GUI",
+      "text": "For the exploited bug, Fortinet gives these workarounds: on FortiManager only, local-in policies that allow only your administrators' IP addresses to reach the admin port; or trusted hosts for every administrator (if even one is unrestricted, the unit still accepts admin access attempts on any interface with admin access turned on); or turning off the HTTP/HTTPS interface. Fortinet gives no workaround for CVE-2026-149137.",
+      "cite": [
+        1,
+        9
+      ]
+    },
+    {
+      "label": "Check for signs of attack",
+      "text": "Fortinet lists the source IPs `166.88.100[.]226`, `13.193.195[.]208`, `96.126.191[.]254` and `107.149.105[.]246`, and an added file `/tmp/a_auth_keys.bak`. This command lists that folder.",
+      "cmd": "diagnose system filesystem list tmp",
+      "cite": [
+        1
+      ]
+    },
+    {
+      "label": "Why it's Patch now",
+      "text": "Fortinet says CVE-2026-147577 is exploited on FortiManager, CISA added it to KEV on 10 Dec 2026, and the attacker needs no login, only access to the admin interface.",
+      "cite": [
+        1,
+        3
+      ]
+    }
+  ],
+  "fixed_in": {
+    "fortimanager": {
+      "8.0": "8.0.3",
+      "7.6": "7.6.9",
+      "7.4": "7.4.12",
+      "7.2": "7.2.13"
+    }
+  },
+  "sources": [
+    {
+      "title": "Fortinet PSIRT: FG-IR-26-290, affected and fixed versions, workarounds, indicators",
+      "url": "https://www.fortiguard.com/psirt/FG-IR-26-290",
+      "date": "2026-12-09"
+    },
+    {
+      "title": "CVE record: CVE-2026-147577",
+      "url": "https://www.cve.org/CVERecord?id=CVE-2026-147577",
+      "date": "2026-12-09"
+    },
+    {
+      "title": "CISA: Known Exploited Vulnerabilities catalog, added 10 Dec 2026",
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+      "date": "2026-12-10"
+    },
+    {
+      "title": "Fortinet: FortiManager 8.0.3 release notes, change log (released 30 Nov 2026)",
+      "url": "https://docs.fortinet.com/document/fortimanager/8.0.3/release-notes/441895/change-log"
+    },
+    {
+      "title": "Fortinet: FortiManager 7.6.9 release notes, change log (released 30 Nov 2026)",
+      "url": "https://docs.fortinet.com/document/fortimanager/7.6.9/release-notes/441895/change-log"
+    },
+    {
+      "title": "SecurityWeek: Fortinet warns of exploited FortiManager vulnerability",
+      "url": "https://www.securityweek.com/fortinet-warns-of-exploited-fortimanager-vulnerability/",
+      "date": "2026-12-10"
+    },
+    {
+      "title": "zerohunt.ai: no public exploit as of 10 Dec 2026",
+      "url": "https://zerohunt.ai/blog/fortimanager-cve-2026-147577-auth-bypass-exploited/",
+      "date": "2026-12-10"
+    },
+    {
+      "title": "CVE record: CVE-2026-149137, path traversal, affected versions",
+      "url": "https://www.cve.org/CVERecord?id=CVE-2026-149137",
+      "date": "2026-12-09"
+    },
+    {
+      "title": "Fortinet PSIRT: FG-IR-26-295, CVE-2026-149137",
+      "url": "https://www.fortiguard.com/psirt/FG-IR-26-295",
+      "date": "2026-12-09"
+    },
+    {
+      "title": "Fortinet: FortiAnalyzer 8.0.3 release notes, change log (released 30 Nov 2026)",
+      "url": "https://docs.fortinet.com/document/fortianalyzer/8.0.3/release-notes/441895/change-log"
+    },
+    {
+      "title": "Fortinet: FortiAnalyzer 7.6.9 release notes, change log (released 30 Nov 2026)",
+      "url": "https://docs.fortinet.com/document/fortianalyzer/7.6.9/release-notes/441895/change-log"
+    }
+  ],
+  "changes": [
+    {
+      "date": "2026-12-11",
+      "text": "Published."
+    }
+  ]
+}
