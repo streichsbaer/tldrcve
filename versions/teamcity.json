@@ -1,0 +1,43 @@
+{
+  "id": "teamcity",
+  "name": "TeamCity",
+  "about": "The newest TeamCity On-Premises release on each line we track. Each one fixes every TeamCity bug we cover.",
+  "feed": null,
+  "latest_from": [
+    "https://data.services.jetbrains.com/products/releases?code=TC&type=release&latest=false",
+    "https://blog.jetbrains.com/teamcity/"
+  ],
+  "filter": "teamcity",
+  "checked": "2026-12-11",
+  "lines": [
+    {
+      "line": "2026.3",
+      "key": "2026.3",
+      "latest": "2026.3",
+      "released": "2026-12-02"
+    },
+    {
+      "line": "2026.2",
+      "key": "2026.2",
+      "latest": "2026.2.3",
+      "released": "2026-12-02"
+    },
+    {
+      "line": "2026.1",
+      "key": "2026.1",
+      "latest": "2026.1.7",
+      "released": "2026-12-02"
+    }
+  ],
+  "older": "Older versions from 2021.2 on can take JetBrains' security patch plugin for CVE-2026-136858; TeamCity Cloud is updated by JetBrains.",
+  "sources": [
+    {
+      "title": "JetBrains: TeamCity releases and dates",
+      "url": "https://data.services.jetbrains.com/products/releases?code=TC&type=release&latest=false"
+    },
+    {
+      "title": "JetBrains: CVE-2026-136858, fixed versions and patch plugin",
+      "url": "https://blog.jetbrains.com/teamcity/2026/12/cve-2026-136858/"
+    }
+  ]
+}

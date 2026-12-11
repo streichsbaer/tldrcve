@@ -1,0 +1,159 @@
+{
+  "slug": "iis-access-bypass",
+  "name": "IIS access bypass",
+  "aliases": [
+    "iis",
+    "internet information services",
+    "windows",
+    "windows server",
+    "asp.net",
+    "forms authentication",
+    "out-of-band",
+    "oob",
+    "rce",
+    "remote code execution",
+    "zero-day",
+    "path equivalence",
+    "cwe-41",
+    "microsoft"
+  ],
+  "cves": [
+    "CVE-2026-105519"
+  ],
+  "product": "Windows IIS",
+  "disclosed": "2026-12-10",
+  "updated": "2026-12-11",
+  "verdict": "if",
+  "tile_line": "Exploited, no login; Forms auth sites. In CISA KEV.",
+  "tldr": "A crafted web request can get past access rules on IIS sites that use ASP.NET Forms authentication, and at worst run code. Microsoft sees attacks and it's in CISA KEV. If that's your setup, install the 10 Dec out-of-band Windows update and restart.",
+  "summary": "Microsoft's title calls it an IIS remote code execution bug, but its blog leads with the access bypass: depending on the app, attackers can read protected data, reach protected functions, crash it or run code. Microsoft says it was publicly disclosed and exploited before the fix and rates exploit code as functional; a GitHub repository claims a proof of concept that Tenable hasn't verified, and Microsoft hasn't said who is behind the attacks. It's a separate fix from [NemesIIS](/nemesiis/) (CVE-2026-142748), Microsoft's 8 Dec .NET Framework update, and you need both.",
+  "status": {
+    "exploit": "none",
+    "attacks": "seen",
+    "kev": {
+      "added": "2026-12-10",
+      "due": "2026-12-13"
+    },
+    "no_login": true,
+    "scare": 2.9
+  },
+  "status_cite": {
+    "exploit": [
+      5
+    ],
+    "attacks": [
+      1,
+      2
+    ],
+    "no_login": [
+      1,
+      3
+    ],
+    "kev": [
+      6
+    ]
+  },
+  "affected": [
+    {
+      "label": "IIS serves an ASP.NET app",
+      "text": "On Windows 10, Windows 11 or Windows Server 2016 to 2025, the versions Microsoft lists.",
+      "cite": [
+        1
+      ]
+    },
+    {
+      "label": "Forms auth with config-based rules",
+      "text": "Microsoft says exploitation needs \"an affected application to use ASP.NET Forms authentication and configuration-based access restrictions on a protected endpoint\", and that these settings \"are not present in every deployment\".",
+      "cite": [
+        1
+      ]
+    },
+    {
+      "label": "10 Dec update not installed",
+      "text": "The out-of-band updates of 10 Dec 2026, for example KB5143584 for Server 2022, KB5143580 for Server 2025, KB5143582 for Server 2019 and KB5143581 for Server 2016. Microsoft says \"You are not protected until the restart is complete\".",
+      "cite": [
+        1
+      ]
+    }
+  ],
+  "do": [
+    {
+      "label": "Install the update, then restart",
+      "text": "Install the 10 Dec 2026 out-of-band update for your Windows version, listed in Microsoft's advisory, and restart. Microsoft says to update all affected systems, not only internet-facing or business-critical ones. If you haven't installed the 8 Dec Patch Tuesday update yet, the out-of-band update includes it, with one restart. It's separate from the 8 Dec .NET Framework update for [NemesIIS](/nemesiis/): Microsoft says to install both. It also says configuration changes and perimeter controls \"aren't substitutes for the security update\".",
+      "cite": [
+        1,
+        2,
+        7
+      ]
+    },
+    {
+      "label": "Hotpatched machines",
+      "text": "Hotpatch updates fix it without a restart, at lower build numbers than the regular updates: 26100.10187, 26200.10187 and 26300.10187 on Windows 11 24H2, 25H2 and 26H2 (KB5143587), and 26100.33922 on Server 2025 (KB5143588). Server 2022 Hotpatch machines get the regular KB5143584, which needs a restart. Our note: scanners that compare build numbers may wrongly flag a hotpatched machine as vulnerable.",
+      "cite": [
+        1,
+        2
+      ]
+    },
+    {
+      "label": "Can't patch yet: Azure WAF",
+      "text": "Microsoft published Azure WAF steps as a stopgap: turn on managed rules 930100 and 930110 and add its custom rule `CVE2026105519`.",
+      "cite": [
+        4
+      ]
+    },
+    {
+      "label": "Look for signs of a break-in",
+      "text": "Microsoft Defender detects `Exploit:Win32/IISMemLeak.BT`, and Defender for Endpoint alerts include \"Possible IIS web shell\" and \"Suspicious IIS worker process behavior\". If you suspect a break-in on a classic ASP.NET server, Microsoft says to check whether its machine keys were exposed and rotate any that were, because \"Attackers may use stolen machine keys to maintain access after the security update is installed\"; it adds that rotating keys alone doesn't remove an attacker.",
+      "cite": [
+        2
+      ]
+    }
+  ],
+  "related": [
+    "nemesiis"
+  ],
+  "versions_skip": "Fixes ship as out-of-band Windows updates for each Windows version (one KB per version), not as a release we can list.",
+  "sources": [
+    {
+      "title": "Microsoft MSRC: CVE-2026-105519, IIS Remote Code Execution Vulnerability, affected versions and updates",
+      "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-105519",
+      "date": "2026-12-10"
+    },
+    {
+      "title": "Microsoft MSRC blog: customer guidance for the out-of-band IIS update",
+      "url": "https://www.microsoft.com/en-us/msrc/blog/2026/12/customer-guidance-for-the-out-of-band-iis-security-update-cve-2026-105519",
+      "date": "2026-12-10"
+    },
+    {
+      "title": "CVE record: CVE-2026-105519",
+      "url": "https://www.cve.org/CVERecord?id=CVE-2026-105519",
+      "date": "2026-12-10"
+    },
+    {
+      "title": "Microsoft Azure Network Security blog: upgrade guidance and Azure WAF mitigations",
+      "url": "https://techcommunity.microsoft.com/blog/azurenetworksecurityblog/addressing-cve-2026-105519-upgrade-guidance-and-azure-waf-mitigations/4581166",
+      "date": "2026-12-10"
+    },
+    {
+      "title": "Tenable: CVE-2026-105519 FAQ, unverified proof-of-concept claim",
+      "url": "https://www.tenable.com/blog/cve-2026-105519-frequently-asked-questions-about-microsoft-iis-zero-day-vulnerability-patched",
+      "date": "2026-12-10"
+    },
+    {
+      "title": "CISA: Known Exploited Vulnerabilities catalog, added 10 Dec 2026",
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+      "date": "2026-12-10"
+    },
+    {
+      "title": "Microsoft support: KB5143584, Windows Server 2022 out-of-band update",
+      "url": "https://support.microsoft.com/help/5143584",
+      "date": "2026-12-10"
+    }
+  ],
+  "changes": [
+    {
+      "date": "2026-12-11",
+      "text": "Published."
+    }
+  ]
+}

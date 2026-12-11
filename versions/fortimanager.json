@@ -1,0 +1,86 @@
+{
+  "id": "fortimanager",
+  "name": "FortiManager/FortiAnalyzer",
+  "about": "The newest FortiManager and FortiAnalyzer release on each line we track. Both products share version numbers. Each one fixes every FortiManager and FortiAnalyzer bug we cover.",
+  "feed": null,
+  "latest_from": [
+    "https://docs.fortinet.com/product/fortimanager/8.0",
+    "https://docs.fortinet.com/product/fortimanager/7.6",
+    "https://docs.fortinet.com/product/fortianalyzer/8.0",
+    "https://docs.fortinet.com/product/fortianalyzer/7.6",
+    "https://docs.fortinet.com/product/fortimanager/7.4",
+    "https://docs.fortinet.com/product/fortimanager/7.2",
+    "https://docs.fortinet.com/product/fortianalyzer/7.4",
+    "https://docs.fortinet.com/product/fortianalyzer/7.2"
+  ],
+  "filter": "forti",
+  "checked": "2026-12-11",
+  "lines": [
+    {
+      "line": "8.0",
+      "key": "8.0",
+      "latest": "8.0.3",
+      "released": "2026-11-30",
+      "note": "FortiManager and FortiAnalyzer"
+    },
+    {
+      "line": "7.6",
+      "key": "7.6",
+      "latest": "7.6.9",
+      "released": "2026-11-30",
+      "note": "FortiManager and FortiAnalyzer"
+    },
+    {
+      "line": "7.4",
+      "key": "7.4",
+      "latest": "7.4.13",
+      "note": "FortiManager and FortiAnalyzer",
+      "released": "2026-11-30"
+    },
+    {
+      "line": "7.2",
+      "key": "7.2",
+      "latest": "7.2.13",
+      "note": "FortiManager and FortiAnalyzer",
+      "released": "2026-10-22"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Fortinet: FortiManager 8.0.3 change log (released 30 Nov 2026)",
+      "url": "https://docs.fortinet.com/document/fortimanager/8.0.3/release-notes/441895/change-log"
+    },
+    {
+      "title": "Fortinet: FortiManager 7.6.9 change log (released 30 Nov 2026)",
+      "url": "https://docs.fortinet.com/document/fortimanager/7.6.9/release-notes/441895/change-log"
+    },
+    {
+      "title": "Fortinet: FortiManager 7.4.13 change log (released 30 Nov 2026)",
+      "url": "https://docs.fortinet.com/document/fortimanager/7.4.13/release-notes/441895/change-log"
+    },
+    {
+      "title": "Fortinet: FortiManager 7.2.13 change log (released 22 Oct 2026)",
+      "url": "https://docs.fortinet.com/document/fortimanager/7.2.13/release-notes/441895/change-log"
+    },
+    {
+      "title": "Fortinet: FortiAnalyzer 8.0.3 change log (released 30 Nov 2026)",
+      "url": "https://docs.fortinet.com/document/fortianalyzer/8.0.3/release-notes/441895/change-log"
+    },
+    {
+      "title": "Fortinet: FortiAnalyzer 7.6.9 change log (released 30 Nov 2026)",
+      "url": "https://docs.fortinet.com/document/fortianalyzer/7.6.9/release-notes/441895/change-log"
+    },
+    {
+      "title": "Fortinet: FortiAnalyzer 7.4.13 change log (released 30 Nov 2026)",
+      "url": "https://docs.fortinet.com/document/fortianalyzer/7.4.13/release-notes/441895/change-log"
+    },
+    {
+      "title": "Fortinet: FortiAnalyzer 7.2.13 change log (released 22 Oct 2026)",
+      "url": "https://docs.fortinet.com/document/fortianalyzer/7.2.13/release-notes/441895/change-log"
+    },
+    {
+      "title": "CVE record: CVE-2026-149137, fixed in 8.0.2, 7.6.8, 7.4.12 and 7.2.13",
+      "url": "https://www.cve.org/CVERecord?id=CVE-2026-149137"
+    }
+  ]
+}

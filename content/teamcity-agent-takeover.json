@@ -1,0 +1,150 @@
+{
+  "slug": "teamcity-agent-takeover",
+  "name": "TeamCity takeover",
+  "aliases": [
+    "teamcity",
+    "jetbrains",
+    "build agent",
+    "agent registration",
+    "authentication bypass",
+    "ci",
+    "ci/cd",
+    "supply chain",
+    "cwe-639",
+    "watchtowr"
+  ],
+  "cves": [
+    "CVE-2026-136858"
+  ],
+  "product": "JetBrains TeamCity",
+  "disclosed": "2026-12-02",
+  "news": "2026-12-10",
+  "updated": "2026-12-11",
+  "verdict": "now",
+  "tile_line": "Exploited, no login. In CISA KEV.",
+  "tldr": "Anyone who can reach a TeamCity On-Premises server can pose as one of its build agents without an account, then read build secrets and tamper with builds. It's exploited and in CISA KEV. Update TeamCity or install JetBrains' patch plugin.",
+  "summary": "JetBrains says an attacker could \"intercept builds, access build secrets, and tamper with build results and artifacts\", and that later builds using a tampered artifact could run the attacker's code. watchTowr saw attackers trying to guess the IDs of existing build agents on 3 Dec 2026, a day after disclosure, while JetBrains' 2 Dec advisory said it knew of no active exploitation at the time and hadn't changed when we checked on 11 Dec 2026. JetBrains has already fixed TeamCity Cloud, found no sign it was exploited there, and credits Jiawei Guo, who reported the bug on 24 Nov 2026.",
+  "status": {
+    "exploit": "demonstrated",
+    "attacks": "seen",
+    "kev": {
+      "added": "2026-12-10",
+      "due": "2026-12-13"
+    },
+    "no_login": true,
+    "scare": 3.5
+  },
+  "status_cite": {
+    "attacks": [
+      3,
+      4
+    ],
+    "no_login": [
+      1
+    ],
+    "kev": [
+      5
+    ],
+    "exploit": [
+      4
+    ]
+  },
+  "affected": [
+    {
+      "label": "TeamCity On-Premises, unpatched",
+      "text": "Every On-Premises version before 2026.1.7, 2026.2.3 and 2026.3, unless JetBrains' security patch plugin is installed. TeamCity Cloud customers don't need to do anything.",
+      "cite": [
+        1,
+        2
+      ]
+    },
+    {
+      "label": "An attacker can reach the server",
+      "text": "The attacker needs no TeamCity account, only network access to the server, including its agent path `/app/agents`.",
+      "cite": [
+        1
+      ]
+    }
+  ],
+  "do": [
+    {
+      "label": "Update or patch",
+      "text": "Update to 2026.3, 2026.2.3 or 2026.1.7; JetBrains says the patch plugin fixes only this bug; the 2026.2.3 release notes list 16 security fixes, and JetBrains says bulletins typically follow a few days after release. If you can't update, the plugin fixes this bug on 2021.2 and later without restarting the server: on 2026.2.2 and later with \"Install automatically\" on, the server installs it itself; from 2024.03 to 2026.2.1, use Administration | Updates, Available security updates; on older versions, download and install the plugin by hand. Our note: check that it installed.",
+      "versions": [
+        "teamcity"
+      ],
+      "cite": [
+        1,
+        6
+      ]
+    },
+    {
+      "label": "Limit who reaches the agent path",
+      "text": "JetBrains says to allow `/app/agents` and its subpaths at your reverse proxy only from your build agents' addresses, including the outbound addresses of cloud agents and any NAT gateways they connect through, and to keep the server on trusted networks or a VPN.",
+      "cite": [
+        1
+      ]
+    },
+    {
+      "label": "Look for takeover attempts",
+      "text": "JetBrains says to search `teamcity-server.log` for `of the existing agent, but different authorization token`; a non-empty token there may mean an attempt to take over an agent, and empty tokens are normal. If you suspect one, keep the logs and build results, patch, rotate credentials passed to affected builds, and treat their artifacts as untrusted until checked.",
+      "cite": [
+        1
+      ]
+    },
+    {
+      "label": "Why it's Patch now",
+      "text": "watchTowr saw exploitation attempts a day after disclosure, CISA added it to KEV on 10 Dec 2026, every On-Premises version is affected, and the attacker needs no account.",
+      "cite": [
+        1,
+        3,
+        5
+      ]
+    }
+  ],
+  "fixed_in": {
+    "teamcity": {
+      "2026.3": "2026.3",
+      "2026.2": "2026.2.3",
+      "2026.1": "2026.1.7"
+    }
+  },
+  "sources": [
+    {
+      "title": "JetBrains: CVE-2026-136858, fixed versions, patch plugin, mitigation and detection",
+      "url": "https://blog.jetbrains.com/teamcity/2026/12/cve-2026-136858/",
+      "date": "2026-12-02"
+    },
+    {
+      "title": "CVE record: CVE-2026-136858",
+      "url": "https://www.cve.org/CVERecord?id=CVE-2026-136858",
+      "date": "2026-12-02"
+    },
+    {
+      "title": "watchTowr: exploitation attempts seen on 3 Dec 2026",
+      "url": "https://watchtowr.com/intelligence/jetbrains-teamcity-authentication-bypass-cve-2026-136858/",
+      "date": "2026-12-04"
+    },
+    {
+      "title": "SecurityWeek: TeamCity vulnerability exploited one day after disclosure",
+      "url": "https://www.securityweek.com/jetbrains-teamcity-vulnerability-exploited-one-day-after-disclosure/",
+      "date": "2026-12-04"
+    },
+    {
+      "title": "CISA: Known Exploited Vulnerabilities catalog, added 10 Dec 2026",
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+      "date": "2026-12-10"
+    },
+    {
+      "title": "JetBrains: TeamCity 2026.2.3 release notes, 16 security problems fixed",
+      "url": "https://www.jetbrains.com/help/teamcity/2026.2/teamcity-2026-2-3-release-notes.html",
+      "date": "2026-12-02"
+    }
+  ],
+  "changes": [
+    {
+      "date": "2026-12-11",
+      "text": "Published."
+    }
+  ]
+}
