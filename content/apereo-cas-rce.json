@@ -160,8 +160,16 @@
   ],
   "changes": [
     {
+      "date": "2026-12-12",
+      "text": "Linked the page for the Linux kernel bug the attacker tried to use (CVE-2026-52910).",
+      "minor": true
+    },
+    {
       "date": "2026-12-09",
       "text": "Published."
     }
+  ],
+  "related": [
+    "linux-bpf-reuseport"
   ]
 }

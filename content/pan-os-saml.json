@@ -1,0 +1,231 @@
+{
+  "slug": "pan-os-saml",
+  "name": "PAN-OS SAML",
+  "aliases": [
+    "palo alto networks",
+    "pan-os",
+    "panos",
+    "globalprotect",
+    "globalprotect vpn",
+    "clientless vpn",
+    "prisma access",
+    "panorama",
+    "pa-series",
+    "vm-series",
+    "m-series",
+    "saml",
+    "single sign-on",
+    "sso",
+    "user-id",
+    "captive portal",
+    "denial of service",
+    "cwe-347"
+  ],
+  "cves": [
+    "CVE-2026-0342"
+  ],
+  "product": "Palo Alto Networks PAN-OS",
+  "disclosed": "2026-12-09",
+  "news": "2026-12-10",
+  "updated": "2026-12-12",
+  "verdict": "now",
+  "tile_line": "Attacks on SAML sign-in. No login needed. In CISA KEV.",
+  "tldr": "A PAN-OS flaw lets someone without a login knock a firewall offline or make it contact internal services. Palo Alto reports attack attempts and CISA lists it as exploited. If any service uses SAML, install the hotfix or switch sign-in methods now.",
+  "summary": "PAN-OS can mishandle the signature on a SAML sign-in response, and repeated attempts can reboot the firewall into maintenance mode. Palo Alto saw attempts on unpatched devices without mitigations, and CISA counts attempts too. In our reading, neither report says an attack succeeded.",
+  "status": {
+    "exploit": "none",
+    "attacks": "seen",
+    "kev": {
+      "added": "2026-12-10",
+      "due": "2026-12-24"
+    },
+    "no_login": true,
+    "scare": 3.2
+  },
+  "status_cite": {
+    "exploit": [
+      1,
+      5,
+      6
+    ],
+    "attacks": [
+      1,
+      2,
+      3,
+      5
+    ],
+    "kev": [
+      2
+    ],
+    "no_login": [
+      1,
+      2
+    ]
+  },
+  "affected": [
+    {
+      "label": "You run a vulnerable build",
+      "text": "Check PA-Series and VM-Series firewalls and Panorama (virtual and M-Series) against the fixes below. Prisma Access has separate fixes and default protection. Cloud NGFW is unaffected.",
+      "cite": [
+        1,
+        5
+      ]
+    },
+    {
+      "label": "You have a SAML sign-in profile",
+      "text": "Under `Device > Authentication Profile`, look for type `SAML`. A saved profile alone doesn’t count.",
+      "cite": [
+        1
+      ]
+    },
+    {
+      "label": "An active service uses that profile",
+      "text": "Check GlobalProtect portals (including Clientless VPN) and gateways, firewall and Panorama admin access, Captive Portal and authentication policy rules. One example is GlobalProtect with Microsoft Entra single sign-on. Palo Alto says restricting management and Captive Portal to trusted internal IP addresses partly reduces the risk. We wouldn’t assume those restrictions also protect GlobalProtect.",
+      "cite": [
+        1,
+        7
+      ]
+    }
+  ],
+  "do": [
+    {
+      "label": "Install the hotfix for your build",
+      "text": "Match all three numbers before `-h`. For 11.1.16, the fix starts at 11.1.16-h8. For builds missing below, check Palo Alto’s Solution table. Move unsupported systems to a supported fixed release. CISA added this bug on 10 Dec 2026 and lists 24 Dec 2026 as the due date for US federal civilian agencies.",
+      "versions": [
+        "pan-os"
+      ],
+      "cite": [
+        1,
+        2,
+        4
+      ]
+    },
+    {
+      "label": "If your hotfix is still pending",
+      "text": "Palo Alto expects 11.2.4-h26, 11.2.13-h7, 11.1.4-h41, 11.1.7-h15, 10.2.7-h42, 10.2.13-h30 and 10.2.16-h15 on 16 Dec 2026. You can move to a fixed release on the same branch now (11.2.16-h4, 11.1.16-h8 or 10.2.18-h16 or later).",
+      "pending": {
+        "expected": "2026-12-16"
+      },
+      "cite": [
+        1
+      ]
+    },
+    {
+      "label": "If you can’t patch, switch away from SAML",
+      "text": "Set up another authentication method. Replace every active SAML reference in GlobalProtect portal and gateway rules, firewall and Panorama admin settings, Captive Portal and authentication policies. Changing just one service can leave another exposed.",
+      "cite": [
+        1
+      ]
+    },
+    {
+      "label": "Apply Threat Prevention to GlobalProtect",
+      "text": "With a subscription, enable Threat IDs 510056, 510059 and 510060 in Applications and Threats content 9183-10399 or later. Apply the signatures to GlobalProtect interfaces. On PAN-OS 12.2.4 and later, Palo Alto also recommends enabling PAN-OS Shield. These signatures require SSL Decryption for management traffic, including management on a dataplane interface. GlobalProtect portals, gateways and Clientless VPN don’t require it. Captive Portal has no coverage from these signatures. Patch it or change sign-in methods.",
+      "cite": [
+        1,
+        12
+      ]
+    },
+    {
+      "label": "Check Frontier Virtual Patching rules",
+      "text": "Palo Alto says Frontier Virtual Patching (ATP Plus) on PAN-OS 12.2.4 and later provided early coverage on 5 Dec 2026. Install ATP signatures as they become available. On 12.2.4 and 12.2.5, Frontier Virtual Patching can interrupt GlobalProtect SAML sign-in (PAN-341106). Palo Alto says to keep profiles with that feature enabled off rules for client traffic to the firewall’s GlobalProtect portals and gateways. In our reading, that workaround removes Frontier Virtual Patching protection for that GlobalProtect traffic. We’d install the hotfix and use the Threat Prevention signatures above with PAN-OS Shield until then.",
+      "cite": [
+        1,
+        10,
+        11
+      ]
+    },
+    {
+      "label": "For Prisma Access, check with support",
+      "text": "Palo Alto says the default vulnerability profiles mitigate the issue. If you still need an upgrade, ask Support or your account team to schedule one. The fixes start at 12.1.10-h7, 11.2.7-h26 and 10.2.10-h46 on their respective branches.",
+      "cite": [
+        1
+      ]
+    },
+    {
+      "label": "The hotfixes also cover an admin bug",
+      "text": "All 14 PAN-OS hotfixes released for this SAML bug also fix CVE-2026-0343. That separate flaw lets a logged-in administrator with network access run code as root. Palo Alto reports no known attacks on it.",
+      "cite": [
+        1,
+        8,
+        9
+      ]
+    }
+  ],
+  "fixed_in": {
+    "pan-os": {
+      "12.2.4": "12.2.4-h5",
+      "12.1.11": "12.1.11-h1",
+      "12.1.10": "12.1.10-h7",
+      "12.1.7": "12.1.7-h16",
+      "12.1.4": "12.1.4-h16",
+      "11.2.16": "11.2.16-h4",
+      "11.2.10": "11.2.10-h20",
+      "11.2.7": "11.2.7-h26",
+      "11.1.16": "11.1.16-h8",
+      "11.1.13": "11.1.13-h19",
+      "11.1.10": "11.1.10-h39",
+      "11.1.6": "11.1.6-h43",
+      "10.2.18": "10.2.18-h16",
+      "10.2.10": "10.2.10-h46"
+    }
+  },
+  "sources": [
+    {
+      "title": "Palo Alto Networks advisory on affected SAML profiles, attack attempts, fixes and workarounds, updated 11 Dec",
+      "url": "https://security.paloaltonetworks.com/CVE-2026-0342",
+      "date": "2026-12-09"
+    },
+    {
+      "title": "CISA KEV entry for CVE-2026-0342, added 10 Dec and due 24 Dec",
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-0342",
+      "date": "2026-12-10"
+    },
+    {
+      "title": "CISA’s KEV criteria include attempted exploitation",
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog/reducing-significant-risk-known-exploited-vulnerabilities"
+    },
+    {
+      "title": "CISA directive BOD 26-04 and the federal systems it covers",
+      "url": "https://www.cisa.gov/news-events/directives/bod-26-04-prioritizing-security-updates-based-risk"
+    },
+    {
+      "title": "Palo Alto Networks’ CVE record and CISA’s active exploitation assessment",
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-0342"
+    },
+    {
+      "title": "Tenable’s CVE-2026-0342 reference list and reports of attacks",
+      "url": "https://www.tenable.com/cve/CVE-2026-0342"
+    },
+    {
+      "title": "Microsoft’s instructions for GlobalProtect single sign-on with Entra ID and SAML",
+      "url": "https://learn.microsoft.com/en-us/entra/identity/saas-apps/palo-alto-networks-globalprotect-tutorial"
+    },
+    {
+      "title": "Palo Alto Networks on CVE-2026-0343, the matching fixes and no known attacks",
+      "url": "https://security.paloaltonetworks.com/CVE-2026-0343",
+      "date": "2026-12-09"
+    },
+    {
+      "title": "Palo Alto Networks names both CVEs in its hotfix notes, shown here for 12.2.4-h5",
+      "url": "https://docs.paloaltonetworks.com/ngfw/release-notes/12-2/pan-os-12-2-4-known-and-addressed-issues/pan-os-12-2-4-h5-addressed-issues"
+    },
+    {
+      "title": "Palo Alto Networks on GlobalProtect sign-in failures with Frontier Virtual Patching in 12.2.4 (PAN-341106)",
+      "url": "https://docs.paloaltonetworks.com/ngfw/release-notes/12-2/pan-os-12-2-4-known-and-addressed-issues/pan-os-12-2-4-known-issues"
+    },
+    {
+      "title": "Palo Alto Networks lists the same sign-in issue in 12.2.5",
+      "url": "https://docs.paloaltonetworks.com/ngfw/release-notes/12-2/pan-os-12-2-5-known-and-addressed-issues/pan-os-12-2-5-known-issues"
+    },
+    {
+      "title": "Palo Alto Networks on PAN-OS Shield protection for GlobalProtect",
+      "url": "https://docs.paloaltonetworks.com/ngfw/administration/security-settings/panos-shield"
+    }
+  ],
+  "changes": [
+    {
+      "date": "2026-12-12",
+      "text": "Published."
+    }
+  ]
+}

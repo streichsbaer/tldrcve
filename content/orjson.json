@@ -1,0 +1,233 @@
+{
+  "slug": "orjson",
+  "name": "orjson",
+  "aliases": [
+    "orjson",
+    "python",
+    "json",
+    "meteorjson",
+    "vu#691395",
+    "trail of bits",
+    "openai",
+    "numpy",
+    "memoryview",
+    "jwt",
+    "key substitution",
+    "cache poisoning",
+    "code execution",
+    "remote code execution",
+    "rce"
+  ],
+  "cves": [
+    "CVE-2026-111182",
+    "CVE-2026-111186",
+    "CVE-2026-111189",
+    "CVE-2026-120505",
+    "CVE-2026-120506"
+  ],
+  "product": "Python orjson",
+  "disclosed": "2026-12-08",
+  "news": "2026-12-10",
+  "updated": "2026-12-12",
+  "verdict": "if",
+  "tile_line": "Public code shows a field mix-up. No upstream fix.",
+  "tldr": "Python’s orjson can mix up fields when reading JSON. Researchers published code showing the mix-up and demonstrated code execution when writing JSON. There’s no upstream fix and no known attack, so switch libraries if you handle untrusted data.",
+  "summary": "An app can verify a token’s signature and still read the wrong access level. The mix-up can affect another user’s request in the same process. CERT/CC described two array bugs on 8 Dec 2026, and OpenAI published three more CVE records on 10 Dec 2026.",
+  "status": {
+    "exploit": "public",
+    "attacks": "none",
+    "kev": null,
+    "scare": 2.9
+  },
+  "status_cite": {
+    "exploit": [
+      1
+    ],
+    "attacks": [
+      3,
+      4,
+      5
+    ],
+    "kev": [
+      11
+    ]
+  },
+  "affected": [
+    {
+      "label": "Your Python app uses orjson, even indirectly",
+      "text": "Run this in the app’s Python environment. Check `Version` for the installed release and `Required-by` for packages that depend on it. The latest release, 3.13.0, has all five flaws. The field mix-up goes back to 2.0.10.",
+      "cmd": "python3 -m pip show orjson",
+      "cite": [
+        1,
+        3,
+        4,
+        5,
+        6,
+        7,
+        9,
+        15
+      ]
+    },
+    {
+      "label": "orjson handles data you don’t fully control",
+      "text": "Trace user input through the app, including values it sends back. When reading JSON, `loads` can put a value under the wrong key (CVE-2026-111182, 2.0.10 through 3.13.0). When writing JSON, `dumps` can corrupt memory while processing lists and arrays.",
+      "cite": [
+        1,
+        2,
+        3,
+        4
+      ]
+    }
+  ],
+  "do": [
+    {
+      "label": "Switch libraries, even if you only read JSON",
+      "text": "Upstream has no fix. Trail of Bits recommends Python’s built-in `json` if it fits your app. For parsing, it also suggests `jiter`. Update imports and dependencies, run your tests and check `Required-by` again. Look for updates to packages that still pull in orjson. Don’t downgrade.",
+      "cite": [
+        1,
+        9,
+        10,
+        12
+      ]
+    },
+    {
+      "label": "If you need orjson’s API for now",
+      "text": "Trail of Bits offers `meteorjson`, a temporary fork with the orjson 3.13 API. Its import hook can fail and doesn’t remove orjson. Check your dependencies again after switching. Plan to move off the fork before its promised security support ends on 31 May 2027.",
+      "cite": [
+        1
+      ]
+    },
+    {
+      "label": "Check the fork’s own advisories",
+      "text": "The fork’s changelog lists extra fixes for memory handling and recursion. In meteorjson 3.13.0, temporary dataclasses can still tie up memory on CPython 3.12 and later, and an error calculating a time zone offset can crash the app. Both fixes reached the main branch on 11 Dec 2026. Neither advisory lists a patched release. On 12 Dec 2026, PyPI still offered only 3.13.0.",
+      "cite": [
+        13,
+        14,
+        16,
+        17,
+        18,
+        19
+      ]
+    },
+    {
+      "label": "Reduce risk while you migrate",
+      "text": "For `dumps`, CERT/CC recommends validating inputs, keeping nesting below 200 levels and checking NumPy array sizes and values. Limit the app’s privileges and isolate it. These precautions focus on writing JSON. In 3.12.0 and 3.13.0, even writing a mixed list or tuple of strings and numbers can cause a crash, leak data or allow code execution (CVE-2026-111186).",
+      "cite": [
+        2,
+        4
+      ]
+    },
+    {
+      "label": "Check for a separate programming error",
+      "text": "Even with trusted data, check that the app never passes a released `memoryview` to `loads`. If the underlying storage has been freed, this can crash the app or expose another request’s data (CVE-2026-111189, 3.5.0 through 3.13.0).",
+      "cite": [
+        5
+      ]
+    },
+    {
+      "label": "Where the IDs and versions disagree",
+      "text": "CERT/CC’s note assigns CVE-2026-120505 to nested arrays and CVE-2026-120506 to NumPy `float64` arrays. Its machine-readable advisory lists 3.11.9, 3.12.0 and 3.13.0 for nested arrays, and 3.12.0 and 3.13.0 for NumPy. The published CVE-2026-120506 record instead describes nested arrays in 3.10.6 through 3.13.0 and some 3.8.x builds. CVE-2026-120505 was still marked reserved on 12 Dec 2026.",
+      "cite": [
+        2,
+        6,
+        7,
+        8
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "Trail of Bits and OpenAI on field substitution, code execution in tests and migration advice updated 11 Dec",
+      "url": "https://blog.trailofbits.com/2026/12/10/unpatched-critical-vulnerabilities-in-orjson/",
+      "date": "2026-12-10"
+    },
+    {
+      "title": "CERT/CC VU#691395 on the two array bugs, code execution and interim precautions",
+      "url": "https://www.kb.cert.org/vuls/id/691395",
+      "date": "2026-12-08"
+    },
+    {
+      "title": "OpenAI’s CVE-2026-111182 record on field substitution across requests from 2.0.10",
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-111182",
+      "date": "2026-12-10"
+    },
+    {
+      "title": "OpenAI’s CVE-2026-111186 record on mixed lists and tuples in 3.12.0 and 3.13.0",
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-111186",
+      "date": "2026-12-10"
+    },
+    {
+      "title": "OpenAI’s CVE-2026-111189 record on reading a released memoryview from 3.5.0",
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-111189",
+      "date": "2026-12-10"
+    },
+    {
+      "title": "CERT/CC’s CVE-2026-120506 record names nested arrays and lists the affected builds",
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-120506",
+      "date": "2026-12-08"
+    },
+    {
+      "title": "CERT/CC’s machine-readable advisory on the IDs and versions for both array bugs",
+      "url": "https://www.kb.cert.org/vuls/api/691395/csaf/",
+      "date": "2026-12-10"
+    },
+    {
+      "title": "CVE Program status for CVE-2026-120505",
+      "url": "https://cveawg.mitre.org/api/cve-id/CVE-2026-120505"
+    },
+    {
+      "title": "PyPI release history for orjson",
+      "url": "https://pypi.org/pypi/orjson/json"
+    },
+    {
+      "title": "Upstream orjson releases on GitHub",
+      "url": "https://github.com/ijl/orjson/releases"
+    },
+    {
+      "title": "CISA’s Known Exploited Vulnerabilities catalog, checked for all five IDs",
+      "url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json"
+    },
+    {
+      "title": "PyPI’s jiter project description and Python parsing API",
+      "url": "https://pypi.org/pypi/jiter/json"
+    },
+    {
+      "title": "Trail of Bits advisory on meteorjson retaining memory for temporary dataclasses",
+      "url": "https://github.com/trailofbits/meteorjson/security/advisories/GHSA-qqhf-38q8-r27p",
+      "date": "2026-12-11"
+    },
+    {
+      "title": "Trail of Bits advisory on a meteorjson crash when calculating a time zone offset",
+      "url": "https://github.com/trailofbits/meteorjson/security/advisories/GHSA-qrww-563p-hxwh",
+      "date": "2026-12-11"
+    },
+    {
+      "title": "pip documentation for checking an installed package and its version",
+      "url": "https://pip.pypa.io/en/stable/cli/pip_show/"
+    },
+    {
+      "title": "Trail of Bits’ meteorjson 3.13.0 changelog on reference lifetimes, output sizes and the recursion limit for tuples",
+      "url": "https://github.com/trailofbits/meteorjson/blob/v3.13.0/CHANGELOG.md"
+    },
+    {
+      "title": "Trail of Bits merged the meteorjson dataclass memory fix",
+      "url": "https://github.com/trailofbits/meteorjson/commit/a874568856f4460d5c267dd8050eefdc19665035",
+      "date": "2026-12-11"
+    },
+    {
+      "title": "Trail of Bits merged the meteorjson time zone error fix",
+      "url": "https://github.com/trailofbits/meteorjson/commit/f52efcd203a4d44fb876d7ac1eb5277e9c22dda6",
+      "date": "2026-12-11"
+    },
+    {
+      "title": "PyPI release history for meteorjson",
+      "url": "https://pypi.org/pypi/meteorjson/json"
+    }
+  ],
+  "changes": [
+    {
+      "date": "2026-12-12",
+      "text": "Published."
+    }
+  ]
+}

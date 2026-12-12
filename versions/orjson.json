@@ -1,0 +1,67 @@
+{
+  "id": "orjson",
+  "name": "orjson",
+  "about": "There is no patched release of orjson. Check which Python packages still use it before you switch.",
+  "feed": "pypi:orjson",
+  "latest_from": [
+    "https://github.com/ijl/orjson/releases",
+    "https://pypi.org/pypi/orjson/json"
+  ],
+  "filter": "orjson",
+  "checked": "2026-12-12",
+  "lines": [],
+  "unfixed": [
+    {
+      "line": "Upstream orjson",
+      "note": "3.13.0 is the latest release and has all five flaws. Older versions have some of them too. Trail of Bits advises against downgrading. Its temporary fork, meteorjson, is a separate package.",
+      "pages": [
+        "orjson"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "Trail of Bits and OpenAI on field substitution, code execution in tests and migration advice updated 11 Dec",
+      "url": "https://blog.trailofbits.com/2026/12/10/unpatched-critical-vulnerabilities-in-orjson/",
+      "date": "2026-12-10"
+    },
+    {
+      "title": "CERT/CC VU#691395 on the two array bugs, code execution and interim precautions",
+      "url": "https://www.kb.cert.org/vuls/id/691395",
+      "date": "2026-12-08"
+    },
+    {
+      "title": "OpenAI’s CVE-2026-111182 record on field substitution across requests from 2.0.10",
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-111182",
+      "date": "2026-12-10"
+    },
+    {
+      "title": "OpenAI’s CVE-2026-111186 record on mixed lists and tuples in 3.12.0 and 3.13.0",
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-111186",
+      "date": "2026-12-10"
+    },
+    {
+      "title": "OpenAI’s CVE-2026-111189 record on reading a released memoryview from 3.5.0",
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-111189",
+      "date": "2026-12-10"
+    },
+    {
+      "title": "CERT/CC’s CVE-2026-120506 record names nested arrays and lists the affected builds",
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-120506",
+      "date": "2026-12-08"
+    },
+    {
+      "title": "CERT/CC’s machine-readable advisory on the IDs and versions for both array bugs",
+      "url": "https://www.kb.cert.org/vuls/api/691395/csaf/",
+      "date": "2026-12-10"
+    },
+    {
+      "title": "PyPI release history for orjson",
+      "url": "https://pypi.org/pypi/orjson/json"
+    },
+    {
+      "title": "Upstream orjson releases on GitHub",
+      "url": "https://github.com/ijl/orjson/releases"
+    }
+  ]
+}

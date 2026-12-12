@@ -1,0 +1,207 @@
+{
+  "id": "pan-os",
+  "name": "PAN-OS hotfixes",
+  "about": "Match all three numbers before the hotfix suffix. These are the maintenance releases in Palo Alto Networks’ SAML advisory for firewalls and Panorama. For other builds and Prisma Access, see the advisory’s Solution table.",
+  "feed": null,
+  "latest_from": [
+    "https://security.paloaltonetworks.com/CVE-2026-0342",
+    "https://docs.paloaltonetworks.com/pan-os"
+  ],
+  "filter": "pan-os",
+  "checked": "2026-12-12",
+  "lines": [
+    {
+      "line": "12.2.4",
+      "key": "12.2.4",
+      "latest": "12.2.4-h5",
+      "note": "Palo Alto lists 12.2.4-h5 and later as unaffected. Its Solution table doesn’t name 12.2.5 directly, and the 12.2.5 release notes don’t list CVE-2026-0342 among the fixes."
+    },
+    {
+      "line": "12.1.11",
+      "key": "12.1.11",
+      "latest": "12.1.11-h1"
+    },
+    {
+      "line": "12.1.10",
+      "key": "12.1.10",
+      "latest": "12.1.10-h7"
+    },
+    {
+      "line": "12.1.7",
+      "key": "12.1.7",
+      "latest": "12.1.7-h16"
+    },
+    {
+      "line": "12.1.4",
+      "key": "12.1.4",
+      "latest": "12.1.4-h16"
+    },
+    {
+      "line": "11.2.16",
+      "key": "11.2.16",
+      "latest": "11.2.16-h4"
+    },
+    {
+      "line": "11.2.10",
+      "key": "11.2.10",
+      "latest": "11.2.10-h20"
+    },
+    {
+      "line": "11.2.7",
+      "key": "11.2.7",
+      "latest": "11.2.7-h26"
+    },
+    {
+      "line": "11.1.16",
+      "key": "11.1.16",
+      "latest": "11.1.16-h9"
+    },
+    {
+      "line": "11.1.13",
+      "key": "11.1.13",
+      "latest": "11.1.13-h19"
+    },
+    {
+      "line": "11.1.10",
+      "key": "11.1.10",
+      "latest": "11.1.10-h39"
+    },
+    {
+      "line": "11.1.6",
+      "key": "11.1.6",
+      "latest": "11.1.6-h43"
+    },
+    {
+      "line": "10.2.18",
+      "key": "10.2.18",
+      "latest": "10.2.18-h16"
+    },
+    {
+      "line": "10.2.10",
+      "key": "10.2.10",
+      "latest": "10.2.10-h46"
+    }
+  ],
+  "unfixed": [
+    {
+      "line": "11.2.4",
+      "note": "Palo Alto Networks expects 11.2.4-h26 on 16 Dec 2026. A later maintenance release on this branch already has a fix.",
+      "pages": [
+        "pan-os-saml"
+      ]
+    },
+    {
+      "line": "11.2.13",
+      "note": "Palo Alto Networks expects 11.2.13-h7 on 16 Dec 2026. A later maintenance release on this branch already has a fix.",
+      "pages": [
+        "pan-os-saml"
+      ]
+    },
+    {
+      "line": "11.1.4",
+      "note": "Palo Alto Networks expects 11.1.4-h41 on 16 Dec 2026. A later maintenance release on this branch already has a fix.",
+      "pages": [
+        "pan-os-saml"
+      ]
+    },
+    {
+      "line": "11.1.7",
+      "note": "Palo Alto Networks expects 11.1.7-h15 on 16 Dec 2026. A later maintenance release on this branch already has a fix.",
+      "pages": [
+        "pan-os-saml"
+      ]
+    },
+    {
+      "line": "10.2.7",
+      "note": "Palo Alto Networks expects 10.2.7-h42 on 16 Dec 2026. A later maintenance release on this branch already has a fix.",
+      "pages": [
+        "pan-os-saml"
+      ]
+    },
+    {
+      "line": "10.2.13",
+      "note": "Palo Alto Networks expects 10.2.13-h30 on 16 Dec 2026. A later maintenance release on this branch already has a fix.",
+      "pages": [
+        "pan-os-saml"
+      ]
+    },
+    {
+      "line": "10.2.16",
+      "note": "Palo Alto Networks expects 10.2.16-h15 on 16 Dec 2026. A later maintenance release on this branch already has a fix.",
+      "pages": [
+        "pan-os-saml"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "Palo Alto Networks advisory on affected SAML profiles, attack attempts, fixes and workarounds, updated 11 Dec",
+      "url": "https://security.paloaltonetworks.com/CVE-2026-0342",
+      "date": "2026-12-09"
+    },
+    {
+      "title": "Palo Alto Networks release notes confirming the fix in 12.2.4-h5",
+      "url": "https://docs.paloaltonetworks.com/ngfw/release-notes/12-2/pan-os-12-2-4-known-and-addressed-issues/pan-os-12-2-4-h5-addressed-issues"
+    },
+    {
+      "title": "Palo Alto Networks release notes confirming the fix in 12.1.11-h1",
+      "url": "https://docs.paloaltonetworks.com/ngfw/release-notes/12-1/pan-os-12-1-11-known-and-addressed-issues/pan-os-12-1-11-h1-addressed-issues"
+    },
+    {
+      "title": "Palo Alto Networks release notes confirming the fix in 12.1.10-h7",
+      "url": "https://docs.paloaltonetworks.com/ngfw/release-notes/12-1/pan-os-12-1-10-known-and-addressed-issues/pan-os-12-1-10-h7-addressed-issues"
+    },
+    {
+      "title": "Palo Alto Networks release notes confirming the fix in 12.1.7-h16",
+      "url": "https://docs.paloaltonetworks.com/ngfw/release-notes/12-1/pan-os-12-1-7-known-and-addressed-issues/pan-os-12-1-7-h16-addressed-issues"
+    },
+    {
+      "title": "Palo Alto Networks release notes confirming the fix in 12.1.4-h16",
+      "url": "https://docs.paloaltonetworks.com/ngfw/release-notes/12-1/pan-os-12-1-4-known-and-addressed-issues/pan-os-12-1-4-h16-addressed-issues"
+    },
+    {
+      "title": "Palo Alto Networks release notes confirming the fix in 11.2.16-h4",
+      "url": "https://docs.paloaltonetworks.com/pan-os/11-2/pan-os-release-notes/pan-os-11-2-16-known-and-addressed-issues/pan-os-11-2-16-h4-addressed-issues"
+    },
+    {
+      "title": "Palo Alto Networks release notes confirming the fix in 11.2.10-h20",
+      "url": "https://docs.paloaltonetworks.com/pan-os/11-2/pan-os-release-notes/pan-os-11-2-10-known-and-addressed-issues/pan-os-11-2-10-h20-addressed-issues"
+    },
+    {
+      "title": "Palo Alto Networks release notes confirming the fix in 11.2.7-h26",
+      "url": "https://docs.paloaltonetworks.com/pan-os/11-2/pan-os-release-notes/pan-os-11-2-7-known-and-addressed-issues/pan-os-11-2-7-h26-addressed-issues"
+    },
+    {
+      "title": "Palo Alto Networks release notes confirming the fix in 11.1.16-h8",
+      "url": "https://docs.paloaltonetworks.com/pan-os/11-1/pan-os-release-notes/pan-os-11-1-16-known-and-addressed-issues/pan-os-11-1-16-h8-addressed-issues"
+    },
+    {
+      "title": "Palo Alto Networks release notes confirming the fix in 11.1.13-h19",
+      "url": "https://docs.paloaltonetworks.com/pan-os/11-1/pan-os-release-notes/pan-os-11-1-13-known-and-addressed-issues/pan-os-11-1-13-h19-addressed-issues"
+    },
+    {
+      "title": "Palo Alto Networks release notes confirming the fix in 11.1.10-h39",
+      "url": "https://docs.paloaltonetworks.com/pan-os/11-1/pan-os-release-notes/pan-os-11-1-10-known-and-addressed-issues/pan-os-11-1-10-h39-addressed-issues"
+    },
+    {
+      "title": "Palo Alto Networks release notes confirming the fix in 11.1.6-h43",
+      "url": "https://docs.paloaltonetworks.com/pan-os/11-1/pan-os-release-notes/pan-os-11-1-6-known-and-addressed-issues/pan-os-11-1-6-h43-addressed-issues"
+    },
+    {
+      "title": "Palo Alto Networks release notes confirming the fix in 10.2.18-h16",
+      "url": "https://docs.paloaltonetworks.com/pan-os/10-2/pan-os-release-notes/pan-os-10-2-18-known-and-addressed-issues/pan-os-10-2-18-h16-addressed-issues"
+    },
+    {
+      "title": "Palo Alto Networks release notes confirming the fix in 10.2.10-h46",
+      "url": "https://docs.paloaltonetworks.com/pan-os/10-2/pan-os-release-notes/pan-os-10-2-10-known-and-addressed-issues/pan-os-10-2-10-h46-addressed-issues"
+    },
+    {
+      "title": "Palo Alto Networks release notes for the newer 11.1.16-h9 hotfix",
+      "url": "https://docs.paloaltonetworks.com/pan-os/11-1/pan-os-release-notes/pan-os-11-1-16-known-and-addressed-issues/pan-os-11-1-16-h9-addressed-issues"
+    },
+    {
+      "title": "Palo Alto Networks’ list of issues addressed in 12.2.5",
+      "url": "https://docs.paloaltonetworks.com/ngfw/release-notes/12-2/pan-os-12-2-5-known-and-addressed-issues/pan-os-12-2-5-addressed-issues"
+    }
+  ]
+}

@@ -50,12 +50,14 @@
     {
       "line": "RHEL 9",
       "key": "RHEL 9",
-      "latest": "5.14.0-741.29.1.el9_9"
+      "latest": "5.14.0-741.35.1.el9_9",
+      "released": "2026-12-11"
     },
     {
       "line": "RHEL 8",
       "key": "RHEL 8",
-      "latest": "4.18.0-553.191.1.el8_10"
+      "latest": "4.18.0-553.197.1.el8_10",
+      "released": "2026-12-11"
     }
   ],
   "older": "Ubuntu 26.10: 7.3.0-11.12. Cloud and HWE kernels have their own versions.",
@@ -86,6 +88,13 @@
       "note": "Nfs2root (CVE-2026-99362) is fixed in Debian 13, Debian 12, RHEL 8, RHEL 9, RHEL 10.2 and RHEL 10.3. Ubuntu's fixes are in progress for 26.04 and 26.10, and 16.04 to 24.04 are still listed as vulnerable.",
       "pages": [
         "nfs2root"
+      ]
+    },
+    {
+      "line": "RHEL 10.2 and 10.3",
+      "note": "BPF reuseport (CVE-2026-52910): Red Hat lists RHEL 10 as affected with no fixed kernel yet. Debian, Ubuntu, RHEL 8 and RHEL 9 are fixed.",
+      "pages": [
+        "linux-bpf-reuseport"
       ]
     }
   ],
@@ -165,6 +174,10 @@
     {
       "title": "Red Hat: Nfs2root (CVE-2026-99362) CVE data, fixed for RHEL 8, 9, 10.2 and 10.3",
       "url": "https://access.redhat.com/hydra/rest/securitydata/cve/CVE-2026-99362.json"
+    },
+    {
+      "title": "Red Hat VEX: CVE-2026-52910, fixed kernels for RHEL 8.10 (RHSA-2026:113721) and 9.9 (RHSA-2026:113789), RHEL 10 affected",
+      "url": "https://security.access.redhat.com/data/csaf/v2/vex/2026/cve-2026-52910.json"
     }
   ]
 }
