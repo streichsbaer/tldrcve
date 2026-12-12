@@ -15,7 +15,7 @@
   ],
   "product": "Apache httpd",
   "disclosed": "2026-11-11",
-  "updated": "2026-11-24",
+  "updated": "2026-12-11",
   "verdict": "if",
   "tile_line": "Only if HTTP/2 is on. Crash PoC public, no RCE code.",
   "tldr": "A race in Apache httpd's HTTP/2 module may let an attacker with no login run code. Red Hat says a reliable exploit was shown; no code for it is public. On 2.4.55 to 2.4.70 (or some older distro builds) with HTTP/2 on, update or turn HTTP/2 off.",
@@ -117,9 +117,18 @@
       "title": "CSA Singapore AL-2026-164: \"reportedly\" exploited, no source named",
       "url": "https://www.csa.gov.sg/alerts-and-advisories/alerts/al-2026-164/",
       "date": "19 Nov"
+    },
+    {
+      "title": "Researcher: 2.4.71 fixes CVE-2026-119618 but does not cover h2oodwink",
+      "url": "https://h2oodwink.com",
+      "date": "10 Dec"
     }
   ],
   "changes": [
+    {
+      "date": "2026-12-11",
+      "text": "2.4.71 fixes this CVE, but not the separate h2oodwink bug, CVE-2026-137827. See [Apache 2.4.72](/apache-2-4-72/) for the newer fixes and conditions; update to 2.4.72 or a fixed distro package."
+    },
     {
       "date": "2026-11-24",
       "text": "Ubuntu 20.04's 2.4.41 is affected too; its fix comes only through Ubuntu Pro."
@@ -167,5 +176,8 @@
     "kev": [
       7
     ]
-  }
+  },
+  "related": [
+    "apache-2-4-72"
+  ]
 }

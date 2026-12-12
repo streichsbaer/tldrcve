@@ -1,0 +1,344 @@
+{
+  "slug": "apache-2-4-72",
+  "name": "Apache Dec fixes",
+  "aliases": [
+    "apache",
+    "httpd",
+    "apache2",
+    "apache http server",
+    "2.4.72",
+    "h2oodwink",
+    "mod_http2",
+    "mod_h2",
+    "http2",
+    "http/2",
+    "reverse dns",
+    "remote code execution",
+    "sslverifyclient",
+    "mod_ssl"
+  ],
+  "cves": [
+    "CVE-2026-137827",
+    "CVE-2026-121991",
+    "CVE-2026-130807",
+    "CVE-2026-138782",
+    "CVE-2026-141404",
+    "CVE-2026-106165",
+    "CVE-2026-128881",
+    "CVE-2026-136280",
+    "CVE-2026-137884",
+    "CVE-2026-58577",
+    "CVE-2026-130902",
+    "CVE-2026-135118",
+    "CVE-2026-138785",
+    "CVE-2026-140065"
+  ],
+  "product": "Apache httpd",
+  "disclosed": "2026-12-09",
+  "updated": "2026-12-11",
+  "verdict": "if",
+  "tile_line": "HTTP/2 plus name lookups for h2oodwink; TLS risk too.",
+  "tldr": "Apache fixed 14 httpd bugs. h2oodwink needs HTTP/2 and name lookups: code execution is shown, only crash code is public, and no attacks are known. A second code-execution risk needs TLS and HTTP/2; update to 2.4.72 or your distro's fixed package.",
+  "summary": "Apache rates one bug critical, four important, four moderate and five low. Bartłomiej Dmitruk of striga.ai reported h2oodwink, a race where concurrent requests corrupt heap memory; his demonstration runs code with address randomization enabled. This is separate from [November's HTTP/2 bug](/apache-http2/), which 2.4.71 fixed.",
+  "status": {
+    "exploit": "demonstrated",
+    "attacks": "none",
+    "kev": null,
+    "no_login": true,
+    "scare": 2.6
+  },
+  "status_cite": {
+    "exploit": [
+      3,
+      4,
+      5
+    ],
+    "attacks": [
+      4
+    ],
+    "kev": [
+      6
+    ],
+    "no_login": [
+      1,
+      4
+    ]
+  },
+  "affected": [
+    {
+      "label": "An unfixed Apache httpd build",
+      "text": "For h2oodwink, upstream 2.4.17 through 2.4.71. Distro fixes can keep an older version number: use your distributor's advisory to check the package. This checklist covers h2oodwink, the leading bug; the other 13 have different conditions. In particular, CVE-2026-130807 needs TLS and HTTP/2 but no name lookup.",
+      "cmd": "apachectl -v",
+      "cite": [
+        1,
+        4,
+        7,
+        8,
+        18
+      ]
+    },
+    {
+      "label": "HTTP/2 is enabled",
+      "text": "The active server or virtual-host configuration offers `h2` or `h2c` in `Protocols`; a loaded module alone doesn't mean it is enabled. Upstream defaults to `http/1.1`. The researcher says httpd disables HTTP/2 under prefork, and the 2.4.71 source marks prefork unsupported. A reverse proxy removes this condition only when it terminates HTTP/2 and sends HTTP/1.1 to Apache.",
+      "cite": [
+        4,
+        9,
+        19
+      ]
+    },
+    {
+      "label": "A name lookup runs during a request",
+      "text": "Any one of these is enough: `Require host`; legacy `Allow from` or `Deny from` with hostnames; `HostnameLookups On` or `Double` plus something reading the name during processing, such as `REMOTE_HOST` in a RewriteCond or a CGI handler; or `UseCanonicalName DNS`. Logging `%h` alone isn't enough. `Require host` still does DNS lookups with `HostnameLookups Off`, and host restrictions in `.htaccess` count too. The attacker needs no account; most paths need control of the connecting address's reverse-DNS record, but `UseCanonicalName DNS` looks up the server's name instead.",
+      "cite": [
+        3,
+        4,
+        11
+      ]
+    }
+  ],
+  "do": [
+    {
+      "label": "Upgrade to 2.4.72 or a fixed distro package",
+      "text": "Released 9 Dec 2026, 2.4.72 fixes all 14 bugs. Ubuntu's 10 Dec advisory lists fixed packages for 22.04, 24.04, 26.04 and 26.10 with older upstream numbers. Even if you don't perform name lookups, check the other bugs below: TLS with HTTP/2 has a separate code-execution risk, and client-certificate checks can be bypassed under specific configurations.",
+      "versions": [
+        "apache-httpd"
+      ],
+      "cite": [
+        1,
+        2,
+        7
+      ]
+    },
+    {
+      "label": "Can't upgrade yet? Turn off HTTP/2",
+      "text": "The researcher gives this `Protocols` setting as a workaround for h2oodwink. Apply it to the server and virtual hosts that offer HTTP/2, then restart Apache. This also removes the HTTP/2 condition for CVE-2026-130807; it does not fix the other bugs that work over HTTP/1.1, including CVE-2026-121991. To keep HTTP/2 enabled, the researcher instead recommends removing its name-lookup paths: replace `Require host` with `Require ip`, use IP addresses rather than hostnames in `Allow from` and `Deny from`, keep `HostnameLookups Off`, and avoid `UseCanonicalName DNS`. These narrower workarounds address h2oodwink only; they do not fix CVE-2026-130807.",
+      "cmd": "Protocols http/1.1",
+      "cite": [
+        1,
+        4,
+        9
+      ]
+    },
+    {
+      "label": "Replace standalone mod_h2",
+      "text": "Apache says all GitHub releases of the standalone HTTP/2 module are affected by h2oodwink. That repository is archived and has no fixed release; use the module bundled with fixed httpd instead.",
+      "cite": [
+        1,
+        12
+      ]
+    },
+    {
+      "label": "Where sources disagree",
+      "text": "For the mmap bug, CVE-2026-137884, the release notes and original mailing-list announcement say to upgrade to 2.4.71 while listing it as affected. Apache's security page says 2.4.72, and the linked fix is present in 2.4.72 rather than 2.4.71. Ubuntu also describes possible code execution for CVE-2026-121991, CVE-2026-136280, CVE-2026-137884, CVE-2026-138785 and CVE-2026-58577; Apache describes crashes, a stale stream reference (CVE-2026-58577), or a certificate-authentication bypass (CVE-2026-121991). We use Apache's narrower descriptions below; both sources recommend updating. Apache's HTTP/2 guide says HTTP/2 works with all bundled multi-processing modules, with \"severe restrictions\" under prefork. The researcher says HTTP/2 is disabled there, and the 2.4.71 source marks prefork unsupported.",
+      "cite": [
+        1,
+        7,
+        13,
+        14,
+        15,
+        16,
+        17,
+        4,
+        10,
+        19
+      ]
+    }
+  ],
+  "fixed_in": {
+    "apache-httpd": {
+      "2.4": "2.4.72"
+    }
+  },
+  "bugs": [
+    {
+      "cve": "CVE-2026-137827",
+      "project": "mod_http2",
+      "severity": "critical",
+      "url": "https://httpd.apache.org/security/vulnerabilities_24.html#CVE-2026-137827",
+      "title": "h2oodwink: code execution through name lookups",
+      "text": "On 2.4.17 through 2.4.71, HTTP/2 plus name lookups during request processing lets an unauthenticated attacker corrupt heap memory. The researcher demonstrated code execution, including with address randomization enabled; the public reproducer only crashes the server. He reports no known exploitation. The checklist above describes the configurations that expose it.",
+      "verdict": "if"
+    },
+    {
+      "cve": "CVE-2026-121991",
+      "project": "mod_ssl",
+      "severity": "high",
+      "url": "https://httpd.apache.org/security/vulnerabilities_24.html#CVE-2026-121991",
+      "title": "Client-certificate check uses freed memory",
+      "text": "On 2.4.26 through 2.4.71, per-directory `SSLVerifyClient` on HTTP/1.1 with TLS 1.2 renegotiation or TLS 1.3 post-handshake authentication lets an unauthenticated client crash a child process or have an unverified client certificate accepted. Apache rates this important; Ubuntu also lists possible code execution.",
+      "verdict": "if"
+    },
+    {
+      "cve": "CVE-2026-130807",
+      "project": "mod_ssl",
+      "severity": "high",
+      "url": "https://httpd.apache.org/security/vulnerabilities_24.html#CVE-2026-130807",
+      "title": "TLS shutdown with HTTP/2 can corrupt memory",
+      "text": "On 2.4.17 through 2.4.71, an unauthenticated client can send a TLS protocol error while HTTP/2 requests are in progress, crashing a child process or possibly running code. No name lookup is required. Apache rates this important.",
+      "verdict": "if"
+    },
+    {
+      "cve": "CVE-2026-138782",
+      "project": "mod_http2",
+      "severity": "high",
+      "url": "https://httpd.apache.org/security/vulnerabilities_24.html#CVE-2026-138782",
+      "title": "An oversized method field crashes a process",
+      "text": "On 2.4.47 through 2.4.71 with HTTP/2, an unauthenticated client can crash a child process when the `:method` field exceeds `LimitRequestLine` and is not the first header field. Apache rates this important.",
+      "verdict": "if"
+    },
+    {
+      "cve": "CVE-2026-141404",
+      "project": "mod_http2",
+      "severity": "high",
+      "url": "https://httpd.apache.org/security/vulnerabilities_24.html#CVE-2026-141404",
+      "title": "A reset stream can abort a process",
+      "text": "On 2.4.55 through 2.4.71 with HTTP/2, an unauthenticated client can abort a child process and drop concurrent connections by sending DATA for a reset stream after its own GOAWAY message. Apache rates this important.",
+      "verdict": "if"
+    },
+    {
+      "cve": "CVE-2026-106165",
+      "project": "mod_ssl",
+      "severity": "medium",
+      "url": "https://httpd.apache.org/security/vulnerabilities_24.html#CVE-2026-106165"
+    },
+    {
+      "cve": "CVE-2026-128881",
+      "project": "mod_authn_socache",
+      "severity": "medium",
+      "url": "https://httpd.apache.org/security/vulnerabilities_24.html#CVE-2026-128881"
+    },
+    {
+      "cve": "CVE-2026-136280",
+      "project": "event MPM",
+      "severity": "medium",
+      "url": "https://httpd.apache.org/security/vulnerabilities_24.html#CVE-2026-136280"
+    },
+    {
+      "cve": "CVE-2026-137884",
+      "project": "mod_http2",
+      "severity": "medium",
+      "url": "https://httpd.apache.org/security/vulnerabilities_24.html#CVE-2026-137884"
+    },
+    {
+      "cve": "CVE-2026-58577",
+      "project": "mod_http2",
+      "severity": "low",
+      "url": "https://httpd.apache.org/security/vulnerabilities_24.html#CVE-2026-58577"
+    },
+    {
+      "cve": "CVE-2026-130902",
+      "project": "htcacheclean",
+      "severity": "low",
+      "url": "https://httpd.apache.org/security/vulnerabilities_24.html#CVE-2026-130902"
+    },
+    {
+      "cve": "CVE-2026-135118",
+      "project": "mod_authnz_ldap",
+      "severity": "low",
+      "url": "https://httpd.apache.org/security/vulnerabilities_24.html#CVE-2026-135118"
+    },
+    {
+      "cve": "CVE-2026-138785",
+      "project": "mod_http2",
+      "severity": "low",
+      "url": "https://httpd.apache.org/security/vulnerabilities_24.html#CVE-2026-138785"
+    },
+    {
+      "cve": "CVE-2026-140065",
+      "project": "mod_ssl",
+      "severity": "low",
+      "url": "https://httpd.apache.org/security/vulnerabilities_24.html#CVE-2026-140065"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Apache: all 14 advisories, affected versions, ratings and fixes",
+      "url": "https://httpd.apache.org/security/vulnerabilities_24.html",
+      "date": "9 Dec"
+    },
+    {
+      "title": "Apache: latest stable release 2.4.72, released 9 Dec 2026",
+      "url": "https://httpd.apache.org/download.cgi"
+    },
+    {
+      "title": "Bartłomiej Dmitruk: h2oodwink research and code execution with ASLR",
+      "url": "https://www.striga.ai/research/h2oodwink",
+      "date": "10 Dec"
+    },
+    {
+      "title": "Researcher FAQ: configurations, workarounds, no known exploitation, RCE code withheld",
+      "url": "https://h2oodwink.com"
+    },
+    {
+      "title": "Researcher repository: public crash reproducer, no code-execution payload",
+      "url": "https://github.com/striga-ai/CVE-2026-137827"
+    },
+    {
+      "title": "CISA KEV catalog: none of these 14 CVEs listed at the 11 Dec check",
+      "url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json"
+    },
+    {
+      "title": "Ubuntu USN-9784-1: fixed packages and broader code-execution descriptions",
+      "url": "https://ubuntu.com/security/notices/USN-9784-1",
+      "date": "10 Dec"
+    },
+    {
+      "title": "Apache apachectl documentation: passes arguments to httpd; -v prints version",
+      "url": "https://httpd.apache.org/docs/2.4/programs/apachectl.html"
+    },
+    {
+      "title": "Apache core documentation: Protocols defaults to HTTP/1.1",
+      "url": "https://httpd.apache.org/docs/2.4/mod/core.html#protocols"
+    },
+    {
+      "title": "Apache HTTP/2 guide: Protocols and a conflicting description of prefork support",
+      "url": "https://httpd.apache.org/docs/2.4/howto/http2.html"
+    },
+    {
+      "title": "Apache mod_authz_host: Require host always does a double reverse-DNS lookup",
+      "url": "https://httpd.apache.org/docs/2.4/mod/mod_authz_host.html#reqhost"
+    },
+    {
+      "title": "Standalone mod_h2 repository: archived, releases stop at 2.0.42",
+      "url": "https://github.com/icing/mod_h2"
+    },
+    {
+      "title": "Apache 2.4.72 release notes: mmap fix-version inconsistency",
+      "url": "https://downloads.apache.org/httpd/CHANGES_2.4.72"
+    },
+    {
+      "title": "Apache announcement: 14 fixes, original mmap recommendation says 2.4.71",
+      "url": "https://seclists.org/oss-sec/2026/q4/1073",
+      "date": "9 Dec"
+    },
+    {
+      "title": "Apache mmap fix: copy MMAP buckets instead of sharing them across threads",
+      "url": "https://github.com/apache/httpd/commit/5e79ccf5e04116caa4b6e276b7986f466dd8572b"
+    },
+    {
+      "title": "Apache 2.4.71 source: MMAP buckets still shared",
+      "url": "https://github.com/apache/httpd/blob/2.4.71/modules/http2/h2_bucket_beam.c"
+    },
+    {
+      "title": "Apache 2.4.72 source: MMAP buckets copied",
+      "url": "https://github.com/apache/httpd/blob/2.4.72/modules/http2/h2_bucket_beam.c"
+    },
+    {
+      "title": "Apache httpd options: -v displays the version and exits",
+      "url": "https://httpd.apache.org/docs/2.4/programs/httpd.html"
+    },
+    {
+      "title": "Apache 2.4.71 source: prefork sets mpm_supported to zero",
+      "url": "https://github.com/apache/httpd/blob/2.4.71/modules/http2/h2_c2.c#L98"
+    }
+  ],
+  "changes": [
+    {
+      "date": "2026-12-11",
+      "text": "Published."
+    }
+  ],
+  "related": [
+    "apache-http2"
+  ]
+}

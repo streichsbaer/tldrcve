@@ -4,15 +4,17 @@
   "about": "The newest release on each Apache httpd line we track. Each one fixes every Apache httpd bug we cover.",
   "feed": "endoflife:apache-http-server",
   "latest_from": [
-    "https://httpd.apache.org/security/vulnerabilities_24.html"
+    "https://httpd.apache.org/security/vulnerabilities_24.html",
+    "https://httpd.apache.org/download.cgi"
   ],
   "filter": "apache",
-  "checked": "2026-12-03",
+  "checked": "2026-12-11",
   "lines": [
     {
       "line": "2.4",
       "key": "2.4",
-      "latest": "2.4.71"
+      "latest": "2.4.72",
+      "released": "2026-12-09"
     }
   ],
   "older": "Standalone mod_h2 gets no fix: use the module built into httpd. Distro packages carry fixes under their own version numbers.",
@@ -21,7 +23,8 @@
       "line": "mod_h2 (standalone)",
       "note": "Archived, no fixed release. Use the module built into httpd.",
       "pages": [
-        "apache-http2"
+        "apache-http2",
+        "apache-2-4-72"
       ]
     }
   ],
@@ -33,6 +36,14 @@
     {
       "title": "Horizon3: standalone mod_h2 has no fix",
       "url": "https://horizon3.ai/attack-research/vulnerabilities/cve-2026-119618/"
+    },
+    {
+      "title": "Apache: 2.4.72 released 9 Dec 2026",
+      "url": "https://httpd.apache.org/download.cgi"
+    },
+    {
+      "title": "Standalone mod_h2: archived repository, no fixed release for h2oodwink",
+      "url": "https://github.com/icing/mod_h2"
     }
   ]
 }
