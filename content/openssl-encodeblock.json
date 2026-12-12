@@ -20,10 +20,10 @@
   "product": "OpenSSL",
   "disclosed": "2026-11-18",
   "news": "2026-11-19",
-  "updated": "2026-12-02",
+  "updated": "2026-12-12",
   "verdict": "cycle",
   "tile_line": "OpenSSL rates it Low. No attacker path known.",
-  "tldr": "OpenSSL 4.x (Debian says 3.x too) can write past a buffer if a program base64-encodes about 1.6 GB in one call. OpenSSL rates it Low because no attacker path is known, and CISA lowered its score from 9.8 to 5.9. Take the fix when it ships.",
+  "tldr": "OpenSSL 4.x (Debian says 3.x too) can write past a buffer when encoding about 1.6 GB in one call. OpenSSL rates it Low because it knows of no practical attack, and CISA cut its score from 9.8 to 5.9. Limit input size before calling EVP_EncodeBlock.",
   "summary": "The bug is in `EVP_EncodeBlock()`. OpenSSL says its own TLS, QUIC and CMS code never encode that much and its command-line tools can't practically be made to; only an app that passes an attacker-controlled length without its own check is exposed. CISA's change came on 20 Nov; Ubuntu rates it Medium.",
   "status": {
     "exploit": "none",
@@ -50,7 +50,7 @@
     },
     {
       "label": "Something encodes ~1.6 GB at once",
-      "text": "A program has to pass more than (INT_MAX / 4) * 3 bytes, about 1.6 GB, to `EVP_EncodeBlock()` in one call. The fix's pull request named the proxy login of `openssl s_client -proxy_pass` as a path, but OpenSSL's CVE record now says the command-line tools can't practically be made to do it, and that TLS, QUIC and CMS never encode buffers that size. The fix changes only the base64 code and the HTTP proxy login code.",
+      "text": "A program has to pass more than (INT_MAX / 4) * 3 bytes, about 1.6 GB, to `EVP_EncodeBlock()` in one call. The original pull request named the proxy login of `openssl s_client -proxy_pass` as a path, but OpenSSL's CVE record now says the command-line tools can't practically be made to do it, and that TLS, QUIC and CMS never encode buffers that size. That proposal changes only the base64 code and the HTTP proxy login code.",
       "cite": [
         1,
         2
@@ -68,14 +68,16 @@
   "do": [
     {
       "label": "4.1.1 and 4.0.4 don't fix it",
-      "text": "OpenSSL's CVE record still names 4.1.1 and 4.0.4 as the first fixed versions, and both shipped on 1 Dec 2026, but their release notes don't list this CVE and `crypto/evp/encode.c` is unchanged in both (from 4.1.0 and 4.0.3). The fix is still an open pull request, with changes requested. Updating to 4.1.1 or 4.0.4 is still worth it for the other bugs they fix, but not for this one. We'll check again by 9 Dec 2026.",
+      "text": "OpenSSL's CVE record still names 4.1.1 and 4.0.4 as the first fixed versions, and both shipped on 1 Dec 2026, but their release notes don't list this CVE and `crypto/evp/encode.c` is unchanged in both (from 4.1.0 and 4.0.3). One proposal changes the existing function, with a separate change for callers. An alternative has approvals but is on hold. It adds two new functions and leaves `EVP_EncodeBlock()` unchanged. None has merged. Updating to 4.1.1 or 4.0.4 is still worth it for the other bugs they fix, but not for this one. We'll check again by 16 Dec 2026.",
       "cite": [
         1,
         2,
         10,
         11,
         12,
-        13
+        13,
+        14,
+        15
       ]
     },
     {
@@ -87,9 +89,10 @@
     },
     {
       "label": "Cap input in your own code",
-      "text": "If your code calls `EVP_EncodeBlock()` on data from others, reject inputs over (INT_MAX / 4) * 3 bytes. That's the limit OpenSSL's fix enforces.",
+      "text": "If your code calls `EVP_EncodeBlock()` on data from others, reject inputs over (INT_MAX / 4) * 3 bytes. That's the limit in the original proposal. Don't assume a future upgrade will add that check to the existing function.",
       "cite": [
-        2
+        2,
+        14
       ]
     }
   ],
@@ -152,9 +155,22 @@
     {
       "title": "GitHub: openssl-4.0.3 to openssl-4.0.4 compare; crypto/evp/encode.c unchanged",
       "url": "https://github.com/openssl/openssl/compare/openssl-4.0.3...openssl-4.0.4"
+    },
+    {
+      "title": "OpenSSL pull request 34093 proposes new base64 functions",
+      "url": "https://github.com/openssl/openssl/pull/34093"
+    },
+    {
+      "title": "OpenSSL pull request 33710 proposes checking the return value in callers",
+      "url": "https://github.com/openssl/openssl/pull/33710"
     }
   ],
   "changes": [
+    {
+      "date": "2026-12-12",
+      "text": "An alternative proposal would leave the existing function unchanged. We now stress checking input size in your own code. Neither 4.1.1 nor 4.0.4 fixes this bug.",
+      "minor": true
+    },
     {
       "date": "2026-12-02",
       "text": "OpenSSL 4.1.1 and 4.0.4 shipped on 1 Dec without this fix, though the CVE record still names them; the fix is still an open pull request. Debian's tracker also marks its OpenSSL 3.0, 3.5 and 3.6 packages vulnerable, so 3.x users shouldn't rule themselves out."
@@ -185,5 +201,6 @@
     "kev": [
       6
     ]
-  }
+  },
+  "recheck": "2026-12-16"
 }

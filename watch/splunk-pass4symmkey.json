@@ -9,7 +9,7 @@
   "disclosed": "2026-11-18",
   "evaluated": "2026-11-20",
   "decision": "watch",
-  "recheck": "2026-11-27",
+  "recheck": "2026-12-26",
   "why": "Serious on paper, but no exploit, no reported attacks, not on CISA KEV, coverage is mostly aggregators, and it's unclear whether ordinary installs have the empty shared secret the attack needs.",
   "page_if": [
     "attacks reported or CISA KEV listing",
@@ -28,7 +28,8 @@
       "text": "CVE-2026-76535 (CVSS 9.1): someone with no login can run searches as an authenticated user through RapidDiag. CVE-2026-76536 (CVSS 9.4): on a standalone instance, someone with no login can read and change clustering settings; 10.6 isn't affected.",
       "cite": [
         1,
-        2
+        2,
+        3
       ]
     },
     {
@@ -40,11 +41,18 @@
     {
       "text": "The scores come from the CVE record (CNA Cisco, 19 Nov); NVD hadn't analysed them on 20 Nov.",
       "cite": [
-        2
+        2,
+        3
       ]
     },
     {
       "text": "Unverified: whether an empty pass4SymmKey is the default on ordinary installs. The advisory doesn't say.",
+      "cite": [
+        1
+      ]
+    },
+    {
+      "text": "The same advisory lists another empty-key issue, CVE-2026-131192. For CVE-2026-76536 Splunk specifically includes standalone instances in its shared-secret workaround.",
       "cite": [
         1
       ]
@@ -59,9 +67,17 @@
     {
       "title": "CVE record: CVE-2026-76535",
       "url": "https://www.cve.org/CVERecord?id=CVE-2026-76535"
+    },
+    {
+      "title": "CVE record for the cluster configuration bug",
+      "url": "https://www.cve.org/CVERecord?id=CVE-2026-76536"
     }
   ],
   "history": [
+    {
+      "date": "2026-12-12",
+      "text": "The advisory and CVE records describe empty secrets for both bugs. The factory-default key in the same bulletin concerns a different bug, CVE-2026-131190. Neither tracked CVE is in the 11 Dec KEV catalog."
+    },
     {
       "date": "2026-11-20",
       "text": "Evaluated: watch, no page yet."

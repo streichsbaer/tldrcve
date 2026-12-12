@@ -9,43 +9,47 @@
     "https://access.redhat.com/hydra/rest/securitydata/csaf.json?package=kernel"
   ],
   "filter": "linux",
-  "checked": "2026-12-03",
+  "checked": "2026-12-12",
   "lines": [
     {
       "line": "Debian 13",
       "key": "Debian 13",
-      "latest": "6.12.118-1"
+      "latest": "6.12.121-1"
     },
     {
       "line": "Debian 12",
       "key": "Debian 12",
-      "latest": "6.1.192-3"
+      "latest": "6.1.194-1"
     },
     {
       "line": "Ubuntu 26.04",
       "key": "Ubuntu 26.04",
-      "latest": "7.0.0-44.44"
+      "latest": "7.0.0-48.48",
+      "released": "2026-12-08"
     },
     {
       "line": "Ubuntu 24.04",
       "key": "Ubuntu 24.04",
-      "latest": "6.8.0-151.151"
+      "latest": "6.8.0-155.155",
+      "released": "2026-12-08"
     },
     {
       "line": "Ubuntu 22.04",
       "key": "Ubuntu 22.04",
-      "latest": "5.15.0-204.214"
+      "latest": "5.15.0-208.218",
+      "released": "2026-12-06"
     },
     {
       "line": "RHEL 10.3",
       "key": "RHEL 10.3",
-      "latest": "6.12.0-264.22.1.el10_3",
-      "released": "2026-12-01"
+      "latest": "6.12.0-264.24.1.el10_3",
+      "released": "2026-12-05"
     },
     {
       "line": "RHEL 10.2",
       "key": "RHEL 10.2",
-      "latest": "6.12.0-211.78.1.el10_2"
+      "latest": "6.12.0-211.80.1.el10_2",
+      "released": "2026-12-05"
     },
     {
       "line": "RHEL 9",
@@ -63,8 +67,8 @@
   "older": "Ubuntu 26.10: 7.3.0-11.12. Cloud and HWE kernels have their own versions.",
   "unfixed": [
     {
-      "line": "All lines",
-      "note": "No stable kernel has the SCTP fix yet (merged into mainline 19 Nov, first in the 7.4-rc4 test release; not in the 23 Nov stable releases and in none of the stable queues, 7.3 to 5.10, on 28 Nov). Meanwhile, block the sctp module on hosts that don't use SCTP; that doesn't unload a module already loaded or help if SCTP is built into the kernel.",
+      "line": "Ubuntu and RHEL 8, 9 and 10",
+      "note": "SCTP (CVE-2026-143534) has fixes for five upstream lines and in Debian. The CVE record lists no fix for 5.10 or 5.15. Ubuntu and Red Hat still list the standard kernels on these lines as affected. If you don't use SCTP, block the module while you wait for a fix.",
       "pages": [
         "linux-sctp-root"
       ]
@@ -132,10 +136,6 @@
       "url": "https://www.kernel.org/releases.json"
     },
     {
-      "title": "Linux stable queue: SCTP fix not queued for any stable release yet",
-      "url": "https://git.kernel.org/pub/scm/linux/kernel/git/stable/stable-queue.git/tree/"
-    },
-    {
       "title": "GitHub: 7.4-rc4 includes the SCTP fix's merge (1e575bda)",
       "url": "https://github.com/torvalds/linux/compare/1e575bda30acc0bf01f799cee798d4a1c100d538...v7.4-rc4"
     },
@@ -178,6 +178,42 @@
     {
       "title": "Red Hat VEX: CVE-2026-52910, fixed kernels for RHEL 8.10 (RHSA-2026:113721) and 9.9 (RHSA-2026:113789), RHEL 10 affected",
       "url": "https://security.access.redhat.com/data/csaf/v2/vex/2026/cve-2026-52910.json"
+    },
+    {
+      "title": "Linux CVE record for the SCTP fix and stable releases",
+      "url": "https://www.cve.org/CVERecord?id=CVE-2026-143534"
+    },
+    {
+      "title": "Debian security tracker for the SCTP fix in Debian 12 and 13",
+      "url": "https://security-tracker.debian.org/tracker/CVE-2026-143534"
+    },
+    {
+      "title": "Ubuntu status of the SCTP kernel fix",
+      "url": "https://ubuntu.com/security/CVE-2026-143534"
+    },
+    {
+      "title": "Red Hat status of CVE-2026-143534 in RHEL kernels",
+      "url": "https://security.access.redhat.com/data/csaf/v2/vex/2026/cve-2026-143534.json"
+    },
+    {
+      "title": "Launchpad publication history for Ubuntu 26.04 kernel 7.0.0-48.48",
+      "url": "https://launchpad.net/ubuntu/+source/linux/7.0.0-48.48"
+    },
+    {
+      "title": "Launchpad publication history for Ubuntu 24.04 kernel 6.8.0-155.155",
+      "url": "https://launchpad.net/ubuntu/+source/linux/6.8.0-155.155"
+    },
+    {
+      "title": "Launchpad publication history for Ubuntu 22.04 kernel 5.15.0-208.218",
+      "url": "https://launchpad.net/ubuntu/+source/linux/5.15.0-208.218"
+    },
+    {
+      "title": "Red Hat RHSA-2026:109164 for RHEL 10.3",
+      "url": "https://access.redhat.com/hydra/rest/securitydata/csaf/RHSA-2026:109164.json"
+    },
+    {
+      "title": "Red Hat RHSA-2026:109165 for RHEL 10.2",
+      "url": "https://access.redhat.com/hydra/rest/securitydata/csaf/RHSA-2026:109165.json"
     }
   ]
 }

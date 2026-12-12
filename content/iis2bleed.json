@@ -28,7 +28,7 @@
     "IIS"
   ],
   "disclosed": "2026-12-08",
-  "updated": "2026-12-09",
+  "updated": "2026-12-12",
   "verdict": "if",
   "tile_line": "No login, IIS over HTTP/2. Exploit shown, not public.",
   "tldr": "A crafted HTTP/2 or HTTP/3 request makes Windows' web server driver leak memory, including cached files such as an IIS site's web.config. Exploit shown, not public; no attacks yet. If you run IIS on HTTPS, install the 8 Dec Windows update.",
@@ -83,10 +83,11 @@
       ]
     },
     {
-      "label": "Can't patch yet: turn off HTTP/2",
-      "text": "The researchers say turning off HTTP/2 and HTTP/3 is the only workaround that stops the leak and the crash. Set `EnableHttp2Tls`, `EnableHttp2Cleartext` and `EnableHttp3` to 0 under `HKLM\\SYSTEM\\CurrentControlSet\\Services\\HTTP\\Parameters` and reboot; note the current values first. It applies to every site and service on the machine. Their other steps (blocking `~` in URLs, stripping 8.3 short file names) only block the short-name route to web.config and page source; the leak of other cached files and the crash remain.",
+      "label": "If you can't patch yet, check HTTP/2 and HTTP/3",
+      "text": "The researchers say turning off HTTP/2 and HTTP/3 is the only workaround that stops the leak and the crash. Set `EnableHttp2Tls`, `EnableHttp2Cleartext` and `EnableHttp3` to 0 under `HKLM\\SYSTEM\\CurrentControlSet\\Services\\HTTP\\Parameters` and reboot; note the current values first. It applies to every site and service on the machine. Their other steps (blocking `~` in URLs, stripping 8.3 short file names) only block the short-name route to web.config and page source; the leak of other cached files and the crash remain. Siemens also suggests temporarily disabling both protocols if you can't patch immediately. Check compatibility first and restart affected systems afterwards.",
       "cite": [
-        3
+        3,
+        5
       ]
     },
     {
@@ -104,8 +105,15 @@
       ]
     },
     {
+      "label": "Check Siemens installations",
+      "text": "Siemens recommends Windows and .NET updates for Desigo CC family V8, V9 and V10, SiPass and Siveillance Video, which are also affected by [NemesIIS](/nemesiis/). For SIPORT it lists only the Windows update. If configuration data may have leaked before patching, check for compromise and rotate potentially exposed secrets, including ASP.NET machine keys.",
+      "cite": [
+        5
+      ]
+    },
+    {
       "label": "What would make it Patch now",
-      "text": "Attacks seen, a CISA KEV listing, or the exploit's release: the researchers say they'll publish it later, with no date, to give admins time to update. We'll check again by 11 Dec 2026.",
+      "text": "Attacks seen, a CISA KEV listing, or the exploit's release: the researchers say they'll publish it later, with no date, to give admins time to update. We'll check again by 15 Dec 2026.",
       "cite": [
         3,
         4
@@ -135,12 +143,22 @@
     {
       "title": "CISA: Known Exploited Vulnerabilities catalog (not listed)",
       "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"
+    },
+    {
+      "title": "Siemens ProductCERT SSA-774070, product list and Windows and .NET update advice",
+      "url": "https://cert-portal.siemens.com/productcert/html/ssa-774070.html"
     }
   ],
   "changes": [
     {
+      "date": "2026-12-12",
+      "text": "Added Siemens product guidance, including the different update requirements for SIPORT and other affected installations.",
+      "minor": true
+    },
+    {
       "date": "2026-12-09",
       "text": "Published."
     }
-  ]
+  ],
+  "recheck": "2026-12-15"
 }

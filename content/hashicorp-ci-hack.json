@@ -19,7 +19,9 @@
     "ci",
     "github actions",
     "supply chain",
-    "ibm"
+    "ibm",
+    "hcp terraform",
+    "terraform cloud"
   ],
   "cves": [],
   "product": "HashiCorp",
@@ -30,11 +32,11 @@
     }
   ],
   "disclosed": "2026-12-07",
-  "updated": "2026-12-08",
+  "updated": "2026-12-12",
   "verdict": "if",
-  "tile_line": "Signing keys reportedly stolen. No bad release found.",
-  "tldr": "Attackers used two HashiCorp bot accounts to steal CI secrets on 5 Dec 2026; researchers say release signing keys appear to be among them. No tampered release found. If you use Terraform, Vault or other HashiCorp tools, pin versions, pause auto-upgrades.",
-  "summary": "HashiCorp confirms \"potentially malicious activity\" in its CI systems and says it is rotating credentials and restricting new releases, but hasn't said which credentials were taken. Aikido and StepSecurity found malicious branches in 12 HashiCorp repositories, including Vault and the AWS, Azure and Google Terraform providers, with secrets leaving at least six, likely seven, according to Aikido; attempts on HashiCorp's internal CI Vault and self-hosted runners failed. StepSecurity says the secret names were in public workflow files, but the CI Vault address wasn't in HashiCorp's public code.",
+  "tile_line": "HCP Terraform customers affected. Releases checked.",
+  "tldr": "HashiCorp confirmed unauthorised access to HCP Terraform and notified affected customers. It found no tampered releases. Check for a notice if you use the hosted service, pin Terraform dependencies and pause automatic upgrades.",
+  "summary": "HashiCorp says a small subset of hosted customers were affected and the service was still suspended on 11 Dec 2026. It says the HCP incident spared self-managed products. Separately, researchers traced the 5 Dec CI incident to two bot accounts and reported secrets leaving at least six repositories.",
   "incident": {
     "checks": {
       "confirmed": {
@@ -51,11 +53,9 @@
         ]
       },
       "reach": {
-        "state": "part",
+        "state": "yes",
         "cite": [
-          1,
-          2,
-          3
+          1
         ]
       },
       "entry": {
@@ -78,10 +78,11 @@
     "tags": [
       "unknown"
     ],
-    "text": "The attackers worked through two long-lived HashiCorp bot accounts, `hc-github-team-secure-vault-core` and `hashibot-web`, pushing secret-stealing GitHub Actions workflows and test files to short-lived branches and pull requests. Nobody has said how they got control of those accounts.",
+    "text": "Researchers traced the CI incident to two bot accounts, `hc-github-team-secure-vault-core` and `hashibot-web`. HashiCorp's bulletin doesn't explain how the intruders entered HCP Terraform or link that access to a particular bot account.",
     "cite": [
       2,
-      3
+      3,
+      1
     ]
   },
   "timeline": [
@@ -114,7 +115,7 @@
     {
       "date": "2026-12-07",
       "who": "record",
-      "text": "Aikido and StepSecurity publish their findings. StepSecurity says that as of 16:23 UTC no affected project had published a release since the compromise.",
+      "text": "Aikido and StepSecurity publish their findings. Aikido suspects release credentials were among the secrets taken. StepSecurity says that as of 16:23 UTC no affected project had published a release since the compromise.",
       "cite": [
         2,
         3
@@ -124,6 +125,30 @@
       "date": "2026-12-07",
       "who": "record",
       "text": "18:51 UTC: HashiCorp publishes HCSEC-2026-64. It has found no evidence that published releases were compromised, is restricting new releases, and is identifying and rotating affected credentials, including signing credentials.",
+      "cite": [
+        1
+      ]
+    },
+    {
+      "date": "2026-12-08",
+      "who": "record",
+      "text": "At 21:49 UTC HashiCorp says it found no evidence its Signore1 signing key was compromised and no successful unauthorised signing from 4 to 8 Dec. It is still assessing other credentials.",
+      "cite": [
+        1
+      ]
+    },
+    {
+      "date": "2026-12-09",
+      "who": "record",
+      "text": "HashiCorp reports unauthorised access to HCP Terraform and suspends the service. It says it verified its product releases, its own Terraform providers and its Vault plugins. Third-party providers were outside the review.",
+      "cite": [
+        1
+      ]
+    },
+    {
+      "date": "2026-12-11",
+      "who": "record",
+      "text": "HashiCorp says it notified the small subset of customers affected. HCP Terraform remains suspended as of 18:25 UTC.",
       "cite": [
         1
       ]
@@ -151,16 +176,21 @@
   },
   "affected": [
     {
-      "label": "You use HashiCorp software or Terraform providers",
-      "text": "Terraform, its official providers, Vault, Packer, Consul and other HashiCorp tools. Releases you already have aren't known to be affected: HashiCorp has found no compromised release, and the risk the researchers point to is a future release signed with stolen credentials.",
+      "label": "You use HCP Terraform",
+      "text": "HashiCorp says the hosted service was affected. It says self-managed and on-premises products were outside the scope of that access, including self-hosted Terraform and Vault. The separate software precautions below apply more widely.",
       "cite": [
-        1,
-        2,
-        3
+        1
       ]
     }
   ],
   "do": [
+    {
+      "label": "Check for a notice from HashiCorp",
+      "text": "Our advice for HCP Terraform customers is to check for a direct notification and follow the instructions in it. HashiCorp's public bulletin doesn't specify what customer data was accessed.",
+      "cite": [
+        1
+      ]
+    },
     {
       "label": "Pin versions and commit the lock file",
       "text": "HashiCorp says to pin Terraform dependencies with the dependency lock file, `.terraform.lock.hcl`. It records checksums, and Terraform refuses a provider package that doesn't match them, so the versions you already use stay protected.",
@@ -172,17 +202,14 @@
     },
     {
       "label": "Pause automatic upgrades",
-      "text": "HashiCorp says to avoid automated upgrades of Terraform, providers and other HashiCorp software until it has rotated its signing credentials. Aikido includes Dependabot, Renovate, `terraform init -upgrade` and `latest` image tags; StepSecurity says to pin to versions published before 5 Dec 2026.",
+      "text": "HashiCorp's 8 Dec precautions include temporarily avoiding automatic upgrades of Terraform, providers and other HashiCorp software during the investigation. Its 9 Dec and 11 Dec updates don't withdraw that guidance.",
       "cite": [
-        1,
-        2,
-        3,
-        4
+        1
       ]
     },
     {
       "label": "Check a new release before you take it",
-      "text": "Get providers only from official channels such as the Terraform Registry. Aikido warns that a valid signature isn't enough because signing credentials may be among those taken: check that a new release has a matching tag, changelog and announcement.",
+      "text": "Aikido suspects release and signing service credentials were exposed. HashiCorp says it found no evidence the Signore1 signing key itself was taken. Use official channels such as the Terraform Registry. Aikido recommends checking for a matching tag, changelog and announcement.",
       "cite": [
         1,
         2
@@ -206,7 +233,7 @@
     },
     {
       "label": "What would change this",
-      "text": "A release HashiCorp or researchers find tampered with would make this urgent for everyone who installed it. HashiCorp says it will update its bulletin; we'll check again by 10 Dec 2026.",
+      "text": "We'll check again by 14 Dec 2026 for service restoration, new guidance for hosted customers or changes to HashiCorp's release checks.",
       "cite": [
         1
       ]
@@ -215,9 +242,8 @@
   "versions_skip": "HashiCorp has found no compromised release, so there's nothing to update to; the advice is to stay on the versions you have.",
   "sources": [
     {
-      "title": "HashiCorp: HCSEC-2026-64, malicious activity in CI systems, no compromised releases found, precautions and indicators",
-      "url": "https://discuss.hashicorp.com/t/hcsec-2026-64-security-update-regarding-hashicorp-ci-systems/78844",
-      "date": "7 Dec"
+      "title": "HashiCorp HCSEC-2026-64, CI findings, release checks, HCP Terraform suspension and customer notices",
+      "url": "https://discuss.hashicorp.com/t/hcsec-2026-64-security-update-regarding-hashicorp-ci-systems/78844"
     },
     {
       "title": "Aikido: stolen HashiCorp release keys, the secrets and repositories, timeline, what users should do",
@@ -240,8 +266,14 @@
   ],
   "changes": [
     {
+      "date": "2026-12-12",
+      "text": "HashiCorp confirmed HCP Terraform access and notified affected customers. It verified its releases and found no evidence its Signore1 signing key was taken. That finding doesn't settle what happened to the other CI credentials researchers listed.",
+      "minor": true
+    },
+    {
       "date": "2026-12-08",
       "text": "Published."
     }
-  ]
+  ],
+  "recheck": "2026-12-14"
 }

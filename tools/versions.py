@@ -24,7 +24,7 @@ Feeds (the `feed` field in versions/<id>.json):
                                    "RHEL 10.3" per minor stream and "RHEL 9" for the newest of a major (Red Hat's
                                    security data API, the `kernel` package)
 """
-import json, os, re, sys, urllib.parse, urllib.request
+import argparse, json, os, re, sys, urllib.parse, urllib.request
 from datetime import date, datetime
 from pathlib import Path
 
@@ -302,11 +302,16 @@ def check():
 
 
 def main():
-    if "--report" in sys.argv:
+    parser = argparse.ArgumentParser(allow_abbrev=False, description="Refresh versions from release feeds. With no flags, write the updates.")
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--report", action="store_true", help="list products and sources")
+    mode.add_argument("--check", action="store_true", help="list changes and overdue manual checks without writing")
+    mode.add_argument("--dry", action="store_true", help="preview the refresh without writing")
+    args = parser.parse_args()
+    if args.report:
         return report()
-    if "--check" in sys.argv:
+    if args.check:
         return check()
-    dry = "--dry" in sys.argv
     for f in sorted(DIR.glob("*.json")):
         v = json.loads(f.read_text())
         if not v.get("feed"):
@@ -322,7 +327,7 @@ def main():
             print(f"{v['id']}: {n}")
         v["checked"] = date.today().isoformat()
         print(f"{v['id']}: " + ("; ".join(changes) if changes else "no new releases"))
-        if not dry:
+        if not args.dry:
             f.write_text(json.dumps(v, indent=2, ensure_ascii=False) + "\n")
 
 

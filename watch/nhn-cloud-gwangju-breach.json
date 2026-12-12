@@ -6,7 +6,7 @@
   "disclosed": "2026-12-06",
   "evaluated": "2026-12-08",
   "decision": "watch",
-  "recheck": "2026-12-10",
+  "recheck": "2026-12-16",
   "why": "NHN Cloud says attackers used an NVIDIA GPU driver flaw to break into containers in its Gwangju region and put malware on some hypervisors. But we haven't been able to read its notice ourselves, no CVE or driver version is named, and neither NVIDIA nor NHN Cloud ties a published NVIDIA bug to it, so readers outside NHN Cloud have nothing to check or patch. Press reports link it to South Korea's National AI Data Center, which NHN Cloud runs in Gwangju, but that isn't confirmed.",
   "page_if": [
     "NHN Cloud's notice itself, or a statement from KISA or the Ministry of Science and ICT",
@@ -95,9 +95,17 @@
       "title": "Dailysecu: NHN Cloud breach, leak notices to customers, link to the National AI Data Center unconfirmed (Korean)",
       "url": "https://www.dailysecu.com/news/articleView.html?idxno=210011",
       "date": "7 Dec"
+    },
+    {
+      "title": "NHN Cloud notice index in Korean, returned no notice entries to our reader",
+      "url": "https://www.nhncloud.com/kr/support/notice"
     }
   ],
   "history": [
+    {
+      "date": "2026-12-12",
+      "text": "The NHN Cloud notice index returned no entries to our reader. NVIDIA bulletin 5950 does not identify NHN Cloud. We still can't tie the reported incident to a particular CVE."
+    },
     {
       "date": "2026-12-08",
       "text": "Evaluated: watch, no page yet. Covered widely in Korean press and by some English security and stock news; one small Hacker News story. NHN Cloud's notice page didn't load for us."
