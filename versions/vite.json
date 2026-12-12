@@ -8,13 +8,13 @@
     "https://github.com/vitejs/vite/releases"
   ],
   "filter": "vite",
-  "checked": "2026-12-03",
+  "checked": "2026-12-12",
   "lines": [
     {
       "line": "8.4",
       "key": "8.4",
-      "latest": "8.4.1",
-      "released": "2026-12-02"
+      "latest": "8.4.2",
+      "released": "2026-12-08"
     },
     {
       "line": "8.3",
