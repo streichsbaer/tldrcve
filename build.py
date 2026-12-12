@@ -209,7 +209,7 @@ def page(title: str, description: str, body: str, current: str = "", path: str =
     description = plain(description)
     seo = social_tags(title, description, path)
     data_link = f'\n  <link rel="alternate" type="application/json" title="This page as JSON" href="{data}">' if data else ""
-    cur = {k: ' aria-current="page"' if k == current else "" for k in ("cves", "incidents", "topics", "versions", "week", "how")}
+    cur = {k: ' aria-current="page"' if k == current else "" for k in ("cves", "incidents", "topics", "insights", "versions", "week", "how")}
     return f"""<!doctype html>
 <html lang="en" class="no-js">
 <head>
@@ -236,6 +236,7 @@ def page(title: str, description: str, body: str, current: str = "", path: str =
         <a href="/cves/"{cur["cves"]}>All CVEs</a>
         <a href="/incidents/"{cur["incidents"]}>Incidents</a>
         <a href="/topics/"{cur["topics"]}>Topics</a>
+        <a href="/insights/"{cur["insights"]}>Insights</a>
         <a href="/versions/"{cur["versions"]}>Safe versions</a>
         <a href="/week/"{cur["week"]}>Weekly</a>
         <a href="/how-we-rate/"{cur["how"]}>How we rate</a>
@@ -516,20 +517,24 @@ def versions_embed(pids: list) -> str:
 
 
 def toolbar(c: dict) -> str:
-    url = f"{SITE_URL}/{c['slug']}/"
-    post = quote(f"{c['name']}: {scare_label(c)}. What's true, and what to do?" if is_topic(c)
-                 else f"{c['name']}{cve_paren(c)}: {badge_text(c)}. Are you affected?")
-    x = f"https://x.com/intent/post?text={post}&url={quote(url, safe='')}"
+    post = (f"{c['name']}: {scare_label(c)}. What's true, and what to do?" if is_topic(c)
+            else f"{c['name']}{cve_paren(c)}: {badge_text(c)}. Are you affected?")
+    return share_toolbar(f"/{c['slug']}/", back_link(c), post, c["tldr"])
+
+
+def share_toolbar(path: str, back: tuple, post: str, tldr: str) -> str:
+    url = SITE_URL + path
+    x = f"https://x.com/intent/post?text={quote(post)}&url={quote(url, safe='')}"
     li = f"https://www.linkedin.com/sharing/share-offsite/?url={quote(url, safe='')}"
     return f"""    <div class="toolbar">
-      <a class="back" href="{back_link(c)[0]}">{ICONS["back"]}{back_link(c)[1]}</a>
+      <a class="back" href="{back[0]}">{ICONS["back"]}{back[1]}</a>
       <div class="share" role="group" aria-label="Share">
         <button class="icon-btn" type="button" data-copy="tldr-text" aria-label="Copy TL;DR and link" data-tip="Copy TL;DR">{ICONS["copy"]}</button>
         <button class="icon-btn" type="button" data-copy-link="{html.escape(url)}" aria-label="Copy link" data-tip="Copy link">{ICONS["link"]}</button>
         <a class="icon-btn" href="{html.escape(x)}" target="_blank" rel="noopener" aria-label="Post on X" data-tip="Post on X">{ICONS["x"]}</a>
         <a class="icon-btn" href="{html.escape(li)}" target="_blank" rel="noopener" aria-label="Share on LinkedIn" data-tip="LinkedIn">{ICONS["in"]}</a>
       </div>
-      <p id="tldr-text" class="visually-hidden">{html.escape(plain(c["tldr"]))} {html.escape(url)}</p>
+      <p id="tldr-text" class="visually-hidden">{html.escape(plain(tldr))} {html.escape(url)}</p>
     </div>"""
 
 
@@ -636,11 +641,7 @@ def tldr_pane(c: dict) -> str:
 """
 
 
-def brief(c: dict) -> str:
-    s = c["status"]
-    kicker = [product_full(c), *(c["cves"] if len(c["cves"]) <= 3 and not c.get("bugs") else [*(["Release roundup"] if c.get("bugs") else []), cve_list(c)])]
-    if s.get("aka"):
-        kicker.append(f"aka {s['aka']}")
+def source_details(c: dict) -> str:
     sources = "\n".join(
         f'        <li><a href="{html.escape(src["url"])}">{text(src["title"])}</a>'
         + (f' <span class="src-date">{html.escape(src["date"])}</span>' if src.get("date") else "")
@@ -651,6 +652,22 @@ def brief(c: dict) -> str:
         f'        <li><time datetime="{ch["date"]}">{nice_date(ch["date"])}</time><span>{text(ch["text"])}</span></li>'
         for ch in c["changes"]
     )
+    return f"""    <details class="sources-fold" id="sources">
+      <summary>Sources ({len(c["sources"])}) and changelog</summary>
+      <ol class="sources">
+{sources}
+      </ol>
+      <ul class="changes">
+{changes}
+      </ul>
+    </details>"""
+
+
+def brief(c: dict) -> str:
+    s = c["status"]
+    kicker = [product_full(c), *(c["cves"] if len(c["cves"]) <= 3 and not c.get("bugs") else [*(["Release roundup"] if c.get("bugs") else []), cve_list(c)])]
+    if s.get("aka"):
+        kicker.append(f"aka {s['aka']}")
     inc = is_incident(c)
     kick = html.escape(" · ".join(kicker))
     if c.get("orgs"):  # who it is about, spelled out and linked
@@ -703,15 +720,7 @@ def brief(c: dict) -> str:
     </section>
 
     <p class="disclaimer">{"This page shows what's known so far. It can't tell you you weren't hit." if is_incident(c) else "This page shows what's known so far and what we'd do. It can't tell you you're safe." if is_topic(c) else "This page shows you how to check. It can't tell you you're safe."}</p>
-    <details class="sources-fold" id="sources">
-      <summary>Sources ({len(c["sources"])}) and changelog</summary>
-      <ol class="sources">
-{sources}
-      </ol>
-      <ul class="changes">
-{changes}
-      </ul>
-    </details>
+{source_details(c)}
   </main>
 """
     title = f'{c["name"]}{cve_paren(c)} in plain English · tldrcve'
@@ -1427,6 +1436,139 @@ def topics_page(all_c: list) -> str:
                 body, current="topics", path="/topics/")
 
 
+# ---------- Insights (dated research, separate from rated briefs) ----------
+
+INSIGHTS = sorted((json.loads(p.read_text()) for p in (ROOT / "insights").glob("*.json")),
+                  key=lambda a: (a["published"], a["slug"]), reverse=True)
+
+
+def insight_checks(articles: list) -> list:
+    warnings = []
+    seen = set()
+    for a in articles:
+        slug = a["slug"]
+        if slug in seen:
+            warnings.append(f"insights/{slug}: duplicate slug")
+        seen.add(slug)
+        if not a["tldr"] or len(a["tldr"]) > 256 or not a["sections"] or not a["method"]:
+            warnings.append(f"insights/{slug}: expected a TL;DR of up to 256 characters, sections and method")
+        if not re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", slug) or not (ROOT / "insights" / f"{slug}.json").is_file():
+            warnings.append(f"insights/{slug}: expected a kebab-case slug matching the filename")
+        if not a["sources"] or any(not s["url"].startswith("https://") for s in a["sources"]):
+            warnings.append(f"insights/{slug}: expected HTTPS sources")
+        dates = [change["date"] for change in a["changes"]]
+        if (not dates or dates != sorted(set(dates), reverse=True)
+                or dates[-1] != a["published"] or a["snapshot"] > dates[0]):
+            warnings.append(f"insights/{slug}: check snapshot, publication and change dates")
+        for entry in [a, *a["sections"]]:
+            if not entry.get("cite") or any(type(n) is not int or not 1 <= n <= len(a["sources"]) for n in entry["cite"]):
+                warnings.append(f"insights/{slug}: missing or invalid citations for {entry['title']}")
+            for chart in entry.get("charts", []):
+                if not chart["rows"] or any(type(n) is not int or n < 0 for _, n in chart["rows"]):
+                    warnings.append(f"insights/{slug}: expected non-negative counts for {chart['title']}")
+    return warnings
+
+
+def insights_page() -> str:
+    rows = []
+    for a in INSIGHTS:
+        search = " ".join([a["title"], a["tldr"], *a["tags"], *a.get("aliases", []),
+                           *(p for s in a["sections"] for p in s["paragraphs"]),
+                           *(label for s in a["sections"] for chart in s.get("charts", []) for label, _ in chart["rows"])])
+        rows.append(f"""      <li class="row" data-search="{html.escape(plain(search).lower())}" data-disclosed="{a["published"]}">
+        <a href="/insights/{a["slug"]}/">
+          <span class="row__main">
+            <span class="row__name">{html.escape(a["title"])}</span>
+            <span class="row__meta">{html.escape(" · ".join(a["tags"]))}</span>
+          </span>
+          <span class="row__line">{text(a["card_line"])}</span>
+          <time class="row__date" datetime="{a["published"]}">{long_date(a["published"])}</time>
+        </a>
+      </li>""")
+    body = f"""  <main class="wrap list-page" data-list>
+    <header class="page-head">
+      <h1>Insights</h1>
+      <p>Original research on vulnerabilities, incidents and the software we use. <a href="/how-we-rate/#insights">How we check the numbers</a>.</p>
+    </header>
+    <div class="controls list--insights-controls">
+      <div class="search search--inline" role="search">
+        <label for="list-q" class="visually-hidden">Filter insights</label>
+        {SEARCH_ICON}
+        <input id="list-q" type="search" placeholder="Filter by topic, product or CVE" autocomplete="off" data-list-filter>
+      </div>
+      <div class="seg" role="group" aria-label="Sort by">
+        <button type="button" data-sort="recent" aria-pressed="true">Newest first</button>
+        <button type="button" data-sort="oldest" aria-pressed="false">Oldest first</button>
+      </div>
+      <div class="seg" role="group" aria-label="Published">
+        <button type="button" data-days="7" aria-pressed="false">7 days</button>
+        <button type="button" data-days="30" aria-pressed="false">30 days</button>
+        <button type="button" data-days="90" aria-pressed="false">90 days</button>
+        <button type="button" data-days="" aria-pressed="true">All time</button>
+      </div>
+    </div>
+    <div class="pane list list--insights">
+      <div class="list__head" aria-hidden="true"><span>Insight</span><span>In short</span><span>Published</span></div>
+      <ol class="rows">
+{chr(10).join(rows)}
+      </ol>
+      <p class="list__empty" role="status" hidden>No insights match. Try a wider date range or a different search.</p>
+    </div>
+  </main>"""
+    return page("Insights · tldrcve", "Original research on vulnerabilities, incidents and the software we use.",
+                body, current="insights", path="/insights/")
+
+
+def insight_charts(charts: list) -> str:
+    # All the counts are readable without JS. The buttons switch between related charts.
+    figures = []
+    buttons = []
+    for i, chart in enumerate(charts):
+        if len(charts) > 1:
+            buttons.append(f'<button type="button" aria-pressed="{"true" if not i else "false"}">{html.escape(chart["label"])}</button>')
+        scale = max(1, max(n for _, n in chart["rows"]))
+        rows = "".join(f'<li><span>{html.escape(label)}</span>'
+                       f'<svg width="100%" height="12" aria-hidden="true"><rect width="{100 * n / scale:.2f}%" height="12"/></svg>'
+                       f'<strong>{n:,}</strong></li>' for label, n in chart["rows"])
+        figures.append(f"""<figure>
+          <figcaption>{html.escape(chart["title"])}</figcaption>
+          <ul>{rows}</ul>
+          <p>{text(chart["note"])}</p>
+        </figure>""")
+    controls = f'<div role="group" class="seg" aria-label="Breakdown">{"".join(buttons)}</div>' if buttons else ""
+    return f'<div class="insight-charts" data-charts>{controls}{"".join(figures)}</div>'
+
+
+def insight_page(a: dict) -> str:
+    path = f'/insights/{a["slug"]}/'
+    sections = []
+    for section in a["sections"]:
+        paragraphs = "".join(f"<p>{text(p)}</p>" for p in section["paragraphs"])
+        charts = insight_charts(section["charts"]) if section.get("charts") else ""
+        sections.append(f"""    <section>
+      <h2>{html.escape(section["title"])}{cite_marks(section)}</h2>
+      {paragraphs}
+      {charts}
+    </section>""")
+    body = f"""  <main class="wrap brief insight">
+{share_toolbar(path, ("/insights/", "Insights"), a["title"], a["tldr"])}
+    <header class="brief-head">
+      <p class="kicker">Insights · Published {long_date(a["published"])} · Data as of {long_date(a["snapshot"])}</p>
+      <h1>{html.escape(a["title"])}</h1>
+    </header>
+    <div class="pane tldr">
+      <div class="pane__body"><p class="tldr__text">{text(a["tldr"])}{cite_marks(a)}</p></div>
+    </div>
+{chr(10).join(sections)}
+    <section>
+      <h2>How we counted</h2>
+      <p>{text(a["method"])}</p>
+    </section>
+{source_details(a)}
+  </main>"""
+    return page(f'{a["title"]} · tldrcve', a["tldr"], body, current="insights", path=path, data=path[:-1] + ".json")
+
+
 # ---------- How we rate ----------
 
 def entry_tag(state: str) -> str:
@@ -1442,11 +1584,12 @@ def how_page() -> str:
     body = f"""  <main class="wrap prose-page">
     <header class="page-head">
       <h1>How we rate</h1>
-      <p>We rate CVEs, incidents and topics differently. Pick one:</p>
+      <p>How we rate CVEs, incidents and topics, and how we check our research.</p>
       <div class="seg tabs" role="tablist" aria-label="Page kind" data-tabs>
         <button type="button" role="tab" data-tab="cves" aria-pressed="true">CVEs</button>
         <button type="button" role="tab" data-tab="incidents" aria-pressed="false">Incidents</button>
         <button type="button" role="tab" data-tab="topics" aria-pressed="false">Topics</button>
+        <button type="button" role="tab" data-tab="insights" aria-pressed="false">Insights</button>
       </div>
     </header>
 
@@ -1573,6 +1716,17 @@ def how_page() -> str:
     </section>
     </div>
 
+    <div class="tabpanel" data-tabpanel="insights" id="insights">
+    <section class="pane">
+      <div class="pane__head"><h2>How we check the numbers</h2></div>
+      <div class="pane__body intro">
+        <p><a href="/insights/">Insights</a> looks for patterns across security reports. Each article answers one question and gives the date of its data. We leave the scare meter and patch verdicts to individual stories.</p>
+        <p>We name our sources, explain what we counted and show how we handled overlaps. For example, a CVE that appears in two indexes counts once in their combined total.</p>
+        <p>We explain what the evidence can tell you. A mention in a public index alone doesn’t establish that a tool works on your system. Each article includes its method, sources and changelog.</p>
+      </div>
+    </section>
+    </div>
+
     <section class="pane">
       <div class="pane__head"><h2>House rules</h2></div>
       <ul class="rules">
@@ -1585,7 +1739,7 @@ def how_page() -> str:
     </section>
   </main>
 """
-    return page("How we rate · tldrcve", "How tldrcve rates CVEs, incidents and topics, and what each label means.",
+    return page("How we rate · tldrcve", "How tldrcve rates CVEs, incidents and topics, and checks the numbers in Insights.",
                 body, current="how", path="/how-we-rate/")
 
 
@@ -1867,6 +2021,8 @@ def write_sitemap(all_c: list) -> None:
     newest = max(c["updated"] for c in all_c)
     urls = [("/", newest), ("/cves/", newest), ("/incidents/", newest), ("/topics/", newest), ("/versions/", newest),
             ("/how-we-rate/", newest)]
+    urls.append(("/insights/", max((a["changes"][0]["date"] for a in INSIGHTS), default=newest)))
+    urls += [(f'/insights/{a["slug"]}/', a["changes"][0]["date"]) for a in INSIGHTS]
     urls += [(f"/versions/{pid}/", v["checked"]) for pid, v in sorted(VERSIONS.items())]
     urls += [(f'/{c["slug"]}/', c["updated"]) for c in sorted(all_c, key=lambda c: c["slug"])]
     if WEEKS:
@@ -2112,14 +2268,18 @@ def write_data(all_c: list) -> None:
             "releases": [{"date": dt, "product": pid, "line": l["line"], "latest": l["latest"], "url": f"{SITE_URL}/versions/{pid}/"} for dt, pid, v, l in d["releases"]],
             "ahead": [{**e, "url": e["url"] if e["url"].startswith("http") else SITE_URL + e["url"]} for e in d["ahead"]],
         })
+    for a in INSIGHTS:
+        dump(f'insights/{a["slug"]}.json', {**a, "url": f'{SITE_URL}/insights/{a["slug"]}/'})
     dump("api/cves.json", {
-        "site": SITE_URL, "updated": max(c["updated"] for c in all_c),
+        "site": SITE_URL, "updated": max([c["updated"] for c in all_c] + [a["changes"][0]["date"] for a in INSIGHTS]),
         "about": "Every page on tldrcve.com, newest update first. Each page's full data is at its json URL.",
         "verdicts": VERDICTS, "scare_labels": [z[1] for z in ZONES], "incident_scare_labels": [z[1] for z in INCIDENT_ZONES],
         "topic_scare_labels": [z[1] for z in TOPIC_ZONES], "claim_states": CLAIM_STATES,
         "pages": [index_row(c) for c in by_update],
         "safe_versions": [{"id": pid, "name": v["name"], "checked": v["checked"], "url": f"{SITE_URL}/versions/{pid}/",
                            "json": f"{SITE_URL}/versions/{pid}.json"} for pid, v in VERSIONS.items()],
+        "insights": [{"slug": a["slug"], "title": a["title"], "url": f'{SITE_URL}/insights/{a["slug"]}/',
+                      "json": f'{SITE_URL}/insights/{a["slug"]}.json'} for a in INSIGHTS],
         "weeks": [{"week": w["week"], "url": f'{SITE_URL}/week/{week_slug(w["week"])}/', "json": f'{SITE_URL}/week/{week_slug(w["week"])}.json'}
                   for w in WEEKS],
     })
@@ -2171,6 +2331,9 @@ def write_data(all_c: list) -> None:
         lines += ["", "## Weekly reviews", "", f"- [All weeks]({SITE_URL}/week/): new pages, changes and the dates coming up, week by week"]
         for wk in reversed(WEEKS):
             lines.append(f'- [{week_title(wk["week"])}]({SITE_URL}/week/{week_slug(wk["week"])}/): {week_label(wk["week"])}')
+    lines += ["", "## Insights", "", f"- [All insights]({SITE_URL}/insights/)"]
+    for a in INSIGHTS:
+        lines.append(f'- [{flat(a["title"])}]({SITE_URL}/insights/{a["slug"]}/) · {a["published"]}')
     lines += ["", "## Safe versions", "", f"- [All products]({SITE_URL}/versions/): newest safe release per product line"]
     for pid, v in VERSIONS.items():
         latest = ", ".join(l["latest"] for l in v["lines"])
@@ -2251,7 +2414,7 @@ def main() -> None:
         if i + 1 >= len(sys.argv) or not WEEK_RE.match(sys.argv[i + 1]):
             sys.exit("usage: python3 build.py --freeze-week 2026-W47")
         return freeze_week(sys.argv[i + 1], all_c)
-    warnings = editor_checks(all_c) + versions_checks(all_c)
+    warnings = editor_checks(all_c) + versions_checks(all_c) + insight_checks(INSIGHTS)
     slugs = {c["slug"] for c in all_c}
     for c in all_c:
         for b in c.get("bugs", []):
@@ -2286,6 +2449,8 @@ def main() -> None:
     pages = {"index.html": home(all_c), "cves/index.html": cves_page(all_c), "how-we-rate/index.html": how_page(),
              "incidents/index.html": incidents_page(all_c), "topics/index.html": topics_page(all_c),
              "404.html": not_found_page(), "versions/index.html": versions_index(all_c)}
+    pages["insights/index.html"] = insights_page()
+    pages.update({f'insights/{a["slug"]}/index.html': insight_page(a) for a in INSIGHTS})
     pages.update({f"versions/{pid}/index.html": versions_page(v, all_c) for pid, v in VERSIONS.items()})
     pages.update({f'{c["slug"]}/index.html': brief(c) for c in all_c})
     if WEEKS:

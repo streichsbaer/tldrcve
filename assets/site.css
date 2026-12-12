@@ -88,13 +88,13 @@ sup.cite a:hover { color: var(--brand); }
 .wordmark__cve { font: 600 1rem/1 var(--mono); color: var(--brand); letter-spacing: 0.04em; }
 .site-nav { display: flex; gap: 20px; font-size: 0.9375rem; font-weight: 500; }
 .site-nav a { text-decoration: none; color: var(--ink-2); white-space: nowrap; }
-/* Phones and narrow tablets (the six links need about 642px): a menu button opens the nav as a list.
+/* Phones and narrow tablets: a menu button opens the nav as a list.
    Without JavaScript the links simply wrap under the logo. */
 .nav-toggle { display: none; place-items: center; width: 40px; height: 40px; margin-right: -8px; border: 0; border-radius: 10px; background: none; color: var(--ink); cursor: pointer; }
 .nav-toggle__close { display: none; }
 .site-header.is-open .nav-toggle__open { display: none; }
 .site-header.is-open .nav-toggle__close { display: inline; }
-@media (max-width: 680px) {
+@media (max-width: 860px) {
   .site-header .wrap { flex-wrap: wrap; row-gap: 6px; }
   .no-js .site-nav { gap: 6px 14px; width: 100%; font-size: 0.875rem; flex-wrap: wrap; }
   html:not(.no-js) .nav-toggle { display: inline-grid; }
@@ -102,6 +102,7 @@ sup.cite a:hover { color: var(--brand); }
   html:not(.no-js) .site-header.is-open .site-nav { display: flex; }
   html:not(.no-js) .site-nav a { padding: 11px 0; border-top: 1px solid var(--rule); }
 }
+.site-nav a[aria-current="page"] { color: var(--ink); font-weight: 700; }
 .site-nav a:hover { color: var(--ink); text-decoration: underline; }
 .site-footer { padding: 24px 0 40px; font-size: 0.875rem; color: var(--muted); }
 .site-footer p { margin: 0 0 6px; }
@@ -447,7 +448,7 @@ table.data td:nth-child(n+2):not(:last-child) { white-space: nowrap; }
 .tag.tag--entry-part { background: var(--if-bg); color: var(--if); }
 .tag.tag--entry-no { background: var(--now-bg); color: var(--now); }
 .verdict-line .tag--entry { margin-left: 2px; }
-.tabs { margin-top: 14px; }
+.tabs { margin-top: 14px; flex-wrap: wrap; }
 .tabpanel { display: grid; gap: inherit; }
 .tabpanel[hidden] { display: none; }
 .row--incident .row__verdict .verdict { white-space: nowrap; }
@@ -516,4 +517,36 @@ table.data td:nth-child(n+2):not(:last-child) { white-space: nowrap; }
 .dl__text { grid-area: text; color: var(--ink-2); font-size: 0.9375rem; }
 @media (min-width: 720px) {
   .dl { grid-template-columns: 8.5rem 13rem minmax(0, 1fr); grid-template-areas: "when who text"; gap: 16px; align-items: start; }
+}
+
+/* ---------- Insights ---------- */
+.no-js .list--insights-controls { display: none; }
+.list--insights .row__meta { white-space: normal; margin-top: 5px; }
+@media (min-width: 761px) {
+  .list--insights .list__head, .list--insights .row a { grid-template-columns: 1.2fr 1fr 7.5rem; }
+}
+@media (max-width: 760px) {
+  .list--insights .row a { grid-template-areas: "date" "main" "line"; grid-template-columns: 1fr; gap: 10px; }
+  .list--insights .row__date { text-align: left; }
+}
+.insight { max-width: 52rem; }
+.insight .brief-head h1 { font-size: clamp(2rem, 5vw, 3.1rem); text-wrap: balance; }
+.insight section { margin: 32px 0; }
+.insight section h2 { font-size: 1.5rem; margin-bottom: 12px; text-wrap: balance; }
+.insight section p { margin: 10px 0; }
+.insight .cite { font: 500 0.75rem/1.3 var(--mono); letter-spacing: 0; }
+.insight-charts { margin: 18px 0; padding: 16px; border: 1.5px solid var(--pane-border); border-radius: 14px; background: var(--surface); }
+.insight-charts .seg { flex-wrap: wrap; margin-bottom: 14px; }
+.insight-charts figure { margin: 0; }
+.no-js .insight-charts figure + figure { margin-top: 18px; }
+.insight-charts figcaption { font-weight: 700; }
+.insight-charts ul { padding: 0; margin: 14px 0; }
+.insight-charts li { display: grid; grid-template-columns: minmax(9rem, 34%) 1fr 3rem; gap: 12px; align-items: center; font-size: 0.9375rem; line-height: 1.3; margin: 9px 0; }
+.insight-charts svg { min-width: 0; background: var(--sunk); fill: var(--topic); border-radius: 3px; }
+.insight-charts strong { font: 600 0.9375rem/1 var(--mono); text-align: right; }
+.insight .insight-charts p { font-size: 0.9375rem; color: var(--ink-2); margin-bottom: 0; }
+@media (max-width: 510px) {
+  .insight-charts li { grid-template-columns: 1fr auto; gap: 4px; margin: 12px 0; }
+  .insight-charts svg { grid-row: 2; grid-column: 1 / -1; }
+  .insight-charts .seg button, .tabs button { padding: 8px 7px; }
 }

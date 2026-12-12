@@ -66,3 +66,34 @@ class Cards(unittest.TestCase):
                     self.assertEqual(old.read_bytes(), b"old card")
                     self.assertEqual(json.loads(manifest.read_text()), {"default": "previous"})
                     self.assertEqual(set(root.iterdir()), {manifest, old})
+
+
+class Insights(unittest.TestCase):
+    def test_index_and_method_links(self):
+        overview = build.insights_page()
+        self.assertIn('data-list-filter', overview)
+        self.assertIn('href="/how-we-rate/#insights"', overview)
+        self.assertIn('data-tabpanel="insights" id="insights"', build.how_page())
+        for article in build.INSIGHTS:
+            self.assertIn(f'href="/insights/{article["slug"]}/"', overview)
+            self.assertIn(f'data-disclosed="{article["published"]}"', overview)
+
+    def test_chart_values_are_in_html_without_scripts(self):
+        article = build.INSIGHTS[0]
+        output = build.insight_page(article)
+        self.assertIn('id="sources"', output)
+        self.assertIn(f'href="/insights/{article["slug"]}.json"', output)
+        for section in article["sections"]:
+            for chart in section.get("charts", []):
+                for label, count in chart["rows"]:
+                    self.assertIn(f'<strong>{count:,}</strong>', output)
+        self.assertNotIn('style="', output)
+
+    def test_invalid_source_and_chart(self):
+        article = build.INSIGHTS[0]
+        self.assertEqual(build.insight_checks([article]), [])
+        self.assertTrue(build.insight_checks([article, article]))
+        self.assertTrue(build.insight_checks([{**article, "cite": [0]}]))
+        self.assertTrue(build.insight_checks([{**article, "sources": []}]))
+        section = {**article["sections"][0], "charts": [{"title": "Test", "rows": [["Example", -1]]}]}
+        self.assertTrue(build.insight_checks([{**article, "sections": [section]}]))

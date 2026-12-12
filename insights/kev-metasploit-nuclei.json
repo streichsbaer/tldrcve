@@ -1,0 +1,111 @@
+{
+  "slug": "kev-metasploit-nuclei",
+  "title": "How many known exploited bugs show up in Metasploit or Nuclei?",
+  "published": "2026-12-13",
+  "snapshot": "2026-12-12",
+  "tags": ["CISA KEV", "Metasploit", "Nuclei", "Ransomware"],
+  "aliases": ["PHP2Shell", "PHP", "CVE-2026-109618", "CVE-2026-109619", "Rapid7", "ProjectDiscovery"],
+  "headline": "831 of 1,826",
+  "card_line": "45.5% of CISA’s known exploited vulnerabilities appeared in Metasploit or Nuclei.",
+  "tldr": "We found 831 of the 1,826 CVEs in CISA’s Known Exploited Vulnerabilities catalog (45.5%) in Metasploit module references or the Nuclei template index. More than a third of the CVEs CISA links to ransomware appeared in neither.",
+  "cite": [1, 2, 3, 4],
+  "sections": [
+    {
+      "title": "Where the two indexes overlap",
+      "paragraphs": [
+        "A report about a Metasploit module for [PHP2Shell](/php2shell/) got us curious. How often do bugs that attackers already use turn up in public security tools?",
+        "Metasploit modules referenced 545 CVEs in the catalog. For 471 of those, at least one module was classified as an exploit. The Nuclei template index listed 578 CVEs. The two lists share 292, which we counted once."
+      ],
+      "cite": [1, 2, 3, 5],
+      "charts": [
+        {
+          "title": "Direct CVE matches across the full catalog",
+          "rows": [["Metasploit only", 253], ["Both indexes", 292], ["Nuclei only", 286], ["Neither index", 995]],
+          "note": "We compared public records. A match alone can’t tell you whether a tool would detect the bug or an exploit would work on your system."
+        }
+      ]
+    },
+    {
+      "title": "What’s in those 831 entries?",
+      "paragraphs": [
+        "OS command injection was the most frequent weakness tag. Microsoft appeared most often as the vendor."
+      ],
+      "cite": [1, 2, 3, 6, 7, 8, 9, 10],
+      "charts": [
+        {
+          "label": "Weakness",
+          "title": "Most frequent weakness tags",
+          "rows": [["OS command injection", 74], ["Path traversal", 60], ["Code injection", 52], ["Deserialization of untrusted data", 50], ["Improper input validation", 49]],
+          "note": "CISA can list several weaknesses for one CVE. Of the 831, 70 had no weakness tag."
+        },
+        {
+          "label": "Wording",
+          "title": "Phrases in CISA titles or short descriptions",
+          "rows": [["Remote code execution", 241], ["Privilege escalation", 58], ["Authentication bypass", 57], ["Information disclosure", 24], ["Denial of service", 13]],
+          "note": "We counted each CVE once per phrase, ignoring case. This misses synonyms and can include conditional statements."
+        },
+        {
+          "label": "Vendor",
+          "title": "Most frequent vendors and projects",
+          "rows": [["Microsoft", 117], ["Adobe", 41], ["Apache", 40], ["Oracle", 34], ["Cisco", 29]],
+          "note": "These counts can’t tell us how widely each vendor’s products are used or how likely a customer is to be affected."
+        },
+        {
+          "label": "Product",
+          "title": "Most frequent named products",
+          "rows": [["Microsoft Windows", 37], ["Synacor Zimbra", 15], ["Adobe Flash Player", 13], ["Internet Explorer", 13], ["Linux kernel", 12]],
+          "note": "We grouped by vendor and product, excluded the generic “Multiple Products” label and counted components such as Win32k separately from Windows."
+        }
+      ]
+    },
+    {
+      "title": "Does exploitation always mean remote code execution?",
+      "paragraphs": [
+        "No. Take two examples from the full catalog. [PHP2Shell](/php2shell/) can let someone run code remotely. A [WhatsApp bug on Android](/whatsapp-nov-2026/) could reveal someone’s IP address.",
+        "We found “remote code execution” in 118 of the 831 titles. Searching the short descriptions added 123 CVEs, including both PHP2Shell bugs. Their titles describe memory corruption and stale request state.",
+        "That gives us 241 mentions. We haven’t checked every vendor advisory to establish how many of the 831 bugs actually allow remote code execution or under what conditions."
+      ],
+      "cite": [1, 2, 3, 11, 12]
+    },
+    {
+      "title": "Where does PHP show up?",
+      "paragraphs": [
+        "Four of the 831 entries name PHP as the product and one more names its FastCGI Process Manager. Eight name Apache Struts, Struts 1 or Struts 2. Two name Ruby on Rails.",
+        "Those labels miss some of the places the software runs. Palo Alto and Check Point both reported attacks on firewalls that bundle PHP. An inventory of web servers alone would miss those appliances."
+      ],
+      "cite": [1, 2, 3, 11]
+    },
+    {
+      "title": "What about ransomware?",
+      "paragraphs": [
+        "CISA confirms ransomware use for 226 of the 831 matches (27.2%). It marks the other 605 as unknown. The catalog doesn’t say which tools attackers used or how prepared the victims were.",
+        "Across the whole catalog, CISA links 364 vulnerabilities to ransomware. Of those, 138 (37.9%) had no direct match in either index."
+      ],
+      "cite": [1, 2, 3, 4]
+    },
+    {
+      "title": "Where to start",
+      "paragraphs": [
+        "We’d prioritize the KEV entries that affect you even when neither tool mentions them. Follow the vendor’s advice and verify the fix is in place. For [PHP2Shell](/php2shell/), that means checking the PHP workers serving web requests and any affected firewalls that bundle PHP."
+      ],
+      "cite": [11, 13]
+    }
+  ],
+  "method": "We used CISA catalog 2026.12.11 and the two public indexes as of 12 December 2026. We matched exact CVE IDs in Rapid7’s module references and ProjectDiscovery’s public template IDs, ignoring case. We excluded mentions in URLs and descriptions. Generic checks and aliases can be missed. We counted each CVE once per group and each distinct weakness tag once per CVE.",
+  "sources": [
+    {"title": "CISA KEV catalog, 11 December 2026", "url": "https://github.com/cisagov/kev-data/commit/1f882a9b12d36d6d3d0d29e6b0a02ddba7b501cb"},
+    {"title": "Rapid7 Metasploit module metadata, 12 December 2026", "url": "https://github.com/rapid7/metasploit-framework/commit/0cb61395ce76dbc5e286b20308cb152b308c4571"},
+    {"title": "ProjectDiscovery Nuclei CVE index, 12 December 2026", "url": "https://github.com/projectdiscovery/nuclei-templates/blob/e52524ebccaa46ee5007e33a3f9b8f61e9f4448f/cves.json"},
+    {"title": "CISA’s definitions of known and unknown ransomware use", "url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities_schema.json"},
+    {"title": "ToolsWatch’s PHP2Shell report, 12 December 2026", "url": "https://x.com/toolswatch/status/2131730749757813153"},
+    {"title": "MITRE CWE-78 · OS command injection", "url": "https://cwe.mitre.org/data/definitions/78.html"},
+    {"title": "MITRE CWE-22 · Path traversal", "url": "https://cwe.mitre.org/data/definitions/22.html"},
+    {"title": "MITRE CWE-94 · Code injection", "url": "https://cwe.mitre.org/data/definitions/94.html"},
+    {"title": "MITRE CWE-502 · Deserialization of untrusted data", "url": "https://cwe.mitre.org/data/definitions/502.html"},
+    {"title": "MITRE CWE-20 · Improper input validation", "url": "https://cwe.mitre.org/data/definitions/20.html"},
+    {"title": "PHP2Shell · PHP, Palo Alto and Check Point advisories and fixes", "url": "https://tldrcve.com/php2shell/"},
+    {"title": "WhatsApp · IP address disclosure on Android", "url": "https://www.cve.org/CVERecord?id=CVE-2026-23871"},
+    {"title": "CISA’s advice on prioritizing known exploited vulnerabilities", "url": "https://www.cisa.gov/known-exploited-vulnerabilities"}
+  ],
+  "changes": [{"date": "2026-12-13", "text": "Published."}]
+}
