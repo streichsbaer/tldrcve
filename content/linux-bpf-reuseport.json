@@ -1,0 +1,173 @@
+{
+  "slug": "linux-bpf-reuseport",
+  "name": "BPF reuseport root",
+  "aliases": [
+    "linux",
+    "linux kernel",
+    "kernel",
+    "bpf",
+    "cbpf",
+    "reuseport",
+    "so_reuseport",
+    "use-after-free",
+    "race condition",
+    "privilege escalation",
+    "lpe",
+    "container escape",
+    "cwe-362",
+    "cwe-416"
+  ],
+  "cves": [
+    "CVE-2026-52910"
+  ],
+  "product": "Linux kernel",
+  "disclosed": "2026-04-26",
+  "news": "2026-12-07",
+  "updated": "2026-12-12",
+  "verdict": "if",
+  "tile_line": "Local user to root. Public exploit, in CISA KEV.",
+  "tldr": "A race in the Linux kernel lets anyone who can run code on a machine, even an unprivileged user, become root. Exploit code is public and it's in CISA KEV. If untrusted users, containers or exposed apps run on your Linux hosts, update the kernel and reboot.",
+  "summary": "The bug is a use-after-free in the kernel's reuseport classic BPF code, present since Linux 4.5; the fix was posted publicly on 26 Apr 2026 and the CVE assigned on 19 Jun. Red Hat says it needs no special capability and isn't blocked by `kernel.unprivileged_bpf_disabled`, and no source gives a workaround. CrowdStrike saw the attacker who broke into an Apereo CAS server try it three times inside a Docker container on 4 Oct 2026, using a modified public proof of concept; it says the attempts likely failed. Eulgyu Kim and Taeyang Lee reported it.",
+  "status": {
+    "exploit": "public",
+    "attacks": "seen",
+    "kev": {
+      "added": "2026-12-09",
+      "due": "2026-12-12"
+    },
+    "no_login": false,
+    "needs": "A way to run code on the machine as any local user, including inside a container.",
+    "scare": 2.9
+  },
+  "status_cite": {
+    "exploit": [
+      5
+    ],
+    "attacks": [
+      5,
+      6
+    ],
+    "no_login": [
+      3,
+      5
+    ],
+    "kev": [
+      6
+    ]
+  },
+  "affected": [
+    {
+      "label": "Linux 4.5 or later, unpatched",
+      "text": "Upstream fixes are in 5.10.259, 5.15.210, 6.1.176, 6.6.143, 6.12.94, 6.18.36, 7.0.13 and 7.1. Distro kernels carry the fix under their own versions (see the Safe versions box). Red Hat lists RHEL 10 as affected with no fix yet. What counts is the kernel you're running: a fixed package only helps after a reboot, unless Ubuntu Livepatch has patched it live (LSN-0123-1 includes this bug), in which case `uname -r` still shows the old version; `canonical-livepatch status` shows your kernel type and Livepatch version, and you're covered at 123.8 or later if Ubuntu lists your kernel type. This shows the running kernel.",
+      "cmd": "uname -r",
+      "cite": [
+        1,
+        2,
+        3,
+        4,
+        7,
+        8
+      ]
+    },
+    {
+      "label": "Someone untrusted can run code",
+      "text": "The attacker needs to run code on the machine as an ordinary user: a shared or multi-user host, a container or CI job, or an app an attacker has already broken into. Red Hat says creating UDP sockets is enough, with no special capability.",
+      "cite": [
+        3,
+        5
+      ]
+    }
+  ],
+  "do": [
+    {
+      "label": "Update the kernel and reboot",
+      "text": "Install your distro's fixed kernel and reboot. Red Hat says \"The system must be rebooted for this update to take effect.\" Fixed: Debian 13 6.12.94-1, Debian 12 6.1.176-1, Ubuntu 26.04 7.0.0-31.31, 24.04 6.8.0-146.146 and 22.04 5.15.0-198.208, RHEL 9.9 5.14.0-741.35.1.el9_9 and RHEL 8.10 4.18.0-553.197.1.el8_10. On Ubuntu, a host with Livepatch turned on is covered without a reboot once it has Livepatch version 123.8 or later, for the kernel types Ubuntu lists (LSN-0123-1).",
+      "versions": [
+        "linux-kernel"
+      ],
+      "cite": [
+        2,
+        3,
+        4,
+        8
+      ]
+    },
+    {
+      "label": "RHEL 10: no fix yet",
+      "text": "Red Hat lists RHEL 10, RHEL for NVIDIA 26 and OpenShift 4 and 5 as affected, with no fixed kernel yet and no mitigation. Our advice until it ships: limit who and what can run code on those hosts. We'll check again by 15 Dec 2026.",
+      "cite": [
+        3
+      ]
+    },
+    {
+      "label": "Settings won't help",
+      "text": "Red Hat says the bug \"is not gated by `kernel.unprivileged_bpf_disabled`\" and needs no capability, and it lists no mitigation. Patching is the fix.",
+      "cite": [
+        3
+      ]
+    }
+  ],
+  "fixed_in": {
+    "linux-kernel": {
+      "Debian 13": "6.12.94-1",
+      "Debian 12": "6.1.176-1",
+      "Ubuntu 26.04": "7.0.0-31.31",
+      "Ubuntu 24.04": "6.8.0-146.146",
+      "Ubuntu 22.04": "5.15.0-198.208",
+      "RHEL 9": "5.14.0-741.35.1.el9_9",
+      "RHEL 8": "4.18.0-553.197.1.el8_10"
+    }
+  },
+  "sources": [
+    {
+      "title": "CVE record: CVE-2026-52910, affected kernels and stable fixes",
+      "url": "https://www.cve.org/CVERecord?id=CVE-2026-52910",
+      "date": "2026-06-19"
+    },
+    {
+      "title": "Debian security tracker: CVE-2026-52910, fixed in bullseye, bookworm and trixie",
+      "url": "https://security-tracker.debian.org/tracker/CVE-2026-52910"
+    },
+    {
+      "title": "Red Hat: CVE-2026-52910, no capability needed, fixed RHEL 8 and 9 kernels, RHEL 10 affected",
+      "url": "https://security.access.redhat.com/data/csaf/v2/vex/2026/cve-2026-52910.json"
+    },
+    {
+      "title": "Ubuntu: CVE-2026-52910, fixed kernels for 22.04, 24.04 and 26.04",
+      "url": "https://ubuntu.com/security/CVE-2026-52910"
+    },
+    {
+      "title": "CrowdStrike: LLM-assisted campaign against Apereo CAS, attempted use of CVE-2026-52910",
+      "url": "https://www.crowdstrike.com/en-us/blog/crowdstrike-observed-llm-assisted-campaign-against-apereo-cas/",
+      "date": "2026-12-07"
+    },
+    {
+      "title": "CISA: Known Exploited Vulnerabilities catalog, added 9 Dec 2026",
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+      "date": "2026-12-09"
+    },
+    {
+      "title": "Linux kernel: mainline fix for the reuseport cBPF use-after-free",
+      "url": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/patch/?id=18fc650ccd7fe3376eca89203668cfb8268f60df"
+    },
+    {
+      "title": "Ubuntu: Livepatch notice LSN-0123-1, includes CVE-2026-52910",
+      "url": "https://ubuntu.com/security/notices/LSN-0123-1",
+      "date": "2026-11-30"
+    },
+    {
+      "title": "Patchwork: the fix posted to the bpf list, 26 Apr 2026",
+      "url": "https://patchwork.kernel.org/project/netdevbpf/patch/20260426012647.3233119-1-kuniyu@google.com/",
+      "date": "2026-04-26"
+    }
+  ],
+  "related": [
+    "apereo-cas-rce"
+  ],
+  "changes": [
+    {
+      "date": "2026-12-12",
+      "text": "Published."
+    }
+  ]
+}

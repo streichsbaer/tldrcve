@@ -1,0 +1,170 @@
+{
+  "slug": "f5-apm-vdi-rce",
+  "name": "F5 APM VDI RCE",
+  "aliases": [
+    "f5",
+    "big-ip",
+    "bigip",
+    "big-ip apm",
+    "apm",
+    "access policy manager",
+    "vdi",
+    "tmm",
+    "eval injection",
+    "cwe-95",
+    "rce",
+    "remote code execution",
+    "zero-day"
+  ],
+  "cves": [
+    "CVE-2026-145717"
+  ],
+  "product": "F5 BIG-IP APM",
+  "disclosed": "2026-12-09",
+  "updated": "2026-12-12",
+  "verdict": "if",
+  "tile_line": "Exploited, no login, VDI profiles. In CISA KEV.",
+  "tldr": "Anyone who can reach a BIG-IP with APM and a VDI profile configured can run code on it without logging in. F5 says it's exploited and it's in CISA KEV. If you use APM with VDI, install F5's hotfix or ask F5 for its iRule, and check for compromise.",
+  "summary": "F5 says the attacker's requests make the Traffic Management Microkernel run their code; the flaw is in the data plane, so locking down the management interface doesn't help. F5 told Kudelski Security \"We have learned that this vulnerability has been exploited\" and published indicators from compromised devices on 9 Dec 2026, without naming the attackers; Censys counted 19,009 hosts showing APM but can't tell which have a VDI profile. Magnus Stubman of Mandiant reported it. So far F5 has only engineering hotfixes, no regular releases.",
+  "status": {
+    "exploit": "none",
+    "attacks": "seen",
+    "kev": {
+      "added": "2026-12-09",
+      "due": "2026-12-12"
+    },
+    "no_login": true,
+    "scare": 2.9
+  },
+  "status_cite": {
+    "exploit": [
+      4,
+      5
+    ],
+    "attacks": [
+      4,
+      6,
+      2
+    ],
+    "no_login": [
+      1
+    ],
+    "kev": [
+      2
+    ]
+  },
+  "affected": [
+    {
+      "label": "BIG-IP 21.1.0, 17.5.0–17.5.1 or 17.1.0–17.1.3",
+      "text": "Without F5's hotfix. Versions past end of technical support weren't evaluated; CERT-EU says to treat them as potentially vulnerable. Other BIG-IP modules aren't affected on their own, and F5 lists BIG-IQ, F5OS, NGINX and Distributed Cloud as not affected. This shows the version.",
+      "cmd": "tmsh show sys version",
+      "cite": [
+        1,
+        3,
+        4
+      ]
+    },
+    {
+      "label": "APM with a VDI profile",
+      "text": "APM must be provisioned and a VDI profile configured. CERT-EU gives these read-only checks: a level of \"none\" means APM isn't provisioned; `tmsh list apm profile vdi one-line` lists VDI profiles, and `tmsh list ltm virtual one-line` shows which virtual servers use them. Profiles can have custom names, so match names rather than searching for \"vdi\".",
+      "cmd": "tmsh list sys provision apm level",
+      "cite": [
+        1,
+        3
+      ]
+    },
+    {
+      "label": "Its virtual server is reachable",
+      "text": "The attacker needs no login, only network access to the virtual server. CERT-EU: \"Because the issue is in the data plane, restricting access to the management interface does not reduce exposure.\"",
+      "cite": [
+        1,
+        3
+      ]
+    }
+  ],
+  "do": [
+    {
+      "label": "Install F5's hotfix",
+      "text": "F5 has engineering hotfixes for each line: Hotfix-BIGIP-21.1.0.4.0.48.3-ENG, Hotfix-BIGIP-17.5.1.11.0.177.12-ENG or 17.5.1.10.0.104.35-ENG, and Hotfix-BIGIP-17.1.3.7.0.57.4-ENG or 17.1.3.6.0.17.20-ENG. F5 article K000164487 says which hotfix fits which build. A device on an earlier engineering hotfix, including the builds F5 listed for its 18 Nov 2026 TMM fixes, isn't necessarily fixed: install the matching hotfix from K000164487, or, if its build isn't listed there, ask F5 Support for a new one.",
+      "cite": [
+        1,
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "label": "Can't patch yet: ask for the iRule",
+      "text": "F5 says to \"Contact F5 support for an iRule mitigation\"; the iRule isn't public. CERT-EU adds that where a VDI profile is configured but not in use, removing it from the virtual server removes the condition F5 describes.",
+      "cite": [
+        1,
+        3
+      ]
+    },
+    {
+      "label": "Check for compromise",
+      "text": "F5's indicators, as CERT-EU and Kudelski list them: changes under `/etc/bigstart/scripts/`, especially `wocplugin` and `wocplugin.startup.pre`; an `info soap[<PID>]: src=127.0.0.1, user=` log line with an empty user close to `bigstart start wocplugin`; `TCL error: PLUGIN`; a TMM `SIGSEGV` with `Fault address: 0x4`; DNS lookups for hostnames or IPs found in a tampered script; and outbound SSH connections from the BIG-IP. F5 notes that not every hacked system shows the same signs and that attackers may remove traces, so treat a device as compromised if in doubt, and treat its keys, certificates and credentials as exposed. CERT-EU says to check every affected device, including ones already patched, and where compromise is suspected to save logs and evidence before upgrading.",
+      "cite": [
+        3,
+        4
+      ]
+    },
+    {
+      "label": "Why it isn't Patch now for everyone",
+      "text": "F5 says it's exploited and CISA added it to KEV on 9 Dec 2026, but it needs APM with a VDI profile, which you can check. If you have one, treat it as urgent.",
+      "cite": [
+        1,
+        2,
+        4
+      ]
+    }
+  ],
+  "versions_skip": "F5 has released only engineering hotfixes so far, not regular BIG-IP releases we can list.",
+  "sources": [
+    {
+      "title": "CVE record: CVE-2026-145717 (F5), affected versions, hotfixes, iRule mitigation",
+      "url": "https://www.cve.org/CVERecord?id=CVE-2026-145717",
+      "date": "2026-12-09"
+    },
+    {
+      "title": "CISA: Known Exploited Vulnerabilities catalog, added 9 Dec 2026",
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+      "date": "2026-12-09"
+    },
+    {
+      "title": "CERT-EU: security advisory 2026-025, checks and indicators",
+      "url": "https://cert.europa.eu/publications/security-advisories/2026-025/",
+      "date": "2026-12-10"
+    },
+    {
+      "title": "Kudelski Security: F5 BIG-IP APM VDI eval injection, F5's exploitation statement and indicators",
+      "url": "https://kudelskisecurity.com/research/f5-big-ip-apm-vdi-eval-injection-leading-to-unauthenticated-rce",
+      "date": "2026-12-10"
+    },
+    {
+      "title": "Censys: CVE-2026-145717 exposure, no public exploit",
+      "url": "https://censys.com/advisory/cve-2026-145717/",
+      "date": "2026-12-10"
+    },
+    {
+      "title": "NCSC-NL: advisory NCSC-2026-0552",
+      "url": "https://advisories.ncsc.nl/2026/ncsc-2026-0552.html",
+      "date": "2026-12-09"
+    },
+    {
+      "title": "F5: K000163963, security advisory for CVE-2026-145717",
+      "url": "https://my.f5.com/manage/s/article/K000163963",
+      "date": "2026-12-09"
+    },
+    {
+      "title": "F5: K000164487, which hotfix fits which build",
+      "url": "https://my.f5.com/manage/s/article/K000164487"
+    }
+  ],
+  "changes": [
+    {
+      "date": "2026-12-12",
+      "text": "Published."
+    }
+  ]
+}
