@@ -8,7 +8,7 @@
   "disclosed": "2026-11-04",
   "evaluated": "2026-11-24",
   "decision": "watch",
-  "recheck": "2026-12-02",
+  "recheck": "2026-12-26",
   "why": "OpenSSL rates it Low: a malicious QUIC peer can make an app that uses OpenSSL's own QUIC code run out of memory. It's a crash, not code execution, there's no exploit or reported attack, and it isn't on CISA KEV. GitHub's advisory database shows 9.1; that score isn't OpenSSL's or CISA's (CISA scored it 7.5).",
   "page_if": [
     "public exploit code or reported attacks, or a CISA KEV listing",
@@ -30,15 +30,15 @@
       ]
     },
     {
-      "text": "No fixed release yet: 4.1.1, 4.0.4 and 3.5.10 are scheduled for 1 Dec 2026; the newest release is 4.1.0 (23 Oct). The fix is in the public repository.",
+      "text": "OpenSSL released 4.1.1, 4.0.4 and 3.5.10 on 1 Dec 2026. All three releases list this fix.",
       "cite": [
-        1,
-        5,
-        6
+        8,
+        9,
+        10
       ]
     },
     {
-      "text": "Scores differ: CISA's entry on the CVE record gives 7.5 (availability only) and SSVC \"Exploitation: none\"; GitHub's advisory database gives 9.1 (confidentiality and availability high). NVD hasn't analysed it. Not on CISA KEV (catalog of 23 Nov).",
+      "text": "Scores differ: CISA's entry on the CVE record gives 7.5 (availability only) and SSVC \"Exploitation: none\"; GitHub's advisory database gives 9.1 (confidentiality and availability high). NVD hasn't analysed it. Not on CISA KEV (catalog of 11 Dec 2026).",
       "cite": [
         2,
         3,
@@ -49,7 +49,7 @@
   ],
   "sources": [
     {
-      "title": "OpenSSL: security advisory, Low, fixes due 1 Dec",
+      "title": "OpenSSL advisory, Low severity and affected releases",
       "url": "https://openssl-library.org/news/secadv/20261124.txt",
       "date": "24 Nov"
     },
@@ -77,9 +77,25 @@
     {
       "title": "CISA KEV catalog: not listed",
       "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"
+    },
+    {
+      "title": "OpenSSL 4.1.1 release notes listing CVE-2026-107494",
+      "url": "https://github.com/openssl/openssl/releases/tag/openssl-4.1.1"
+    },
+    {
+      "title": "OpenSSL 4.0.4 release notes listing CVE-2026-107494",
+      "url": "https://github.com/openssl/openssl/releases/tag/openssl-4.0.4"
+    },
+    {
+      "title": "OpenSSL 3.5.10 release notes listing CVE-2026-107494",
+      "url": "https://github.com/openssl/openssl/releases/tag/openssl-3.5.10"
     }
   ],
   "history": [
+    {
+      "date": "2026-12-12",
+      "text": "OpenSSL shipped all three fixes on 1 Dec. The advisory still rates this Low and the 11 Dec CISA catalog has no entry."
+    },
     {
       "date": "2026-11-24",
       "text": "Evaluated: watch, no page. Low-rated denial of service in OpenSSL's QUIC code; GitHub shows 9.1, CISA's score is 7.5. The same advisory has a second Low QUIC memory bug, CVE-2026-84785, not tracked separately."

@@ -21,11 +21,11 @@
   ],
   "product": "Grafana",
   "disclosed": "2026-11-24",
-  "updated": "2026-11-25",
+  "updated": "2026-12-12",
   "verdict": "if",
   "tile_line": "Login page decrypts leaked secrets; needs a stolen copy.",
-  "tldr": "Grafana's 24 Nov 2026 releases quietly fix three bugs; the worst lets anyone who can open the login page decrypt Grafana's stored secrets, if they already hold a copy of the encrypted data. No exploit or attacks. Update to the 24 Nov release on your line.",
-  "summary": "Grafana's release notes only say \"Security: Fix CVE-…\" and there's no advisory yet, so the details come from the code. The login page decrypted a `login_error` cookie with Grafana's general secrets service, which the fix's own comment says \"turns the endpoint into a decryption oracle\"; the same pattern is already in Grafana 6.0. The releases also stop Editors from copying a contact point's stored secrets to their own URL during a test, and on 12.4 to 13.2 from deleting other people's snapshots through the newer API.",
+  "tldr": "Three Grafana bugs can expose credentials or let an Editor delete other people's snapshots. We found no reported attacks. Update self-managed Grafana and check who could test contact points or access backups.",
+  "summary": "Grafana rates the contact point bug High (7.7) and the other two Medium. The login page used Grafana's general secrets service to decrypt a `login_error` cookie. A stolen database backup could therefore expose passwords even if the attacker lacked the key.",
   "status": {
     "exploit": "none",
     "attacks": "none",
@@ -34,12 +34,14 @@
   },
   "status_cite": {
     "exploit": [
-      1,
-      2
+      15,
+      16,
+      17
     ],
     "attacks": [
-      1,
-      2
+      15,
+      16,
+      17
     ],
     "kev": [
       6
@@ -47,11 +49,13 @@
   },
   "affected": [
     {
-      "label": "Grafana before the 24 Nov 2026 release",
-      "text": "Self-managed Grafana OSS or Enterprise below 13.3.2, 13.2.7, 13.1.11, 13.0.14 or 12.4.16. Lines 12.3 and older are out of support and get no fix. The code doesn't say whether Grafana Cloud was affected. This checklist covers the worst bug, on the login page; the other two are under What to do.",
+      "label": "Self-managed Grafana with the login bug",
+      "text": "Grafana lists affected releases starting with 6.1.6 for CVE-2026-88960. Update OSS or Enterprise to at least 12.4.16, 13.0.14, 13.1.11, 13.2.7 or 13.3.2 on the corresponding line. This checklist covers the login bug. The other two have different conditions below.",
       "cite": [
         1,
-        5
+        5,
+        13,
+        17
       ]
     },
     {
@@ -67,17 +71,22 @@
       "text": "The bug only turns ciphertext the instance produced back into plaintext: for example data source passwords and contact point credentials. On its own it reveals nothing, so it matters where a database copy, backup or leaked row is in someone else's hands.",
       "cite": [
         2,
-        9
+        9,
+        13
       ]
     }
   ],
   "do": [
     {
       "label": "Update Grafana",
-      "text": "Update to 13.3.2, 13.2.7, 13.1.11, 13.0.14 or 12.4.16 (24 Nov 2026), which fix all three bugs. On 12.3 or older, move to a supported line.",
+      "text": "Use 13.3.2, 13.2.7, 13.1.11, 13.0.14 or 12.4.16 or later on the corresponding line. The 13.3 line already had the snapshot fix. On 12.3 or older, move to a supported line.",
       "cite": [
         1,
-        5
+        5,
+        12,
+        13,
+        14,
+        4
       ],
       "versions": [
         "grafana"
@@ -85,39 +94,41 @@
     },
     {
       "label": "Our precaution: rotate secrets",
-      "text": "Grafana hasn't said to rotate anything; this is our advice. If a copy of Grafana's database or a backup has ever left your control, we'd rotate the data source and contact point credentials stored in Grafana, because the login bug could have turned them into plaintext. If Editors you don't fully trust could test contact points, we'd rotate contact point credentials too, because the contact point bug could have sent them to their own URL.",
+      "text": "Grafana hasn't said to rotate anything; this is our advice. If a copy of Grafana's database or a backup has ever left your control, we'd rotate the data source and contact point credentials stored in Grafana, because the login bug could have turned them into plaintext. If users you don't fully trust could test contact points, we'd rotate contact point credentials too, because the contact point bug could have sent them to their own URL.",
       "cite": [
         1,
-        2
-      ]
-    },
-    {
-      "label": "The other two fixes",
-      "text": "These matter if someone you don't fully trust has Editor access. Contact point tests: an Editor could test an existing contact point under a different schema version or type, point it at their own URL and have its stored secrets sent there; secrets echoed in notifier errors also came back to the caller. Snapshots (12.4 to 13.2): the newer snapshot API checked only the delete permission Editors have, not \"creator or can edit the dashboard\" like the old API. The 24 Nov releases add that check; 13.3 fixed it in 13.3.0.",
-      "cite": [
         2,
-        3,
-        11,
-        4,
-        7,
-        8
+        13,
+        14
       ]
     },
     {
-      "label": "Which CVE is which",
-      "text": "Grafana hasn't published advisories or CVE records yet. Our reading of the code: the snapshot fix matches CVE-2026-88943, the one ID missing from 13.3.2's notes; the login and contact point fixes are CVE-2026-107561 and CVE-2026-88960, in an order Grafana hasn't said. We'll check again for Grafana's advisory by 2 Dec 2026.",
+      "label": "Check who could test contact points",
+      "text": "CVE-2026-107561 affects Grafana from 12.4.0 until the fixed releases. Editors can test contact points by default. That let them retrieve stored credentials without permission to change protected fields. We'd also check custom roles with permission to test contact points.",
       "cite": [
-        1,
-        2
+        14,
+        2,
+        7
+      ]
+    },
+    {
+      "label": "Check for missing snapshots",
+      "text": "CVE-2026-88943 let Editors delete snapshots across their organisation through the newer API, even for dashboards they couldn't see. It affects 12.4.4 through 12.4.15 and the unpatched 13.0 to 13.2 lines. Grafana says this was an incomplete fix for CVE-2026-28380.",
+      "cite": [
+        12,
+        4,
+        8,
+        11
       ]
     },
     {
       "label": "Why it isn't Patch now",
-      "text": "No exploit or attacks are known, it isn't on CISA's exploited list, the login bug needs data the attacker would already have to have stolen, and the other two need an Editor login. We'd raise it if an exploit appears or attacks are reported.",
+      "text": "We found no public exploit or reports of attacks. None of the three is on CISA's exploited list. The login bug requires a copy of encrypted data and the other two require specific permissions.",
       "cite": [
-        1,
-        2,
-        6
+        6,
+        15,
+        16,
+        17
       ]
     }
   ],
@@ -183,9 +194,38 @@
       "title": "GitHub: 13.2.7 release commit, adds the snapshot delete check, also on the delete key lookup",
       "url": "https://github.com/grafana/grafana/commit/19c0190bc45d13529e1a986a20247c832d469895",
       "date": "24 Nov"
+    },
+    {
+      "title": "Grafana advisory for CVE-2026-88943 on snapshot deletion",
+      "url": "https://grafana.com/security/security-advisories/cve-2026-88943/"
+    },
+    {
+      "title": "Grafana advisory for CVE-2026-88960 on login page and encrypted secrets",
+      "url": "https://grafana.com/security/security-advisories/cve-2026-88960/"
+    },
+    {
+      "title": "Grafana advisory for CVE-2026-107561 on contact point test permissions",
+      "url": "https://grafana.com/security/security-advisories/cve-2026-107561/"
+    },
+    {
+      "title": "CVE record and CISA exploitation assessment for CVE-2026-107561",
+      "url": "https://www.cve.org/CVERecord?id=CVE-2026-107561"
+    },
+    {
+      "title": "CVE record and CISA exploitation assessment for CVE-2026-88943",
+      "url": "https://www.cve.org/CVERecord?id=CVE-2026-88943"
+    },
+    {
+      "title": "CVE record and CISA exploitation assessment for CVE-2026-88960",
+      "url": "https://www.cve.org/CVERecord?id=CVE-2026-88960"
     }
   ],
   "changes": [
+    {
+      "date": "2026-12-12",
+      "text": "Grafana identified all three bugs. The contact point issue requires permission to test a contact point, which Editors have by default. Added affected ranges and the link to an earlier snapshot fix.",
+      "minor": true
+    },
     {
       "date": "2026-11-25",
       "text": "Published."

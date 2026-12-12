@@ -1,7 +1,7 @@
 {
   "slug": "hexpm-break-in",
   "kind": "incident",
-  "name": "hex.pm break-in",
+  "name": "Hex incident",
   "aliases": [
     "hex",
     "hex.pm",
@@ -18,14 +18,14 @@
     "struct deserialization",
     "remote code execution",
     "rce",
-    "zero-day",
     "ash",
     "cve-2026-124283",
     "db_connection",
     "cve-2026-133555",
     "eef",
     "flop",
-    "cve-2026-130411"
+    "cve-2026-130411",
+    "hex.pm break-in"
   ],
   "cves": [
     "CVE-2026-129514"
@@ -35,11 +35,11 @@
   ],
   "product": "hex.pm",
   "disclosed": "2026-11-24",
-  "updated": "2026-11-25",
+  "updated": "2026-12-12",
   "verdict": "now",
-  "tile_line": "Commands ran on hex.pm servers. Data may have been read.",
-  "tldr": "An attacker ran commands on hex.pm's servers on 23 Nov 2026 through a flaw in its request decoder, fixed within 20 minutes. No package tampering found, but account data may have been read. If you have a hex.pm account, change your password and reset 2FA.",
-  "summary": "Any unauthenticated POST with Hex's Erlang term content type could slip fake Elixir structs past its decoder; when error reporting inspected them, a chain through Ecto and DBConnection ran OS commands. The flaw dated from 23 Feb 2016, the attacker sent 69 requests and hit six web servers, and a security report describing the same bug reached hex.pm at 19:07 UTC, after the attack. While investigating, hex.pm found the same class of bug in Ash's keyset pagination (CVE-2026-124283).",
+  "tile_line": "Researcher's AI agent hit the live site. No bulk read.",
+  "tldr": "A researcher's AI agent ran commands on the live hex.pm site by mistake. Hex ruled out a bulk read of account data but can't exclude individual records. Change your hex.pm password, reset 2FA and update Hex or rebar3.",
+  "summary": "The agent was meant to test a local copy. Hex matched all 69 requests to the researcher's logs, but the researcher also used a shell for 76 seconds without a record of what they typed. Hex found no package tampering.",
   "incident": {
     "checks": {
       "confirmed": {
@@ -52,13 +52,15 @@
       "taken": {
         "state": "part",
         "cite": [
-          1
+          1,
+          10
         ]
       },
       "reach": {
         "state": "part",
         "cite": [
-          1
+          1,
+          10
         ]
       },
       "entry": {
@@ -70,25 +72,25 @@
         ]
       },
       "contained": {
-        "state": "part",
+        "state": "yes",
         "cite": [
           1,
-          3
+          10
         ]
       }
     }
   },
   "root_cause": {
     "tags": [
-      "vendor-flaw",
-      "zero-day"
+      "vendor-flaw"
     ],
-    "text": "A flaw in hex.pm's own server code (the open-source hexpm project), attacked before any fix or advisory existed. The decoder for `application/vnd.hex+erlang` request bodies ran before routing and login checks and let through maps with a `__struct__` key, which the attacker chained into OS command execution. The fix, commit 379b0a2, rejects any such map with a 400.",
+    "text": "The researcher's agent triggered a flaw in hex.pm's request decoder. The fix in commit 379b0a2 rejects maps containing a `__struct__` key before they reach the application.",
     "cite": [
       1,
       2,
       3,
-      8
+      8,
+      10
     ]
   },
   "timeline": [
@@ -104,9 +106,10 @@
     {
       "date": "2026-11-23",
       "who": "record",
-      "text": "18:16 to 18:29 UTC: the attacker sends 69 malicious requests and runs commands on six hex.pm web servers. Three of them were new servers that a restart at 18:28 brought up on the vulnerable build.",
+      "text": "18:16 to 18:29 UTC: the researcher's agent sends 69 requests and runs commands on six hex.pm web servers. Three of them were new servers that a restart at 18:28 brought up on the vulnerable build.",
       "cite": [
-        1
+        1,
+        10
       ]
     },
     {
@@ -120,9 +123,10 @@
     {
       "date": "2026-11-23",
       "who": "record",
-      "text": "19:07 UTC: hex.pm receives an emailed security report describing the same vulnerability.",
+      "text": "19:07 UTC. The researcher reports the flaw and says no payload had been sent to hex.pm. On 24 Nov the researcher confirms the requests came from their server.",
       "cite": [
-        1
+        1,
+        10
       ]
     },
     {
@@ -136,28 +140,36 @@
     {
       "date": "2026-11-24",
       "who": "record",
-      "text": "Ash ships 3.38.0 with a fix for the related bug. By 10:42 UTC every credential the attacker could have read is rotated except the registry signing key and a few low-impact secrets. At 13:48 UTC hex.pm publishes CVE-2026-129514 and the GitHub advisory.",
+      "text": "Ash ships 3.38.0 with a fix for the related bug. By 10:42 UTC every credential the agent could have read is rotated except the registry signing key and a few low-impact secrets. At 13:48 UTC hex.pm publishes CVE-2026-129514 and the GitHub advisory.",
       "cite": [
         1,
         2,
-        3
+        3,
+        10
+      ]
+    },
+    {
+      "date": "2026-12-07",
+      "who": "record",
+      "text": "Hex attributes the requests to a researcher's AI agent. One server secret was printed in full and parts of three others were shown. No logged command queried the database. Hex also announces new registry signing keys that can be rotated.",
+      "cite": [
+        10
       ]
     }
   ],
   "status": {
     "exploit": "demonstrated",
-    "attacks": "seen",
+    "attacks": "none",
     "kev": null,
     "no_login": true,
-    "scare": 2.8
+    "scare": 1.9
   },
   "status_cite": {
     "exploit": [
       1
     ],
     "attacks": [
-      1,
-      2
+      10
     ],
     "kev": [
       4
@@ -170,9 +182,10 @@
   "affected": [
     {
       "label": "You have a hex.pm account",
-      "text": "hex.pm found no package changes, no database changes and no lasting access, but database reads aren't logged, so it can't rule out that the attacker read email addresses, password hashes, API key hashes, 2FA secrets, sessions and audit logs. For organisations with private packages, reads of private documentation aren't logged and a read from a compromised server would look like hex.pm's own; hex.pm says it will contact affected organisations directly.",
+      "text": "Hex found no evidence that user data was read. Database counters rule out a bulk read, but a few individual records could have been read during the unlogged session. Hex still recommends a password change and a new two-factor secret. The client updates below also apply if you only download packages.",
       "cite": [
-        1
+        1,
+        10
       ]
     }
   ],
@@ -192,13 +205,23 @@
       ]
     },
     {
-      "label": "Fetch only from repo.hex.pm",
-      "text": "The attacker could read the server's environment, which held the registry signing key, and hex.pm hadn't rotated that key by 10:42 UTC on 24 Nov 2026. It is building a new signing system that supports key rotation, with new Hex client releases \"in the coming days\". Until then, don't trust third-party mirrors. Once that release is out, update Hex with this command, and update rebar3 or Gleam if you use them. No version or date has been announced; the newest Hex client release on 25 Nov 2026 is still v2.7.0 from 6 Nov. We'll check again by 1 Dec 2026.",
+      "label": "Update Hex or rebar3",
+      "text": "The agent printed only the first line of the registry key file, identical for keys of that type. Update to Hex 2.8.0 or rebar3 3.28.1 for the new signing system. The command below updates Hex. Existing mirrors may need changes. We found no compatible Gleam release by 12 Dec 2026. Hex says the old key will also sign the registry until one month after a compatible Gleam release. We'll check again by 16 Dec 2026.",
       "cmd": "mix local.hex --force",
       "cite": [
         1,
-        3,
-        7
+        7,
+        10,
+        11
+      ]
+    },
+    {
+      "label": "Windows users",
+      "text": "Hex 2.8.0 also fixes two separate command execution bugs on Windows (CVE-2026-141260 and CVE-2026-141137). The latter affects rebar3 3.27.1 through 3.28.0 too. Version 3.28.1 includes the fixed hex_core 0.22.0.",
+      "cite": [
+        7,
+        12,
+        13
       ]
     },
     {
@@ -210,12 +233,13 @@
     },
     {
       "label": "Ash or Flop users: update",
-      "text": "While investigating, hex.pm found that Ash's keyset pagination accepted crafted structs in client-supplied cursors, which could lead to command execution or SQL injection (CVE-2026-124283). It affects ash 3.31.3 up to, but not including, 3.38.0, released 24 Nov 2026. A related record, CVE-2026-133555, covers the db_connection struct used in the chain; it says it's not exploitable in db_connection alone and is fixed in 2.10.3, which hex.pm's post still listed as hardening work in progress. The db_connection record also links CVE-2026-130411, the same kind of bug in Flop's pagination cursors, which hex.pm's post doesn't name: it affects flop 0.8.0 before 0.26.7, 0.27.0 before 0.27.3, 0.28.0 before 0.28.1 and 0.29.0 before 0.29.2.",
+      "text": "While investigating, hex.pm found that Ash's keyset pagination accepted crafted structs in client-supplied cursors, which could lead to command execution or SQL injection (CVE-2026-124283). It affects ash 3.31.3 up to, but not including, 3.38.0, released 24 Nov 2026. The CVE-2026-133555 record lists db_connection 2.10.3 as fixed. Hex says the library wasn't vulnerable on its own and the patch was an extra safeguard. The db_connection record also links CVE-2026-130411, the same kind of bug in Flop's pagination cursors, which Hex also names in its follow-up: it affects flop 0.8.0 before 0.26.7, 0.27.0 before 0.27.3, 0.28.0 before 0.28.1 and 0.29.0 before 0.29.2. Hex says Plausible published an advisory for the same pattern.",
       "cite": [
         1,
         5,
         6,
-        9
+        9,
+        10
       ]
     },
     {
@@ -227,7 +251,7 @@
       ]
     }
   ],
-  "versions_skip": "hex.pm is a hosted service that its team fixed on its side on 23 Nov 2026. The new Hex client release it promises has no version or date announced yet.",
+  "versions_skip": "Hex fixed the hosted service on 23 Nov 2026. The client updates change how registry signatures are verified.",
   "sources": [
     {
       "title": "hex.pm: security incident post, timeline, what may have been read, what users should do, the Ash bug",
@@ -259,8 +283,8 @@
       "date": "24 Nov"
     },
     {
-      "title": "GitHub: Hex client releases, newest is v2.7.0 from 6 Nov",
-      "url": "https://github.com/hexpm/hex/releases"
+      "title": "Hex 2.8.0 release notes on the new signing scheme and mirror requirements",
+      "url": "https://github.com/hexpm/hex/releases/tag/v2.8.0"
     },
     {
       "title": "GitHub: hexpm fix commit 379b0a2, refuse structs in Erlang term request bodies",
@@ -271,9 +295,29 @@
       "title": "EEF CNA: CVE-2026-130411, Flop pagination cursors, affected and fixed versions",
       "url": "https://cna.erlef.org/cves/CVE-2026-130411.html",
       "date": "24 Nov"
+    },
+    {
+      "title": "Hex follow-up on the researcher's logs, account advice and new signing system",
+      "url": "https://hex.pm/blog/security-incident-follow-up"
+    },
+    {
+      "title": "Gleam releases",
+      "url": "https://github.com/gleam-lang/gleam/releases"
+    },
+    {
+      "title": "rebar3 3.28.1 release including hex_core 0.22.0",
+      "url": "https://github.com/erlang/rebar3/releases/tag/3.28.1"
+    },
+    {
+      "title": "hex_core advisory for CVE-2026-141137, affected rebar3 versions",
+      "url": "https://github.com/hexpm/hex_core/security/advisories/GHSA-f4x4-qhcf-rrwh"
     }
   ],
   "changes": [
+    {
+      "date": "2026-12-12",
+      "text": "Hex traced the requests to an accidental test on the live site and ruled out a bulk read. We've lowered the incident rating and no longer count this as a reported attack. Change your password, reset 2FA and update Hex or rebar3."
+    },
     {
       "date": "2026-11-25",
       "text": "Published."
@@ -284,5 +328,6 @@
       "name": "Hex (hex.pm), the package manager for the Erlang ecosystem",
       "url": "https://hex.pm/"
     }
-  ]
+  ],
+  "recheck": "2026-12-16"
 }

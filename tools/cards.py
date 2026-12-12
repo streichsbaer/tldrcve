@@ -153,8 +153,10 @@ def shoot(browser, html_file, png, profile):
         cmd = [browser, "--headless", "-no-remote", "--profile", profile,
                f"--window-size={W},{H}", "--screenshot", str(png), html_file.as_uri()]
     subprocess.run(cmd, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, timeout=120, check=False)
-    if not png.exists() or png.stat().st_size == 0:
-        sys.exit(f"The browser didn't write {png}")
+    # A failed browser can leave a partial screenshot, even on a zero exit.
+    data = png.read_bytes() if png.is_file() else b""
+    if not (data.startswith(b"\x89PNG\r\n\x1a\n") and data.endswith(b"\0\0\0\0IEND\xaeB`\x82")):
+        sys.exit(f"The browser didn't finish writing {png}")
 
 
 def documents(all_c):
@@ -208,8 +210,12 @@ def main():
             png.parent.mkdir(parents=True, exist_ok=True)
             src = Path(tmp) / f"{slug.replace('/', '__')}.html"
             src.write_text(doc)
-            png.unlink(missing_ok=True)
-            shoot(browser, src, png, tmp)
+            # Render on the destination filesystem so replacement is atomic.
+            # A timeout must leave the last working preview intact.
+            with tempfile.TemporaryDirectory(dir=png.parent) as staging:
+                candidate = Path(staging) / png.name
+                shoot(browser, src, candidate, tmp)
+                candidate.replace(png)
             manifest[slug] = key
             done += 1
             print(f"rendered {png.relative_to(ROOT)}")

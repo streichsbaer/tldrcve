@@ -1600,10 +1600,35 @@ WATCH_DECISIONS = ("watch", "page", "dropped")
 VERSIONS_STALE_DAYS = 14
 
 
+def recheck_notes(page: dict, today: date) -> tuple:
+    """Editorial promises are independent of vendor fix dates and never block an unrelated deploy."""
+    name = f"content/{page['slug']}.json"
+    due = page.get("recheck")
+    # Catch the wording used in existing pages, including "then, and by …".
+    promises = [m.group(1) for step in page.get("do", [])
+                for m in re.finditer(r"we['’]ll check again[^.]*?\bby (\d{1,2} [A-Za-z]{3} \d{4})", step["text"], re.I)]
+    if "recheck" not in page and not promises:
+        return [], []
+    try:
+        if date.fromisoformat(due).isoformat() != due:
+            raise ValueError
+    except (TypeError, ValueError):
+        return [f"{name}: set 'recheck' to a valid YYYY-MM-DD date"], []
+    if any(p != long_date(due) for p in promises):
+        return [f"{name}: 'recheck' {due} disagrees with the published date"], []
+    if due <= today.isoformat():
+        return [], [f"{name}: editorial recheck due {due}"]
+    return [], []
+
+
 def watch_checks(all_c: list) -> tuple:
     """watch/<id>.json records vulnerabilities we evaluated but haven't (yet) written a page for.
     Returns (warnings, notes): broken entries fail --strict; an overdue recheck is a note."""
     warnings, notes = [], []
+    for page in all_c:
+        errors, reminders = recheck_notes(page, date.today())
+        warnings.extend(errors)
+        notes.extend(reminders)
     covered = {cve: c["slug"] for c in all_c for cve in c["cves"]}
     for f in sorted(WATCH_DIR.glob("*.json")) if WATCH_DIR.exists() else []:
         w = json.loads(f.read_text())

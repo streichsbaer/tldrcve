@@ -11,8 +11,8 @@
   "disclosed": "2026-07-29",
   "evaluated": "2026-11-20",
   "decision": "watch",
-  "recheck": "2026-11-27",
-  "why": "High impact (unauthenticated file read that can lead to code execution), but the fix shipped on 29 Jul 2026, the CVE was only assigned on 19 Nov, and coverage is aggregators only: no news, no CISA, no reported attacks.",
+  "recheck": "2026-12-26",
+  "why": "The fix shipped on 29 Jul 2026. CISA records a proof of concept, but we found no KEV entry or report of attacks in the sources checked.",
   "page_if": [
     "attacks reported or CISA KEV listing",
     "news or researcher coverage"
@@ -36,6 +36,12 @@
       "cite": [
         1
       ]
+    },
+    {
+      "text": "The CVE record was published on 19 Nov 2026. CISA's assessment lists a proof of concept.",
+      "cite": [
+        3
+      ]
     }
   ],
   "sources": [
@@ -47,9 +53,17 @@
       "title": "Etherpad v3.3.3 release notes",
       "url": "https://github.com/ether/etherpad/releases/tag/v3.3.3",
       "date": "29 Jul"
+    },
+    {
+      "title": "CVE record with CISA's exploitation assessment",
+      "url": "https://www.cve.org/CVERecord?id=CVE-2026-114516"
     }
   ],
   "history": [
+    {
+      "date": "2026-12-12",
+      "text": "The advisory still lists 3.3.3 as patched. CISA records a proof of concept in the CVE record. No entry in the 11 Dec KEV catalog."
+    },
     {
       "date": "2026-11-20",
       "text": "Evaluated: watch, no page yet."

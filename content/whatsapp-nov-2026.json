@@ -23,15 +23,18 @@
   ],
   "product": "WhatsApp",
   "disclosed": "2026-11-20",
-  "updated": "2026-11-23",
+  "updated": "2026-12-12",
   "verdict": "cycle",
-  "tile_line": "An IP leak, a tap-needed bug and a Meta-internal one.",
-  "tldr": "WhatsApp disclosed three bugs on 20 Nov 2026. One could reveal your IP address to a scammer and may have been abused with spam; one needs you to tap a message from an unofficial client, the other an attacker inside Meta. Update the app as usual.",
-  "summary": "The IP leak came through a crafted ad-reply message and is fixed in 2.26.17.4. Meta says it has seen no sign either of the other two was exploited.",
+  "tile_line": "Android IP leak on CISA's exploited list.",
+  "tldr": "A WhatsApp message can reveal your IP address on Android. CISA lists this bug as exploited, and Meta says it may have been used in spam. Update WhatsApp or WhatsApp Business from the app store for this and two other fixes.",
+  "summary": "The IP leak affects ad replies and was fixed in 2.26.17.4. The other bugs require a tap on an order message or access inside Meta. Meta says it has seen no sign either was exploited.",
   "status": {
     "exploit": "demonstrated",
     "attacks": "seen",
-    "kev": null,
+    "kev": {
+      "added": "2026-12-09",
+      "due": "2026-12-23"
+    },
     "no_login": false,
     "needs": "a WhatsApp account to message you; the Meta AI bug instead needs a position inside Meta's infrastructure",
     "scare": 1.3
@@ -44,7 +47,8 @@
       2,
       5,
       6,
-      7
+      7,
+      8
     ],
     "kev": [
       8
@@ -89,7 +93,7 @@
     },
     {
       "label": "Why it isn't Patch now",
-      "text": "Attacks were reported only for the IP address bug, and it only reveals an IP address: Meta rates it 3.5 (Low). WhatsApp says it may have been abused with spam messages, and a spokesperson told SecurityWeek \"we believe a scammer was using it to make their scam message seem more credible\". HKCERT says it is being exploited in scattered cases, while CISA's early assessment in the CVE records says no exploitation for all three. Meta rates the other two 6.8 and 4.8 (Medium), and its score for the order-message bug says working exploit code exists; no source links to public code. None of the three is on CISA's list of exploited bugs.",
+      "text": "Only the Android IP leak (CVE-2026-23871) is on CISA's exploited list. HKCERT reports scattered exploitation. Meta rates the bug Low (3.5). A spokesperson told SecurityWeek \"we believe a scammer was using it to make their scam message seem more credible\". We recommend a routine update because the reported exposure is limited to the IP address. Meta rates the other two bugs 6.8 and 4.8 (Medium). Its score for the order-message bug indicates working exploit code, but we found no public code.",
       "cite": [
         2,
         3,
@@ -107,7 +111,7 @@
       "url": "https://www.whatsapp.com/security/advisories/2026"
     },
     {
-      "title": "CVE record: CVE-2026-23871, ad-reply IP leak, may have been abused, Meta 3.5, CISA exploitation none",
+      "title": "CVE record for CVE-2026-23871, affected Android apps, Meta's Low rating and CISA's KEV entry",
       "url": "https://www.cve.org/CVERecord?id=CVE-2026-23871",
       "date": "20 Nov"
     },
@@ -136,11 +140,16 @@
       "date": "23 Nov"
     },
     {
-      "title": "CISA KEV catalog: none of the three listed",
-      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"
+      "title": "CISA KEV catalog for CVE-2026-23871, date added and deadline",
+      "url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json"
     }
   ],
   "changes": [
+    {
+      "date": "2026-12-12",
+      "text": "CISA added the Android IP leak (CVE-2026-23871) to KEV on 9 Dec 2026. The other two bugs remain off the list. Our advice is unchanged.",
+      "minor": true
+    },
     {
       "date": "2026-11-23",
       "text": "Published."

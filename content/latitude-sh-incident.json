@@ -25,11 +25,11 @@
     }
   ],
   "disclosed": "2026-12-07",
-  "updated": "2026-12-08",
+  "updated": "2026-12-12",
   "verdict": "if",
-  "tile_line": "Unexplained incident; customers report SSH logins.",
-  "tldr": "Latitude.sh, a bare-metal cloud host, took its API offline and suspended VMs on 7 Dec 2026 over an incident it hasn't explained. Customers report unauthorized SSH logins. If you use it, change root passwords, check SSH keys, rotate secrets on servers.",
-  "summary": "Latitude.sh says running bare-metal servers aren't affected, but customers on a hosting forum report SSH access to bare metal too, and one says losses from an attacker hunting for private keys are close to $1 million; none of this is verified. Its owner Megaport entered an ASX trading halt on 8 Dec over a \"security incident\", after its shares fell 14%.",
+  "tile_line": "Five customer servers confirmed compromised.",
+  "tldr": "Megaport says five Latitude.sh customer servers were compromised and a database with some customer information appears to have been accessed. Latitude.sh asks all customers to change root passwords, review SSH keys and rotate secrets on their servers.",
+  "summary": "Megaport’s preliminary review covered about 13,000 of more than 16,000 servers. It found access to 20 physical servers, including the five confirmed compromises. Megaport hasn't confirmed customers' reports of cryptocurrency theft.",
   "incident": {
     "checks": {
       "confirmed": {
@@ -43,13 +43,18 @@
       "taken": {
         "state": "part",
         "cite": [
-          4
+          1,
+          4,
+          6,
+          7
         ]
       },
       "reach": {
-        "state": "part",
+        "state": "yes",
         "cite": [
-          4
+          1,
+          6,
+          7
         ]
       },
       "entry": {
@@ -60,9 +65,10 @@
         ]
       },
       "contained": {
-        "state": "no",
+        "state": "part",
         "cite": [
-          1
+          1,
+          7
         ]
       }
     }
@@ -71,10 +77,9 @@
     "tags": [
       "unknown"
     ],
-    "text": "Latitude.sh hasn't said what happened or how, and calls its advice \"precautionary measures\". We read its advice to change root passwords, check SSH keys and rotate secrets as a sign that attackers may have reached customer servers; Latitude.sh hasn't confirmed that.",
+    "text": "Latitude.sh's 9 Dec update confirms access to physical servers but doesn't explain how the intruders got in. Bare-metal servers kept running during the incident.",
     "cite": [
-      1,
-      4
+      1
     ]
   },
   "timeline": [
@@ -119,6 +124,30 @@
         2,
         4
       ]
+    },
+    {
+      "date": "2026-12-09",
+      "who": "record",
+      "text": "00:35 UTC. Latitude.sh confirms five compromised servers out of 20 accessed and possible access to a back-office database. It has notified customers known to be affected. At 05:47 UTC it reports the API and portal are back with limitations.",
+      "cite": [
+        1
+      ]
+    },
+    {
+      "date": "2026-12-09",
+      "who": "press",
+      "text": "Trading in Megaport shares resumes.",
+      "cite": [
+        6
+      ]
+    },
+    {
+      "date": "2026-12-10",
+      "who": "record",
+      "text": "Latitude.sh is rebuilding on new infrastructure. Server deletion works again, but automated deployments and manual restoration are unavailable.",
+      "cite": [
+        1
+      ]
     }
   ],
   "status": {
@@ -143,10 +172,9 @@
   "affected": [
     {
       "label": "You have servers at Latitude.sh",
-      "text": "Latitude.sh's advice is for all customers. It says running bare-metal servers aren't affected and VMs are suspended, but customers report SSH access to both.",
+      "text": "Latitude.sh's precautions apply to all customers. It says it has notified customers known to be affected and had reviewed most servers by 10 Dec.",
       "cite": [
-        1,
-        4
+        1
       ]
     }
   ],
@@ -175,25 +203,26 @@
     },
     {
       "label": "Watch for suspicious activity",
-      "text": "Monitor your Latitude.sh account and servers. The dashboard, API, CLI and Terraform provider are offline until Latitude.sh restores them; updates come on its status page.",
+      "text": "Monitor your account and servers. When we checked on 12 Dec 2026, Latitude.sh still listed a major outage for virtual machines, remote access, IPMI, private networks and automated deployments. The API and dashboard were partly available.",
       "cite": [
         1
       ]
     },
     {
       "label": "What would change this",
-      "text": "Latitude.sh or Megaport saying how attackers got in and what they reached. Megaport expects to make an announcement before trading resumes on 10 Dec 2026; we'll check again then.",
+      "text": "We'll check again by 15 Dec 2026 for a final server count, what customer data was accessed and how the intruders got in.",
       "cite": [
-        3
+        1,
+        6,
+        7
       ]
     }
   ],
   "versions_skip": "Latitude.sh is a hosted service and names no software flaw; there's nothing to install.",
   "sources": [
     {
-      "title": "Latitude.sh status page: API offline, VMs suspended, what customers should do",
-      "url": "https://status.latitude.sh/",
-      "date": "8 Dec"
+      "title": "Latitude.sh status history, customer advice, investigation and service restoration",
+      "url": "https://status.latitude.sh/"
     },
     {
       "title": "Capital Brief: Megaport trading halt over a security incident, shares down 14.1%, halt until an announcement or 10 Dec",
@@ -213,12 +242,26 @@
     {
       "title": "CISA KEV catalog: no CVE named, so nothing listed",
       "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"
+    },
+    {
+      "title": "Cointelegraph on Megaport’s 9 Dec filing, preliminary counts and unconfirmed losses",
+      "url": "https://cointelegraph.com/news/megaport-confirms-5-latitudesh-servers-compromised-amid-crypto-theft-reports"
+    },
+    {
+      "title": "International Business Times Australia on Megaport’s preliminary review and customer notifications",
+      "url": "https://www.ibtimes.com.au/megaport-shares-rebound-latitude-sh-cyberattack-1880123"
     }
   ],
   "changes": [
     {
+      "date": "2026-12-12",
+      "text": "Megaport confirmed five compromised servers in its preliminary review and possible access to a customer database. The API and dashboard are partly back. Keep following Latitude.sh's precautions.",
+      "minor": true
+    },
+    {
       "date": "2026-12-08",
       "text": "Published."
     }
-  ]
+  ],
+  "recheck": "2026-12-15"
 }

@@ -8,7 +8,7 @@
   "disclosed": "2026-10-30",
   "evaluated": "2026-11-28",
   "decision": "watch",
-  "recheck": "2026-12-05",
+  "recheck": "2026-12-19",
   "why": "ClickHouse rates it 9.5 and says an attacker needs no login, but only \"under certain conditions\" it hasn't described, and it rates the attack as hard to pull off. There's no public code-execution exploit, no reported attacks and no CISA KEV listing, and CISA's assessment in the CVE record says no exploitation and not automatable. Fixes have been out since 30 Oct, ClickHouse Cloud is already patched, and we found little discussion beyond a few security news sites and one third-party GitHub repository. A page would make it look bigger than what's known. Whatever this CVE turns out to be, ClickHouse also bundles Brotli, and the exploited Brotli bug has its own page: [Brotli](/brotli/).",
   "page_if": [
     "a public exploit that runs code, or a credible report of attacks",
@@ -133,6 +133,10 @@
     }
   ],
   "history": [
+    {
+      "date": "2026-12-12",
+      "text": "ClickHouse still describes the conditions only as “under certain conditions”. The CVE record lists no exploitation in CISA's assessment. No entry in the 11 Dec KEV catalog."
+    },
     {
       "date": "2026-11-28",
       "text": "Evaluated: watch, no page. icez drafted a page for it in a pull request on GitHub (#62); the facts here build on that work, rechecked against ClickHouse's own sources."

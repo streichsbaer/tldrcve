@@ -21,7 +21,7 @@
   ],
   "product": "TeamViewer",
   "disclosed": "2026-12-07",
-  "updated": "2026-12-08",
+  "updated": "2026-12-12",
   "verdict": "if",
   "tile_line": "No login needed. No public exploit or attacks.",
   "tldr": "A chain of flaws in TeamViewer clients could let an attacker with no login run code on your device over the network. No exploit is public and no attacks are known. Update every client (15.84.7 on the current desktop line); if you can't yet, stop it.",
@@ -88,7 +88,7 @@
     },
     {
       "label": "Why it's not Patch now",
-      "text": "TeamViewer says there's no sign of exploitation and that the bug wasn't publicly known before its bulletin; no exploit code is public and it's not in CISA's list of exploited bugs. A public exploit or attacks would make it Patch now: TeamViewer itself warns the gap between a fix and the first attacks keeps getting shorter. TeamViewer will publish technical details later; we'll check again then, and by 10 Dec 2026 at the latest.",
+      "text": "TeamViewer says there's no sign of exploitation and that the bug wasn't publicly known before its bulletin; no exploit code is public and it's not in CISA's list of exploited bugs. A public exploit or attacks would make it Patch now: TeamViewer itself warns the gap between a fix and the first attacks keeps getting shorter. TeamViewer will publish technical details later; we'll check again then, and by 15 Dec 2026 at the latest.",
       "cite": [
         1,
         6
@@ -139,6 +139,11 @@
   ],
   "changes": [
     {
+      "date": "2026-12-12",
+      "text": "TeamViewer's bulletin still withholds the technical details. No CISA KEV listing. The update advice stands.",
+      "minor": true
+    },
+    {
       "date": "2026-12-08",
       "text": "Clearer on who is affected: fixed builds on older lines aren't affected, and the Assist AR apps and Android SDK are. TeamViewer's server-side block covers connections through its servers; it doesn't say whether LAN connections are affected. We no longer say a client that isn't running is out of reach; TeamViewer hasn't said how the attack works."
     },
@@ -146,5 +151,6 @@
       "date": "2026-12-07",
       "text": "Published."
     }
-  ]
+  ],
+  "recheck": "2026-12-15"
 }

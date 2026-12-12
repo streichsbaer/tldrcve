@@ -19,7 +19,7 @@
   "cves": [],
   "product": "SAP GitHub environment",
   "disclosed": "2026-11-26",
-  "updated": "2026-11-28",
+  "updated": "2026-12-12",
   "verdict": "watch",
   "tile_line": "SAP confirms an incident; code tampering unconfirmed.",
   "tldr": "SAP confirmed \"suspicious activity\", which an internal memo places on GitHub, and says it found no sign of access to customer business data. Claims of stolen tokens and changed code are from an anonymous insider. No product is named; nothing to patch.",
@@ -185,9 +185,11 @@
     },
     {
       "label": "What would change this",
-      "text": "If SAP or researchers name a product, a package or tampered code that reached customers, we'll turn this into a page on what to check. We'll check again by 4 Dec 2026.",
+      "text": "If SAP or researchers name a product, a package or tampered code that reached customers, we'll turn this into a page on what to check. We'll check again by 18 Dec 2026.",
       "cite": [
-        6
+        6,
+        7,
+        9
       ]
     }
   ],
@@ -230,9 +232,18 @@
     {
       "title": "CISA KEV catalog: no CVE named, so nothing listed",
       "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"
+    },
+    {
+      "title": "SAP News Center results for GitHub",
+      "url": "https://news.sap.com/?s=github"
     }
   ],
   "changes": [
+    {
+      "date": "2026-12-12",
+      "text": "We checked SAP's News Center and the cited reporting again. We found no affected release or package name there.",
+      "minor": true
+    },
     {
       "date": "2026-11-28",
       "minor": true,
@@ -242,5 +253,6 @@
       "date": "2026-11-27",
       "text": "Published."
     }
-  ]
+  ],
+  "recheck": "2026-12-18"
 }

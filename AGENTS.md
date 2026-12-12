@@ -91,6 +91,7 @@ Copy the shape of an existing file (`content/nginx2root.json` is a good model).
 | `disclosed` | `YYYY-MM-DD`, when the bug was made public (drives the All CVEs date filter) |
 | `news` | Optional: when it became news, if later than `disclosed` (the date on All CVEs tiles; "Latest" on the homepage is ordered by the newest `changes[]` entry that isn't `minor`) |
 | `updated` | `YYYY-MM-DD` of the last edit |
+| `recheck` | Optional editorial follow-up date, `YYYY-MM-DD`. Set it whenever we promise a date in the text. The build prints a reminder when due. On review, update the promise and date together or remove both if resolved. |
 | `verdict` | `now`, `if`, `cycle` or `watch` (see below). Not on topics |
 | `tile_line` | The reason for the verdict, about 55 chars max. It sits next to the verdict badge and on the link card, so never repeat the verdict or the action ("Exploited, no login. In CISA KEV.", not "Patch now.") |
 | `tldr` | **Required, ≤ 256 chars.** The answer, in up to three short, plain sentences, in this order: what it is, how scary (exploit, attacks, KEV), who is affected, what to do. Don't open with the page's nickname ("NoisyTCP: …"; the title is right above); the product as the subject ("SGLang, a popular AI model server, …") is fine. No commands, lists of several fixed versions, or dates that go stale (KEV due dates); one affected range or one version to update to is fine. Used at the top of the page and as the meta description, the feed item and the "Copy TL;DR" text. Every claim must already be on the page; update it whenever the verdict, status or fix changes. When it corrects something the page said before, add a `changes[]` entry so feed readers see the correction |
@@ -151,7 +152,7 @@ When a vulnerability gets attention but doesn't qualify yet, record it instead o
   - Plain English and short. No hype words unless quoting an official rating.
   - Loaded terms (RCE, zero-day, wormable) follow common usage, not just the source's wording. RCE means an attacker reaches the target over the network without the user doing something like opening a file; if the user has to open or display something, call it code or command execution. Keep the source's term as an alias so people can still find the page. When a vendor's official title says RCE, quote it as the vendor's wording.
   - Absolute dates only ("19 Nov 2026").
-  - `pending` is for something a source says is coming (a fix, release or advisory), with the date that source gives. If the source gives no date, there's no `pending`: say it in the text ("in the coming days, no date given"). Our own recheck dates ("We'll check again by 1 Dec 2026") are plain text, never `pending`.
+  - `pending` is for something a source says is coming (a fix, release or advisory), with the date that source gives. If the source gives no date, there's no `pending`: say it in the text ("in the coming days, no date given"). Our own recheck dates ("We'll check again by 1 Dec 2026") go in the text and the page’s `recheck` field, never `pending`.
 
 Maintainers run an additional review before anything is merged.
 

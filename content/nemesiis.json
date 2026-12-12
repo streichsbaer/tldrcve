@@ -27,7 +27,7 @@
     "IIS"
   ],
   "disclosed": "2026-12-08",
-  "updated": "2026-12-10",
+  "updated": "2026-12-12",
   "verdict": "now",
   "tile_line": "Exploited, no login, default IIS. In CISA KEV.",
   "tldr": "A crafted web request can run code on IIS servers with classic ASP.NET (.NET Framework), no login needed. It's exploited, public exploit code is out and it's in CISA KEV. Install Microsoft's 8 Dec .NET Framework update, restart, and check for break-ins.",
@@ -104,6 +104,13 @@
       "cite": [
         1,
         5
+      ]
+    },
+    {
+      "label": "Siemens installations",
+      "text": "Siemens recommends Windows and .NET security updates for Desigo CC family V8, V9 and V10, SiPass and Siveillance Video. Its advisory lists SIPORT only for [iis2bleed](/iis2bleed/).",
+      "cite": [
+        10
       ]
     },
     {
@@ -200,9 +207,18 @@
       "title": "Unit 42 (Palo Alto Networks): exploitation within hours, public PoCs, detection advice",
       "url": "https://unit42.paloaltonetworks.com/nemesiis-cve-2026-142748/",
       "date": "2026-12-09"
+    },
+    {
+      "title": "Siemens ProductCERT SSA-774070, affected products and recommended updates",
+      "url": "https://cert-portal.siemens.com/productcert/html/ssa-774070.html"
     }
   ],
   "changes": [
+    {
+      "date": "2026-12-12",
+      "text": "Siemens lists Desigo CC family V8 through V10, SiPass and Siveillance Video as affected. It recommends Windows and .NET updates.",
+      "minor": true
+    },
     {
       "date": "2026-12-10",
       "text": "Now Patch now: attackers are using it (Rapid7, Unit 42), public exploit code is out, and CISA added it to KEV on 9 Dec 2026. Added signs of a break-in to look for and our advice to change the machine key on servers that were hit."

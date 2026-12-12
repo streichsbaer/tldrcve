@@ -6,8 +6,8 @@
   "disclosed": "2026-12-07",
   "evaluated": "2026-12-08",
   "decision": "watch",
-  "recheck": "2026-12-11",
-  "why": "A researcher says playing a crafted Telegram voice message can take over the device, and Telegram's founder says it was an FFmpeg bug that updated apps already have the fix for. But there's no CVE, no write-up, no fixed Telegram version, and nothing from FFmpeg ties a specific fix to it, so readers have nothing to check beyond updating Telegram. The user has to press Play, so it isn't remote code execution in our terms.",
+  "recheck": "2026-12-16",
+  "why": "Durov says updated Telegram apps on iOS and Android already have the FFmpeg fix. We couldn't verify the affected app versions or match the report to a CVE. The user has to press Play, so we call this code execution.",
   "page_if": [
     "the researchers' write-up, or a CVE or FFmpeg commit tied to the bug",
     "fixed Telegram versions per platform, or confirmation that other apps using FFmpeg are affected",
@@ -74,6 +74,10 @@
     }
   ],
   "history": [
+    {
+      "date": "2026-12-12",
+      "text": "Durov names FFmpeg 8.1.2 but gives no Telegram build numbers. FFmpeg's security page still doesn't identify a CVE for the Telegram report."
+    },
     {
       "date": "2026-12-08",
       "text": "Evaluated: watch, no page yet. Getting attention on X (about 2,300 likes on the researcher's post as of 8 Dec 2026) and in security news; no Hacker News story."
