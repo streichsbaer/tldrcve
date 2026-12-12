@@ -1,0 +1,196 @@
+{
+  "slug": "posthog-breach",
+  "kind": "incident",
+  "name": "PostHog breach",
+  "aliases": [
+    "posthog",
+    "posthog ai",
+    "ai observability",
+    "llm traces",
+    "api keys",
+    "mcp",
+    "google",
+    "openai",
+    "anthropic",
+    "groq",
+    "openrouter",
+    "xai"
+  ],
+  "cves": [],
+  "product": "PostHog",
+  "orgs": [
+    {
+      "name": "PostHog",
+      "url": "https://posthog.com/"
+    }
+  ],
+  "disclosed": "2026-12-11",
+  "updated": "2026-12-12",
+  "recheck": "2026-12-15",
+  "verdict": "if",
+  "tile_line": "329 AI provider keys stolen from plain text.",
+  "tldr": "An attacker stole 329 AI provider keys sent to PostHog in plain text. Even if you got no email, replace any secret you sent in a prompt, event or trace. As a precaution, also replace keys saved in PostHog's AI Observability settings.",
+  "summary": "PostHog says the attacker viewed names and email addresses for 321 customers and that fewer than 0.5% of organisations using PostHog were affected. Its logs are incomplete, but it found no evidence of downloads of customer analytics events, session recordings or other product data. We'll check again by 15 Dec 2026 for changes to the scope or customer guidance.",
+  "incident": {
+    "checks": {
+      "confirmed": {
+        "state": "yes",
+        "cite": [
+          1
+        ]
+      },
+      "taken": {
+        "state": "yes",
+        "cite": [
+          1
+        ]
+      },
+      "reach": {
+        "state": "yes",
+        "cite": [
+          1
+        ]
+      },
+      "entry": {
+        "state": "part",
+        "cite": [
+          1
+        ]
+      },
+      "contained": {
+        "state": "yes",
+        "cite": [
+          1
+        ]
+      }
+    }
+  },
+  "root_cause": {
+    "tags": [
+      "vendor-flaw"
+    ],
+    "text": "PostHog says the attacker reached internal services through a bug in its MCP server. It hasn't described that bug. A flaw in an old internal endpoint and a validation bug gave the attacker more access. PostHog says it closed every known route the attacker used.",
+    "cite": [
+      1
+    ]
+  },
+  "timeline": [
+    {
+      "date": "2026-12-06",
+      "who": "record",
+      "text": "PostHog recorded the first successful request at 19:35 UTC.",
+      "cite": [
+        1
+      ]
+    },
+    {
+      "date": "2026-12-07",
+      "who": "record",
+      "text": "Over 7 and 8 Dec, the attacker searched 14 days of query logs and PostHog's internal AI traces for secrets.",
+      "cite": [
+        1
+      ]
+    },
+    {
+      "date": "2026-12-08",
+      "who": "record",
+      "text": "The last successful signed-in request was at 05:56 UTC. PostHog signed everyone out in the US and EU and revoked all US connected app tokens and 5,000 EU tokens.",
+      "cite": [
+        1
+      ]
+    },
+    {
+      "date": "2026-12-11",
+      "who": "record",
+      "text": "PostHog disclosed the incident after notifying those affected. It said it had worked with providers to revoke the 329 stolen keys. By then, PostHog said, it had redacted AI traces, scrubbed query logs and masked secrets in internal settings.",
+      "cite": [
+        1
+      ]
+    }
+  ],
+  "status": {
+    "exploit": "none",
+    "attacks": "seen",
+    "kev": null,
+    "scare": 3.1
+  },
+  "status_cite": {
+    "exploit": [
+      1
+    ],
+    "attacks": [
+      1
+    ],
+    "kev": [
+      3
+    ]
+  },
+  "affected": [
+    {
+      "label": "PostHog held your data",
+      "text": "Check what you sent through PostHog AI chats, the setup wizard, SQL queries and traces (records of AI interactions). Some stolen keys belonged to people using a customer's app. PostHog emailed 760 people whose projects sent an exposed key, listing the provider and the last four characters of each key. It also contacted the 321 customers whose names and email addresses the attacker viewed.",
+      "cite": [
+        1
+      ]
+    }
+  ],
+  "do": [
+    {
+      "label": "Replace secrets even if you got no email",
+      "text": "If you sent a secret in a prompt, event or trace, replace it with the service that issued it. If you don't recognise a key, it may belong to one of your users. PostHog lists 250 Google keys, 26 OpenAI, 25 Anthropic, 13 Groq, 12 OpenRouter and 3 xAI among the 329 stolen.",
+      "cite": [
+        1
+      ]
+    },
+    {
+      "label": "Replace keys saved in AI Observability",
+      "text": "PostHog treats these encrypted keys as exposed, although it found no evidence the attacker accessed them. It emailed 2,365 owners and admins. PostHog can't revoke these keys for you, so replace them with your provider.",
+      "cite": [
+        1
+      ]
+    },
+    {
+      "label": "Check your notice and watch for phishing",
+      "text": "Follow the instructions specific to your account. PostHog also notified people who put secrets in plain destination fields, such as a custom webhook header. It says security emails come only from `security@posthog.com` and it will never ask you to send a key or password.",
+      "cite": [
+        1
+      ]
+    },
+    {
+      "label": "Remove unused access",
+      "text": "Review your personal API keys in PostHog account settings and remove unused ones. Check who still needs access to your organisation and disconnect services you no longer use.",
+      "cite": [
+        1
+      ]
+    },
+    {
+      "label": "Keep secrets out of future traces",
+      "text": "If you don't need to record prompts and responses, we'd enable privacy mode in the PostHog SDK. It leaves out that content but still sends custom properties, trace names and tool descriptions. Keep secrets out of those too.",
+      "cite": [
+        2
+      ]
+    }
+  ],
+  "versions_skip": "PostHog fixed its hosted service. Its incident notice gives no customer software version to install.",
+  "sources": [
+    {
+      "title": "PostHog Security Team, incident timeline, confirmed and possible exposure, notifications and customer guidance",
+      "url": "https://posthog.com/blog/posthog-attack-dec-2026",
+      "date": "11 Dec"
+    },
+    {
+      "title": "PostHog AI Observability docs, what privacy mode excludes and what it still sends",
+      "url": "https://posthog.com/docs/llm-analytics/privacy-mode"
+    },
+    {
+      "title": "CISA Known Exploited Vulnerabilities catalog, no PostHog entry in the 11 Dec 2026 edition",
+      "url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json"
+    }
+  ],
+  "changes": [
+    {
+      "date": "2026-12-12",
+      "text": "Published."
+    }
+  ]
+}
