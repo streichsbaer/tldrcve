@@ -33,6 +33,8 @@
   "iis-access-bypass": "d570cd6c4c20bd9d",
   "iis2bleed": "d4cd83d4421e3ae9",
   "incidents": "a5c58f9911dc7a02",
+  "insights": "673f9a8cce041c64",
+  "insights/kev-metasploit-nuclei": "5b873137322d5675",
   "iterm2-cat-rce": "896cd41f67c7d58e",
   "java4shell": "b995ac70ef6708f4",
   "juniper-ssr-conductor": "17ea36b69edf5d41",

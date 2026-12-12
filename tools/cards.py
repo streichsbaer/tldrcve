@@ -168,6 +168,11 @@ def documents(all_c):
     cards["incidents"] = text_card("tldrcve.com/incidents", None, count(n_inc, "incident"), talked)
     cards["topics"] = text_card("tldrcve.com/topics", None, count(sum(1 for c in all_c if build.is_topic(c)), "topic"),
                                 "What's true, and how much you should do.")
+    cards["insights"] = text_card("tldrcve.com/insights", None, "Insights",
+                                  "Original research on vulnerabilities, incidents and the software we use.")
+    for article in build.INSIGHTS:
+        cards[f'insights/{article["slug"]}'] = text_card("tldrcve.com/insights", "Insights",
+                                                        article["headline"], article["card_line"])
     cards["how-we-rate"] = text_card("tldrcve.com/how-we-rate", "How we rate", "The scare-o-meter",
                                      "Attacks, exploits and exposure count. A scary CVSS score alone doesn't.")
     cards["versions"] = text_card("tldrcve.com/versions", "Safe versions", "Latest safe versions",

@@ -39,6 +39,7 @@ def check_data(urls):
     """llms.txt and every JSON file exist, parse, match the sitemap, and can be read from other sites (CORS)."""
     problems = []
     slugs = sorted(json.loads(f.read_text())["slug"] for f in (ROOT / "content").glob("*.json"))
+    insights = sorted(f.stem for f in (ROOT / "insights").glob("*.json"))
     products = sorted(f.stem for f in (ROOT / "versions").glob("*.json"))
     status, headers, body = get(f"{BASE}/llms.txt")
     llms = body.decode(errors="replace")
@@ -62,9 +63,11 @@ def check_data(urls):
             problems.append("/api/cves.json: no Access-Control-Allow-Origin: *")
         if sorted(p["slug"] for p in index["pages"]) != slugs:
             problems.append("/api/cves.json: pages don't match content/")
+        if sorted(a["slug"] for a in index.get("insights", [])) != insights:
+            problems.append("/api/cves.json: insights don't match insights/")
         if sorted(v["id"] for v in index["safe_versions"]) != products:
             problems.append("/api/cves.json: safe_versions don't match versions/")
-    for kind, ids, key in (("", slugs, "slug"), ("versions/", products, "id")):
+    for kind, ids, key in (("", slugs, "slug"), ("insights/", insights, "slug"), ("versions/", products, "id")):
         for i in ids:
             status, _, body = get(f"{BASE}/{kind}{i}.json")
             try:
