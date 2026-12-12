@@ -1488,7 +1488,8 @@ def insights_page() -> str:
     body = f"""  <main class="wrap list-page" data-list>
     <header class="page-head">
       <h1>Insights</h1>
-      <p>Original research on vulnerabilities, incidents and the software we use. <a href="/how-we-rate/#insights">How we check the numbers</a>.</p>
+      <p>Original research on vulnerabilities, incidents and the software we use.<br>
+        <a href="/how-we-rate/#insights">How we check the numbers</a>.</p>
     </header>
     <div class="controls list--insights-controls">
       <div class="search search--inline" role="search">
