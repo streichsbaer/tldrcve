@@ -69,6 +69,18 @@ class Cards(unittest.TestCase):
 
 
 class Insights(unittest.TestCase):
+    def test_social_card_uses_figure_data_when_available(self):
+        article = {"headline": "Example", "card_line": "A summary"}
+        self.assertEqual(cards.insight_card(article),
+                         cards.text_card("tldrcve.com/insights", "Insights", "Example", "A summary"))
+        article["figure"] = {"stat": "75%", "title": "of entries matched",
+                             "rows": [["A & B", 1200], ["Neither", 400]]}
+        output = cards.insight_card(article)
+        self.assertIn('<span class="kick">INSIGHTS</span><span class="url">', output)
+        self.assertIn("<h1>75%</h1>", output)
+        self.assertIn('<span style="flex:1200">1,200</span>', output)
+        self.assertIn('<span>A &amp; B</span><span>Neither</span>', output)
+
     def test_index_and_method_links(self):
         overview = build.insights_page()
         self.assertIn('data-list-filter', overview)

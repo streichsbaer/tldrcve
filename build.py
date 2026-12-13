@@ -1460,19 +1460,31 @@ def insight_checks(articles: list) -> list:
         if (not dates or dates != sorted(set(dates), reverse=True)
                 or dates[-1] != a["published"] or a["snapshot"] > dates[0]):
             warnings.append(f"insights/{slug}: check snapshot, publication and change dates")
+        if not a["highlight"] or not a["tldr"].startswith(a["highlight"]):
+            warnings.append(f"insights/{slug}: highlight must start the TL;DR")
+        for label, url in a.get("lead_links", {}).items():
+            if not label or label not in a["tldr"][len(a["highlight"]):] or not url.startswith("https://"):
+                warnings.append(f"insights/{slug}: expected a label after the highlight and an HTTPS link")
+        if "figure" in a:
+            rows = a["figure"]["rows"]
+            if not (ASSETS / "insights" / f"{slug}.png").is_file() or not rows or any(type(n) is not int or n <= 0 for _, n in rows):
+                warnings.append(f"insights/{slug}: expected a figure image and positive counts")
         for entry in [a, *a["sections"]]:
             if not entry.get("cite") or any(type(n) is not int or not 1 <= n <= len(a["sources"]) for n in entry["cite"]):
                 warnings.append(f"insights/{slug}: missing or invalid citations for {entry['title']}")
             for chart in entry.get("charts", []):
                 if not chart["rows"] or any(type(n) is not int or n < 0 for _, n in chart["rows"]):
                     warnings.append(f"insights/{slug}: expected non-negative counts for {chart['title']}")
+                elif "total" in chart and (type(chart["total"]) is not int or chart["total"] <= 0
+                                           or sum(n for _, n in chart["rows"]) != chart["total"]):
+                    warnings.append(f"insights/{slug}: counts must add up to the total for {chart['title']}")
     return warnings
 
 
 def insights_page() -> str:
     rows = []
     for a in INSIGHTS:
-        search = " ".join([a["title"], a["tldr"], *a["tags"], *a.get("aliases", []),
+        search = " ".join([a["title"], a["tldr"], a["intro"], *a["tags"], *a.get("aliases", []),
                            *(p for s in a["sections"] for p in s["paragraphs"]),
                            *(label for s in a["sections"] for chart in s.get("charts", []) for label, _ in chart["rows"])])
         rows.append(f"""      <li class="row" data-search="{html.escape(plain(search).lower())}" data-disclosed="{a["published"]}">
@@ -1520,19 +1532,21 @@ def insights_page() -> str:
                 body, current="insights", path="/insights/")
 
 
-def insight_charts(charts: list) -> str:
+def insight_charts(charts: list, group: str = "") -> str:
     # All the counts are readable without JS. The buttons switch between related charts.
     figures = []
     buttons = []
     for i, chart in enumerate(charts):
         if len(charts) > 1:
             buttons.append(f'<button type="button" aria-pressed="{"true" if not i else "false"}">{html.escape(chart["label"])}</button>')
-        scale = max(1, max(n for _, n in chart["rows"]))
+        # Complete breakdowns use the whole population. Top lists use the largest count.
+        scale = chart.get("total") or max(1, max(n for _, n in chart["rows"]))
+        caption = " · ".join(filter(None, [chart["title"], group]))
         rows = "".join(f'<li><span>{html.escape(label)}</span>'
                        f'<svg width="100%" height="12" aria-hidden="true"><rect width="{100 * n / scale:.2f}%" height="12"/></svg>'
                        f'<strong>{n:,}</strong></li>' for label, n in chart["rows"])
         figures.append(f"""<figure>
-          <figcaption>{html.escape(chart["title"])}</figcaption>
+          <figcaption>{html.escape(caption)}</figcaption>
           <ul>{rows}</ul>
           <p>{text(chart["note"])}</p>
         </figure>""")
@@ -1540,34 +1554,70 @@ def insight_charts(charts: list) -> str:
     return f'<div class="insight-charts" data-charts>{controls}{"".join(figures)}</div>'
 
 
+def insight_figure(a: dict) -> str:
+    """Show the graphic with a text equivalent that also fits small screens."""
+    figure = a["figure"]
+    total = sum(n for _, n in figure["rows"])
+    segments, legend = [], []
+    offset = 0
+    for label, n in figure["rows"]:
+        segments.append(f'<g><rect x="{100 * offset / total:.4f}%" width="{100 * n / total:.4f}%" height="100%"/>'
+                        f'<text x="{100 * (offset + n / 2) / total:.4f}%" y="50%">{n:,}</text></g>')
+        legend.append(f'<li>{text(label)} <strong>{n:,}</strong></li>')
+        offset += n
+    image = f'insights/{a["slug"]}.png'
+    return f"""<figure class="insight-figure">
+      <img src="/assets/{image}?v={asset_version(image)}" alt="">
+      <div class="insight-breakdown">
+        <strong><span>{text(figure["stat"])}</span> {text(figure["title"])}</strong>
+        <svg aria-hidden="true">{"".join(segments)}</svg>
+        <ul>{"".join(legend)}</ul>
+      </div>
+      <figcaption>{text(figure["caption"])} We checked the indexes on {long_date(a["snapshot"])}.</figcaption>
+    </figure>"""
+
+
 def insight_page(a: dict) -> str:
     path = f'/insights/{a["slug"]}/'
+    # Keep the TL;DR plain for sharing. Link only the first mention in the article.
+    lead = f'<mark><strong>{text(a["highlight"])}</strong></mark>'
+    rest = a["tldr"][len(a["highlight"]):]
+    links = a.get("lead_links", {})
+    start = 0
+    for pos, label in sorted((rest.find(label), label) for label in links):
+        if pos < start:
+            continue
+        lead += text(rest[start:pos]) + f'<a href="{html.escape(links[label])}">{html.escape(label)}</a>'
+        start = pos + len(label)
+    lead += text(rest[start:])
     sections = []
     for section in a["sections"]:
-        paragraphs = "".join(f"<p>{text(p)}</p>" for p in section["paragraphs"])
-        charts = insight_charts(section["charts"]) if section.get("charts") else ""
+        paragraphs = "</p><p>".join(text(p) for p in section["paragraphs"])
+        charts = insight_charts(section["charts"], section.get("group", "")) if section.get("charts") else ""
         sections.append(f"""    <section>
-      <h2>{html.escape(section["title"])}{cite_marks(section)}</h2>
-      {paragraphs}
+      <h2>{html.escape(section["title"])}</h2>
+      <p>{paragraphs}{cite_marks(section)}</p>
       {charts}
     </section>""")
-    body = f"""  <main class="wrap brief insight">
+    body = f"""  <main class="wrap brief insight-page">
 {share_toolbar(path, ("/insights/", "Insights"), a["title"], a["tldr"])}
+    <article class="insight">
     <header class="brief-head">
-      <p class="kicker">Insights · Published {long_date(a["published"])} · Data as of {long_date(a["snapshot"])}</p>
       <h1>{html.escape(a["title"])}</h1>
     </header>
-    <div class="pane tldr">
-      <div class="pane__body"><p class="tldr__text">{text(a["tldr"])}{cite_marks(a)}</p></div>
-    </div>
+    <p class="insight-lead">{lead}</p>
+    <p>{text(a["intro"])}{cite_marks(a)}</p>
+    {insight_figure(a) if "figure" in a else ""}
 {chr(10).join(sections)}
     <section>
       <h2>How we counted</h2>
       <p>{text(a["method"])}</p>
     </section>
 {source_details(a)}
+    </article>
   </main>"""
-    return page(f'{a["title"]} · tldrcve', a["tldr"], body, current="insights", path=path, data=path[:-1] + ".json")
+    return page(f'{a["title"]} · tldrcve', a["tldr"], body, current="insights", path=path,
+                data=path[:-1] + ".json")
 
 
 # ---------- How we rate ----------
@@ -1721,7 +1771,7 @@ def how_page() -> str:
     <section class="pane">
       <div class="pane__head"><h2>How we check the numbers</h2></div>
       <div class="pane__body intro">
-        <p><a href="/insights/">Insights</a> looks for patterns across security reports. Each article answers one question and gives the date of its data. We leave the scare meter and patch verdicts to individual stories.</p>
+        <p><a href="/insights/">Insights</a> looks for patterns across security reports. Each article answers one question. We tell you when we collected the numbers so you can see how current they are. Individual stories carry the scare meter and patch verdicts.</p>
         <p>We name our sources, explain what we counted and show how we handled overlaps. For example, a CVE that appears in two indexes counts once in their combined total.</p>
         <p>We explain what the evidence can tell you. A mention in a public index alone doesn’t establish that a tool works on your system. Each article includes its method, sources and changelog.</p>
       </div>
