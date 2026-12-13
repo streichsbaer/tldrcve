@@ -63,9 +63,10 @@ h1{font:800 96px/1 "Schibsted Grotesk";letter-spacing:-0.035em;margin:0;white-sp
 """
 
 
-def header(right):
+def header(right, center=None):
+    label = f'<span class="kick">{html.escape(center)}</span>' if center else ""
     return (f'<div class="top"><div class="mark"><span class="tldr">tl;dr</span><span class="cve">CVE</span></div>'
-            f'<span class="url">{html.escape(right)}</span></div>')
+            f'{label}<span class="url">{html.escape(right)}</span></div>')
 
 
 def topic_card(c):
@@ -118,6 +119,50 @@ def text_card(right, kicker, title, line):
 <p class="line">{html.escape(line)}</p></div>"""
 
 
+# Only include these styles in the chart cards so their layout can change independently.
+INSIGHT_CSS = """
+.top{display:grid;grid-template-columns:1fr auto 1fr}
+.top .url{justify-self:end}
+.main.research{gap:16px}
+.research .count{display:flex;justify-content:space-between;align-items:baseline;font:500 26px/1.2 "Instrument Sans",sans-serif;color:#4a443a;margin:-8px 0 8px}
+.research time{font:600 23px/1 "IBM Plex Mono",monospace;white-space:nowrap}
+.finding{display:flex;align-items:center;gap:38px}
+.finding h1{font-size:126px;letter-spacing:-0.035em}
+.finding p{margin:0;font:800 38px/1.12 "Schibsted Grotesk",sans-serif;letter-spacing:-0.025em;text-wrap:balance}
+.breakdown,.legend{display:flex;color:#17150f}
+.breakdown{height:76px;border:3px solid;font:800 40px/1 "Schibsted Grotesk",sans-serif}
+.breakdown span{display:grid;place-items:center;background:var(--color)}
+.breakdown span+span{box-shadow:inset 3px 0 currentColor}
+.legend{justify-content:space-between;font:700 28px/1.2 "Instrument Sans",sans-serif;margin-top:6px}
+.legend span{display:flex;align-items:center;gap:12px}
+.legend span::before{content:"";width:22px;height:22px;border:2px solid;border-radius:4px;background:var(--color)}
+:is(.breakdown,.legend) span:nth-child(1){--color:#dbcdfa}
+:is(.breakdown,.legend) span:nth-child(2){--color:#ffe066}
+:is(.breakdown,.legend) span:nth-child(3){--color:#87d6c0}
+:is(.breakdown,.legend) span:nth-child(4){--color:#e7e0d2}
+"""
+
+
+def insight_card(article):
+    figure = article.get("figure")
+    if not figure:
+        return text_card("tldrcve.com/insights", "Insights", article["headline"], article["card_line"])
+
+    # Use the article's counts for the bar widths and labels, in the same order as the legend.
+    segments, legend = [], []
+    for label, count in figure["rows"]:
+        segments.append(f'<span style="flex:{count}">{count:,}</span>')
+        legend.append(f'<span>{html.escape(label)}</span>')
+    return f"""{header("tldrcve.com/insights", center="INSIGHTS")}
+<style>{INSIGHT_CSS}</style>
+<div class="main research">
+  <div class="finding"><h1>{html.escape(figure["stat"])}</h1><p>{html.escape(figure["title"])}</p></div>
+  <p class="count">{html.escape(article["headline"])}<time>{build.long_date(article["snapshot"])}</time></p>
+  <div class="breakdown">{"".join(segments)}</div>
+  <div class="legend">{"".join(legend)}</div>
+</div>"""
+
+
 def product_card(v, n_bugs):
     lines = [(l["line"], l["latest"], False) for l in v["lines"]] + [(u["line"], "No fix", True) for u in v.get("unfixed", [])]
     fixed = [x for x in lines if not x[2]]
@@ -168,6 +213,10 @@ def documents(all_c):
     cards["incidents"] = text_card("tldrcve.com/incidents", None, count(n_inc, "incident"), talked)
     cards["topics"] = text_card("tldrcve.com/topics", None, count(sum(1 for c in all_c if build.is_topic(c)), "topic"),
                                 "What's true, and how much you should do.")
+    cards["insights"] = text_card("tldrcve.com/insights", None, "Insights",
+                                  "Original research on vulnerabilities, incidents and the software we use.")
+    for article in build.INSIGHTS:
+        cards[f'insights/{article["slug"]}'] = insight_card(article)
     cards["how-we-rate"] = text_card("tldrcve.com/how-we-rate", "How we rate", "The scare-o-meter",
                                      "Attacks, exploits and exposure count. A scary CVSS score alone doesn't.")
     cards["versions"] = text_card("tldrcve.com/versions", "Safe versions", "Latest safe versions",

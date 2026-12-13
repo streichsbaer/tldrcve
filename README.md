@@ -3,13 +3,15 @@
 **[tldrcve.com](https://tldrcve.com)**: the vulnerabilities everyone's talking about, in plain English.
 <br />How scary is it, are you affected, and what should you do?
 
-Each page gives you:
+Each vulnerability page gives you:
 - a verdict ("Patch now", "Patch now if…", "Next cycle") and a scare-o-meter
 - the conditions that must all be true for you to be affected, with commands to check each one
 - what to do: the fix, the latest safe versions, a stopgap, and clean-up
 - a source for every claim, and a changelog
 
 [Safe versions](https://tldrcve.com/versions/) lists the newest release on each product line that fixes every bug we cover, and flags lines with no fix.
+
+[Insights](https://tldrcve.com/insights/) collects original research with dated snapshots, methods and sources. Filter by topic, product, CVE or publication date.
 
 Follow [@tldrcve](https://x.com/tldrcve) on X or the [RSS feed](https://tldrcve.com/feed.xml) for new pages and updates.
 
@@ -20,6 +22,7 @@ A static site with no server code and no dependencies beyond Python's standard l
 | Path | What it is |
 |---|---|
 | `content/<slug>.json` | One file per vulnerability |
+| `insights/<slug>.json` | One research article with sections, optional charts, sources and change history |
 | `versions/<product>.json` | Latest safe version per product line, shared by every page that uses it |
 | `watch/<id>.json` | Vulnerabilities we evaluated but don't cover yet, and why |
 | `build.py` | Builds everything into `site/` |

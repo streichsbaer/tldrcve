@@ -51,7 +51,7 @@
     folds.forEach(function (d) { d.addEventListener("toggle", sync); });
   });
 
-  // How we rate: CVE, incident and topic pages as tabs (#incidents or #topics opens that one).
+  // How we rate: open the section named in the URL fragment.
   var tabs = document.querySelector("[data-tabs]");
   if (tabs) {
     var panels = document.querySelectorAll("[data-tabpanel]");
@@ -66,7 +66,20 @@
     show(/^[a-z]+$/.test(hash) && tabs.querySelector('[data-tab="' + hash + '"]') ? hash : "cves");
   }
 
-  // All CVEs: search, sort and release-date filter.
+  // Insights: show every breakdown until the buttons work.
+  document.querySelectorAll("[data-charts]").forEach(function (group) {
+    var buttons = group.querySelectorAll("button");
+    if (!buttons.length) return;
+    var figures = group.querySelectorAll("figure");
+    function select(index) {
+      buttons.forEach(function (b, i) { b.setAttribute("aria-pressed", i === index ? "true" : "false"); });
+      figures.forEach(function (f, i) { f.hidden = i !== index; });
+    }
+    buttons.forEach(function (b, i) { b.addEventListener("click", function () { select(i); }); });
+    select(0);
+  });
+
+  // Overview pages: search, sort and date filters.
   var list = document.querySelector("[data-list]");
   if (list) {
     var ol = list.querySelector(".rows");
@@ -85,6 +98,7 @@
     function render() {
       var now = Date.now();
       var sorted = rows.slice().sort(function (a, b) {
+        if (state.sort === "oldest") return a.dataset.disclosed.localeCompare(b.dataset.disclosed);
         if (state.sort === "recent") return b.dataset.disclosed.localeCompare(a.dataset.disclosed);
         return parseFloat(b.dataset.scare) - parseFloat(a.dataset.scare);
       });
