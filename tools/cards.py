@@ -30,6 +30,24 @@ VERDICT_COLORS = {"now": ("#b3261e", "#ffe1dc"), "if": ("#8a5a00", "#fff0c2"),
 TOPIC_COLORS = ("#0b5d66", "#d7eff1")  # --topic and --topic-bg in site.css
 METER = ["#8fd19e", "#ffd84d", "#ff9f43", "#ff5e57"]
 
+# Editorial labels for incident previews. Describe what happened without inferring a cause.
+INCIDENT_TYPES = {
+    "agent-framework-pypi": "Supply chain attack",
+    "apexx-breach": "Third-party data breach",
+    "azure-apim-secrets": "Secret exposure",
+    "cia-odni-breach": "Reported intelligence system breach",
+    "entra-device-code-phishing": "Device code phishing",
+    "hashicorp-ci-hack": "Unauthorised access",
+    "hexpm-break-in": "Unauthorised access",
+    "latitude-sh-incident": "Infrastructure compromise",
+    "onepassword-breach": "Customer data breach",
+    "optimizely-malware": "Supply chain attack",
+    "posthog-breach": "API key theft",
+    "q-dir-desktopok-trojan": "Supply chain attack",
+    "sap-github-incident": "Suspicious activity",
+    "todoist-breach": "Customer data breach",
+}
+
 CSS = """
 *{box-sizing:border-box}
 html,body{margin:0;width:1200px;height:630px;overflow:hidden;background:#fbf7ee;color:#17150f}
@@ -91,12 +109,15 @@ def page_card(c):
     label, _ = build.zone_for(c)
     filled = next((i + 1 for i, (limit, _, _) in enumerate(build.ZONES) if scare < limit), len(build.ZONES))
     meter = "".join(f'<i style="background:{METER[i] if i < filled else "#fff"}"></i>' for i in range(4))
-    if c.get("bugs"):  # a release roundup: count every bug instead of listing IDs
-        ids = f"{build.cve_list(c)} · {build.nice_date(c['disclosed'])}"
+    if build.is_incident(c):
+        incident_type = INCIDENT_TYPES.get(c["slug"], "Security incident")
+        heading = f"{incident_type} · {build.long_date(c['disclosed'])}".upper()
+    elif c.get("bugs"):  # a release roundup: count every bug instead of listing IDs
+        heading = f"{build.cve_list(c)} · {build.nice_date(c['disclosed'])}"
     else:
-        ids = " · ".join(c["cves"][:2]) + (f" +{len(c['cves']) - 2} more" if len(c["cves"]) > 2 else "") or "No CVE yet"
+        heading = " · ".join(c["cves"][:2]) + (f" +{len(c['cves']) - 2} more" if len(c["cves"]) > 2 else "") or "No CVE yet"
     return f"""{header("tldrcve.com/" + c["slug"])}
-<div class="main"><div class="ids">{html.escape(ids)}</div><h1>{html.escape(c["name"])}</h1>
+<div class="main"><div class="ids">{html.escape(heading)}</div><h1>{html.escape(c["name"])}</h1>
 <p class="line">{html.escape(c["tile_line"])}</p></div>
 <div class="bottom"><span class="verdict" style="color:{fg};background:{bg}">{html.escape(build.badge_text(c))}</span>
 <span class="meter">{meter}</span><span class="zone">{html.escape(label)}</span></div>"""

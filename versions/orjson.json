@@ -8,7 +8,7 @@
     "https://pypi.org/pypi/orjson/json"
   ],
   "filter": "orjson",
-  "checked": "2026-12-12",
+  "checked": "2026-12-13",
   "lines": [],
   "unfixed": [
     {
