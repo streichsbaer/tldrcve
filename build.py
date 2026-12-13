@@ -671,7 +671,8 @@ def brief(c: dict) -> str:
     inc = is_incident(c)
     kick = html.escape(" · ".join(kicker))
     if c.get("orgs"):  # who it is about, spelled out and linked
-        orgs = " and ".join(f'<a href="{html.escape(o["url"])}">{html.escape(o["name"])}</a>' for o in c["orgs"])
+        separator = " · " if len(c["orgs"]) > 2 else " and "
+        orgs = separator.join(f'<a href="{html.escape(o["url"])}">{html.escape(o["name"])}</a>' for o in c["orgs"])
         kick = orgs + (" · " + html.escape(" · ".join(kicker[1:])) if kicker[1:] else "")
     affected = "" if not c.get("affected") else f"""    <section class="pane" aria-labelledby="h-affected" data-folds>
       <div class="pane__head">
@@ -1225,6 +1226,29 @@ def zones_list(zones: list = None) -> str:
     return f'      <ul class="zones">\n{rows}\n      </ul>'
 
 
+def home_insights() -> str:
+    """Feature the newest published article without displacing any rated briefs."""
+    if not INSIGHTS:
+        return ""
+    article = INSIGHTS[0]
+    stat = article.get("figure", {}).get("stat")
+    number = f'<mark>{html.escape(stat)}</mark>' if stat else ""
+    published = article["published"]
+    return f"""
+    <section class="pane" id="insights">
+      <div class="pane__head"><h2>Insights</h2><a class="more-link" href="/insights/">All insights →</a></div>
+      <a class="home-insight" href="/insights/{article["slug"]}/">
+        {number}
+        <div>
+          <time datetime="{published}">{long_date(published)}</time>
+          <h3>{html.escape(article["title"])}</h3>
+          <p>{html.escape(plain(article["headline"]))}</p>
+        </div>
+      </a>
+    </section>
+"""
+
+
 def home(all_c: list) -> str:
     # Latest = what changed on tldrcve most recently (new pages and updates), newest first.
     latest = sorted(all_c, key=lambda c: (last_change(c)[0], last_change(c)[1] == "Added", news_date(c)), reverse=True)[:LATEST_COUNT]
@@ -1246,7 +1270,7 @@ def home(all_c: list) -> str:
     <ul class="tiles">
 {chr(10).join(tile(c, when=f"{last_change(c)[1]} {nice_date(last_change(c)[0])}") for c in latest)}
     </ul>
-{home_week(all_c)}
+{home_insights()}{home_week(all_c)}
     <section class="pane rate">
       <div class="pane__head"><h2>The scare-o-meter</h2><a class="more-link" href="/how-we-rate/">How we rate →</a></div>
 {zones_list()}
@@ -2070,7 +2094,8 @@ def social_tags(title: str, description: str, path: str) -> str:
 
 def write_sitemap(all_c: list) -> None:
     newest = max(c["updated"] for c in all_c)
-    urls = [("/", newest), ("/cves/", newest), ("/incidents/", newest), ("/topics/", newest), ("/versions/", newest),
+    home_date = max(newest, INSIGHTS[0]["changes"][0]["date"]) if INSIGHTS else newest
+    urls = [("/", home_date), ("/cves/", newest), ("/incidents/", newest), ("/topics/", newest), ("/versions/", newest),
             ("/how-we-rate/", newest)]
     urls.append(("/insights/", max((a["changes"][0]["date"] for a in INSIGHTS), default=newest)))
     urls += [(f'/insights/{a["slug"]}/', a["changes"][0]["date"]) for a in INSIGHTS]

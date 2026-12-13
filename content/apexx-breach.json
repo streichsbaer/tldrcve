@@ -1,0 +1,182 @@
+{
+  "slug": "apexx-breach",
+  "kind": "incident",
+  "name": "Ryanair and Jet2",
+  "aliases": [
+    "apexx global",
+    "ryanair",
+    "jet2",
+    "jet2.com",
+    "virgin atlantic",
+    "airlines",
+    "booking references",
+    "payment details",
+    "ryan air",
+    "apexx breach"
+  ],
+  "cves": [],
+  "product": "Apexx",
+  "also_in": [
+    "Ryanair",
+    "Jet2",
+    "Virgin Atlantic"
+  ],
+  "orgs": [
+    {
+      "name": "Ryanair",
+      "url": "https://www.ryanair.com/"
+    },
+    {
+      "name": "Jet2",
+      "url": "https://www.jet2.com/"
+    },
+    {
+      "name": "Virgin Atlantic",
+      "url": "https://www.virginatlantic.com/"
+    },
+    {
+      "name": "Apexx",
+      "url": "https://apexx.global/"
+    }
+  ],
+  "disclosed": "2026-12-11",
+  "updated": "2026-12-13",
+  "recheck": "2026-12-15",
+  "verdict": "if",
+  "tile_line": "Passenger data exposed in Apexx breach.",
+  "tldr": "Ryanair says the Apexx breach exposed about 500,000 passengers’ details but no payment data. Jet2 contacted all 23 customers whose payment details were accessed. Verify unexpected booking requests directly with your airline.",
+  "summary": "The breach happened at payment provider Apexx. Ryanair says names, contact details and booking references were exposed. Jet2 reported “limited personal data” for about 75,000 customers. Virgin Atlantic says about 100 customers were affected and no payment information was compromised.",
+  "incident": {
+    "checks": {
+      "confirmed": {
+        "state": "yes",
+        "cite": [
+          1
+        ]
+      },
+      "taken": {
+        "state": "part",
+        "cite": [
+          1
+        ]
+      },
+      "reach": {
+        "state": "yes",
+        "cite": [
+          1
+        ]
+      },
+      "entry": {
+        "state": "no",
+        "cite": [
+          1
+        ]
+      },
+      "contained": {
+        "state": "yes",
+        "cite": [
+          1
+        ]
+      }
+    }
+  },
+  "root_cause": {
+    "tags": [
+      "unknown"
+    ],
+    "text": "Apexx told the BBC it quickly contained the incident. It didn’t say how anyone got in or whether they copied any data.",
+    "cite": [
+      1
+    ]
+  },
+  "timeline": [
+    {
+      "date": "2026-12-11",
+      "who": "record",
+      "text": "Ryanair said it had stopped processing payments through Apexx, was notifying affected passengers and was protecting their bookings against unauthorised changes. It said its own IT systems were unaffected.",
+      "cite": [
+        1
+      ]
+    },
+    {
+      "date": "2026-12-12",
+      "who": "record",
+      "text": "In the BBC’s updated report, Jet2 confirmed it had contacted all 23 customers whose payment details were accessed. Apexx said its services were operating normally.",
+      "cite": [
+        1
+      ]
+    }
+  ],
+  "status": {
+    "exploit": "none",
+    "attacks": "seen",
+    "kev": null,
+    "scare": 2.8
+  },
+  "status_cite": {
+    "exploit": [
+      1
+    ],
+    "attacks": [
+      1
+    ],
+    "kev": [
+      3
+    ]
+  },
+  "affected": [
+    {
+      "label": "Apexx handled your data for one of the affected airlines",
+      "text": "A booking alone can’t tell you whether your data was exposed. Ryanair said it was notifying affected passengers. Jet2 contacted all 23 customers whose payment details were accessed. If you’re unsure, ask the airline through its official website. We’ll check again by 15 Dec 2026 for further notices.",
+      "cite": [
+        1,
+        2
+      ]
+    }
+  ],
+  "do": [
+    {
+      "label": "Verify any request about a booking",
+      "text": "A scammer could know your real booking reference. Open the airline’s app or type its website address yourself. Avoid links and phone numbers in unexpected messages.",
+      "cite": [
+        1,
+        2
+      ]
+    },
+    {
+      "label": "If Jet2 contacted you about payment details",
+      "text": "Jet2 didn’t specify which payment details were accessed. We’d call the bank using the number on your card or statement and check recent transactions. Report any unauthorised payment to your bank immediately.",
+      "cite": [
+        1,
+        2,
+        4
+      ]
+    }
+  ],
+  "versions_skip": "The incident involved a payment provider. There is no software update for passengers.",
+  "sources": [
+    {
+      "title": "BBC reporting with statements from Apexx, Ryanair, Jet2 and Virgin Atlantic, updated 12 Dec 2026",
+      "url": "https://www.bbc.co.uk/news/articles/cwgkl47djn35o",
+      "date": "2026-12-12"
+    },
+    {
+      "title": "UK National Cyber Security Centre on verifying breach messages, checking accounts and reporting losses",
+      "url": "https://www.ncsc.gov.uk/guidance/data-breaches"
+    },
+    {
+      "title": "CISA Known Exploited Vulnerabilities catalog, 11 Dec 2026 edition",
+      "url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json"
+    },
+    {
+      "title": "UK Financial Conduct Authority on how to report unauthorised payments and contact your bank",
+      "url": "https://www.fca.org.uk/consumers/fraudulent-payments"
+    }
+  ],
+  "changes": [
+    {
+      "date": "2026-12-13",
+      "text": "Published."
+    }
+  ]
+}

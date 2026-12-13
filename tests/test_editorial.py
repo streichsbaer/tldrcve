@@ -43,6 +43,25 @@ class Versions(unittest.TestCase):
 
 
 class Cards(unittest.TestCase):
+    def test_incident_headings_use_type_and_disclosure_date_even_with_cves(self):
+        for path in (build.ROOT / "content").glob("*.json"):
+            page = json.loads(path.read_text())
+            if not build.is_incident(page):
+                continue
+            with self.subTest(slug=page["slug"]):
+                self.assertIn(page["slug"], cards.INCIDENT_TYPES)
+                label = cards.INCIDENT_TYPES[page["slug"]]
+                heading = f"{label} · {build.long_date(page['disclosed'])}".upper()
+                self.assertIn(f'<div class="ids">{heading}</div>', cards.page_card(page))
+
+    def test_incident_labels_do_not_replace_vulnerability_ids(self):
+        page = {"slug": "example", "name": "Example", "tile_line": "Example", "verdict": "if",
+                "status": {"scare": 2.5}, "disclosed": "2026-12-01", "cves": ["CVE-2026-12345"]}
+        self.assertIn('<div class="ids">CVE-2026-12345</div>', cards.page_card(page))
+        self.assertIn('<div class="ids">No CVE yet</div>', cards.page_card({**page, "cves": []}))
+        self.assertIn('<div class="ids">SECURITY INCIDENT · 1 DEC 2026</div>',
+                      cards.page_card({**page, "kind": "incident"}))
+
     def test_failed_render_preserves_previous_card_and_manifest(self):
         def render(cmd, **kwargs):
             dest = Path(cmd[cmd.index("--screenshot") + 1])
@@ -69,6 +88,26 @@ class Cards(unittest.TestCase):
 
 
 class Insights(unittest.TestCase):
+    def test_home_features_newest_insight_and_links_to_archive(self):
+        newest = build.INSIGHTS[0]
+        with patch.object(build, "INSIGHTS", [newest, {**newest, "slug": "older"}]):
+            output = build.home_insights()
+        self.assertIn('href="/insights/"', output)
+        self.assertIn(f'href="/insights/{newest["slug"]}/"', output)
+        self.assertNotIn('/insights/older/', output)
+        self.assertIn(f'<mark>{newest["figure"]["stat"]}</mark>', output)
+        self.assertIn(f'datetime="{newest["published"]}"', output)
+
+    def test_home_without_figures_or_articles(self):
+        with patch.object(build, "INSIGHTS", []):
+            self.assertEqual(build.home_insights(), "")
+        with patch.object(build, "INSIGHTS", [{"slug": "example", "published": "2026-12-13",
+                                              "title": "A & B", "headline": "A < B"}]):
+            output = build.home_insights()
+        self.assertNotIn("<mark>", output)
+        self.assertIn("A &amp; B", output)
+        self.assertIn("A &lt; B", output)
+
     def test_social_card_uses_figure_data_when_available(self):
         article = {"headline": "Example", "card_line": "A summary", "snapshot": "2026-12-12"}
         self.assertEqual(cards.insight_card(article),

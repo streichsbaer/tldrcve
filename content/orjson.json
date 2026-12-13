@@ -16,7 +16,14 @@
     "cache poisoning",
     "code execution",
     "remote code execution",
-    "rce"
+    "rce",
+    "home assistant",
+    "home assistant link",
+    "home assistant cloud",
+    "nabu casa",
+    "music assistant",
+    "esphome",
+    "2026.12.2"
   ],
   "cves": [
     "CVE-2026-111182",
@@ -28,10 +35,10 @@
   "product": "Python orjson",
   "disclosed": "2026-12-08",
   "news": "2026-12-10",
-  "updated": "2026-12-12",
+  "updated": "2026-12-13",
   "verdict": "if",
   "tile_line": "Public code shows a field mix-up. No upstream fix.",
-  "tldr": "Python’s orjson can mix up fields when reading JSON. Researchers published code showing the mix-up and demonstrated code execution when writing JSON. There’s no upstream fix and no known attack, so switch libraries if you handle untrusted data.",
+  "tldr": "Researchers showed Python’s orjson can mix up fields when reading JSON and allow code execution when writing it. There’s no known attack or upstream fix. Update Home Assistant to 2026.12.2 or later and switch libraries in apps handling untrusted data.",
   "summary": "An app can verify a token’s signature and still read the wrong access level. The mix-up can affect another user’s request in the same process. CERT/CC described two array bugs on 8 Dec 2026, and OpenAI published three more CVE records on 10 Dec 2026.",
   "status": {
     "exploit": "public",
@@ -46,7 +53,8 @@
     "attacks": [
       3,
       4,
-      5
+      5,
+      20
     ],
     "kev": [
       11
@@ -55,7 +63,7 @@
   "affected": [
     {
       "label": "Your Python app uses orjson, even indirectly",
-      "text": "Run this in the app’s Python environment. Check `Version` for the installed release and `Required-by` for packages that depend on it. The latest release, 3.13.0, has all five flaws. The field mix-up goes back to 2.0.10.",
+      "text": "Using Home Assistant? Check your Core version and follow the update steps below. For your own Python app, run this in its Python environment. Check `Version` for the installed release and `Required-by` for packages that depend on it. The latest orjson release, 3.13.0, has all five flaws. The field mix-up goes back to 2.0.10.",
       "cmd": "python3 -m pip show orjson",
       "cite": [
         1,
@@ -65,24 +73,52 @@
         6,
         7,
         9,
-        15
+        15,
+        20
       ]
     },
     {
       "label": "orjson handles data you don’t fully control",
-      "text": "Trace user input through the app, including values it sends back. When reading JSON, `loads` can put a value under the wrong key (CVE-2026-111182, 2.0.10 through 3.13.0). When writing JSON, `dumps` can corrupt memory while processing lists and arrays.",
+      "text": "Trace user input through the app, including values it sends back. When reading JSON, `loads` can put a value under the wrong key (CVE-2026-111182, 2.0.10 through 3.13.0). When writing JSON, `dumps` can corrupt memory while processing lists and arrays. Home Assistant reports no evidence of exploitation. Its notice doesn’t specify which integrations used orjson to read data from devices or websites.",
       "cite": [
         1,
         2,
         3,
-        4
+        4,
+        20
       ]
     }
   ],
   "do": [
     {
-      "label": "Switch libraries, even if you only read JSON",
-      "text": "Upstream has no fix. Trail of Bits recommends Python’s built-in `json` if it fits your app. For parsing, it also suggests `jiter`. Update imports and dependencies, run your tests and check `Required-by` again. Look for updates to packages that still pull in orjson. Don’t downgrade.",
+      "label": "Update Home Assistant to 2026.12.2 or later",
+      "text": "Install Home Assistant Core 2026.12.2 or later. If the update is missing on Home Assistant OS, go to Settings → ⋮ → Check for updates. This installs Supervisor 2026.12.2 automatically. You still need to install the Core update. For Home Assistant Container, update the container image to 2026.12.2 or later. Core and Supervisor both switched to meteorjson.",
+      "cite": [
+        20,
+        24,
+        25
+      ]
+    },
+    {
+      "label": "If Home Assistant Link stopped working",
+      "text": "Nabu Casa disabled Link remote access on 2026.12.1 and older as a precaution. Local access still works. If you’re away, you can temporarily reconnect from your Nabu Casa Account page. Start the update immediately. Link works normally again on 2026.12.2.",
+      "cite": [
+        20,
+        21
+      ]
+    },
+    {
+      "label": "Update Music Assistant and ESPHome separately",
+      "text": "Update Music Assistant to 2.10.16 (beta 2.11.0rc6), ESPHome Device Builder to 2026.11.3 (beta 2026.12.0b3) and the ESPHome Desktop App to 1.4.0. Devices running ESPHome firmware are unaffected by these bugs.",
+      "cite": [
+        20,
+        22,
+        23
+      ]
+    },
+    {
+      "label": "Switch libraries in your own Python apps",
+      "text": "Switch even if you only read JSON. Upstream has no fix. Trail of Bits recommends Python’s built-in `json` if it fits your app. For parsing, it also suggests `jiter`. Update imports and dependencies, run your tests and check `Required-by` again. Look for updates to packages that still pull in orjson. Don’t downgrade.",
       "cite": [
         1,
         9,
@@ -99,7 +135,7 @@
     },
     {
       "label": "Check the fork’s own advisories",
-      "text": "The fork’s changelog lists extra fixes for memory handling and recursion. In meteorjson 3.13.0, temporary dataclasses can still tie up memory on CPython 3.12 and later, and an error calculating a time zone offset can crash the app. Both fixes reached the main branch on 11 Dec 2026. Neither advisory lists a patched release. On 12 Dec 2026, PyPI still offered only 3.13.0.",
+      "text": "The fork’s changelog lists extra fixes for memory handling and recursion. In meteorjson 3.13.0, temporary dataclasses can still tie up memory on CPython 3.12 and later, and an error calculating a time zone offset can crash the app. Both fixes reached the main branch on 11 Dec 2026. Neither advisory lists a patched release. On 13 Dec 2026, PyPI still offered only 3.13.0.",
       "cite": [
         13,
         14,
@@ -126,7 +162,7 @@
     },
     {
       "label": "Where the IDs and versions disagree",
-      "text": "CERT/CC’s note assigns CVE-2026-120505 to nested arrays and CVE-2026-120506 to NumPy `float64` arrays. Its machine-readable advisory lists 3.11.9, 3.12.0 and 3.13.0 for nested arrays, and 3.12.0 and 3.13.0 for NumPy. The published CVE-2026-120506 record instead describes nested arrays in 3.10.6 through 3.13.0 and some 3.8.x builds. CVE-2026-120505 was still marked reserved on 12 Dec 2026.",
+      "text": "CERT/CC’s note assigns CVE-2026-120505 to nested arrays and CVE-2026-120506 to NumPy `float64` arrays. Its machine-readable advisory lists 3.11.9, 3.12.0 and 3.13.0 for nested arrays, and 3.12.0 and 3.13.0 for NumPy. The published CVE-2026-120506 record instead describes nested arrays in 3.10.6 through 3.13.0 and some 3.8.x builds. CVE-2026-120505 was still marked reserved on 13 Dec 2026.",
       "cite": [
         2,
         6,
@@ -222,9 +258,43 @@
     {
       "title": "PyPI release history for meteorjson",
       "url": "https://pypi.org/pypi/meteorjson/json"
+    },
+    {
+      "title": "Home Assistant on Core, Supervisor and Container updates, the switch to meteorjson and no evidence of attacks",
+      "url": "https://www.home-assistant.io/blog/2026/12/11/critical-security-update-in-home-assistant-2026-12-2/",
+      "date": "2026-12-11"
+    },
+    {
+      "title": "Nabu Casa on the Home Assistant Link cutoff, local access and reconnecting to update",
+      "url": "https://www.nabucasa.com/news/2026-12-10-remote-access-security-update/",
+      "date": "2026-12-10"
+    },
+    {
+      "title": "Music Assistant’s stable and beta updates for orjson",
+      "url": "https://www.music-assistant.io/blog/2026/12/11/critical-security-update-in-music-assistant-2-10-16/",
+      "date": "2026-12-11"
+    },
+    {
+      "title": "ESPHome on Device Builder and Desktop App updates and why devices need no firmware update",
+      "url": "https://esphome.io/blog/2026/12/11/critical-security-update-in-esphome-2026-11-3/",
+      "date": "2026-12-11"
+    },
+    {
+      "title": "Home Assistant Core 2026.12.2 release notes confirm the switch to meteorjson",
+      "url": "https://github.com/home-assistant/core/releases/tag/2026.12.2",
+      "date": "2026-12-10"
+    },
+    {
+      "title": "Home Assistant Supervisor 2026.12.2 release notes confirm the switch to meteorjson",
+      "url": "https://github.com/home-assistant/supervisor/releases/tag/2026.12.2",
+      "date": "2026-12-10"
     }
   ],
   "changes": [
+    {
+      "date": "2026-12-13",
+      "text": "Home Assistant 2026.12.2 replaces orjson. Update to restore Home Assistant Link remote access. Music Assistant and ESPHome have separate updates."
+    },
     {
       "date": "2026-12-12",
       "text": "Published."
