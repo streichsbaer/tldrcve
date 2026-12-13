@@ -70,7 +70,7 @@ class Cards(unittest.TestCase):
 
 class Insights(unittest.TestCase):
     def test_social_card_uses_figure_data_when_available(self):
-        article = {"headline": "Example", "card_line": "A summary"}
+        article = {"headline": "Example", "card_line": "A summary", "snapshot": "2026-12-12"}
         self.assertEqual(cards.insight_card(article),
                          cards.text_card("tldrcve.com/insights", "Insights", "Example", "A summary"))
         article["figure"] = {"stat": "75%", "title": "of entries matched",
@@ -78,6 +78,7 @@ class Insights(unittest.TestCase):
         output = cards.insight_card(article)
         self.assertIn('<span class="kick">INSIGHTS</span><span class="url">', output)
         self.assertIn("<h1>75%</h1>", output)
+        self.assertIn("<time>12 Dec 2026</time>", output)
         self.assertIn('<span style="flex:1200">1,200</span>', output)
         self.assertIn('<span>A &amp; B</span><span>Neither</span>', output)
 

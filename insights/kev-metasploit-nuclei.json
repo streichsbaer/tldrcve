@@ -49,7 +49,7 @@
           "title": "CISA’s technical impact ratings",
           "total": 831,
           "rows": [["Total", 712], ["Partial", 119]],
-          "note": "CISA counts a service outage as partial impact. A bug can also be in this group if it exposes some information or gives an attacker only a small chance of full control."
+          "note": "Partial impact means limited control, limited access to information or a small chance of gaining full control. CISA counts disrupting a service as one example of limited control."
         },
         {
           "label": "Vendor",
@@ -69,8 +69,8 @@
       "title": "Does exploitation always mean remote code execution?",
       "paragraphs": [
         "No. Take two examples from the full KEV catalog. [PHP2Shell](/php2shell/) can let someone run code remotely. A [WhatsApp bug on Android](/whatsapp-nov-2026/) could reveal someone’s IP address.",
-        "We found “remote code execution” in 118 of the 831 titles. Searching the short descriptions added 123 CVEs, including both PHP2Shell bugs. Their titles describe memory corruption and stale request state.",
-        "Those 241 entries tell us how often CISA used that phrase. The impact rating tells us how much control or access an attacker could gain. Neither gives us a verified count of bugs that allow remote code execution."
+        "CISA used the phrase “remote code execution” in 241 of the 831 entries. We found it in 118 titles and in the short descriptions of 123 other CVEs. Both PHP2Shell bugs were in that second group. Their titles describe memory corruption and stale request state.",
+        "The impact rating tells us how much control or access an attacker could gain. Neither the rating nor the phrase search gives us a verified count of bugs that allow remote code execution."
       ],
       "cite": [1, 2, 3, 11, 12, 15]
     },

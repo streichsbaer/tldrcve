@@ -124,7 +124,8 @@ INSIGHT_CSS = """
 .top{display:grid;grid-template-columns:1fr auto 1fr}
 .top .url{justify-self:end}
 .main.research{gap:16px}
-.research .count{font:500 29px/1.2 "Instrument Sans",sans-serif;color:#4a443a;margin:-8px 0 8px}
+.research .count{display:flex;justify-content:space-between;align-items:baseline;font:500 26px/1.2 "Instrument Sans",sans-serif;color:#4a443a;margin:-8px 0 8px}
+.research time{font:600 23px/1 "IBM Plex Mono",monospace;white-space:nowrap}
 .finding{display:flex;align-items:center;gap:38px}
 .finding h1{font-size:126px;letter-spacing:-0.035em}
 .finding p{margin:0;font:800 38px/1.12 "Schibsted Grotesk",sans-serif;letter-spacing:-0.025em;text-wrap:balance}
@@ -156,7 +157,7 @@ def insight_card(article):
 <style>{INSIGHT_CSS}</style>
 <div class="main research">
   <div class="finding"><h1>{html.escape(figure["stat"])}</h1><p>{html.escape(figure["title"])}</p></div>
-  <p class="count">{html.escape(article["headline"])}</p>
+  <p class="count">{html.escape(article["headline"])}<time>{build.long_date(article["snapshot"])}</time></p>
   <div class="breakdown">{"".join(segments)}</div>
   <div class="legend">{"".join(legend)}</div>
 </div>"""
