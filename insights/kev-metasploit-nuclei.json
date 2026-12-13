@@ -93,9 +93,9 @@
     {
       "title": "What does this mean for your patch priorities?",
       "paragraphs": [
-        "Once attackers have an exploit for widely used software, it costs them little to reuse it against other organizations. One unpatched service exposed to the internet can give an attacker a foothold in your network.",
+        "CISA says exploits for critical, widespread bugs that are publicly known can give attackers a low-cost tool for years. One unpatched service exposed to the internet can give an attacker a foothold in your network.",
         "We’d keep a list of everything reachable from the internet, what software it runs and who can patch it. Remove public access wherever it’s unnecessary.",
-        "On those exposed systems, we’d give first priority to bugs attackers already use, especially those that let someone in without a login. A KEV entry deserves that priority even if neither public tool lists it.",
+        "On those exposed systems, we’d give first priority to bugs attackers already use, especially those that let someone in without a login. We’d keep those KEV entries at the top of the list even if neither index mentions them.",
         "Follow the vendor’s advice and verify the fix. For [PHP2Shell](/php2shell/), check that the workers serving web requests have restarted with patched PHP and that affected firewalls have their own updates."
       ],
       "cite": [1, 2, 3, 11, 13, 16, 17, 18]
@@ -120,7 +120,7 @@
     {"title": "CISA’s SSVC guide, table 3 · Total and partial technical impact", "url": "https://www.cisa.gov/sites/default/files/publications/cisa-ssvc-guide%20508c.pdf"},
     {"title": "CISA’s #StopRansomware Guide · Inventory, internet exposure and patch priorities", "url": "https://www.cisa.gov/stopransomware/ransomware-guide"},
     {"title": "CISA and partners · How attackers gain initial access through exposed services", "url": "https://www.cisa.gov/news-events/cybersecurity-advisories/aa22-137a"},
-    {"title": "CISA and partners · Why attackers reuse exploits for widespread vulnerabilities", "url": "https://www.cisa.gov/news-events/cybersecurity-advisories/aa23-215a"}
+    {"title": "CISA and partners · How exploits for widespread bugs can remain useful for years", "url": "https://www.cisa.gov/news-events/cybersecurity-advisories/aa23-215a"}
   ],
   "changes": [{"date": "2026-12-13", "text": "Published."}]
 }
