@@ -91,11 +91,14 @@
       "cite": [1, 2, 3, 4]
     },
     {
-      "title": "Where to start",
+      "title": "What does this mean for your patch priorities?",
       "paragraphs": [
-        "We’d prioritize the KEV entries that affect you even when neither tool mentions them. Follow the vendor’s advice and verify the fix is in place. For [PHP2Shell](/php2shell/), that means checking the PHP workers serving web requests and any affected firewalls that bundle PHP."
+        "Once attackers have an exploit for widely used software, it costs them little to reuse it against other organizations. One unpatched service exposed to the internet can give an attacker a foothold in your network.",
+        "We’d keep a list of everything reachable from the internet, what software it runs and who can patch it. Remove public access wherever it’s unnecessary.",
+        "On those exposed systems, we’d give first priority to bugs attackers already use, especially those that let someone in without a login. A KEV entry deserves that priority even if neither public tool lists it.",
+        "Follow the vendor’s advice and verify the fix. For [PHP2Shell](/php2shell/), check that the workers serving web requests have restarted with patched PHP and that affected firewalls have their own updates."
       ],
-      "cite": [11, 13]
+      "cite": [1, 2, 3, 11, 13, 16, 17, 18]
     }
   ],
   "method": "We used CISA catalog 2026.12.11 and the two public indexes as of 12 December 2026. We matched exact CVE IDs in Rapid7’s module references and ProjectDiscovery’s public template IDs, ignoring case. We excluded mentions in URLs and descriptions. Generic checks and aliases can be missed. We counted each CVE once per group and each distinct weakness tag once per CVE. For impact, we looked up each matched CVE in CISA’s Vulnrichment records from 12 December 2026 and used the Technical Impact field in its SSVC assessment.",
@@ -114,7 +117,10 @@
     {"title": "WhatsApp · IP address disclosure on Android", "url": "https://www.cve.org/CVERecord?id=CVE-2026-23871"},
     {"title": "CISA’s advice on prioritizing known exploited vulnerabilities", "url": "https://www.cisa.gov/known-exploited-vulnerabilities"},
     {"title": "CISA Vulnrichment records, 12 December 2026", "url": "https://github.com/cisagov/vulnrichment/tree/e7777309fe2563b503d63abbd59c7ee3b6a044a6"},
-    {"title": "CISA’s SSVC guide, table 3 · Total and partial technical impact", "url": "https://www.cisa.gov/sites/default/files/publications/cisa-ssvc-guide%20508c.pdf"}
+    {"title": "CISA’s SSVC guide, table 3 · Total and partial technical impact", "url": "https://www.cisa.gov/sites/default/files/publications/cisa-ssvc-guide%20508c.pdf"},
+    {"title": "CISA’s #StopRansomware Guide · Inventory, internet exposure and patch priorities", "url": "https://www.cisa.gov/stopransomware/ransomware-guide"},
+    {"title": "CISA and partners · How attackers gain initial access through exposed services", "url": "https://www.cisa.gov/news-events/cybersecurity-advisories/aa22-137a"},
+    {"title": "CISA and partners · Why attackers reuse exploits for widespread vulnerabilities", "url": "https://www.cisa.gov/news-events/cybersecurity-advisories/aa23-215a"}
   ],
   "changes": [{"date": "2026-12-13", "text": "Published."}]
 }
