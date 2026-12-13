@@ -37,14 +37,14 @@ INCIDENT_TYPES = {
     "azure-apim-secrets": "Secret exposure",
     "cia-odni-breach": "Reported intelligence system breach",
     "entra-device-code-phishing": "Device code phishing",
-    "hashicorp-ci-hack": "CI compromise",
+    "hashicorp-ci-hack": "Unauthorised access",
     "hexpm-break-in": "Unauthorised access",
     "latitude-sh-incident": "Infrastructure compromise",
     "onepassword-breach": "Customer data breach",
     "optimizely-malware": "Supply chain attack",
     "posthog-breach": "API key theft",
     "q-dir-desktopok-trojan": "Supply chain attack",
-    "sap-github-incident": "Suspicious GitHub activity",
+    "sap-github-incident": "Suspicious activity",
     "todoist-breach": "Customer data breach",
 }
 

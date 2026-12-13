@@ -79,7 +79,7 @@
     },
     {
       "label": "orjson handles data you don’t fully control",
-      "text": "Trace user input through the app, including values it sends back. When reading JSON, `loads` can put a value under the wrong key (CVE-2026-111182, 2.0.10 through 3.13.0). When writing JSON, `dumps` can corrupt memory while processing lists and arrays. Home Assistant reports no evidence of exploitation. Its notice doesn’t specify which integrations used orjson to read data from devices or websites.",
+      "text": "Trace user input through the app, including values it sends back. When reading JSON, `loads` can put a value under the wrong key (CVE-2026-111182, 2.0.10 through 3.13.0). When writing JSON, `dumps` can corrupt memory while processing lists and arrays. Home Assistant reports no evidence of exploitation.",
       "cite": [
         1,
         2,

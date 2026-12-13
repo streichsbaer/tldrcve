@@ -84,7 +84,7 @@
     "tags": [
       "unknown"
     ],
-    "text": "Apexx told the BBC it quickly contained the incident. It didn’t say how anyone got in or whether they copied any data.",
+    "text": "Apexx told the BBC it quickly contained the incident and its services were operating normally. It didn’t say how anyone got in or whether they copied any data.",
     "cite": [
       1
     ]
@@ -93,15 +93,7 @@
     {
       "date": "2026-12-11",
       "who": "record",
-      "text": "Ryanair said it had stopped processing payments through Apexx, was notifying affected passengers and was protecting their bookings against unauthorised changes. It said its own IT systems were unaffected.",
-      "cite": [
-        1
-      ]
-    },
-    {
-      "date": "2026-12-12",
-      "who": "record",
-      "text": "In the BBC’s updated report, Jet2 confirmed it had contacted all 23 customers whose payment details were accessed. Apexx said its services were operating normally.",
+      "text": "Ryanair said it had stopped processing payments through Apexx, was notifying affected passengers and was protecting their bookings against unauthorised interference. It said its own IT systems were unaffected.",
       "cite": [
         1
       ]
@@ -137,7 +129,7 @@
   "do": [
     {
       "label": "Verify any request about a booking",
-      "text": "A scammer could know your real booking reference. Open the airline’s app or type its website address yourself. Avoid links and phone numbers in unexpected messages.",
+      "text": "A scammer could know your real booking reference. Contact the airline through its official website. Avoid links and phone numbers in unexpected messages.",
       "cite": [
         1,
         2
