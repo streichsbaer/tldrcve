@@ -94,8 +94,8 @@
       "title": "What does this mean for your patch priorities?",
       "paragraphs": [
         "CISA says exploits for critical, widespread bugs that are publicly known can give attackers a low-cost tool for years. One unpatched service exposed to the internet can give an attacker a foothold in your network.",
-        "We’d keep a list of everything reachable from the internet, what software it runs and who can patch it. Remove public access wherever it’s unnecessary.",
-        "On those exposed systems, we’d give first priority to bugs attackers already use, especially those that let someone in without a login. We’d keep those KEV entries at the top of the list even if neither index mentions them.",
+        "Keep a list of everything reachable from the internet. For each system, record what software it runs and who can patch it. Remove public access wherever it’s unnecessary.",
+        "On those exposed systems, we’d give first priority to bugs attackers already use, especially those that let someone in without a login. Keep those KEV entries at the top of the list even if neither index mentions them.",
         "Follow the vendor’s advice and verify the fix. For [PHP2Shell](/php2shell/), check that the workers serving web requests have restarted with patched PHP and that affected firewalls have their own updates."
       ],
       "cite": [1, 2, 3, 11, 13, 16, 17, 18]
