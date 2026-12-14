@@ -10,6 +10,8 @@ Lead with the answer in plain English. On the first screen, say what could happe
 
 Read the card on its own. Give the reason for the verdict, the scope of an incident or the finding behind a chart. Keep secondary details on the page.
 
+State the consequence directly. Cut rhetorical contrasts that dismiss one idea to make the next sound bigger. Keep factual distinctions that change the reader's decision. For example, “The Windows update leaves Office vulnerable. Install the Office update too.” Review any contrast notes from the build.
+
 1. Read the writing rules below. Identify who is affected, what they should do and which source supports each claim. Label our advice and uncertainties. Apply the same review to copy handed over by someone else.
 2. Never use em dashes in public copy. Use a period or comma, or rewrite the sentence. Keep meaningful punctuation in CVE IDs and date ranges. The build checks the finished HTML and social card text, including template wording.
 3. Check that the headline, TL;DR, card and any social post agree on scope, verdict, numbers and action. Keep any condition that changes who needs to act. Verify chart units, dates and denominators.
@@ -163,7 +165,7 @@ When a vulnerability gets attention but doesn't qualify yet, record it instead o
   - `watch`: getting attention, but too little is known to act on (no details, no fix, no exploit). Never a softer `now`. The page must say what would change the verdict.
 - **Writing:**
   - Plain English and short. No hype words unless quoting an official rating.
-  - Loaded terms (RCE, zero-day, wormable) follow common usage, not just the source's wording. RCE means an attacker reaches the target over the network without the user doing something like opening a file; if the user has to open or display something, call it code or command execution. Keep the source's term as an alias so people can still find the page. When a vendor's official title says RCE, quote it as the vendor's wording.
+  - Use the common meaning of loaded terms (RCE, zero-day, wormable). RCE means an attacker reaches the target over the network without the user doing something like opening a file. If the user has to open or display something, call it code or command execution. Keep the source's term as an alias so people can still find the page. When a vendor's official title says RCE, quote it as the vendor's wording.
   - Absolute dates only ("19 Nov 2026").
   - `pending` is for something a source says is coming (a fix, release or advisory), with the date that source gives. If the source gives no date, there's no `pending`: say it in the text ("in the coming days, no date given"). Our own recheck dates ("We'll check again by 1 Dec 2026") go in the text and the page’s `recheck` field, never `pending`.
 

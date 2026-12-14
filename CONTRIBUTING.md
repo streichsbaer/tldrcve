@@ -13,9 +13,9 @@ That's all we need. We have our own process for researching, writing and checkin
 
 **What matters now.** We cover vulnerabilities people are dealing with right now, going forward. We don't backfill: a bug from two months ago that nobody needs to act on any more won't get a page. The rare exception is a well-known bug that most people got wrong.
 
-**The real risk, not the noise.** The verdict is the point of every page. A bug gets a page when people are talking about it, or when it can really hurt people: it's being exploited, it's on CISA's list of exploited vulnerabilities (KEV), working exploit code is public, or a widely used product is easy to reach. A loud bug with little real impact gets a page too, because "you don't need to panic" is an answer people need. Our [OpenSSL page](https://tldrcve.com/openssl-encodeblock/) is one: widely shared, rated Low by OpenSSL, and no known way for an attacker to use it.
+**When to act.** We cover bugs that people are asking about or that pose a serious risk. We look for attacks, a listing in CISA's Known Exploited Vulnerabilities catalog (KEV), public exploit code and how easily an attacker can reach a widely used product. We also explain when a widely shared warning has little practical impact. Our [OpenSSL page](https://tldrcve.com/openssl-encodeblock/) explains why OpenSSL rated that bug Low.
 
-**Not yet, or not at all.** When a bug gets attention but too little is known to give a useful answer, we track it in [`watch/`](watch/) with what would change our mind and a date to look again. Bugs in rarely used or abandoned components usually get neither.
+**When we wait.** When a bug gets attention but too little is known to give a useful answer, we track it in [`watch/`](watch/) with what would change our mind and a date to look again. Bugs in rarely used or abandoned components usually get neither.
 
 ## How we write
 
@@ -23,7 +23,7 @@ Readers should be able to decide what to do from the first screen. Explain what 
 
 We link claims to the sources that support them. Keep the difference between a report and a confirmed event clear. Say when the evidence leaves a question open. Label our advice and correct mistakes in the changelog. Sponsors have no say in coverage or verdicts.
 
-Use short sentences and plain English. Avoid hype and em dashes. The [editorial checklist](AGENTS.md#before-drafting-and-before-release) covers the page, its preview card and social copy.
+Use short sentences and plain English. Avoid hype and em dashes. State the point directly. Skip dramatic reversals. If two updates fix different bugs, name each fix and say whether readers need both. The [editorial checklist](AGENTS.md#before-drafting-and-before-release) covers the page, its preview card and social copy.
 
 ## Pull requests
 

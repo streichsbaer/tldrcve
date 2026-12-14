@@ -10,6 +10,16 @@ from tools import cards
 
 
 class Voice(unittest.TestCase):
+    def test_contrast_is_a_review_note_for_pages_and_cards(self):
+        for kind in ("page", "social card"):
+            with self.subTest(kind=kind), patch("sys.stdout", new_callable=io.StringIO) as notes:
+                build.check_voice({"sample": "<p>It&#39;s not <b>X</b>. It’s Y.</p>"}, kind)
+                self.assertIn(f"{kind} sample: review the contrast", notes.getvalue())
+        with patch("sys.stdout", new_callable=io.StringIO) as notes:
+            build.check_voice({"sample": "Update Office, not just Windows."}, "page")
+            build.check_voice({"sample": "<summary>Why it isn't urgent</summary><p>A fix exists, but check the version.</p>"}, "page")
+            self.assertEqual(notes.getvalue(), "")
+
     def test_copy_and_html_entities(self):
         for dash in ("\u2014", "\u2e3a", "\u2e3b", "\ufe31", "\ufe58", "&mdash;", "&#8212;", "&#x2014;"):
             with self.subTest(dash=dash), self.assertRaisesRegex(SystemExit, "line 2: no em dashes"):

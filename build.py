@@ -2061,6 +2061,12 @@ def watch_checks(all_c: list) -> tuple:
     return warnings, notes
 
 
+# Review only. A factual distinction may change the advice.
+CONTRAST = re.compile(
+    r"\b(?:(?:it(?:['’]s| is)|this is)\s+not|(?:it|this)\s+isn['’]t|not (?:just|only))\s+"
+    r"[^.!?]{1,100}?(?:\s+but\b|[,.]\s*(?:it['’]s|it is|this is)\b)", re.I)
+
+
 def check_voice(documents: dict, kind: str) -> None:
     """Check final copy, including template text, metadata and HTML entities."""
     for path, markup in documents.items():
@@ -2069,6 +2075,12 @@ def check_voice(documents: dict, kind: str) -> None:
         if match:
             line = decoded.count("\n", 0, match.start()) + 1
             sys.exit(f"{kind} {path}, line {line}: no em dashes. Rewrite with a period or comma.")
+        # Keep headings and paragraphs separate, even when a template puts them on one line.
+        blocks = re.split(r"</(?:h[1-6]|p|li|div|section|title|summary)>", markup, flags=re.I)
+        for block in blocks:
+            if CONTRAST.search(html.unescape(re.sub(r"<[^>]+>", " ", block))):
+                print(f"note: {kind} {path}: review the contrast. State the impact directly and keep essential limits.")
+                break
 
 
 def card_checks(all_c: list) -> tuple:
