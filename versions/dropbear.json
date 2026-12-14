@@ -1,0 +1,31 @@
+{
+  "id": "dropbear",
+  "name": "Dropbear SSH",
+  "about": "The upstream release with bundled LibTomCrypt. Builds using the system library also need a patched LibTomCrypt package.",
+  "feed": "github:mkj/dropbear:major",
+  "latest_from": [
+    "https://matt.ucc.asn.au/dropbear/dropbear.html",
+    "https://github.com/mkj/dropbear/releases"
+  ],
+  "filter": "dropbear",
+  "checked": "2026-12-14",
+  "lines": [
+    {
+      "line": "Upstream",
+      "key": "2026",
+      "latest": "2026.95",
+      "released": "2026-12-09"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Dropbear project downloads and latest release",
+      "url": "https://matt.ucc.asn.au/dropbear/dropbear.html"
+    },
+    {
+      "title": "Dropbear 2026.95 release notes on the ECDSA fix and system LibTomCrypt",
+      "url": "https://github.com/mkj/dropbear/releases/tag/DROPBEAR_2026.95",
+      "date": "2026-12-09"
+    }
+  ]
+}
