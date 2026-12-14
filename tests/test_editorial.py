@@ -109,17 +109,21 @@ class Insights(unittest.TestCase):
         self.assertIn("A &lt; B", output)
 
     def test_social_card_uses_figure_data_when_available(self):
-        article = {"headline": "Example", "card_line": "A summary", "snapshot": "2026-12-12"}
+        article = {"title": "How many?", "headline": "Example", "card_line": "A summary", "snapshot": "2026-12-12"}
         self.assertEqual(cards.insight_card(article),
                          cards.text_card("tldrcve.com/insights", "Insights", "Example", "A summary"))
         article["figure"] = {"stat": "75%", "title": "of entries matched",
                              "rows": [["A & B", 1200], ["Neither", 400]]}
         output = cards.insight_card(article)
         self.assertIn('<span class="kick">INSIGHTS</span><span class="url">', output)
-        self.assertIn("<h1>75%</h1>", output)
-        self.assertIn("<time>12 Dec 2026</time>", output)
+        self.assertIn('<p class="q">How many?</p>', output)
+        self.assertIn("<b>75%</b><span>of entries matched</span>", output)
         self.assertIn('<span style="flex:1200">1,200</span>', output)
         self.assertIn('<span>A &amp; B</span><span>Neither</span>', output)
+        article["figure"] = {"stat": "5.5 days", "title": "Median", "bars": [["Q1", 33], ["Q4", 5.5]]}
+        output = cards.insight_card(article)
+        self.assertIn('<em>33</em><i style="height:50.00%"></i><small>Q1</small>', output)
+        self.assertIn('<em>5.5</em><i style="height:8.33%"></i>', output)
 
     def test_index_and_method_links(self):
         overview = build.insights_page()
@@ -140,6 +144,55 @@ class Insights(unittest.TestCase):
                 for label, count in chart["rows"]:
                     self.assertIn(f'<strong>{count:,}</strong>', output)
         self.assertNotIn('style="', output)
+
+    def test_comparison_rows_and_headers(self):
+        article = next(a for a in build.INSIGHTS if a["slug"] == "kev-publication-age")
+        output = build.insight_page(article)
+        self.assertIn('<th scope="col">Median</th>', output)
+        self.assertIn('<th scope="row">1 Oct–11 Dec</th><td>76 of 96</td><td>79.2%</td><td>5.5 days</td>', output)
+        self.assertIn('<th scope="row">2026</th><td>89,835</td><td>213</td>', output)
+        section = next(s for s in article["sections"] if "comparison" in s)
+        broken = {**section["comparison"], "rows": [["2026"]]}
+        self.assertTrue(build.insight_checks([{**article, "sections": [{**section, "comparison": broken}]}]))
+
+    def test_annual_chart_uses_both_scales_and_keeps_the_data_table(self):
+        article = next(a for a in build.INSIGHTS if a["slug"] == "kev-publication-age")
+        output = build.insight_page(article)
+        self.assertEqual(output.count('class="insight-trend"'), 1)
+        self.assertIn('<details><summary>View as table</summary><table', output)
+        self.assertEqual(output.count('<line class="listed"'), 4)
+        self.assertEqual(output.count('<line class="published"'), 4)
+        self.assertIn('x2="100%" y2="25.1375%"', output)  # 89,835 of 120,000
+        self.assertIn('x2="100%" y2="11.2500%"', output)  # 213 of 240
+        self.assertIn('>120k</text>', output)
+        self.assertIn('>240</text>', output)
+        self.assertIn('>89,835</text>', output)
+        self.assertIn('>213</text>', output)
+
+    def test_annual_chart_requires_consecutive_years_and_valid_counts(self):
+        article = next(a for a in build.INSIGHTS if a["slug"] == "kev-publication-age")
+        section = next(s for s in article["sections"] if "axis_max" in s.get("comparison", {}))
+        table = section["comparison"]
+        for change in ({"axis_max": [120000, 200]}, {"axis_max": [0, 240]}, {"axis_max": [120000]},
+                       {"rows": table["rows"][::2]}, {"rows": table["rows"][:1]},
+                       {"rows": [["2022", "20,62", "82"], table["rows"][1]]}):
+            with self.subTest(change=change):
+                broken = {**section, "comparison": {**table, **change}}
+                self.assertTrue(build.insight_checks([{**article, "sections": [broken]}]))
+
+    def test_figure_draws_bars_or_rows_without_images(self):
+        for article in build.INSIGHTS:
+            output = build.insight_figure(article)
+            self.assertNotIn("<img", output)
+            self.assertIn(f'<strong>{article["figure"]["stat"]}</strong>', output)
+        bars = next(a for a in build.INSIGHTS if "bars" in a["figure"])
+        output = build.insight_figure(bars)
+        self.assertIn('<ol class="insight-columns">', output)
+        self.assertIn('<strong>5.5 <span class="visually-hidden">days</span></strong>', output)
+        both = {**bars, "figure": {**bars["figure"], "rows": [["A", 1]]}}
+        self.assertTrue(build.insight_checks([both]))
+        flagged = {**bars, "figure": {**bars["figure"], "bars": [["A", 0]]}}
+        self.assertTrue(build.insight_checks([flagged]))
 
     def test_invalid_source_and_chart(self):
         article = build.INSIGHTS[0]

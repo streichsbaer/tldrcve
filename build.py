@@ -1490,12 +1490,35 @@ def insight_checks(articles: list) -> list:
             if not label or label not in a["tldr"][len(a["highlight"]):] or not url.startswith("https://"):
                 warnings.append(f"insights/{slug}: expected a label after the highlight and an HTTPS link")
         if "figure" in a:
-            rows = a["figure"]["rows"]
-            if not (ASSETS / "insights" / f"{slug}.png").is_file() or not rows or any(type(n) is not int or n <= 0 for _, n in rows):
-                warnings.append(f"insights/{slug}: expected a figure image and positive counts")
+            # A figure has either "rows" (counts that make up one whole) or "bars" (one value per period).
+            figure = a["figure"]
+            kinds = [k for k in ("rows", "bars") if k in figure]
+            values = figure[kinds[0]] if len(kinds) == 1 else []
+            number = int if kinds == ["rows"] else (int, float)
+            if (not figure.get("stat") or not figure.get("title") or not figure.get("caption") or not values
+                    or any(not isinstance(n, number) or isinstance(n, bool) or n <= 0 for _, n in values)):
+                warnings.append(f"insights/{slug}: expected a figure with a stat, title, caption and positive rows or bars")
         for entry in [a, *a["sections"]]:
             if not entry.get("cite") or any(type(n) is not int or not 1 <= n <= len(a["sources"]) for n in entry["cite"]):
                 warnings.append(f"insights/{slug}: missing or invalid citations for {entry['title']}")
+            if "comparison" in entry:
+                table = entry["comparison"]
+                columns = table.get("columns", [])
+                if (not table.get("caption") or len(columns) < 2 or not table.get("rows")
+                        or any(len(row) != len(columns) for row in table["rows"])):
+                    warnings.append(f"insights/{slug}: expected a caption and matching comparison columns")
+                elif "axis_max" in table:
+                    limits = table["axis_max"]
+                    rows = table["rows"]
+                    if (len(columns) != 3 or len(rows) < 2 or not isinstance(limits, list) or len(limits) != 2
+                            or any(type(n) is not int or n <= 0 or n % 4 for n in limits)
+                            or any(not isinstance(v, str) for row in rows for v in row)
+                            or any(not re.fullmatch(r"[0-9]{4}", row[0]) for row in rows)
+                            or any(int(b[0]) != int(a[0]) + 1 for a, b in zip(rows, rows[1:]))
+                            or any(not re.fullmatch(r"[0-9]{1,3}(?:,[0-9]{3})*", value)
+                                   or int(value.replace(",", "")) > limit
+                                   for row in rows for value, limit in zip(row[1:], limits))):
+                        warnings.append(f"insights/{slug}: check annual chart years, counts and axis limits")
             for chart in entry.get("charts", []):
                 if not chart["rows"] or any(type(n) is not int or n < 0 for _, n in chart["rows"]):
                     warnings.append(f"insights/{slug}: expected non-negative counts for {chart['title']}")
@@ -1579,26 +1602,95 @@ def insight_charts(charts: list, group: str = "") -> str:
 
 
 def insight_figure(a: dict) -> str:
-    """Show the graphic with a text equivalent that also fits small screens."""
+    """The article's main number and chart, drawn in HTML and SVG so it reads at any width and in both themes."""
     figure = a["figure"]
-    total = sum(n for _, n in figure["rows"])
-    segments, legend = [], []
-    offset = 0
-    for label, n in figure["rows"]:
-        segments.append(f'<g><rect x="{100 * offset / total:.4f}%" width="{100 * n / total:.4f}%" height="100%"/>'
-                        f'<text x="{100 * (offset + n / 2) / total:.4f}%" y="50%">{n:,}</text></g>')
-        legend.append(f'<li>{text(label)} <strong>{n:,}</strong></li>')
-        offset += n
-    image = f'insights/{a["slug"]}.png'
+    answer = (f'<div class="insight-answer"><strong>{text(figure["stat"])}</strong>'
+              f'<p>{text(figure["title"])}</p></div>')
+    if "rows" in figure:  # counts that make up one whole: a stacked bar and a legend
+        total = sum(n for _, n in figure["rows"])
+        segments, legend = [], []
+        offset = 0
+        for label, n in figure["rows"]:
+            segments.append(f'<g><rect x="{100 * offset / total:.4f}%" width="{100 * n / total:.4f}%" height="100%"/>'
+                            f'<text x="{100 * (offset + n / 2) / total:.4f}%" y="50%">{n:,}</text></g>')
+            legend.append(f'<li>{text(label)} <strong>{n:,}</strong></li>')
+            offset += n
+        chart = (f'<svg class="insight-stack" aria-hidden="true">{"".join(segments)}</svg>'
+                 f'<ul class="insight-legend">{"".join(legend)}</ul>')
+    else:  # one value per period: columns, the latest one dark
+        top = max(v for _, v in figure["bars"])
+        unit = f' <span class="visually-hidden">{html.escape(figure["unit"])}</span>' if figure.get("unit") else ""
+        columns = []
+        for label, v in figure["bars"]:
+            h = 96 * v / top
+            columns.append(f'<li><strong>{v:g}{unit}</strong>'
+                           f'<svg viewBox="0 0 10 100" preserveAspectRatio="none" aria-hidden="true">'
+                           f'<rect y="{100 - h:.2f}" width="10" height="{h:.2f}" vector-effect="non-scaling-stroke"/></svg>'
+                           f'<span>{text(label)}</span></li>')
+        chart = f'<ol class="insight-columns">{"".join(columns)}</ol>'
     return f"""<figure class="insight-figure">
-      <img src="/assets/{image}?v={asset_version(image)}" alt="">
-      <div class="insight-breakdown">
-        <strong><span>{text(figure["stat"])}</span> {text(figure["title"])}</strong>
-        <svg aria-hidden="true">{"".join(segments)}</svg>
-        <ul>{"".join(legend)}</ul>
-      </div>
-      <figcaption>{text(figure["caption"])} We checked the indexes on {long_date(a["snapshot"])}.</figcaption>
+      {answer}
+      {chart}
+      <figcaption>{text(figure["caption"])}</figcaption>
     </figure>"""
+
+
+def insight_trend(table: dict, data_table: str) -> str:
+    """Keep both scales at zero and use percentages so SVG labels stay legible at phone widths."""
+    left, right = table["axis_max"]
+    rows = table["rows"]
+    grid, lines, points = [], [], []
+    for i in range(5):
+        y = f"{100 - 25 * i}%"
+        tick = left * i // 4
+        label = f"{tick // 1000}k" if tick and tick % 1000 == 0 else f"{tick:,}"
+        grid.append(f'<line x2="100%" y1="{y}" y2="{y}"/>'
+                    f'<text class="published" x="0" y="{y}" dx="-24" text-anchor="end">{label}</text>'
+                    f'<text class="listed" x="100%" y="{y}" dx="24" text-anchor="start">{right * i // 4:,}</text>')
+
+    previous = {}
+    for i, (year, *counts) in enumerate(rows):
+        x = f"{100 * i / (len(rows) - 1):g}%"
+        points.append(f'<text x="{x}" y="100%" dy="26">{html.escape(year)}</text>')
+        for key, value, limit, dy in zip(("published", "listed"), counts, (left, right), (19, -17)):
+            y = f'{100 * (1 - int(value.replace(",", "")) / limit):.4f}%'
+            if key in previous:
+                px, py = previous[key]
+                lines.append(f'<line class="{key}" x1="{px}" y1="{py}" x2="{x}" y2="{y}"/>')
+            previous[key] = x, y
+            marker = (f'<circle cx="{x}" cy="{y}" r="4.5"/>' if key == "published" else
+                      f'<rect x="{x}" y="{y}" width="9" height="9" transform="translate(-4.5 -4.5)"/>')
+            points.append(f'<g class="{key}">{marker}<text x="{x}" y="{y}" dy="{dy}">{html.escape(value)}</text></g>')
+
+    return f"""<figure class="insight-trend">
+      <div class="trend-key" aria-hidden="true">
+        <span class="published">{html.escape(table["columns"][1])}</span>
+        <span class="listed">{html.escape(table["columns"][2])}</span>
+      </div>
+      <div class="trend-plot">
+        <svg width="100%" height="100%" aria-hidden="true">
+          <g class="trend-grid">{"".join(grid)}</g>
+          <g class="trend-lines">{"".join(lines)}</g>
+          <g class="trend-points">{"".join(points)}</g>
+        </svg>
+      </div>
+      <figcaption>{text(table["caption"])}</figcaption>
+      <details><summary>View as table</summary>{data_table}</details>
+    </figure>"""
+
+
+def insight_comparison(table: dict) -> str:
+    headings = "".join(f'<th scope="col">{html.escape(label)}</th>' for label in table["columns"])
+    rows = []
+    for label, *values in table["rows"]:
+        cells = "".join(f'<td>{html.escape(value)}</td>' for value in values)
+        rows.append(f'<tr><th scope="row">{html.escape(label)}</th>{cells}</tr>')
+    data_table = f"""<table class="insight-comparison">
+        <caption>{html.escape(table["caption"])}</caption>
+        <thead><tr>{headings}</tr></thead>
+        <tbody>{"".join(rows)}</tbody>
+      </table>"""
+    return insight_trend(table, data_table) if "axis_max" in table else data_table
 
 
 def insight_page(a: dict) -> str:
@@ -1618,10 +1710,11 @@ def insight_page(a: dict) -> str:
     for section in a["sections"]:
         paragraphs = "</p><p>".join(text(p) for p in section["paragraphs"])
         charts = insight_charts(section["charts"], section.get("group", "")) if section.get("charts") else ""
+        comparison = insight_comparison(section["comparison"]) if "comparison" in section else ""
         sections.append(f"""    <section>
       <h2>{html.escape(section["title"])}</h2>
       <p>{paragraphs}{cite_marks(section)}</p>
-      {charts}
+      {charts}{comparison}
     </section>""")
     body = f"""  <main class="wrap brief insight-page">
 {share_toolbar(path, ("/insights/", "Insights"), a["title"], a["tldr"])}

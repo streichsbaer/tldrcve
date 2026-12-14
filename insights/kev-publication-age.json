@@ -1,0 +1,91 @@
+{
+  "slug": "kev-publication-age",
+  "title": "How quickly do CVEs reach KEV?",
+  "published": "2026-12-14",
+  "snapshot": "2026-12-11",
+  "tags": ["CISA KEV", "AI", "CVE trends", "Patch priorities"],
+  "aliases": ["Synology DSM", "CVE-2024-10441", "Apereo CAS", "CrowdStrike", "LLM", "CVE growth", "30 days", "time to KEV"],
+  "headline": "The median time from CVE publication to KEV listing fell from 33 days to 5.5 days in 2026.",
+  "card_line": "The median time from CVE publication to a KEV listing fell from 33 days in January–March to 5.5 days between 1 October and 11 December 2026.",
+  "highlight": "5.5 days.",
+  "tldr": "5.5 days. That was the median time from CVE publication to a listing in CISA’s Known Exploited Vulnerabilities (KEV) catalog for bugs added from 1 October to 11 December 2026. In January–March it was 33 days.",
+  "lead_links": {
+    "CISA": "https://www.cisa.gov/",
+    "Known Exploited Vulnerabilities (KEV) catalog": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"
+  },
+  "intro": "The first attack can happen long before CISA adds a bug to KEV. The 5.5 days measure the gap between two public records.",
+  "cite": [1, 2, 3],
+  "figure": {
+    "stat": "5.5 days",
+    "title": "Median time from CVE publication to KEV listing, 1 Oct–11 Dec 2026.",
+    "unit": "days",
+    "bars": [["Jan–Mar", 33], ["Apr–Jun", 15], ["Jul–Sep", 8], ["1 Oct–11 Dec", 5.5]],
+    "caption": "Median days from CVE publication to KEV listing, grouped by the quarter CISA listed each bug in 2026. The last quarter is incomplete."
+  },
+  "sections": [
+    {
+      "title": "What changed in 2026?",
+      "paragraphs": [
+        "A growing share of KEV entries made the list by day 30 after CVE publication. In January–March, that was 34 of 71 additions (47.9%). From 1 October to 11 December, it was 76 of 96 (79.2%).",
+        "From 1 January to 11 December 2026, 215 of 342 additions (62.9%) reached KEV by day 30, up from 50% in the same period of 2025. The median fell from 30 days to nine. Seven of those 215 were already in KEV before the CVE record was published."
+      ],
+      "comparison": {
+        "caption": "KEV additions in 2026, by the quarter CISA listed them",
+        "columns": ["Period", "By day 30", "Share", "Median"],
+        "rows": [["Jan–Mar", "34 of 71", "47.9%", "33 days"], ["Apr–Jun", "41 of 75", "54.7%", "15 days"], ["Jul–Sep", "64 of 100", "64.0%", "8 days"], ["1 Oct–11 Dec", "76 of 96", "79.2%", "5.5 days"]]
+      },
+      "cite": [1, 2, 3]
+    },
+    {
+      "title": "Is AI behind it?",
+      "paragraphs": [
+        "The CVE Program attributes the rise in published CVEs to AI-driven vulnerability discovery and requests for CVE IDs. We suspect AI is also one reason CVEs are reaching KEV sooner.",
+        "The CVE Program published 20,696 records in the second quarter of 2026 and 36,962 in the third.",
+        "From January through October 2026, 89,835 CVEs were published, up 127% from 39,638 a year earlier. By 11 December, 213 of them were in KEV, up 48% from 144. A smaller share made the list, but that’s 69 more known exploited bugs to check.",
+        "CrowdStrike reported three [Apereo CAS intrusions](/apereo-cas-rce/) over five days in October 2026. It says the attacker used a language model and each intrusion was faster than the last.",
+        "That’s one campaign. KEV has no field for when attacks began or whether attackers used AI. The catalog alone can’t tell us what caused the gap to shrink."
+      ],
+      "comparison": {
+        "caption": "CVEs published January–October, and how many were in KEV by 11 December that year",
+        "columns": ["Year", "CVEs published", "In KEV"],
+        "axis_max": [120000, 240],
+        "rows": [["2022", "20,623", "82"], ["2023", "23,731", "115"], ["2024", "32,437", "108"], ["2025", "39,638", "144"], ["2026", "89,835", "213"]]
+      },
+      "cite": [1, 2, 3, 7, 8]
+    },
+    {
+      "title": "What does a 30-day check miss?",
+      "paragraphs": [
+        "Of the 342 CVEs CISA added from 1 January through 11 December 2026, 127 reached KEV more than 30 days after publication. For 56, at least a year had passed. CISA links seven of those 56 to ransomware campaigns.",
+        "Take [Synology’s DiskStation Manager bug](/synology-dsm/). Synology published its advisory on 5 November 2024, and the CVE Program published CVE-2024-10441 on 19 March 2025. CISA added it to KEV on 18 November 2026, 609 days after CVE publication."
+      ],
+      "cite": [1, 2, 3, 4, 6]
+    },
+    {
+      "title": "What should you do?",
+      "paragraphs": [
+        "List your systems and the software versions they run. Mark which services are reachable from the internet. Remove public access where you don’t need it.",
+        "Check that inventory against the full KEV catalog now. Fix known exploited bugs on internet-facing systems first. Include older devices, even if you closed the original ticket. For Synology, check the DSM version running on each device against the advisory.",
+        "Automatically alert the team responsible as soon as a new KEV entry matches what you run. If CISA adds a bug the day after your monthly review, you could stay exposed for weeks before anyone notices.",
+        "Act on credible reports of attacks even before a bug reaches KEV. CrowdStrike said the suspected Apereo flaw had no CVE ID. CISA needs an assigned ID to list it.",
+        "Follow the vendor’s instructions and verify the fix on every affected system before closing the ticket."
+      ],
+      "cite": [4, 5, 8, 9]
+    }
+  ],
+  "method": "We matched the 1,826 CVEs in CISA’s 11 December 2026 KEV catalog to CVE records by exact ID and excluded rejected records. Day zero is the UTC publication date. We grouped KEV additions by listing date and used 1 January through 11 December for every annual comparison. Negative gaps, where CISA listed an assigned ID before the record was published, count toward the median and the day-30 share. For the year-by-year chart we took CVEs published from January through October and counted those in KEV by 11 December of the same year, so earlier years aren’t given extra time. Of the CVEs published from January through October 2025, 144 had reached KEV by 11 December 2025. A year later, that count was 165. The quarterly CVE totals come from the CVE Program’s Q3 report. The gap doesn’t tell us how long a patch was available.",
+  "sources": [
+    {"title": "CISA · KEV catalog 2026.12.11", "url": "https://github.com/cisagov/kev-data/blob/1f882a9b12d36d6d3d0d29e6b0a02ddba7b501cb/known_exploited_vulnerabilities.json"},
+    {"title": "CVE Program · Published records and publication dates", "url": "https://github.com/CVEProject/cvelistV5/tree/201ba4454f6e2a38fb17164dff76f6ecdd5a2d6a"},
+    {"title": "CISA · Listing dates and ransomware labels", "url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities_schema.json"},
+    {"title": "Synology · DiskStation Manager advisory SA-24:20", "url": "https://www.synology.com/en-global/security/advisory/Synology_SA_24_20"},
+    {"title": "CISA · KEV criteria, assigned IDs and remediation guidance", "url": "https://www.cisa.gov/known-exploited-vulnerabilities"},
+    {"title": "CVE Program · Publication date for CVE-2024-10441", "url": "https://github.com/CVEProject/cvelistV5/blob/201ba4454f6e2a38fb17164dff76f6ecdd5a2d6a/cves/2024/10xxx/CVE-2024-10441.json"},
+    {"title": "CVE Program · Q3 2026 report on AI-driven discovery, CVE requests and publication growth", "url": "https://www.cve.org/Media/News/item/blog/2026/11/17/CVE-Program-Report-for-Q3"},
+    {"title": "CrowdStrike · AI assistance in three Apereo CAS intrusions, 7 December 2026", "url": "https://www.crowdstrike.com/en-us/blog/crowdstrike-observed-llm-assisted-campaign-against-apereo-cas/"},
+    {"title": "CISA · #StopRansomware Guide on asset inventories, internet exposure and patch priorities", "url": "https://www.cisa.gov/stopransomware/ransomware-guide"}
+  ],
+  "changes": [
+    {"date": "2026-12-14", "text": "Published."}
+  ]
+}

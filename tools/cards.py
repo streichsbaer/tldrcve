@@ -141,26 +141,32 @@ def text_card(right, kicker, title, line):
 
 
 # Only include these styles in the chart cards so their layout can change independently.
+# The question leads, the answer sits beside one bold number, and only the number, question and chart values are bold.
 INSIGHT_CSS = """
 .top{display:grid;grid-template-columns:1fr auto 1fr}
 .top .url{justify-self:end}
 .main.research{gap:16px}
-.research .count{display:flex;justify-content:space-between;align-items:baseline;font:500 26px/1.2 "Instrument Sans",sans-serif;color:#4a443a;margin:-8px 0 8px}
-.research time{font:600 23px/1 "IBM Plex Mono",monospace;white-space:nowrap}
-.finding{display:flex;align-items:center;gap:38px}
-.finding h1{font-size:126px;letter-spacing:-0.035em}
-.finding p{margin:0;font:800 38px/1.12 "Schibsted Grotesk",sans-serif;letter-spacing:-0.025em;text-wrap:balance}
+.research .q{font:800 56px/1.02 "Schibsted Grotesk",sans-serif;letter-spacing:-0.035em;margin:0;text-wrap:balance}
+.research .answer{display:flex;align-items:center;gap:26px}
+.research .answer b{flex:none;font:800 84px/1 "Schibsted Grotesk",sans-serif;letter-spacing:-0.045em;white-space:nowrap}
+.research .answer span{font:500 31px/1.18 "Instrument Sans",sans-serif;color:#4a443a;text-wrap:balance}
 .breakdown,.legend{display:flex;color:#17150f}
-.breakdown{height:76px;border:3px solid;font:800 40px/1 "Schibsted Grotesk",sans-serif}
+.breakdown{height:68px;border:3px solid;font:700 34px/1 "Instrument Sans",sans-serif}
 .breakdown span{display:grid;place-items:center;background:var(--color)}
 .breakdown span+span{box-shadow:inset 3px 0 currentColor}
-.legend{justify-content:space-between;font:700 28px/1.2 "Instrument Sans",sans-serif;margin-top:6px}
-.legend span{display:flex;align-items:center;gap:12px}
-.legend span::before{content:"";width:22px;height:22px;border:2px solid;border-radius:4px;background:var(--color)}
+.legend{justify-content:space-between;font:500 26px/1 "Instrument Sans",sans-serif;color:#4a443a}
+.legend span{display:flex;align-items:center;gap:10px}
+.legend span::before{content:"";width:20px;height:20px;border:2px solid #17150f;border-radius:4px;background:var(--color)}
 :is(.breakdown,.legend) span:nth-child(1){--color:#dbcdfa}
 :is(.breakdown,.legend) span:nth-child(2){--color:#ffe066}
 :is(.breakdown,.legend) span:nth-child(3){--color:#87d6c0}
 :is(.breakdown,.legend) span:nth-child(4){--color:#e7e0d2}
+.columns{display:flex;align-items:flex-end;gap:22px;height:150px}
+.columns div{flex:1;display:flex;flex-direction:column;justify-content:flex-end;height:100%;gap:8px}
+.columns i{flex:none;display:block;background:#dbcdfa;border:3px solid #17150f;border-radius:6px 6px 0 0}
+.columns div:last-child i{background:#17150f}
+.columns em{font:700 30px/1 "Instrument Sans",sans-serif;font-style:normal;text-align:center}
+.columns small{font:500 22px/1 "Instrument Sans",sans-serif;text-align:center;color:#4a443a}
 """
 
 
@@ -169,18 +175,21 @@ def insight_card(article):
     if not figure:
         return text_card("tldrcve.com/insights", "Insights", article["headline"], article["card_line"])
 
-    # Use the article's counts for the bar widths and labels, in the same order as the legend.
-    segments, legend = [], []
-    for label, count in figure["rows"]:
-        segments.append(f'<span style="flex:{count}">{count:,}</span>')
-        legend.append(f'<span>{html.escape(label)}</span>')
+    if "rows" in figure:  # counts that make up one whole, in the same order as the legend
+        segments = "".join(f'<span style="flex:{count}">{count:,}</span>' for _, count in figure["rows"])
+        legend = "".join(f'<span>{html.escape(label)}</span>' for label, _ in figure["rows"])
+        chart = f'<div class="breakdown">{segments}</div><div class="legend">{legend}</div>'
+    else:  # one value per period, scaled to the largest
+        top = max(v for _, v in figure["bars"])
+        chart = '<div class="columns">' + "".join(
+            f'<div><em>{v:g}</em><i style="height:{50 * v / top:.2f}%"></i><small>{html.escape(label)}</small></div>'
+            for label, v in figure["bars"]) + "</div>"
     return f"""{header("tldrcve.com/insights", center="INSIGHTS")}
 <style>{INSIGHT_CSS}</style>
 <div class="main research">
-  <div class="finding"><h1>{html.escape(figure["stat"])}</h1><p>{html.escape(figure["title"])}</p></div>
-  <p class="count">{html.escape(article["headline"])}<time>{build.long_date(article["snapshot"])}</time></p>
-  <div class="breakdown">{"".join(segments)}</div>
-  <div class="legend">{"".join(legend)}</div>
+  <p class="q">{html.escape(article["title"])}</p>
+  <div class="answer"><b>{html.escape(figure["stat"])}</b><span>{html.escape(figure["title"])}</span></div>
+  {chart}
 </div>"""
 
 
