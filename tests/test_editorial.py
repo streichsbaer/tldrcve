@@ -87,6 +87,45 @@ class Cards(unittest.TestCase):
                     self.assertEqual(set(root.iterdir()), {manifest, old})
 
 
+class WeeklyReviews(unittest.TestCase):
+    def test_week_50_chart_and_card_use_the_same_entries(self):
+        wk = next(w for w in build.WEEKS if w["week"] == "2026-W50")
+        pages = [json.loads(p.read_text()) for p in build.CONTENT.glob("*.json")]
+        page = build.week_page(wk, pages)
+        self.assertIn("14 new vulnerability pages · 4 incidents · 19 pages updated", page)
+        self.assertIn("See all 12 entries and sources", page)
+        self.assertIn('href="/vite-dev-server/"', page)
+        self.assertIn('href="https://www.cve.org/CVERecord?id=CVE-2026-144435"', build.week_page(wk, []))
+        for output in (page, cards.weekly_card(wk)):
+            self.assertIn("11 of 12", output)
+            self.assertIn(wk["kev_review"]["headline"], output)
+            self.assertIn('<b>6</b><svg', output)
+            self.assertIn('<b>0</b><svg', output)
+        self.assertNotIn('class="week-signal', build.week_page(build.WEEKS[0], pages))
+
+    def test_kev_entries_require_distinct_cves_in_the_right_week(self):
+        wk = next(w for w in build.WEEKS if w["week"] == "2026-W50")
+        review = wk["kev_review"]
+        row = review["entries"][0]
+        for entries in ([row, row], [dict(row, added="2026-12-06")], [dict(row, due="2026-12-01")], []):
+            self.assertTrue(build.weekly_review_checks(dict(wk, kev_review=dict(review, entries=entries))))
+
+    def test_weekly_details_keep_paragraphs_and_link_sources(self):
+        wk = {"week": "2026-W50", "tldr": "Check both updates.",
+              "intro": "See [IIS](/iis-access-bypass/).\n\nA & B.",
+              "sources": [{"title": "Dates & scope", "url": "https://example.org/?a=1&b=2"}]}
+        with patch.object(build, "WEEKS", [wk]):
+            page = build.week_page(wk, [])
+        self.assertIn('<p>See <a href="/iis-access-bypass/">IIS</a>.</p><p>A &amp; B.</p>', page)
+        self.assertIn('<a href="https://example.org/?a=1&amp;b=2">Dates &amp; scope</a>', page)
+
+    def test_weekly_sources_need_a_title_and_https_url(self):
+        for source in ({"title": "Example", "url": "http://example.org"}, {"url": "https://example.org"}):
+            wk = {"week": "2026-W50", "sources": [source]}
+            with patch.object(build, "WEEKS", [wk]):
+                self.assertTrue(any("source title and HTTPS URL" in w for w in build.editor_checks([])))
+
+
 class Insights(unittest.TestCase):
     def test_home_features_newest_insight_and_links_to_archive(self):
         newest = build.INSIGHTS[0]

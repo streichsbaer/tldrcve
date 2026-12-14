@@ -193,6 +193,41 @@ def insight_card(article):
 </div>"""
 
 
+WEEK_CSS = """
+.week-days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:clamp(5px,1vw,13px);padding:0;margin:0;list-style:none;font-family:var(--sans);font-variant-numeric:tabular-nums}
+.week-days li{text-align:center;min-width:0}
+.week-days div{height:110px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;border-bottom:2px solid var(--ink)}
+.week-days b{font-size:19px;line-height:1.2;margin-bottom:5px}
+.week-days svg{overflow:visible;display:block}
+.week-days rect{stroke:var(--ink);stroke-width:2;fill:#dbcdfa}
+.week-days .post rect{fill:#ffe066}
+.week-days span{display:block;margin-top:6px;font-size:14px;color:var(--ink-2)}
+
+:root{--ink:#17150f;--ink-2:#4a443a;--sans:"Instrument Sans",sans-serif}
+.top{display:grid;grid-template-columns:1fr auto 1fr}
+.top .url{justify-self:end}
+body{gap:0}
+.main{justify-content:center;gap:37px;padding-top:36px}
+h1{font-size:56px;letter-spacing:-.03em}
+.chart-row{display:grid;grid-template-columns:410px 1fr;align-items:center;gap:42px}
+.stat{font:800 98px/.96 "Schibsted Grotesk";letter-spacing:-.035em;word-spacing:4px}
+.blurb{font:500 32px/1.2 var(--sans);margin:18px 0 0;color:var(--ink-2)}
+.week-days div{height:148px;border-width:3px}
+.week-days b{font-size:30px}
+.week-days span{font-size:23px;margin-top:10px}
+"""
+
+
+def weekly_card(wk):
+    review = wk["kev_review"]
+    stat, bars = build.weekly_chart(wk, height=96)
+    return f"""{header(build.week_label(wk["week"]), center=build.week_title(wk["week"]).upper())}
+<style>{WEEK_CSS}</style>
+<div class="main"><h1>{html.escape(review["headline"])}</h1>
+<div class="chart-row"><div><div class="stat">{stat}</div>
+<p class="blurb">new CISA KEV entries came after {html.escape(review["event"])}.</p></div>{bars}</div></div>"""
+
+
 def product_card(v, n_bugs):
     lines = [(l["line"], l["latest"], False) for l in v["lines"]] + [(u["line"], "No fix", True) for u in v.get("unfixed", [])]
     fixed = [x for x in lines if not x[2]]
@@ -258,6 +293,9 @@ def documents(all_c):
                                   "New pages, what changed, and the patch days coming up.")
     for wk in build.WEEKS:
         w = wk["week"]
+        if wk.get("kev_review"):
+            cards[f"week/{build.week_slug(w)}"] = weekly_card(wk)
+            continue
         d = build.week_data(w, all_c)
         cards[f"week/{build.week_slug(w)}"] = text_card(f"tldrcve.com/week/{build.week_slug(w)}", f"{build.week_title(w)}: Weekly review",
                                                         build.week_label(w),

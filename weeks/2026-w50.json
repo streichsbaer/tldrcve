@@ -1,0 +1,425 @@
+{
+  "week": "2026-W50",
+  "tldr": "CISA added 11 of the week’s 12 entries to its Known Exploited Vulnerabilities catalog after Patch Tuesday. Seven had weekend due dates. If you patched IIS on 8 Dec, check for the separate Windows update Microsoft released on 10 Dec.",
+  "intro": "Microsoft’s 8 Dec .NET Framework update fixed [NemesIIS](/nemesiis/). Two days later, Microsoft released a separate Windows update for an [IIS access bypass](/iis-access-bypass/). Attackers exploited both flaws.",
+  "sources": [
+    {
+      "title": "CISA’s KEV catalog, 11 Dec 2026",
+      "url": "https://github.com/cisagov/kev-data/blob/1f882a9b12d36d6d3d0d29e6b0a02ddba7b501cb/known_exploited_vulnerabilities.json"
+    },
+    {
+      "title": "How CISA sets federal deadlines",
+      "url": "https://www.cisa.gov/news-events/directives/bod-26-04-implementation-guidance-prioritizing-security-updates-based-risk"
+    },
+    {
+      "title": "Microsoft’s guidance on the two IIS updates",
+      "url": "https://www.microsoft.com/en-us/msrc/blog/2026/12/customer-guidance-for-the-out-of-band-iis-security-update-cve-2026-105519"
+    }
+  ],
+  "kev_review": {
+    "headline": "Patched IIS on Tuesday? Check again.",
+    "event": "Patch Tuesday",
+    "after": "2026-12-08",
+    "caption": "Nine entries had federal due dates just three days after listing. Four fell on Saturday and three on Sunday.",
+    "comparison": "Nine of our 14 new vulnerability pages covered a bug in KEV by the end of Week 50, up from three of 14 at the end of [Week 49](/week/2026-w49/).",
+    "priorities": [
+      {
+        "label": "[IIS](/iis-access-bypass/)",
+        "text": "Verify both fixes where they apply and check for signs of a break-in. CISA links NemesIIS to ransomware campaigns."
+      },
+      {
+        "label": "[Exchange](/exchange-owa-xss/)",
+        "text": "If you run Exchange on premises, verify that the Outlook on the web mitigation is active. The December updates alone don’t cover this flaw."
+      },
+      {
+        "label": "[PostHog](/posthog-breach/)",
+        "text": "An attacker stole 329 AI provider keys. Replace any secret you sent in a prompt, event or trace, even if you got no email."
+      }
+    ],
+    "entries": [
+      {
+        "cve": "CVE-2026-145693",
+        "product": "Microsoft Exchange Server",
+        "added": "2026-12-07",
+        "due": "2026-12-10"
+      },
+      {
+        "cve": "CVE-2026-131530",
+        "product": "Cisco Secure Email Gateway",
+        "added": "2026-12-09",
+        "due": "2026-12-12"
+      },
+      {
+        "cve": "CVE-2026-144435",
+        "product": "F5 AI Guardrails and Red Team",
+        "added": "2026-12-09",
+        "due": "2026-12-23"
+      },
+      {
+        "cve": "CVE-2026-145717",
+        "product": "F5 BIG-IP APM",
+        "added": "2026-12-09",
+        "due": "2026-12-12"
+      },
+      {
+        "cve": "CVE-2026-52910",
+        "product": "Linux Kernel",
+        "added": "2026-12-09",
+        "due": "2026-12-12"
+      },
+      {
+        "cve": "CVE-2026-23871",
+        "product": "Meta Platforms WhatsApp",
+        "added": "2026-12-09",
+        "due": "2026-12-23"
+      },
+      {
+        "cve": "CVE-2026-142748",
+        "product": "Microsoft .NET Framework (NemesIIS)",
+        "added": "2026-12-09",
+        "due": "2026-12-12"
+      },
+      {
+        "cve": "CVE-2026-147577",
+        "product": "Fortinet FortiAnalyzer and FortiManager",
+        "added": "2026-12-10",
+        "due": "2026-12-13"
+      },
+      {
+        "cve": "CVE-2026-136858",
+        "product": "JetBrains TeamCity",
+        "added": "2026-12-10",
+        "due": "2026-12-13"
+      },
+      {
+        "cve": "CVE-2026-105519",
+        "product": "Microsoft IIS",
+        "added": "2026-12-10",
+        "due": "2026-12-13"
+      },
+      {
+        "cve": "CVE-2026-0342",
+        "product": "Palo Alto Networks PAN-OS",
+        "added": "2026-12-10",
+        "due": "2026-12-24"
+      },
+      {
+        "cve": "CVE-2026-140097",
+        "product": "Vite",
+        "added": "2026-12-11",
+        "due": "2026-12-14"
+      }
+    ]
+  },
+  "snapshot": {
+    "start": "2026-12-07",
+    "end": "2026-12-13",
+    "new": [
+      "nemesiis",
+      "cisco-esa-antispam",
+      "fortimanager-auth-bypass",
+      "teamcity-agent-takeover",
+      "apereo-cas-rce",
+      "latitude-sh-incident",
+      "exchange-owa-xss",
+      "hashicorp-ci-hack",
+      "pan-os-saml",
+      "posthog-breach",
+      "f5-apm-vdi-rce",
+      "iis-access-bypass",
+      "linux-bpf-reuseport",
+      "orjson",
+      "apexx-breach",
+      "teamviewer-rce",
+      "apache-2-4-72",
+      "iis2bleed"
+    ],
+    "changed": [
+      [
+        "2026-12-13",
+        "orjson",
+        "Home Assistant 2026.12.2 replaces orjson. Update to restore Home Assistant Link remote access. Music Assistant and ESPHome have separate updates."
+      ],
+      [
+        "2026-12-12",
+        "whatsapp-nov-2026",
+        "CISA added the Android IP leak (CVE-2026-23871) to KEV on 9 Dec 2026. The other two bugs remain off the list. Our advice is unchanged."
+      ],
+      [
+        "2026-12-12",
+        "vite-dev-server",
+        "Attackers are exploiting exposed Vite dev servers (Unit 42, 10 Dec), and CISA added it to KEV on 11 Dec 2026. Dev servers behind a reverse proxy count as exposed too (Unit 42). Scare level raised; added signs of a break-in to look for."
+      ],
+      [
+        "2026-12-12",
+        "tomcat-2026-11-19",
+        "The December releases fix the TLS-PSK cluster bug. If you installed the November update and use TLS-PSK with TLS 1.3, update again. EncryptInterceptor remains unfixed."
+      ],
+      [
+        "2026-12-12",
+        "teamviewer-rce",
+        "TeamViewer's bulletin still withholds the technical details. No CISA KEV listing. The update advice stands."
+      ],
+      [
+        "2026-12-12",
+        "sap-github-incident",
+        "We checked SAP's News Center and the cited reporting again. We found no affected release or package name there."
+      ],
+      [
+        "2026-12-12",
+        "openssl-encodeblock",
+        "An alternative proposal would leave the existing function unchanged. We now stress checking input size in your own code. Neither 4.1.1 nor 4.0.4 fixes this bug."
+      ],
+      [
+        "2026-12-12",
+        "nemesiis",
+        "Siemens lists Desigo CC family V8 through V10, SiPass and Siveillance Video as affected. It recommends Windows and .NET updates."
+      ],
+      [
+        "2026-12-12",
+        "linux-sctp-root",
+        "The kernel fix now has an ID, CVE-2026-143534. Stable Linux releases and Debian 12 and 13 have fixes. Update and reboot where a fixed package is available."
+      ],
+      [
+        "2026-12-12",
+        "latitude-sh-incident",
+        "Megaport confirmed five compromised servers in its preliminary review and possible access to a customer database. The API and dashboard are partly back. Keep following Latitude.sh's precautions."
+      ],
+      [
+        "2026-12-12",
+        "iis2bleed",
+        "Added Siemens product guidance, including the different update requirements for SIPORT and other affected installations."
+      ],
+      [
+        "2026-12-12",
+        "hexpm-break-in",
+        "Hex traced the requests to an accidental test on the live site and ruled out a bulk read. We've lowered the incident rating and no longer count this as a reported attack. Change your password, reset 2FA and update Hex or rebar3."
+      ],
+      [
+        "2026-12-12",
+        "hashicorp-ci-hack",
+        "HashiCorp confirmed HCP Terraform access and notified affected customers. It verified its releases and found no evidence its Signore1 signing key was taken. That finding doesn't settle what happened to the other CI credentials researchers listed."
+      ],
+      [
+        "2026-12-12",
+        "grafana-2026-11-24",
+        "Grafana identified all three bugs. The contact point issue requires permission to test a contact point, which Editors have by default. Added affected ranges and the link to an earlier snapshot fix."
+      ],
+      [
+        "2026-12-12",
+        "exchange-owa-xss",
+        "CISA added this bug to KEV on 7 Dec 2026. Microsoft updated the automatic mitigation and changed the EOMT instructions to use the December CVE. The December security updates still leave this bug open. Verify the mitigation even after updating."
+      ],
+      [
+        "2026-12-12",
+        "apereo-cas-rce",
+        "Linked the page for the Linux kernel bug the attacker tried to use (CVE-2026-52910)."
+      ],
+      [
+        "2026-12-11",
+        "apache-http2",
+        "2.4.71 fixes this CVE, but not the separate h2oodwink bug, CVE-2026-137827. See [Apache 2.4.72](/apache-2-4-72/) for the newer fixes and conditions; update to 2.4.72 or a fixed distro package."
+      ],
+      [
+        "2026-12-10",
+        "nemesiis",
+        "Now Patch now: attackers are using it (Rapid7, Unit 42), public exploit code is out, and CISA added it to KEV on 9 Dec 2026. Added signs of a break-in to look for and our advice to change the machine key on servers that were hit."
+      ],
+      [
+        "2026-12-08",
+        "teamviewer-rce",
+        "Clearer on who is affected: fixed builds on older lines aren't affected, and the Assist AR apps and Android SDK are. TeamViewer's server-side block covers connections through its servers; it doesn't say whether LAN connections are affected. We no longer say a client that isn't running is out of reach; TeamViewer hasn't said how the attack works."
+      ],
+      [
+        "2026-12-07",
+        "post-quantum",
+        "Upstream OpenSSH switched ssh-keygen's default key type from Ed25519 to ECDSA P-384 on 3 Dec 2026 (not yet released, no reason given); added to the SSH step. Anthropic and OpenAI say their researchers separately found the weaknesses the government referred to on 2 Dec, that they are unrelated to Anthropic's lattice papers (our claim \"The lattice paper is what the government warned about\" is now False), and that they'll move their own systems to post-quantum by the first half of 2027; added to claims, timeline and deadlines. Two anonymous sources told Reuters that Google, OpenAI and Anthropic paused AI cryptography research at NSA's request and that NSA is weighing limits on it; new claim, \"NSA asked AI labs to pause cryptography research\" (unconfirmed), and timeline line."
+      ],
+      [
+        "2026-12-07",
+        "azure-apim-secrets",
+        "Microsoft published CVE-2026-139934 on 3 Dec and CISA added it to its exploited-bugs list (KEV) on 4 Dec; this page said there was neither. Microsoft now also says to rotate the Key Vault secrets APIM references, and that secrets rotated after its 21 or 24 Nov notices don't need rotating again. New step: check Service Health for impacted resources."
+      ]
+    ],
+    "releases": [
+      [
+        "2026-12-11",
+        "linux-kernel",
+        "Linux kernel",
+        "RHEL 9",
+        "5.14.0-741.35.1.el9_9"
+      ],
+      [
+        "2026-12-11",
+        "linux-kernel",
+        "Linux kernel",
+        "RHEL 8",
+        "4.18.0-553.197.1.el8_10"
+      ],
+      [
+        "2026-12-09",
+        "tomcat",
+        "Apache Tomcat",
+        "10.1",
+        "10.1.63"
+      ],
+      [
+        "2026-12-09",
+        "apache-httpd",
+        "Apache httpd",
+        "2.4",
+        "2.4.72"
+      ],
+      [
+        "2026-12-08",
+        "vite",
+        "Vite",
+        "8.4",
+        "8.4.2"
+      ],
+      [
+        "2026-12-08",
+        "tomcat",
+        "Apache Tomcat",
+        "11.0",
+        "11.0.30"
+      ],
+      [
+        "2026-12-08",
+        "tomcat",
+        "Apache Tomcat",
+        "9.0",
+        "9.0.125"
+      ],
+      [
+        "2026-12-08",
+        "linux-kernel",
+        "Linux kernel",
+        "Ubuntu 26.04",
+        "7.0.0-48.48"
+      ],
+      [
+        "2026-12-08",
+        "linux-kernel",
+        "Linux kernel",
+        "Ubuntu 24.04",
+        "6.8.0-155.155"
+      ],
+      [
+        "2026-12-07",
+        "teamviewer",
+        "TeamViewer",
+        "15.84",
+        "15.84.7"
+      ]
+    ],
+    "ahead": [
+      {
+        "date": "2026-12-14",
+        "kind": "deadline",
+        "title": "CISA deadline: TYPO3 form upload",
+        "product": "TYPO3 CMS",
+        "note": "CISA's fix-by date for US federal civilian agencies.",
+        "expected": false,
+        "url": "/typo3-form-upload/",
+        "source": "",
+        "match": "typo3 form upload typo3 cms cve-2026-125160 typo3 typo3 cms ext:form form framework typo3/cms-form fileupload imageupload typo3-core-sa-2026-029 typo3-core-sa-2026-032 information disclosure path disclosure xss cross-site scripting cve-2026-125163"
+      },
+      {
+        "date": "2026-12-14",
+        "kind": "deadline",
+        "title": "CISA deadline: Vite dev server",
+        "product": "Vite",
+        "note": "CISA's fix-by date for US federal civilian agencies.",
+        "expected": false,
+        "url": "/vite-dev-server/",
+        "source": "",
+        "match": "vite dev server vite cve-2026-140097 ghsa-p4f5-76q4-ffq7 vite vitejs vite-plus rolldown dev server --host server.host __vite-browser-external rce remote code execution cve-2026-140097 ghsa-p4f5-76q4-ffq7"
+      },
+      {
+        "date": "2026-12-15",
+        "kind": "patch-day",
+        "title": "Oracle Critical Security Patch Update",
+        "product": "Oracle",
+        "note": "Oracle's newer update stream, eight times a year, complementing the quarterly Critical Patch Updates.",
+        "expected": false,
+        "url": "https://www.oracle.com/security-alerts/",
+        "source": "Oracle: Critical Security Patch Update dates"
+      },
+      {
+        "date": "2026-12-16",
+        "kind": "pending",
+        "title": "PAN-OS SAML: If your hotfix is still pending",
+        "product": "Palo Alto Networks PAN-OS",
+        "note": "We'll check again by this date.",
+        "expected": true,
+        "url": "/pan-os-saml/",
+        "source": "",
+        "match": "pan-os saml palo alto networks pan-os cve-2026-0342 palo alto networks pan-os panos globalprotect globalprotect vpn clientless vpn prisma access panorama pa-series vm-series m-series saml single sign-on sso user-id captive portal denial of service cwe-347"
+      },
+      {
+        "date": "2026-12-17",
+        "kind": "deadline",
+        "title": "CISA deadline: Acronis cPanel bug",
+        "product": "Acronis Backup plugin",
+        "note": "CISA's fix-by date for US federal civilian agencies.",
+        "expected": false,
+        "url": "/acronis-backup-plugin/",
+        "source": "",
+        "match": "acronis cpanel bug acronis backup plugin cve-2026-87887 acronis acronis backup acronis backup plugin acronis cyber protect cpanel whm cpanel & whm plesk acronis backup extension for plesk sec-12645 sec-10986 web hosting msp information disclosure improper authorization cwe-863 cve-2026-87887 cve-2026-87886"
+      },
+      {
+        "date": "2026-12-17",
+        "kind": "release",
+        "title": "PHP releases",
+        "product": "PHP",
+        "note": "Not announced yet: PHP releases on a four-week cycle, and the last ones were on 19 Nov.",
+        "expected": true,
+        "url": "https://www.php.net/archive/2026.php#2026-11-18-1",
+        "source": "php.net: PHP's regular four-week release cycle"
+      },
+      {
+        "date": "2026-12-23",
+        "kind": "deadline",
+        "title": "CISA deadline: WhatsApp Nov fixes",
+        "product": "WhatsApp",
+        "note": "CISA's fix-by date for US federal civilian agencies.",
+        "expected": false,
+        "url": "/whatsapp-nov-2026/",
+        "source": "",
+        "match": "whatsapp nov fixes whatsapp cve-2026-23871 cve-2026-102769 cve-2026-44908 whatsapp whatsapp business meta click to whatsapp ad reply ip address order details sql injection meta ai private processing cve-2026-23871 cve-2026-102769 cve-2026-44908"
+      },
+      {
+        "date": "2026-12-24",
+        "kind": "deadline",
+        "title": "CISA deadline: PAN-OS SAML",
+        "product": "Palo Alto Networks PAN-OS",
+        "note": "CISA's fix-by date for US federal civilian agencies.",
+        "expected": false,
+        "url": "/pan-os-saml/",
+        "source": "",
+        "match": "pan-os saml palo alto networks pan-os cve-2026-0342 palo alto networks pan-os panos globalprotect globalprotect vpn clientless vpn prisma access panorama pa-series vm-series m-series saml single sign-on sso user-id captive portal denial of service cwe-347"
+      },
+      {
+        "date": "2027-01-05",
+        "kind": "release",
+        "title": "Chrome 160 stable",
+        "product": "Chrome",
+        "note": "Google's scheduled stable release day. Chrome updates itself; relaunch it to finish.",
+        "expected": false,
+        "url": "https://chromiumdash.appspot.com/schedule",
+        "source": "Chromium: release schedule"
+      },
+      {
+        "date": "2027-01-12",
+        "kind": "patch-day",
+        "title": "Windows Patch Tuesday",
+        "product": "Microsoft Windows",
+        "note": "Windows monthly security updates come out on the second Tuesday of each month.",
+        "expected": false,
+        "url": "https://learn.microsoft.com/en-us/windows/deployment/update/release-cycle",
+        "source": "Microsoft: Windows monthly security update, second Tuesday of each month"
+      }
+    ]
+  }
+}
