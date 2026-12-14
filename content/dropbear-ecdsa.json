@@ -1,0 +1,182 @@
+{
+  "slug": "dropbear-ecdsa",
+  "name": "Dropbear ECDSA",
+  "aliases": [
+    "dropbear ssh",
+    "dbclient",
+    "openwrt",
+    "router",
+    "libtomcrypt",
+    "host key",
+    "private key",
+    "timing leak",
+    "nistp256",
+    "p-256"
+  ],
+  "cves": [
+    "CVE-2026-146431"
+  ],
+  "product": "Dropbear SSH",
+  "disclosed": "2026-12-09",
+  "news": "2026-12-14",
+  "updated": "2026-12-14",
+  "recheck": "2026-12-15",
+  "verdict": "if",
+  "tile_line": "The server’s private key can leak before login.",
+  "tldr": "Dropbear SSH can leak private keys, letting someone impersonate your server. No known attacks. If Dropbear signs with ECDSA, install 2026.95 or your vendor’s fix and patch LibTomCrypt too if your system supplies it.",
+  "summary": "A stolen host key alone won’t let someone log in to your server. A stolen user key could let them sign in to accounts that trust it. With ideal timing measurements, Dropbear estimates that a P-256 key could leak after 1,300 to 2,000 signatures on a 32-bit system or 1.3 to 2 million on a 64-bit system.",
+  "status": {
+    "exploit": "none",
+    "attacks": "none",
+    "kev": null,
+    "no_login": true,
+    "scare": 2.7
+  },
+  "status_cite": {
+    "exploit": [1, 2],
+    "attacks": [1, 3],
+    "kev": [3],
+    "no_login": [1, 4, 21]
+  },
+  "affected": [
+    {
+      "label": "Your Dropbear installation still needs a fix",
+      "text": "The CVE lists Dropbear from 2013.62 up to, but excluding, 2026.95. Check for fixes from your distribution. Even with 2026.95, a build that uses the system’s LibTomCrypt needs that library patched too. For the client, use `dbclient -V`.",
+      "cmd": "dropbear -V",
+      "cite": [1, 2, 5, 6, 7, 13]
+    },
+    {
+      "label": "Dropbear signs with an ECDSA key",
+      "text": "Your server can use an ECDSA host key before you log in, even if you log in with Ed25519. Check all its host keys. Dropbear can generate them on demand with `-R`. On the client, check which key `dbclient` uses to sign in.",
+      "cite": [1, 2, 4, 5, 6, 8, 21]
+    }
+  ],
+  "do": [
+    {
+      "label": "Check internet-facing servers first",
+      "text": "The server signs before login. We’d prioritise 32-bit devices with a P-256 host key because far fewer signatures could expose it. For a user key, we’d worry about repeated logins to an untrusted server. A passive observer shouldn’t see those signatures inside the encrypted session.",
+      "cite": [1, 2, 4, 8, 15, 20, 21]
+    },
+    {
+      "label": "On OpenWrt, check the build",
+      "text": "OpenWrt 24.10.8 and 25.12.6 have ECDSA off by default. Check custom builds and older snapshots. The main branch enabled ECDSA by default except on small-flash devices before it took the fix on 10 Dec 2026. The 25.12 branch took both changes together.",
+      "cite": [9, 10, 11, 12, 16, 17, 18, 19]
+    },
+    {
+      "label": "Update Dropbear and check the library",
+      "text": "Dropbear 2026.95 fixes its bundled LibTomCrypt. If your build uses the system copy, that library needs its own patch. On a router, we’d check the firmware vendor’s update for this CVE.",
+      "versions": ["dropbear"],
+      "cite": [1, 2, 13, 14, 20]
+    },
+    {
+      "label": "On Debian, check both packages",
+      "text": "Bookworm has fixes in `dropbear` 2022.83-1+deb12u4 and `libtomcrypt` 1.18.2-6+deb12u1. Debian still listed both as vulnerable in Trixie on 14 Dec 2026.",
+      "cite": [7]
+    },
+    {
+      "label": "Which keys need replacing?",
+      "text": "If an affected copy of Dropbear never signed with a key, we’d keep it. After patching, we’d replace ECDSA host keys exposed to untrusted connections and ECDSA user keys used repeatedly with an untrusted server. Verify new host fingerprints with the server owner and remove old user keys from accounts that trust them.",
+      "cite": [1, 2, 4, 5, 8, 15]
+    }
+  ],
+  "fixed_in": {
+    "dropbear": {
+      "2026": "2026.95"
+    }
+  },
+  "sources": [
+    {
+      "title": "CVE record and CISA assessment on the affected versions, both key types, privileges and exploitation",
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-146431"
+    },
+    {
+      "title": "Dropbear 2026.95 release notes on ECDSA timing, signature estimates and the system library",
+      "url": "https://github.com/mkj/dropbear/releases/tag/DROPBEAR_2026.95",
+      "date": "2026-12-09"
+    },
+    {
+      "title": "CISA Known Exploited Vulnerabilities catalog",
+      "url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json"
+    },
+    {
+      "title": "SSH architecture, section 4.1 on how host keys identify the server",
+      "url": "https://www.rfc-editor.org/rfc/rfc4251.html#section-4.1"
+    },
+    {
+      "title": "Dropbear server manual on version checks, host keys and authorised user keys",
+      "url": "https://manpages.debian.org/trixie/dropbear-bin/dropbear.8.en.html"
+    },
+    {
+      "title": "Dropbear client manual on version checks and identity files",
+      "url": "https://manpages.debian.org/trixie/dropbear-bin/dbclient.1.en.html"
+    },
+    {
+      "title": "Debian security tracker for Dropbear and LibTomCrypt",
+      "url": "https://security-tracker.debian.org/tracker/CVE-2026-146431"
+    },
+    {
+      "title": "SSH authentication, section 7 on how a client uses a user key",
+      "url": "https://www.rfc-editor.org/rfc/rfc4252.html#section-7"
+    },
+    {
+      "title": "OpenWrt 25.12.6 build options with ECDSA disabled by default",
+      "url": "https://github.com/openwrt/openwrt/blob/v25.12.6/package/network/services/dropbear/Config.in#L864-L877"
+    },
+    {
+      "title": "OpenWrt 25.12 branch update with the default change and the fix",
+      "url": "https://github.com/openwrt/openwrt/pull/27306"
+    },
+    {
+      "title": "OpenWrt enables ECDSA by default except on small-flash builds",
+      "url": "https://github.com/openwrt/openwrt/commit/24268233227ea1007de1d36cde586f410e76e009"
+    },
+    {
+      "title": "OpenWrt updates the 25.12 branch to Dropbear 2026.95",
+      "url": "https://github.com/openwrt/openwrt/commit/d8db73cb9189bdace15bf52163750384359389d7"
+    },
+    {
+      "title": "Dropbear maintainer Matt Johnston confirms the bundled fix and identifies the separate library fix",
+      "url": "https://lists.ucc.gu.uwa.edu.au/pipermail/dropbear/2026q4/002409.html",
+      "date": "2026-12-11"
+    },
+    {
+      "title": "Dropbear project on its SSH server, client and use in wireless routers",
+      "url": "https://matt.ucc.asn.au/dropbear/dropbear.html"
+    },
+    {
+      "title": "Dropbear maintainer on why a passive observer shouldn’t see user signatures",
+      "url": "https://news.ycombinator.com/item?id=50884872"
+    },
+    {
+      "title": "OpenWrt 24.10.8 build option for elliptic curve support",
+      "url": "https://github.com/openwrt/openwrt/blob/v24.10.8/package/network/services/dropbear/Config.in#L13-L28"
+    },
+    {
+      "title": "OpenWrt 24.10.8 ties Dropbear ECDSA to that build option",
+      "url": "https://github.com/openwrt/openwrt/blob/v24.10.8/package/network/services/dropbear/Makefile#L147"
+    },
+    {
+      "title": "OpenWrt main branch enables ECDSA by default except on small-flash builds",
+      "url": "https://github.com/openwrt/openwrt/commit/fe4bb132561130e85cc87f27691e55ca9ac5cd20"
+    },
+    {
+      "title": "OpenWrt main branch updates Dropbear to 2026.95",
+      "url": "https://github.com/openwrt/openwrt/pull/27374",
+      "date": "2026-12-10"
+    },
+    {
+      "title": "LibTomCrypt fix and signature estimates under ideal timing conditions",
+      "url": "https://github.com/libtom/libtomcrypt/commit/e019291702c064459ee8cbff57fab2098f7f518c"
+    },
+    {
+      "title": "SSH transport protocol, section 8 on how the server signs with its host key during key exchange",
+      "url": "https://www.rfc-editor.org/rfc/rfc4253.html#section-8"
+    }
+  ],
+  "changes": [
+    {
+      "date": "2026-12-14",
+      "text": "Published."
+    }
+  ]
+}
