@@ -4,6 +4,17 @@ Instructions for AI agents (and people) working in this repository.
 
 tldrcve.com explains the vulnerabilities people are talking about in plain English: how scary it is, whether you're affected, and what to do. Every claim is sourced. Accuracy matters more than speed or coverage.
 
+## Before drafting and before release
+
+Lead with the answer in plain English. On the first screen, say what could happen, who is affected and what to do. If one setting changes the advice, give the decision for each case the evidence supports. Preserve attribution and uncertainty. A report date alone cannot tell us when attacks began.
+
+Read the card on its own. Give the reason for the verdict, the scope of an incident or the finding behind a chart. Keep secondary details on the page.
+
+1. Read the writing rules below. Identify who is affected, what they should do and which source supports each claim. Label our advice and uncertainties. Apply the same review to copy handed over by someone else.
+2. Never use em dashes in public copy. Use a period or comma, or rewrite the sentence. Keep meaningful punctuation in CVE IDs and date ranges. The build checks the finished HTML and social card text, including template wording.
+3. Check that the headline, TL;DR, card and any social post agree on scope, verdict, numbers and action. Keep any condition that changes who needs to act. Verify chart units, dates and denominators.
+4. Run the strict public build on the final revision. Inspect the changed page on desktop and mobile and the actual card at sharing size. Check for clipping, small labels and misleading line breaks. Recheck affected outputs after edits. Follow the independent verification rules below.
+
 ## Layout
 
 | Path | What it is |
@@ -121,7 +132,9 @@ Each layer has one job, from a glance to the proof:
 | Text we write | `name`, `tile_line` (the card also shows the CVEs, verdict and scare level) | `tldr` | `summary` |
 | Time | Redrawn when it changes, but platforms cache it when shared | Always current | Current; dated facts carry their dates |
 
-Below them, the checklist, "Are you affected?", "What to do" and the sources hold the detail and the proof. Social posts are written per post, outside this repo; they start from the TL;DR but add a headline line with the name, CVE and decision.
+Below them, the checklist, "Are you affected?", "What to do" and the sources hold the detail and the proof.
+
+Social posts are written separately. They should make sense without the card or link. Vary the opening and keep the consequence, the condition that determines exposure and the action. Identify the product and CVE where applicable. Leave CVSS scores and lab timings out of X posts. For an update, say what changed and whether readers need to act again.
 
 ### Product version files (`versions/<product>.json`)
 

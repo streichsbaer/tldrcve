@@ -2061,6 +2061,16 @@ def watch_checks(all_c: list) -> tuple:
     return warnings, notes
 
 
+def check_voice(documents: dict, kind: str) -> None:
+    """Check final copy, including template text, metadata and HTML entities."""
+    for path, markup in documents.items():
+        decoded = html.unescape(markup)
+        match = re.search(r"[\u2014\u2e3a\u2e3b\ufe31\ufe58]", decoded)
+        if match:
+            line = decoded.count("\n", 0, match.start()) + 1
+            sys.exit(f"{kind} {path}, line {line}: no em dashes. Rewrite with a period or comma.")
+
+
 def card_checks(all_c: list) -> tuple:
     """Link-preview images are rendered by tools/cards.py. Returns (missing, stale) warnings.
     A page with no card at all always fails --strict; a card that's only out of date fails --public."""
@@ -2719,11 +2729,6 @@ def main() -> None:
     if warnings and "--strict" in sys.argv:
         sys.exit(f"{len(warnings)} warning(s); --strict build failed")
 
-    if OUT.exists():
-        shutil.rmtree(OUT)
-    shutil.copytree(ASSETS, OUT / "assets")
-    write_fingerprinted()
-    shutil.copyfile(ASSETS / "icons" / "favicon.ico", OUT / "favicon.ico")  # browsers ask for /favicon.ico
     pages = {"index.html": home(all_c), "cves/index.html": cves_page(all_c), "how-we-rate/index.html": how_page(),
              "incidents/index.html": incidents_page(all_c), "topics/index.html": topics_page(all_c),
              "404.html": not_found_page(), "versions/index.html": versions_index(all_c)}
@@ -2734,6 +2739,13 @@ def main() -> None:
     if WEEKS:
         pages["week/index.html"] = weeks_index(all_c)
         pages.update({f'week/{week_slug(w["week"])}/index.html': week_page(w, all_c) for w in WEEKS})
+    check_voice(pages, "page")
+
+    if OUT.exists():
+        shutil.rmtree(OUT)
+    shutil.copytree(ASSETS, OUT / "assets")
+    write_fingerprinted()
+    shutil.copyfile(ASSETS / "icons" / "favicon.ico", OUT / "favicon.ico")  # browsers ask for /favicon.ico
     for rel, content in pages.items():
         out = OUT / rel
         out.parent.mkdir(parents=True, exist_ok=True)

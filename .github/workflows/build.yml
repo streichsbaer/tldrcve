@@ -18,6 +18,8 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+      - name: Check that pages and cards reject em dashes
+        run: python3 -m unittest discover -s tests -p 'test_voice.py'
       # Draw any missing or outdated link-preview images, so contributors don't need a browser.
       - name: Render link-preview images
         run: python3 tools/cards.py

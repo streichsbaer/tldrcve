@@ -17,13 +17,21 @@ That's all we need. We have our own process for researching, writing and checkin
 
 **Not yet, or not at all.** When a bug gets attention but too little is known to give a useful answer, we track it in [`watch/`](watch/) with what would change our mind and a date to look again. Bugs in rarely used or abandoned components usually get neither.
 
+## How we write
+
+Readers should be able to decide what to do from the first screen. Explain what could happen, who is affected and how to check. If one setting changes the answer, tell readers what to do in each case. A severity score alone doesn't set the priority.
+
+We link claims to the sources that support them. Keep the difference between a report and a confirmed event clear. Say when the evidence leaves a question open. Label our advice and correct mistakes in the changelog. Sponsors have no say in coverage or verdicts.
+
+Use short sentences and plain English. Avoid hype and em dashes. The [editorial checklist](AGENTS.md#before-drafting-and-before-release) covers the page, its preview card and social copy.
+
 ## Pull requests
 
 Small fixes by pull request are welcome too: a wrong version, a broken link, an outdated step. Link the source that shows it. [AGENTS.md](AGENTS.md) explains every field and the writing rules, for people and AI agents alike.
 
 Every pull request goes through the same checks:
 
-1. **Build check.** CI builds the site with `python3 build.py --strict`. For first-time and outside contributors, a maintainer approves the run first.
+1. **Build check.** CI renders preview cards and builds the site with `python3 build.py --strict --public`. For first-time and outside contributors, a maintainer approves the run first.
 2. **Source-by-source check.** A separate reviewer who didn't write the change (today an AI agent, Claude Opus 5.5) opens every source and checks every data point in the diff. Anything a source doesn't say comes back as a finding.
 3. **Maintainer review.** A maintainer reviews and merges. Merged changes go live automatically.
 
