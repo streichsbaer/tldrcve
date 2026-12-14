@@ -17,9 +17,9 @@
   "cite": [1, 2, 3, 5],
   "figure": {
     "stat": "45.5%",
-    "title": "of the CVEs in CISA’s KEV catalog matched at least one public index.",
-    "rows": [["Metasploit only", 253], ["Both indexes", 292], ["Nuclei only", 286], ["Neither index", 995]],
-    "caption": "One count per CVE."
+    "title": "831 of the 1,826 CVEs in CISA’s KEV catalog appeared in Metasploit references or the Nuclei index.",
+    "rows": [["Metasploit only", 253], ["In both", 292], ["Nuclei only", 286], ["In neither", 995]],
+    "caption": "One count per CVE. We checked the indexes on 12 Dec 2026."
   },
   "sections": [
     {
