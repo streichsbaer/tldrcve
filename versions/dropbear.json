@@ -11,7 +11,7 @@
   "checked": "2026-12-14",
   "lines": [
     {
-      "line": "Upstream",
+      "line": "Bundled LibTomCrypt",
       "key": "2026",
       "latest": "2026.95",
       "released": "2026-12-09"
