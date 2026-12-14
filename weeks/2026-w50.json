@@ -21,7 +21,7 @@
     "event": "Patch Tuesday",
     "after": "2026-12-08",
     "caption": "Nine entries had federal due dates just three days after listing. Four fell on Saturday and three on Sunday.",
-    "comparison": "Nine of our 14 new vulnerability pages covered a bug in KEV by the end of Week 50, up from three of 14 in [Week 49](/week/2026-w49/).",
+    "comparison": "Nine of our 14 new vulnerability pages covered a bug in KEV by the end of Week 50, up from three of 14 at the end of [Week 49](/week/2026-w49/).",
     "priorities": [
       {
         "label": "[IIS](/iis-access-bypass/)",
