@@ -1,7 +1,116 @@
 {
   "week": "2026-W50",
-  "tldr": "Two exploited flaws affect IIS servers. Check for the 10 Dec Windows update and, on servers running classic ASP.NET, the separate 8 Dec .NET Framework update. Nine of our 14 new vulnerability pages cover bugs in CISA’s KEV catalog.",
-  "intro": "The 10 Dec Windows update includes the 8 Dec Windows fixes. [NemesIIS](/nemesiis/) lets attackers run code without signing in when ASP.NET compiles pages at runtime. The [IIS access bypass](/iis-access-bypass/) affects apps that use ASP.NET Forms authentication or URL-based authorization. If you run [Exchange on premises](/exchange-owa-xss/), verify that the Outlook on the web mitigation is active even after the December updates. We covered four incidents, including the theft of 329 AI provider keys from [PostHog](/posthog-breach/). Our [first Insights article](/insights/kev-metasploit-nuclei/) looks at how many KEV entries appear in Metasploit or Nuclei.",
+  "tldr": "CISA added 11 of the week’s 12 entries to its Known Exploited Vulnerabilities catalog after Patch Tuesday. Seven had weekend due dates. If you patched IIS on 8 Dec, check for the separate Windows update Microsoft released on 10 Dec.",
+  "intro": "Microsoft’s 8 Dec .NET Framework update fixed [NemesIIS](/nemesiis/). Two days later, Microsoft released a separate Windows update for an [IIS access bypass](/iis-access-bypass/). Attackers exploited both flaws.",
+  "sources": [
+    {
+      "title": "CISA’s KEV catalog, 11 Dec 2026",
+      "url": "https://github.com/cisagov/kev-data/blob/1f882a9b12d36d6d3d0d29e6b0a02ddba7b501cb/known_exploited_vulnerabilities.json"
+    },
+    {
+      "title": "How CISA sets federal deadlines",
+      "url": "https://www.cisa.gov/news-events/directives/bod-26-04-implementation-guidance-prioritizing-security-updates-based-risk"
+    },
+    {
+      "title": "Microsoft’s guidance on the two IIS updates",
+      "url": "https://www.microsoft.com/en-us/msrc/blog/2026/12/customer-guidance-for-the-out-of-band-iis-security-update-cve-2026-105519"
+    }
+  ],
+  "kev_review": {
+    "headline": "Patched IIS on Tuesday? Check again.",
+    "event": "Patch Tuesday",
+    "after": "2026-12-08",
+    "caption": "Nine entries had federal due dates just three days after listing. Four fell on Saturday and three on Sunday.",
+    "comparison": "Nine of our 14 new vulnerability pages covered a bug in KEV by the end of Week 50, up from three of 14 in [Week 49](/week/2026-w49/).",
+    "priorities": [
+      {
+        "label": "[IIS](/iis-access-bypass/)",
+        "text": "Verify both fixes where they apply and check for signs of a break-in. CISA links NemesIIS to ransomware campaigns."
+      },
+      {
+        "label": "[Exchange](/exchange-owa-xss/)",
+        "text": "If you run Exchange on premises, verify that the Outlook on the web mitigation is active. The December updates alone don’t cover this flaw."
+      },
+      {
+        "label": "[PostHog](/posthog-breach/)",
+        "text": "An attacker stole 329 AI provider keys. Replace any secret you sent in a prompt, event or trace, even if you got no email."
+      }
+    ],
+    "entries": [
+      {
+        "cve": "CVE-2026-145693",
+        "product": "Microsoft Exchange Server",
+        "added": "2026-12-07",
+        "due": "2026-12-10"
+      },
+      {
+        "cve": "CVE-2026-131530",
+        "product": "Cisco Secure Email Gateway",
+        "added": "2026-12-09",
+        "due": "2026-12-12"
+      },
+      {
+        "cve": "CVE-2026-144435",
+        "product": "F5 AI Guardrails and Red Team",
+        "added": "2026-12-09",
+        "due": "2026-12-23"
+      },
+      {
+        "cve": "CVE-2026-145717",
+        "product": "F5 BIG-IP APM",
+        "added": "2026-12-09",
+        "due": "2026-12-12"
+      },
+      {
+        "cve": "CVE-2026-52910",
+        "product": "Linux Kernel",
+        "added": "2026-12-09",
+        "due": "2026-12-12"
+      },
+      {
+        "cve": "CVE-2026-23871",
+        "product": "Meta Platforms WhatsApp",
+        "added": "2026-12-09",
+        "due": "2026-12-23"
+      },
+      {
+        "cve": "CVE-2026-142748",
+        "product": "Microsoft .NET Framework (NemesIIS)",
+        "added": "2026-12-09",
+        "due": "2026-12-12"
+      },
+      {
+        "cve": "CVE-2026-147577",
+        "product": "Fortinet FortiAnalyzer and FortiManager",
+        "added": "2026-12-10",
+        "due": "2026-12-13"
+      },
+      {
+        "cve": "CVE-2026-136858",
+        "product": "JetBrains TeamCity",
+        "added": "2026-12-10",
+        "due": "2026-12-13"
+      },
+      {
+        "cve": "CVE-2026-105519",
+        "product": "Microsoft IIS",
+        "added": "2026-12-10",
+        "due": "2026-12-13"
+      },
+      {
+        "cve": "CVE-2026-0342",
+        "product": "Palo Alto Networks PAN-OS",
+        "added": "2026-12-10",
+        "due": "2026-12-24"
+      },
+      {
+        "cve": "CVE-2026-140097",
+        "product": "Vite",
+        "added": "2026-12-11",
+        "due": "2026-12-14"
+      }
+    ]
+  },
   "snapshot": {
     "start": "2026-12-07",
     "end": "2026-12-13",

@@ -437,6 +437,62 @@ table.data td:nth-child(n+2):not(:last-child) { white-space: nowrap; }
 .tldr + .search--week { margin-top: 28px; }
 [data-week-section][hidden], [data-search][hidden] { display: none; }
 
+/* Weekly KEV chart and priorities */
+.week-days { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: clamp(5px, 1vw, 13px); padding: 0; margin: 0; list-style: none; font-family: var(--sans); font-variant-numeric: tabular-nums; }
+.week-days li { text-align: center; min-width: 0; }
+.week-days div { height: 110px; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; border-bottom: 2px solid var(--ink); }
+.week-days b { font-size: 19px; line-height: 1.2; margin-bottom: 5px; }
+.week-days svg { overflow: visible; display: block; }
+.week-days rect { stroke: var(--ink); stroke-width: 2; fill: #dbcdfa; }
+.week-days .post rect { fill: #ffe066; }
+.week-days span { display: block; margin-top: 6px; font-size: 14px; color: var(--ink-2); }
+.week-feature .kicker { margin: 0 0 12px; display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+.week-feature h1 { font-size: clamp(2.05rem, 5.1vw, 3rem); line-height: 1.08; letter-spacing: -.035em; text-wrap: balance; }
+.week-feature .lead { font-size: clamp(1.08rem, 2.5vw, 1.23rem); color: var(--ink-2); max-width: none; line-height: 1.5; margin: 16px 0 0; }
+.week-feature .lead a { color: var(--ink); }
+.week-signal { margin: 22px 0 30px; padding: 22px 24px 17px; }
+.week-signal .numbers { display: grid; grid-template-columns: 35fr 65fr; align-items: center; gap: 26px; }
+.week-signal .stat { font: 800 clamp(2.8rem, 7vw, 4rem)/1 var(--display); letter-spacing: -.04em; word-spacing: 2px; }
+.week-signal p { margin: 10px 0 0; font-size: 1.08rem; color: var(--ink-2); line-height: 1.35; text-wrap: pretty; }
+.week-signal figcaption { margin-top: 19px; padding-top: 14px; border-top: 1px solid var(--rule); color: var(--ink-2); font-size: .96rem; }
+.week-signal summary { font-weight: 600; cursor: pointer; font-size: .91rem; margin-top: 10px; width: fit-content; }
+.week-signal details p { font-size: .93rem; line-height: 1.5; }
+.week-tasks h2, .week-catalog h2 { font: 700 1.55rem/1.2 var(--display); letter-spacing: -.025em; }
+.week-tasks dl { margin: 12px 0 0; }
+.week-tasks dl > div { display: grid; grid-template-columns: 10rem 1fr; gap: 0 20px; border-top: 1px solid var(--rule); padding: 12px 0; }
+.week-tasks dt { font-weight: 650; }
+.week-tasks dd { margin: 0; line-height: 1.5; color: var(--ink-2); }
+.week-catalog { margin: 20px 0 0; display: flex; gap: 8px 16px; flex-wrap: wrap; align-items: baseline; }
+.week-catalog span { font-size: .94rem; color: var(--ink-2); }
+.week-catalog + .search { margin: 14px 0 26px; max-width: none; }
+@media (max-width: 600px) {
+  .week-signal { padding: 16px; }
+  .week-signal .numbers { display: block; }
+  .week-signal .answer { display: flex; align-items: center; gap: 14px; }
+  .week-signal .stat { font-size: clamp(2rem, 9vw, 3rem); white-space: nowrap; }
+  .week-signal .answer p { margin: 0; font-size: .96rem; }
+  .week-signal .week-days { margin-top: 4px; }
+  .week-signal .week-days b { font-size: 1rem; }
+  .week-signal .week-days span { font-size: .79rem; }
+  .week-tasks dl > div { grid-template-columns: 1fr; gap: 4px; }
+  .week-feature .kicker { gap: 7px; }
+}
+@media (max-width: 350px) {
+  .week-signal .answer { display: block; }
+  .week-signal .answer p { margin-top: 8px; }
+}
+.kev-table { border-collapse: collapse; width: 100%; font-size: 0.91rem; margin: 12px 0; font-variant-numeric: tabular-nums; }
+.kev-table th { text-align: left; font-weight: 600; }
+.kev-table tbody th { font-weight: 500; }
+.kev-table small { display: block; font: 400 .74rem/1.6 var(--mono); color: var(--ink-2); }
+.kev-table tr { border-bottom: 1px solid var(--rule); }
+.kev-table :is(th, td) { vertical-align: top; padding: 8px 0; }
+.kev-table :is(td, th:not(:first-child)) { white-space: nowrap; text-align: right; padding-left: 12px; }
+@media (max-width: 430px) {
+  .kev-table { font-size: .82rem; }
+  .kev-table small { font-size: .68rem; }
+}
+
 /* Homepage search suggestions */
 .suggest {
   position: absolute; z-index: 20; left: 0; right: 0; top: calc(100% + 8px); list-style: none; margin: 0; padding: 6px; text-align: left;

@@ -1033,6 +1033,97 @@ def week_toolbar(wk: dict) -> str:
     </div>"""
 
 
+def weekly_chart(wk: dict, height: int) -> tuple:
+    """The page and social card use the same frozen catalog rows, including days with no additions."""
+    review = wk["kev_review"]
+    start, _ = week_bounds(wk["week"])
+    dates = [(start + timedelta(days=i)).isoformat() for i in range(7)]
+    counts = [sum(e["added"] == d for e in review["entries"]) for d in dates]
+    after = sum(n for d, n in zip(dates, counts) if d > review["after"])
+    bars = []
+    for day, n, label in zip(dates, counts, ("Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun")):
+        h = round(height * n / max(counts)) if n else 0
+        period = "post" if day > review["after"] else "pre"
+        bars.append(f'<li class="{period}"><div><b>{n}</b><svg width="100%" height="{h}" aria-hidden="true">'
+                    f'<rect x="1" y="1" width="98%" height="{max(0, h-2)}" rx="3"/></svg></div><span>{label}</span></li>')
+    return f"{after} of {sum(counts)}", '<ol class="week-days" aria-label="New CISA KEV entries by day">' + "".join(bars) + "</ol>"
+
+
+def weekly_sources(wk: dict) -> str:
+    return " · ".join(f'<a href="{html.escape(src["url"])}">{html.escape(src["title"])}</a>'
+                       for src in wk.get("sources", []))
+
+
+def weekly_feature(wk: dict, d: dict, all_c: list, n_upd: int) -> str:
+    review = wk["kev_review"]
+    stat, bars = weekly_chart(wk, height=72)
+    pages = {cve: c["slug"] for c in all_c for cve in c["cves"]}
+    rows = []
+    for entry in review["entries"]:
+        cve = entry["cve"]
+        url = f'/{pages[cve]}/' if cve in pages else f'https://www.cve.org/CVERecord?id={quote(cve)}'
+        rows.append(f'<tr><th scope="row"><a href="{url}">{html.escape(entry["product"])}</a>'
+                    f'<small>{html.escape(cve)}</small></th><td>{nice_date(entry["added"])}</td>'
+                    f'<td>{nice_date(entry["due"])}</td></tr>')
+    tasks = "".join(f'<div><dt>{text(t["label"])}</dt><dd>{text(t["text"])}</dd></div>' for t in review["priorities"])
+    n_inc = sum(is_incident(c) for c in d["new"])
+    n_topic = sum(is_topic(c) for c in d["new"])
+    totals = [(len(d["new"]) - n_inc - n_topic, "new vulnerability page"), (n_inc, "incident"), (n_topic, "topic")]
+    counts = [f"{n} {name}{'' if n == 1 else 's'}" for n, name in totals if n]
+    counts.append(f"{n_upd} page{'' if n_upd == 1 else 's'} updated")
+    return f"""    <header class="brief-head week-feature">
+      <p class="kicker"><span class="verdict verdict--review">{week_title(wk["week"])}</span> {week_label(wk["week"])}</p>
+      <h1>{html.escape(review["headline"])}</h1>
+      <p class="lead">{text(wk["intro"])}</p>
+    </header>
+    <figure class="week-signal pane">
+      <div class="numbers">
+        <div class="answer"><div class="stat">{stat}</div>
+          <p>new entries in CISA’s Known Exploited Vulnerabilities catalog came after {html.escape(review["event"])}.</p>
+        </div>
+        {bars}
+      </div>
+      <figcaption>{text(review["caption"])}</figcaption>
+      <details>
+        <summary>See all {len(rows)} entries and sources</summary>
+        <p>We counted each CVE once, on the day CISA added it to the catalog. US federal civilian agencies determine deadlines for each system based on exposure and other factors.</p>
+        <table class="kev-table">
+          <caption class="visually-hidden">CISA catalog additions for {week_label(wk["week"])} and due dates</caption>
+          <thead><tr><th scope="col">Product</th><th scope="col">Added</th><th scope="col">Due</th></tr></thead>
+          <tbody>{"".join(rows)}</tbody>
+        </table>
+        <p>{text(review["comparison"])}</p>
+        <p>{weekly_sources(wk)}</p>
+      </details>
+    </figure>
+    <section class="week-tasks"><h2>What to check first</h2><dl>{tasks}</dl></section>
+    <div class="week-catalog"><h2>All coverage</h2><span>{" · ".join(counts)}</span></div>"""
+
+
+def weekly_intro(wk: dict, counts: str) -> str:
+    w = wk["week"]
+    links = weekly_sources(wk)
+    lead = wk.get("tldr") or wk.get("intro", "")
+    more = wk.get("intro", "") if wk.get("tldr") else ""
+    paragraphs = "".join(f"<p>{text(p)}</p>" for p in more.split("\n\n") if p)
+    if links:
+        paragraphs += f'<p class="muted">{links}</p>'
+    more_html = (f'\n        <details class="tldr__more"><summary>More details</summary>{paragraphs}</details>'
+                 if paragraphs else "")
+    summary = f"""    <section class="pane tldr" aria-labelledby="h-tldr">
+      <div class="pane__head"><h2 id="h-tldr">TL;DR</h2></div>
+      <div class="pane__body">
+        <p class="tldr__text">{text(lead)}</p>{more_html}
+      </div>
+    </section>""" if lead else ""
+    return f"""    <header class="brief-head">
+      <p class="kicker">{week_label(w)}</p>
+      <h1>{week_title(w)}</h1>
+      <p class="verdict-line"><span class="verdict verdict--review verdict--lg">Weekly review</span><span>{counts[:1].upper() + counts[1:]}.</span></p>
+    </header>
+{summary}"""
+
+
 def week_page(wk: dict, all_c: list) -> str:
     w = wk["week"]
     d = week_data(w, all_c)
@@ -1041,15 +1132,7 @@ def week_page(wk: dict, all_c: list) -> str:
     next_w = WEEKS[idx + 1]["week"] if idx + 1 < len(WEEKS) else None
     n_upd = len({c["slug"] for _, c, _ in d["changed"]})
     counts = f'{len(d["new"])} new page{"s" if len(d["new"]) != 1 else ""}, {n_upd} page{"s" if n_upd != 1 else ""} updated'
-    lead = wk.get("tldr") or wk.get("intro", "")
-    more = wk.get("intro", "") if wk.get("tldr") else ""
-    more_html = f'\n        <details class="tldr__more"><summary>More details</summary><p>{text(more)}</p></details>' if more else ""
-    summary = f"""    <section class="pane tldr" aria-labelledby="h-tldr">
-      <div class="pane__head"><h2 id="h-tldr">TL;DR</h2></div>
-      <div class="pane__body">
-        <p class="tldr__text">{text(lead)}</p>{more_html}
-      </div>
-    </section>""" if lead else ""
+    intro = weekly_feature(wk, d, all_c, n_upd) if wk.get("kev_review") else weekly_intro(wk, counts)
     by_page = {}
     for dt, c, t in d["changed"]:  # newest first, so the first entry per page is its latest change
         by_page.setdefault(c["slug"], (dt, c, t, []))[3].append(t)
@@ -1087,12 +1170,7 @@ def week_page(wk: dict, all_c: list) -> str:
     end = date.fromisoformat(d["end"])
     body = f"""  <main class="wrap prose-page">
 {week_toolbar(wk)}
-    <header class="brief-head">
-      <p class="kicker">{week_label(w)}</p>
-      <h1>{week_title(w)}</h1>
-      <p class="verdict-line"><span class="verdict verdict--review verdict--lg">Weekly review</span><span>{counts[:1].upper() + counts[1:]}.</span></p>
-    </header>
-{summary}
+{intro}
     <div class="search search--week" role="search">
       <label for="wq" class="visually-hidden">Search this week</label>
       {SEARCH_ICON}
@@ -2043,6 +2121,31 @@ def topic_checks(c: dict) -> list:
     return w
 
 
+def weekly_review_checks(wk: dict) -> list:
+    review = wk["kev_review"]
+    start, end = week_bounds(wk["week"])
+    path = f'weeks/{week_slug(wk["week"])}.json:'
+    if not all(review.get(k) for k in ("headline", "event", "caption", "priorities", "comparison", "entries")) or not all(
+            wk.get(k) for k in ("tldr", "intro", "sources")):
+        return [f"{path} incomplete KEV review or missing sources"]
+    seen = set()
+    try:
+        if not start <= date.fromisoformat(review["after"]) <= end:
+            return [f"{path} event outside the week"]
+        for e in review["entries"]:
+            added = date.fromisoformat(e["added"])
+            if not start <= added <= end or date.fromisoformat(e["due"]) < added:
+                return [f"{path} invalid KEV listing or due date"]
+            if not e["product"] or not re.fullmatch(r"CVE-\d{4}-\d{4,}", e["cve"]) or e["cve"] in seen:
+                return [f"{path} each KEV row needs a product and a unique CVE"]
+            seen.add(e["cve"])
+    except (KeyError, TypeError, ValueError):
+        return [f"{path} incomplete KEV entry or invalid date"]
+    if any(not t.get("label") or not t.get("text") for t in review["priorities"]):
+        return [f"{path} each priority needs a label and advice"]
+    return []
+
+
 def editor_checks(all_c: list) -> list:
     """Warnings for things that go stale on a static site."""
     warnings = []
@@ -2134,6 +2237,11 @@ def editor_checks(all_c: list) -> list:
         for key in ("tldr", "intro"):
             if RELATIVE.search(wk.get(key, "")):
                 warnings.append(f"weeks/{week_slug(wk['week'])}.json: relative date in {key}, use an absolute date")
+        for src in wk.get("sources", []):
+            if not src.get("title") or not src.get("url", "").startswith("https://"):
+                warnings.append(f"weeks/{week_slug(wk['week'])}.json: expected a source title and HTTPS URL")
+        if "kev_review" in wk:
+            warnings.extend(weekly_review_checks(wk))
         if len(wk.get("tldr", "")) > TLDR_MAX:
             warnings.append(f"weeks/{week_slug(wk['week'])}.json: tldr is {len(wk['tldr'])} chars, keep it to {TLDR_MAX}")
     return warnings
@@ -2432,6 +2540,7 @@ def write_data(all_c: list) -> None:
         d = week_data(w, all_c)
         dump(f"week/{week_slug(w)}.json", {
             "week": w, "start": d["start"], "end": d["end"], "url": f"{SITE_URL}/week/{week_slug(w)}/", "intro": wk.get("intro", ""),
+            **{key: wk[key] for key in ("tldr", "sources", "kev_review") if key in wk},
             "new": [index_row(c) for c in d["new"]],
             "changed": [{"date": dt, "slug": c["slug"], "name": c["name"], "text": t, "url": f'{SITE_URL}/{c["slug"]}/'} for dt, c, t in d["changed"]],
             "releases": [{"date": dt, "product": pid, "line": l["line"], "latest": l["latest"], "url": f"{SITE_URL}/versions/{pid}/"} for dt, pid, v, l in d["releases"]],
