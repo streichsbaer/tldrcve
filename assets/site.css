@@ -209,6 +209,7 @@ table.data td:nth-child(n+2):not(:last-child) { white-space: nowrap; }
 .fold__body { padding: 0 20px 16px 20px; }
 @media (min-width: 560px) { .fold__body { padding-left: 58px; } }
 .fold__body p { margin: 0; color: var(--ink-2); font-size: 0.97rem; }
+.fold__body p code { overflow-wrap: anywhere; }
 .fold__body pre { margin-top: 10px; }
 
 .disclaimer { margin: 24px 0 0; font-size: 0.875rem; color: var(--muted); }
