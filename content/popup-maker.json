@@ -15,14 +15,15 @@
     "pum_plugin_notices",
     "wordfence",
     "supply chain",
-    "backdoor"
+    "backdoor",
+    "code atlantic"
   ],
   "cves": [],
   "product": "Popup Maker Core",
   "orgs": [
     {
-      "name": "Popup Maker for WordPress",
-      "url": "https://wppopupmaker.com/"
+      "name": "Code Atlantic, maker of Popup Maker for WordPress",
+      "url": "https://profiles.wordpress.org/codeatlantic/"
     }
   ],
   "disclosed": "2026-12-14",
@@ -52,13 +53,13 @@
         ]
       },
       "entry": {
-        "state": "yes",
+        "state": "part",
         "cite": [
           1
         ]
       },
       "contained": {
-        "state": "part",
+        "state": "no",
         "cite": [
           1
         ]
@@ -86,7 +87,7 @@
     {
       "date": "2026-12-14",
       "who": "record",
-      "text": "At 03:58 UTC Wordfence still sees the notice in the feed. Its report describes a fake WP Uploads Manager plugin that created hidden administrators. Blue Fox Marketing also saw failed login attempts using stolen credentials.",
+      "text": "At 03:58 UTC Wordfence still sees the notice in the feed. Its report doesn't confirm removal. It describes a fake WP Uploads Manager plugin that created hidden administrators. Blue Fox Marketing also saw failed login attempts using stolen credentials.",
       "cite": [
         1,
         6
@@ -113,7 +114,7 @@
   "affected": [
     {
       "label": "Your site ran Popup Maker Core 1.17.1 through 1.24.0",
-      "text": "Check Core even if you pay for Pro. Pro 1.2.2 can run alongside an affected copy. Core 1.17.0 stripped this script and 1.25.0 removed the feed request. This command shows the installed version. If you've updated, we'd ask your host which version ran before.",
+      "text": "Check Core even if you pay for Pro. Pro 1.2.2 can run alongside affected Core 1.23 or 1.24. Core 1.17.0 stripped this script and 1.25.0 removed the feed request. This command shows the installed version. If you've updated, we'd ask your host which version ran before.",
       "cmd": "wp --skip-plugins --skip-themes plugin get popup-maker --field=version",
       "cite": [
         1,
@@ -182,7 +183,7 @@
       "url": "https://www.wordfence.com/blog/2026/12/popup-maker-supply-chain-compromise/"
     },
     {
-      "title": "WordPress.org plugin directory, active installations, version and minimum requirements",
+      "title": "WordPress.org plugin directory, developer, active installations, version and minimum requirements",
       "url": "https://wordpress.org/plugins/popup-maker/"
     },
     {

@@ -160,7 +160,7 @@
     {
       "date": "2026-12-15",
       "who": "record",
-      "text": "At 05:33 UTC HashiCorp reports that service is back. It rebuilt HCP Terraform's hosting and deployment infrastructure, rotated internal keys and credentials and removed all bots from its GitHub organisation. It found no evidence of signing key theft. Its review of 4 to 12 Dec 2026 found no successful unauthorised release signing.",
+      "text": "At 05:33 UTC HashiCorp reports that service is back. It rebuilt HCP Terraform's hosting and deployment infrastructure, rotated credentials and internal cryptographic keys in that environment and removed all bots from its GitHub organisation. It found no evidence of signing key theft. Its review of 4 to 12 Dec 2026 found no successful unauthorised release signing.",
       "cite": [
         1,
         6
@@ -215,7 +215,7 @@
     },
     {
       "label": "Review plans before turning auto-apply back on",
-      "text": "HashiCorp disabled auto-apply for all runs and workspaces. You can leave it off and approve plans manually. We'd check the proposed changes first, then restore automatic approval only in workspaces where you want it. Runs triggered by another workspace have a separate setting.",
+      "text": "HashiCorp turned off auto-apply across HCP Terraform. You can leave it off and approve plans manually. We'd review the proposed changes before switching it back on. Check your automation too. Runs triggered by another workspace have a separate setting. For command-line runs, the `-auto-approve` flag controls automatic approval.",
       "cite": [
         1,
         6,
@@ -223,8 +223,8 @@
       ]
     },
     {
-      "label": "Keep software upgrades separate",
-      "text": "Auto-apply controls whether Terraform carries out planned changes. HashiCorp's 8 Dec 2026 advice to pause automatic software upgrades during its investigation covered Terraform, providers and other software. Its restoration notice gives no new instruction on upgrades.",
+      "label": "Pause automatic software upgrades during the investigation",
+      "text": "Auto-apply controls whether Terraform carries out planned changes. Software upgrades are separate. On 8 Dec 2026 HashiCorp advised pausing automatic upgrades of Terraform, providers and other HashiCorp software during its investigation. The 15 Dec 2026 restoration notice didn't withdraw that advice.",
       "cite": [
         1,
         6,
@@ -307,7 +307,7 @@
       "url": "https://developer.hashicorp.com/terraform/cloud-docs/api-docs/audit-trails"
     },
     {
-      "title": "HashiCorp's workspace settings for manual approval, auto-apply and run triggers",
+      "title": "HashiCorp's workspace settings for auto-apply, run triggers and command-line runs",
       "url": "https://developer.hashicorp.com/terraform/cloud-docs/workspaces/settings"
     }
   ],
