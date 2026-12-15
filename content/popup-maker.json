@@ -1,0 +1,212 @@
+{
+  "slug": "popup-maker",
+  "kind": "incident",
+  "name": "Popup Maker",
+  "aliases": [
+    "popup maker",
+    "popup-maker",
+    "wordpress",
+    "popup maker core",
+    "popup maker pro",
+    "wp-admin",
+    "wp uploads manager",
+    "wp-uploads-manager",
+    "491648",
+    "pum_plugin_notices",
+    "wordfence",
+    "supply chain",
+    "backdoor"
+  ],
+  "cves": [],
+  "product": "Popup Maker Core",
+  "orgs": [
+    {
+      "name": "Popup Maker for WordPress",
+      "url": "https://wppopupmaker.com/"
+    }
+  ],
+  "disclosed": "2026-12-14",
+  "updated": "2026-12-15",
+  "verdict": "if",
+  "tile_line": "A WordPress admin notice could install a backdoor.",
+  "tldr": "A malicious Popup Maker notice could install a backdoor when an admin opened the WordPress dashboard. On Core 1.17.1 through 1.24.0, close the dashboard and update through your host. Check for hidden admins even if you've already updated.",
+  "summary": "The notice came from Popup Maker's own feed. On one site, Blue Fox Marketing saw six plugin uploads, each within seconds of an administrator opening a page. WordPress.org counts over 600,000 active installations across all versions, including unaffected ones.",
+  "incident": {
+    "checks": {
+      "confirmed": {
+        "state": "yes",
+        "cite": [
+          1
+        ]
+      },
+      "taken": {
+        "state": "yes",
+        "cite": [
+          1
+        ]
+      },
+      "reach": {
+        "state": "yes",
+        "cite": [
+          1
+        ]
+      },
+      "entry": {
+        "state": "yes",
+        "cite": [
+          1
+        ]
+      },
+      "contained": {
+        "state": "part",
+        "cite": [
+          1
+        ]
+      }
+    }
+  },
+  "root_cause": {
+    "tags": [
+      "supply-chain"
+    ],
+    "text": "A notice in the plugin's feed carried a script. Affected versions let it run in the administrator's browser, where it could use that person's permissions to install a plugin. Wordfence explains how the script reached sites but doesn't say how the attackers got control of the feed.",
+    "cite": [
+      1
+    ]
+  },
+  "timeline": [
+    {
+      "date": "2026-12-13",
+      "who": "record",
+      "text": "Wordfence dates the first reported malicious plugin upload to 23:02 UTC. It says the start of the feed compromise is unknown.",
+      "cite": [
+        1
+      ]
+    },
+    {
+      "date": "2026-12-14",
+      "who": "record",
+      "text": "At 03:58 UTC Wordfence still sees the notice in the feed. Its report describes a fake WP Uploads Manager plugin that created hidden administrators. Blue Fox Marketing also saw failed login attempts using stolen credentials.",
+      "cite": [
+        1,
+        6
+      ]
+    }
+  ],
+  "status": {
+    "exploit": "none",
+    "attacks": "seen",
+    "kev": null,
+    "scare": 3.2
+  },
+  "status_cite": {
+    "exploit": [
+      1
+    ],
+    "attacks": [
+      1
+    ],
+    "kev": [
+      4
+    ]
+  },
+  "affected": [
+    {
+      "label": "Your site ran Popup Maker Core 1.17.1 through 1.24.0",
+      "text": "Check Core even if you pay for Pro. Pro 1.2.2 can run alongside an affected copy. Core 1.17.0 stripped this script and 1.25.0 removed the feed request. This command shows the installed version. If you've updated, we'd ask your host which version ran before.",
+      "cmd": "wp --skip-plugins --skip-themes plugin get popup-maker --field=version",
+      "cite": [
+        1,
+        2,
+        5
+      ]
+    },
+    {
+      "label": "An administrator opened a page showing the notice",
+      "text": "The notice could appear anywhere in the WordPress dashboard. Its script needed someone with the `manage_options` permission to open a page displaying it. Installing the backdoor also depended on their plugin permissions and the site's update settings. If you're unsure, we'd check the site.",
+      "cite": [
+        1
+      ]
+    }
+  ],
+  "do": [
+    {
+      "label": "Close the dashboard and update through your host",
+      "text": "Keep `wp-admin` closed. Use your hosting control panel to update Popup Maker Core to 1.25.0. It requires at least WordPress 6.7 and PHP 7.4. If you can't update, disable the plugin through your host. If you can't find the controls, we'd ask the host to do this for you.",
+      "versions": [
+        "popup-maker"
+      ],
+      "cite": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "label": "Already updated through the dashboard?",
+      "text": "We'd still check for a break-in. Opening the dashboard to update could have shown the notice before the update took effect. An update stops this route into your site but leaves any backdoor or hidden account in place.",
+      "cite": [
+        1
+      ]
+    },
+    {
+      "label": "Check the cached notice before clearing it",
+      "text": "Ask your host to look in `pum_plugin_notices` for notice `491648`, `FZ_N10`, `pum-cache-repair-js` or `wpopupmakerr[.]com`. A match shows the notice reached the site. It doesn't prove the script ran. Save any evidence, then have your host clear the cached notice after updating, including any copy in an external cache.",
+      "cite": [
+        1
+      ]
+    },
+    {
+      "label": "Look for hidden administrators and plugins",
+      "text": "Check through your host, since the backdoor can hide both in WordPress. Look for unfamiliar admins, unexpected plugin uploads and the folder `wp-content/plugins/wp-uploads-manager`. Review server logs and run a full security scan. A clean scan alone can't rule out a break-in.",
+      "cite": [
+        1
+      ]
+    },
+    {
+      "label": "If you find an unexplained admin or plugin upload",
+      "text": "Get help investigating. Preserve the evidence and remove malicious accounts, plugins and any code that lets the attackers back in. Change WordPress and hosting passwords, revoke active sessions and replace the WordPress authentication keys and salts.",
+      "cite": [
+        1
+      ]
+    }
+  ],
+  "fixed_in": {
+    "popup-maker": {
+      "core": "1.25.0"
+    }
+  },
+  "sources": [
+    {
+      "title": "Wordfence and Blue Fox Marketing findings on the malicious notice, affected versions, backdoor and clean-up",
+      "url": "https://www.wordfence.com/blog/2026/12/popup-maker-supply-chain-compromise/"
+    },
+    {
+      "title": "WordPress.org plugin directory, active installations, version and minimum requirements",
+      "url": "https://wordpress.org/plugins/popup-maker/"
+    },
+    {
+      "title": "Popup Maker changelog for Core 1.25.0 and Pro 1.2.2",
+      "url": "https://wppopupmaker.com/changelog/"
+    },
+    {
+      "title": "CISA Known Exploited Vulnerabilities Catalog, checked 15 Dec 2026",
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"
+    },
+    {
+      "title": "WordPress documentation for checking the installed plugin version with WP-CLI",
+      "url": "https://developer.wordpress.org/cli/commands/plugin/get/"
+    },
+    {
+      "title": "Wordfence publication record and full report with UTC timestamps",
+      "url": "https://www.wordfence.com/wp-json/wp/v2/posts?slug=popup-maker-supply-chain-compromise"
+    }
+  ],
+  "changes": [
+    {
+      "date": "2026-12-15",
+      "text": "Published."
+    }
+  ],
+  "recheck": "2026-12-16"
+}

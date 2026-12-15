@@ -1,0 +1,35 @@
+{
+  "id": "popup-maker",
+  "name": "Popup Maker",
+  "about": "Popup Maker Core 1.25.0 removed the request for the compromised notice feed. If you ran an affected version, update from your hosting panel with the WordPress dashboard closed. Check for a backdoor even after updating.",
+  "feed": null,
+  "latest_from": [
+    "https://wppopupmaker.com/changelog/",
+    "https://wordpress.org/plugins/popup-maker/"
+  ],
+  "filter": "popup maker",
+  "checked": "2026-12-15",
+  "lines": [
+    {
+      "line": "Core (update via host)",
+      "key": "core",
+      "latest": "1.25.0",
+      "released": "2026-09-10"
+    }
+  ],
+  "older": "Core 1.17.1 through 1.24.0 let the script through. Check Core even if you use Pro. Core 1.25.0 requires WordPress 6.7 and PHP 7.4 or later.",
+  "sources": [
+    {
+      "title": "Popup Maker changelog for Core and Pro",
+      "url": "https://wppopupmaker.com/changelog/"
+    },
+    {
+      "title": "WordPress.org plugin version and requirements",
+      "url": "https://wordpress.org/plugins/popup-maker/"
+    },
+    {
+      "title": "Wordfence findings and safe update instructions",
+      "url": "https://www.wordfence.com/blog/2026/12/popup-maker-supply-chain-compromise/"
+    }
+  ]
+}

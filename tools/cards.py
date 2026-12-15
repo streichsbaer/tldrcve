@@ -42,6 +42,7 @@ INCIDENT_TYPES = {
     "latitude-sh-incident": "Infrastructure compromise",
     "onepassword-breach": "Customer data breach",
     "optimizely-malware": "Supply chain attack",
+    "popup-maker": "Supply chain attack",
     "posthog-breach": "API key theft",
     "q-dir-desktopok-trojan": "Supply chain attack",
     "sap-github-incident": "Suspicious activity",

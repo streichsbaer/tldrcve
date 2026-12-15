@@ -21,7 +21,9 @@
     "supply chain",
     "ibm",
     "hcp terraform",
-    "terraform cloud"
+    "terraform cloud",
+    "auto-apply",
+    "audit trails"
   ],
   "cves": [],
   "product": "HashiCorp",
@@ -32,11 +34,11 @@
     }
   ],
   "disclosed": "2026-12-07",
-  "updated": "2026-12-12",
+  "updated": "2026-12-15",
   "verdict": "if",
-  "tile_line": "HCP Terraform customers affected. Releases checked.",
-  "tldr": "HashiCorp confirmed unauthorised access to HCP Terraform and notified affected customers. It found no tampered releases. Check for a notice if you use the hosted service, pin Terraform dependencies and pause automatic upgrades.",
-  "summary": "HashiCorp says a small subset of hosted customers were affected and the service was still suspended on 11 Dec 2026. It says the HCP incident spared self-managed products. Separately, researchers traced the 5 Dec CI incident to two bot accounts and reported secrets leaving at least six repositories.",
+  "tile_line": "HCP Terraform is back with auto-apply off.",
+  "tldr": "HashiCorp restored HCP Terraform after unauthorised access and turned off auto-apply for all workspaces. Check for a notice and review plans before switching it back on. Standard and Premium customers have extra time to save audit logs.",
+  "summary": "HashiCorp says it notified the small group of customers affected and found no evidence of tampering with its published releases. The hosted service incident spared self-managed products. Separately, researchers traced the 5 Dec 2026 build system attack to two bot accounts and reported secrets leaving at least six repositories.",
   "incident": {
     "checks": {
       "confirmed": {
@@ -69,7 +71,8 @@
         "state": "part",
         "cite": [
           1,
-          3
+          3,
+          6
         ]
       }
     }
@@ -115,7 +118,7 @@
     {
       "date": "2026-12-07",
       "who": "record",
-      "text": "Aikido and StepSecurity publish their findings. Aikido suspects release credentials were among the secrets taken. StepSecurity says that as of 16:23 UTC no affected project had published a release since the compromise.",
+      "text": "Aikido and StepSecurity publish their findings. Aikido suspects release credentials were among the secrets taken.",
       "cite": [
         2,
         3
@@ -140,9 +143,10 @@
     {
       "date": "2026-12-09",
       "who": "record",
-      "text": "HashiCorp reports unauthorised access to HCP Terraform and suspends the service. It says it verified its product releases, its own Terraform providers and its Vault plugins. Third-party providers were outside the review.",
+      "text": "HashiCorp reports unauthorised access to HCP Terraform and suspends the service. It says it verified its product releases, its own Terraform providers and its Vault plugins. Third-party providers were outside the review. StepSecurity reports that none of the affected projects has published a release since the compromise.",
       "cite": [
-        1
+        1,
+        3
       ]
     },
     {
@@ -151,6 +155,15 @@
       "text": "HashiCorp says it notified the small subset of customers affected. HCP Terraform remains suspended as of 18:25 UTC.",
       "cite": [
         1
+      ]
+    },
+    {
+      "date": "2026-12-15",
+      "who": "record",
+      "text": "At 05:33 UTC HashiCorp reports that service is back. It rebuilt HCP Terraform's hosting and deployment infrastructure, rotated internal keys and credentials and removed all bots from its GitHub organisation. It found no evidence of signing key theft. Its review of 4 to 12 Dec 2026 found no successful unauthorised release signing.",
+      "cite": [
+        1,
+        6
       ]
     }
   ],
@@ -186,14 +199,41 @@
   "do": [
     {
       "label": "Check for a notice from HashiCorp",
-      "text": "Our advice for HCP Terraform customers is to check for a direct notification and follow the instructions in it. HashiCorp's public bulletin doesn't specify what customer data was accessed.",
+      "text": "HashiCorp contacted affected customers directly. We'd follow any instructions in that notice. The public bulletin doesn't say what customer data the intruders accessed.",
       "cite": [
         1
       ]
     },
     {
-      "label": "Pin versions and commit the lock file",
-      "text": "HashiCorp says to pin Terraform dependencies with the dependency lock file, `.terraform.lock.hcl`. It records checksums, and Terraform refuses a provider package that doesn't match them, so the versions you already use stay protected.",
+      "label": "Save audit logs before 28 Dec 2026",
+      "text": "On HCP Terraform Standard and Premium, use the Audit Trails API to save events dating back to 26 Nov 2026. On 28 Dec 2026 the usual 14-day limit returns. We'd keep a copy and check for changes to workspaces and runs that your team doesn't recognise.",
+      "cite": [
+        1,
+        6,
+        7
+      ]
+    },
+    {
+      "label": "Review plans before turning auto-apply back on",
+      "text": "HashiCorp disabled auto-apply for all runs and workspaces. You can leave it off and approve plans manually. We'd check the proposed changes first, then restore automatic approval only in workspaces where you want it. Runs triggered by another workspace have a separate setting.",
+      "cite": [
+        1,
+        6,
+        8
+      ]
+    },
+    {
+      "label": "Keep software upgrades separate",
+      "text": "Auto-apply controls whether Terraform carries out planned changes. HashiCorp's 8 Dec 2026 advice to pause automatic software upgrades during its investigation covered Terraform, providers and other software. Its restoration notice gives no new instruction on upgrades.",
+      "cite": [
+        1,
+        6,
+        8
+      ]
+    },
+    {
+      "label": "Pin provider versions and commit the lock file",
+      "text": "Terraform checks downloaded providers against the checksums in `.terraform.lock.hcl` and rejects mismatches. That file tracks providers only. To pin a remote module, specify its exact version separately.",
       "cite": [
         1,
         2,
@@ -201,15 +241,8 @@
       ]
     },
     {
-      "label": "Pause automatic upgrades",
-      "text": "HashiCorp's 8 Dec precautions include temporarily avoiding automatic upgrades of Terraform, providers and other HashiCorp software during the investigation. Its 9 Dec and 11 Dec updates don't withdraw that guidance.",
-      "cite": [
-        1
-      ]
-    },
-    {
       "label": "Check a new release before you take it",
-      "text": "Aikido suspects release and signing service credentials were exposed. HashiCorp says it found no evidence the Signore1 signing key itself was taken. Use official channels such as the Terraform Registry. Aikido recommends checking for a matching tag, changelog and announcement.",
+      "text": "HashiCorp found no evidence that its signing keys were compromised. Its checks excluded providers it doesn't maintain or release. Use official channels such as the Terraform Registry. Aikido recommends checking for a matching tag, changelog and announcement.",
       "cite": [
         1,
         2
@@ -217,7 +250,7 @@
     },
     {
       "label": "Search your logs",
-      "text": "HashiCorp lists these indicators: `154.192.25[.]245`, `32.197.127[.]15`, `84.75.40[.]249`, `euploading[.]com` and `app.lhr[.]life`. Aikido and StepSecurity list more, including branch names, workflow files and file hashes.",
+      "text": "HashiCorp lists `154.192.25[.]245`, `32.197.127[.]15`, `84.75.40[.]249`, `euploading[.]com` and `app.lhr[.]life` as indicators. Aikido and StepSecurity list more, including branch names, workflow files and file hashes.",
       "cite": [
         1,
         2,
@@ -226,23 +259,24 @@
     },
     {
       "label": "Using HashiCorp's GitHub Actions",
-      "text": "StepSecurity says to pin HashiCorp actions to the commit each tag points to now, not to the tag.",
+      "text": "StepSecurity recommends pinning HashiCorp actions to a specific commit instead of relying on a tag.",
       "cite": [
         3
       ]
     },
     {
-      "label": "What would change this",
-      "text": "We'll check again by 14 Dec 2026 for service restoration, new guidance for hosted customers or changes to HashiCorp's release checks.",
+      "label": "What we're watching",
+      "text": "We'll check again by 28 Dec 2026 for changes to audit log access and any further guidance for affected customers.",
       "cite": [
-        1
+        1,
+        6
       ]
     }
   ],
-  "versions_skip": "HashiCorp has found no compromised release, so there's nothing to update to; the advice is to stay on the versions you have.",
+  "versions_skip": "HashiCorp found no evidence of a compromised release. The recovery steps concern the hosted service and customer accounts.",
   "sources": [
     {
-      "title": "HashiCorp HCSEC-2026-64, CI findings, release checks, HCP Terraform suspension and customer notices",
+      "title": "HashiCorp HCSEC-2026-64 on the CI attack, customer notices, service restoration and release checks",
       "url": "https://discuss.hashicorp.com/t/hcsec-2026-64-security-update-regarding-hashicorp-ci-systems/78844"
     },
     {
@@ -262,9 +296,26 @@
     {
       "title": "CISA KEV catalog: no CVE named, so nothing listed",
       "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"
+    },
+    {
+      "title": "HashiCorp's restoration notice, auto-apply settings and extended log retention",
+      "url": "https://status.hashicorp.com/incidents/01M9W3KK98B4ENHPNQQ8FFCM7A",
+      "date": "15 Dec 2026"
+    },
+    {
+      "title": "HashiCorp's Audit Trails API, available events and normal retention period",
+      "url": "https://developer.hashicorp.com/terraform/cloud-docs/api-docs/audit-trails"
+    },
+    {
+      "title": "HashiCorp's workspace settings for manual approval, auto-apply and run triggers",
+      "url": "https://developer.hashicorp.com/terraform/cloud-docs/workspaces/settings"
     }
   ],
   "changes": [
+    {
+      "date": "2026-12-15",
+      "text": "HCP Terraform is back. HashiCorp turned off auto-apply for all workspaces. Standard and Premium customers can save audit logs back to 26 Nov 2026 before the usual 14-day limit returns on 28 Dec 2026."
+    },
     {
       "date": "2026-12-12",
       "text": "HashiCorp confirmed HCP Terraform access and notified affected customers. It verified its releases and found no evidence its Signore1 signing key was taken. That finding doesn't settle what happened to the other CI credentials researchers listed.",
@@ -275,5 +326,5 @@
       "text": "Published."
     }
   ],
-  "recheck": "2026-12-14"
+  "recheck": "2026-12-28"
 }
