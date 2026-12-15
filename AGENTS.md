@@ -121,6 +121,8 @@ Each layer has one job, from a glance to the proof:
 | Text we write | `name`, `tile_line` (the card also shows the CVEs, verdict and scare level) | `tldr` | `summary` |
 | Time | Redrawn when it changes, but platforms cache it when shared | Always current | Current; dated facts carry their dates |
 
+For incidents, keep the card and the opening of the TL;DR focused on what happened and who was affected. Put service restoration and other operational updates in the timeline, clean-up steps and changelog. Change the card when new evidence changes the incident or its impact.
+
 Below them, the checklist, "Are you affected?", "What to do" and the sources hold the detail and the proof. Social posts are written per post, outside this repo; they start from the TL;DR but add a headline line with the name, CVE and decision.
 
 ### Product version files (`versions/<product>.json`)
