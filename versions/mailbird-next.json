@@ -1,0 +1,31 @@
+{
+  "id": "mailbird-next",
+  "name": "Mailbird Next",
+  "about": "The Windows update checks for malware that came with some copies of Mailbird Next 4.38.2. If it detects malware, secure your accounts from a trusted device even after automatic removal.",
+  "feed": null,
+  "latest_from": [
+    "https://www.getmailbird.com/mailbird-next-release-notes/",
+    "https://nextsupport.getmailbird.com/hc/en-us/articles/45749954894359-Security-notice-Mailbird-Next-for-Windows-4-38-2"
+  ],
+  "filter": "mailbird next",
+  "checked": "2026-12-15",
+  "lines": [
+    {
+      "line": "Windows",
+      "key": "windows",
+      "latest": "4.39.1",
+      "released": "2026-12-13"
+    }
+  ],
+  "older": "Both genuine and tampered Windows x64 packages carried the number 4.38.2. Don't reuse an old installer. Mailbird says Mac and mobile users were unaffected.",
+  "sources": [
+    {
+      "title": "Mailbird Next release notes for Windows 4.38.2 and the 4.39.1 security update",
+      "url": "https://www.getmailbird.com/mailbird-next-release-notes/"
+    },
+    {
+      "title": "Mailbird security notice for Windows 4.38.2, tampered installer fingerprint and recovery steps",
+      "url": "https://nextsupport.getmailbird.com/hc/en-us/articles/45749954894359-Security-notice-Mailbird-Next-for-Windows-4-38-2"
+    }
+  ]
+}

@@ -36,9 +36,9 @@
   "disclosed": "2026-12-07",
   "updated": "2026-12-15",
   "verdict": "if",
-  "tile_line": "HCP Terraform is back with auto-apply off.",
-  "tldr": "HashiCorp restored HCP Terraform after unauthorised access and turned off auto-apply for all workspaces. Check for a notice and review plans before switching it back on. Standard and Premium customers have extra time to save audit logs.",
-  "summary": "HashiCorp says it notified the small group of customers affected and found no evidence of tampering with its published releases. The hosted service incident spared self-managed products. Separately, researchers traced the 5 Dec 2026 build system attack to two bot accounts and reported secrets leaving at least six repositories.",
+  "tile_line": "HCP Terraform customers affected. Releases checked.",
+  "tldr": "Intruders accessed HCP Terraform. HashiCorp notified affected customers and found no evidence of tampering with its releases. Check for a notice, save audit logs if available and review plans before turning auto-apply back on.",
+  "summary": "HashiCorp says a small group of hosted customers was affected and self-managed products were spared. Separately, researchers traced the 5 Dec 2026 build system attack to two bot accounts and reported secrets leaving at least six repositories.",
   "incident": {
     "checks": {
       "confirmed": {

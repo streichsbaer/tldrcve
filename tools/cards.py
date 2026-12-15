@@ -40,6 +40,7 @@ INCIDENT_TYPES = {
     "hashicorp-ci-hack": "Unauthorised access",
     "hexpm-break-in": "Unauthorised access",
     "latitude-sh-incident": "Infrastructure compromise",
+    "mailbird-malware": "Supply chain attack",
     "onepassword-breach": "Customer data breach",
     "optimizely-malware": "Supply chain attack",
     "popup-maker": "Supply chain attack",
