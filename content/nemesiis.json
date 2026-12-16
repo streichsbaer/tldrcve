@@ -37,7 +37,7 @@
   "disclosed": "2026-12-08",
   "updated": "2026-12-16",
   "verdict": "now",
-  "tile_line": "Exploited. Trend Micro Partner Portal passwords leaked.",
+  "tile_line": "One IIS attack encrypted 232 files in 57 seconds.",
   "tldr": "Attackers can run code without a login on IIS sites using classic ASP.NET. Exploit code is public and Trend Micro says an attack exposed Partner Portal passwords. Install the 8 Dec .NET Framework update, restart and check for a break-in.",
   "summary": "ASP.NET can turn part of a web address into code when it compiles a page. Adam Kues of Searchlight Cyber found the bug with help from OpenAI's models and reported it with OpenAI on 2 Dec 2026. Microsoft patched it six days later.",
   "status": {

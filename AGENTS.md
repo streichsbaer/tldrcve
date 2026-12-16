@@ -125,7 +125,11 @@ Each layer has one job, from a glance to the proof:
 | Text we write | `name`, `tile_line` (the card also shows the CVEs, verdict and scare level) | `tldr` | `summary` |
 | Time | Redrawn when it changes, but platforms cache it when shared | Always current | Current; dated facts carry their dates |
 
+For an existing vulnerability, keep the strongest accurate explanation of the verdict on the card. Before changing `tile_line`, compare the current and proposed cards on their own. What changed about who is exposed, the harm they face or why they should act? A newly named victim alone belongs in the article and changelog. Keep the current line if the new one would make a widespread risk sound limited to one organization. Correct inaccurate or misleading cards promptly.
+
 For incidents, keep the card and the opening of the TL;DR focused on what happened and who was affected. Put service restoration and other operational updates in the timeline, clean-up steps and changelog. Change the card when new evidence changes the incident or its impact.
+
+When reviewing an update, explain why each changed card better represents the risk. Check the rendered card at sharing size. If the card inputs are unchanged, keep the existing image and its entry in `assets/og/cards.json`.
 
 Below them, the checklist, "Are you affected?", "What to do" and the sources hold the detail and the proof. Social posts are written per post, outside this repo; they start from the TL;DR but add a headline line with the name, CVE and decision.
 
