@@ -1,4 +1,5 @@
 """Regression checks for the editorial workflow. Run python3 -m unittest discover -s tests."""
+import html
 import json
 import subprocess
 import tempfile
@@ -57,6 +58,20 @@ class EvidenceLabels(unittest.TestCase):
         self.assertIn(label, build.checklist(self.page))
         self.assertIn(("attacks", label), build.feed_entries([self.page], weeks=False)[0]["tags"])
         self.assertTrue(build.index_row(self.page)["attempts_only"])
+
+    def test_kev_scope_on_a_roundup(self):
+        listed, other = "CVE-2026-123903", "CVE-2026-123910"
+        self.page.update(cves=[listed, other], do=[])
+        self.page["status"]["kev"] = {"added": "2026-12-15", "due": "2026-12-18", "cves": [listed]}
+        label = f"{listed} on CISA's exploited list"
+        self.assertIn(label, html.unescape(build.checklist(self.page)))
+        self.assertIn(("kev", label), build.feed_entries([self.page], weeks=False)[0]["tags"])
+        self.assertEqual(build.index_row(self.page)["kev"]["cves"], [listed])
+        events = build.upcoming([self.page], date(2026, 12, 18), date(2026, 12, 18))
+        self.assertIn(f"CISA deadline: {listed}", [e["title"] for e in events])
+        self.assertNotIn(other, build.checklist(self.page))
+        del self.page["status"]["kev"]["cves"]
+        self.assertIn("On CISA's exploited list", html.unescape(build.checklist(self.page)))
 
     def test_hardening_until_a_patch_is_available(self):
         self.page["advisory_id"] = "MISA-2026-0015"

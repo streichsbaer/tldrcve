@@ -1,0 +1,237 @@
+{
+  "slug": "onlyoffice-workspace",
+  "name": "ONLYOFFICE RCE",
+  "aliases": [
+    "onlyoffice workspace",
+    "onlyoffice community server",
+    "onlyoffice groups",
+    "linux",
+    "mono",
+    "viewstate",
+    "ascensio",
+    "rce",
+    "remote code execution",
+    "community server",
+    "docker",
+    "auth.aspx"
+  ],
+  "cves": [
+    "CVE-2026-142119"
+  ],
+  "product": "ONLYOFFICE Workspace",
+  "disclosed": "2026-12-07",
+  "news": "2026-12-15",
+  "updated": "2026-12-16",
+  "recheck": "2026-12-17",
+  "verdict": "now",
+  "tile_line": "Workspace on Linux exploited before the fix.",
+  "tldr": "An attacker ran commands without logging in to ONLYOFFICE Workspace before a fix was available. CISA lists the bug in KEV. On Linux with Mono, including the official Docker image, update to 12.9.0 or later and check for a break-in.",
+  "summary": "Barricade Cyber investigated an attack on Docker build 12.8.0.1971 in October 2026. Pages such as the sign-in page accepted altered data called ViewState, letting the attacker run commands as the ONLYOFFICE service account. The fix shipped on 16 Nov, before Airbus published the CVE on 7 Dec.",
+  "status": {
+    "exploit": "public",
+    "attacks": "seen",
+    "kev": {
+      "added": "2026-12-15",
+      "due": "2026-12-18"
+    },
+    "no_login": true,
+    "scare": 3.6
+  },
+  "status_cite": {
+    "exploit": [
+      8
+    ],
+    "attacks": [
+      3,
+      9
+    ],
+    "kev": [
+      3
+    ],
+    "no_login": [
+      2,
+      3,
+      9
+    ]
+  },
+  "affected": [
+    {
+      "label": "You run Workspace on Linux with Mono",
+      "text": "This includes the official `onlyoffice/communityserver` Docker image. Barricade says Windows installations running Microsoft .NET Framework 4.5.2 or later are unaffected. If someone else hosts your portal, ask them which version and platform they use.",
+      "cite": [
+        1,
+        2,
+        9
+      ]
+    },
+    {
+      "label": "You run a version before 12.9.0",
+      "text": "In the Workspace Control Panel, go to Common Settings, then Update. Check the installed version under Current. The first fixed Community Server release is 12.9.0. For Docker, check for image 12.9.0.1980 or later.",
+      "cite": [
+        2,
+        4,
+        5,
+        9,
+        10
+      ]
+    },
+    {
+      "label": "An attacker can reach the portal",
+      "text": "An attacker can use the sign-in page without an account. Barricade says other Web Forms pages that accept data sent back by a browser can also be affected.",
+      "cite": [
+        2,
+        3,
+        9
+      ]
+    }
+  ],
+  "do": [
+    {
+      "label": "Check for a break-in before restarting",
+      "text": "CISA calls for forensic triage. If you suspect a break-in, have your security team capture memory before changing the configuration or restarting. Barricade warns that changing `Web.config` restarts the application and can erase evidence. Check previously exposed servers even if you've patched them since.",
+      "cite": [
+        3,
+        6,
+        9
+      ]
+    },
+    {
+      "label": "Look for these signs in your logs and files",
+      "text": "Barricade saw an attacker use the sign-in page without a successful login. Look for bursts of POST requests to `/Auth.aspx` that returned HTTP 500. Check whether `mono` or `HyperFastCgi` started a shell or ran programs from `/tmp`. Compare files under `/var/www/onlyoffice/`, including `WebStudio/bin`, with a clean copy of the same image. Investigate unexpected files and restarts.",
+      "cite": [
+        9
+      ]
+    },
+    {
+      "label": "Back up the portal and check Node.js",
+      "text": "Back up portal data first. Check the Node.js version if you manage it yourself. The Node.js services require 24.22.1 or later for Community Server 12.9.0 and 24.22.3 or later for 12.9.1.",
+      "cite": [
+        1,
+        4,
+        5
+      ]
+    },
+    {
+      "label": "Update Workspace to 12.9.0 or later",
+      "text": "If Control Panel itself needs an update, install that first. For the portal, select Download, then Update and confirm. The portal restarts and may be unavailable for up to five minutes. Let users know they'll need to sign in again.",
+      "cite": [
+        1,
+        2,
+        4,
+        5
+      ],
+      "versions": [
+        "onlyoffice"
+      ]
+    },
+    {
+      "label": "Check the Docker image and any temporary settings",
+      "text": "For Docker, the first fixed image is `onlyoffice/communityserver:12.9.0.1980`. Barricade also lists `12.9.1.1989`. If you temporarily replaced or mounted `Web.config` to work around the bug, remove that override when upgrading so the new settings take effect.",
+      "cite": [
+        9,
+        11
+      ]
+    },
+    {
+      "label": "If you can't update immediately",
+      "text": "Barricade recommends setting `enableViewStateMac=\"true\"` in `WebStudio/Web.config`, adding a `machineKey` with new random validation and decryption keys unique to this server, then restarting the service. Restrict access to a VPN or an allowlist until you can patch.",
+      "cite": [
+        9
+      ]
+    },
+    {
+      "label": "Verify that the fix is active",
+      "text": "Confirm the installed version on the Update page. Check that `WebStudio/Web.config` contains `enableViewStateMac=\"true\"` and that `WebStudio/web.machinekey.config` holds a unique, random key. If it still says `AutoGenerate`, we'd investigate before treating the portal as fixed.",
+      "cite": [
+        1,
+        4,
+        5,
+        9
+      ]
+    },
+    {
+      "label": "If you find signs of compromise",
+      "text": "Treat credentials in the ONLYOFFICE configuration as exposed, including database passwords and any account used to connect to LDAP or Active Directory. We'd replace them from a clean system as part of recovery.",
+      "cite": [
+        9
+      ]
+    },
+    {
+      "label": "Why it's Patch now",
+      "text": "Barricade investigated an attack in October 2026. ONLYOFFICE released the fix on 16 Nov and described it on 18 Nov. Public exploit code is available. CISA added the bug to its Known Exploited Vulnerabilities catalog on 15 Dec. Previdian's summary lists 12.9.0 as affected. Its own version table, the CVE record and the vendor's changelog identify 12.9.0 as fixed.",
+      "cite": [
+        1,
+        2,
+        3,
+        5,
+        8,
+        9,
+        10
+      ]
+    }
+  ],
+  "fixed_in": {
+    "onlyoffice": {
+      "12": "12.9.0"
+    }
+  },
+  "sources": [
+    {
+      "title": "ONLYOFFICE on Workspace 12.9.0, the Linux fix and signing in again",
+      "url": "https://www.onlyoffice.com/blog/2026/11/onlyoffice-workspace-12-9",
+      "date": "2026-11-18"
+    },
+    {
+      "title": "Airbus CVE record, affected versions, service account privileges and first fix",
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-142119",
+      "date": "2026-12-07"
+    },
+    {
+      "title": "CISA Known Exploited Vulnerabilities catalog, listing dates and forensic triage",
+      "url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
+      "date": "2026-12-15"
+    },
+    {
+      "title": "ONLYOFFICE Help Center on checking component versions and updating Workspace",
+      "url": "https://helpcenter.onlyoffice.com/workspace/administration/onlyoffice-control-panel/control-panel-update"
+    },
+    {
+      "title": "ONLYOFFICE Community Server changelog for 12.9.0 and 12.9.1",
+      "url": "https://github.com/ONLYOFFICE/CommunityServer/blob/v12.9.1/CHANGELOG.md"
+    },
+    {
+      "title": "CISA guidance on preserving evidence, patching and checking for compromise",
+      "url": "https://www.cisa.gov/news-events/directives/bod-26-04-implementation-guidance-prioritizing-security-updates-based-risk",
+      "date": "2026-12-10"
+    },
+    {
+      "title": "ONLYOFFICE Community Server 12.9.1 release",
+      "url": "https://github.com/ONLYOFFICE/CommunityServer/releases/tag/v12.9.1",
+      "date": "2026-11-26"
+    },
+    {
+      "title": "Previdian's public proof-of-concept and ProjectDiscovery scanner listings for CVE-2026-142119",
+      "url": "https://previdian.com/CVE-2026-142119"
+    },
+    {
+      "title": "Barricade Cyber on the October intrusion, affected platforms, detection and recovery (archived 11 Dec)",
+      "url": "https://web.archive.org/web/20261211113114/https://barricadecyber.com/onlyoffice-community-server-viewstate-rce/",
+      "date": "2026-12-10"
+    },
+    {
+      "title": "ONLYOFFICE Community Server 12.9.0 release",
+      "url": "https://github.com/ONLYOFFICE/CommunityServer/releases/tag/v12.9.0",
+      "date": "2026-11-16"
+    },
+    {
+      "title": "ONLYOFFICE Community Server image tags on Docker Hub",
+      "url": "https://hub.docker.com/r/onlyoffice/communityserver/tags"
+    }
+  ],
+  "changes": [
+    {
+      "date": "2026-12-16",
+      "text": "Published."
+    }
+  ]
+}

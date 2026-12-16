@@ -1,0 +1,42 @@
+{
+  "id": "onlyoffice",
+  "name": "ONLYOFFICE Workspace",
+  "about": "Community Server runs the Workspace portal. Version 12.9.0 added the missing ViewState check on Mono.",
+  "feed": "github:ONLYOFFICE/CommunityServer:major",
+  "latest_from": [
+    "https://github.com/ONLYOFFICE/CommunityServer/releases",
+    "https://github.com/ONLYOFFICE/CommunityServer/blob/v12.9.1/CHANGELOG.md"
+  ],
+  "filter": "onlyoffice",
+  "checked": "2026-12-16",
+  "lines": [
+    {
+      "line": "Community Server 12",
+      "key": "12",
+      "latest": "12.9.1",
+      "released": "2026-11-26",
+      "note": "12.9.1 requires Node.js 24.22.3 or later for its Node.js services."
+    }
+  ],
+  "sources": [
+    {
+      "title": "ONLYOFFICE on Workspace 12.9.0, the Linux fix and signing in again",
+      "url": "https://www.onlyoffice.com/blog/2026/11/onlyoffice-workspace-12-9",
+      "date": "2026-11-18"
+    },
+    {
+      "title": "ONLYOFFICE Community Server 12.9.1 release",
+      "url": "https://github.com/ONLYOFFICE/CommunityServer/releases/tag/v12.9.1",
+      "date": "2026-11-26"
+    },
+    {
+      "title": "ONLYOFFICE Community Server changelog for 12.9.0 and 12.9.1",
+      "url": "https://github.com/ONLYOFFICE/CommunityServer/blob/v12.9.1/CHANGELOG.md"
+    },
+    {
+      "title": "Airbus CVE record, affected versions, service account privileges and first fix",
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-142119",
+      "date": "2026-12-07"
+    }
+  ]
+}
