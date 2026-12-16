@@ -378,6 +378,14 @@ table.data td:nth-child(n+2):not(:last-child) { white-space: nowrap; }
 .vtable tbody th { font-weight: 650; }
 .vtable td { font-size: 0.9rem; color: var(--ink-2); white-space: nowrap; }
 .vtable tbody tr:last-child > * { border-bottom: 0; }
+.product-fixes table { table-layout: fixed; }
+.product-fixes th, .product-fixes td { vertical-align: top; white-space: normal; overflow-wrap: anywhere; }
+.product-fixes th:first-child { width: 34%; }
+.product-fixes small { display: block; margin-top: 4px; color: var(--muted); font: 500 0.75rem/1.4 var(--mono); }
+@media (max-width: 560px) {
+  .product-fixes th:first-child { width: 39%; }
+  .product-fixes th, .product-fixes td { font-size: 0.875rem; padding: 10px 6px; }
+}
 .vline--nofix > :first-child { border-radius: 8px 0 0 8px; }
 .vline--nofix > :last-child { border-radius: 0 8px 8px 0; }
 .vline__good { font: 600 1rem/1 var(--mono); color: var(--cycle) !important; }

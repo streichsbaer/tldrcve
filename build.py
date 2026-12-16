@@ -656,8 +656,9 @@ def tldr_pane(c: dict) -> str:
     """TL;DR panel: the "tldr" answer, with the "summary" (what the TL;DR leaves out) under "More details"."""
     body = (f'        <p class="tldr__text">{text(c["tldr"])}</p>\n'
             f'        <details class="tldr__more"><summary>More details</summary><p>{text(c["summary"])}</p></details>')
+    fixes = '<a class="more-link" href="#h-fixes">Fixes by product ↓</a>' if c.get("product_fixes") else ""
     return f"""    <section class="pane tldr" aria-labelledby="h-tldr">
-      <div class="pane__head"><h2 id="h-tldr">TL;DR</h2></div>
+      <div class="pane__head"><h2 id="h-tldr">TL;DR</h2>{fixes}</div>
       <div class="pane__body">
 {body}
       </div>
@@ -685,6 +686,28 @@ def source_details(c: dict) -> str:
 {changes}
       </ul>
     </details>"""
+
+
+def product_fixes_pane(c: dict) -> str:
+    """A shared flaw can have a different fix and advisory for each product."""
+    if not c.get("product_fixes"):
+        return ""
+    rows = []
+    for entry in c["product_fixes"]:
+        ident = f'<small>{html.escape(entry["cve"])}</small>' if entry.get("cve") else ""
+        rows.append(f'<tr><th scope="row">{html.escape(entry["product"])}{ident}</th>'
+                    f'<td>{text(entry["text"])}{cite_marks(entry)}</td></tr>')
+    return f"""    <section class="pane" aria-labelledby="h-fixes">
+      <div class="pane__head"><h2 id="h-fixes">Fixes by product</h2></div>
+      <div class="vtable product-fixes">
+        <table aria-labelledby="h-fixes">
+          <thead><tr><th scope="col">Product</th><th scope="col">Fix or next step</th></tr></thead>
+          <tbody>{"".join(rows)}</tbody>
+        </table>
+      </div>
+    </section>
+
+"""
 
 
 def brief(c: dict) -> str:
@@ -746,7 +769,7 @@ def brief(c: dict) -> str:
 {fold_items(c["do"])}
     </section>
 
-    <p class="disclaimer">{"This page shows what's known so far. It can't tell you you weren't hit." if is_incident(c) else "This page shows what's known so far and what we'd do. It can't tell you you're safe." if is_topic(c) else "This page shows you how to check. It can't tell you you're safe."}</p>
+{product_fixes_pane(c)}    <p class="disclaimer">{"This page shows what's known so far. It can't tell you you weren't hit." if is_incident(c) else "This page shows what's known so far and what we'd do. It can't tell you you're safe." if is_topic(c) else "This page shows you how to check. It can't tell you you're safe."}</p>
 {source_details(c)}
   </main>
 """
@@ -2221,6 +2244,14 @@ def editor_checks(all_c: list) -> list:
         if c["updated"] > newest:
             warnings.append(f'{c["slug"]}: updated {c["updated"]} but the newest changelog entry is {newest}; log what changed')
         n_src = len(c["sources"])
+        for i, row in enumerate(c.get("product_fixes", [])):
+            where = f'{c["slug"]}.product_fixes[{i}]'
+            if not row.get("product") or not row.get("text") or not row.get("cite"):
+                warnings.append(f"{where}: needs product, text and a cite")
+            elif any(not 1 <= x <= n_src for x in row["cite"]):
+                warnings.append(f"{where}: cite out of range (1..{n_src})")
+            if row.get("cve") and row["cve"] not in c["cves"]:
+                warnings.append(f"{where}: CVE missing from page")
         wanted = [] if is_topic(c) else ["exploit", "attacks", "kev"] + (["no_login"] if "no_login" in c["status"] else [])
         for k in wanted:
             cs = c.get("status_cite", {}).get(k, [])

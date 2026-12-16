@@ -90,6 +90,34 @@ class EvidenceLabels(unittest.TestCase):
         self.assertNotIn("MISA-2026-0015", cards.page_card(self.page))
 
 
+class ProductFixes(unittest.TestCase):
+    def setUp(self):
+        self.page = json.loads((build.ROOT / "content/pickbucket.json").read_text())
+
+    def test_table_and_jump_link_only_on_pages_with_fixes(self):
+        page = self.page
+        pane = build.product_fixes_pane(page)
+        self.assertIn('href="#h-fixes"', build.tldr_pane(page))
+        self.assertIn('id="h-fixes"', pane)
+        self.assertEqual(pane.count('scope="row"'), len(page["product_fixes"]))
+        for row in page["product_fixes"]:
+            self.assertIn(html.escape(row["product"]), pane)
+            self.assertIn(build.cite_marks(row), pane)
+            if "cve" in row:
+                self.assertIn(row["cve"], pane)
+        del page["product_fixes"]
+        self.assertEqual(build.product_fixes_pane(page), "")
+        self.assertNotIn("#h-fixes", build.tldr_pane(page))
+
+    def test_rows_need_evidence_and_a_matching_cve(self):
+        row = self.page["product_fixes"][0]
+        for field, value, message in (("cite", [], "needs product"), ("cite", [999], "cite out of range"),
+                                      ("cve", "CVE-2026-0000", "CVE missing")):
+            with self.subTest(field=field, value=value), patch.dict(row, {field: value}):
+                warnings = build.editor_checks([self.page])
+                self.assertTrue(any("product_fixes[0]" in w and message in w for w in warnings))
+
+
 class Cards(unittest.TestCase):
     def test_incident_headings_use_type_and_disclosure_date_even_with_cves(self):
         for path in (build.ROOT / "content").glob("*.json"):
