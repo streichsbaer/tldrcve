@@ -15,18 +15,21 @@
     "zero-day",
     "path equivalence",
     "cwe-41",
-    "microsoft"
+    "microsoft",
+    "url-based authorization",
+    "visual studio",
+    "iis express"
   ],
   "cves": [
     "CVE-2026-105519"
   ],
   "product": "Windows IIS",
   "disclosed": "2026-12-10",
-  "updated": "2026-12-11",
-  "verdict": "if",
-  "tile_line": "Exploited, no login; Forms auth sites. In CISA KEV.",
-  "tldr": "A crafted web request can get past access rules on IIS sites that use ASP.NET Forms authentication, and at worst run code. Microsoft sees attacks and it's in CISA KEV. If that's your setup, install the 10 Dec out-of-band Windows update and restart.",
-  "summary": "Microsoft's title calls it an IIS remote code execution bug, but its blog leads with the access bypass: depending on the app, attackers can read protected data, reach protected functions, crash it or run code. Microsoft says it was publicly disclosed and exploited before the fix and rates exploit code as functional; a GitHub repository claims a proof of concept that Tenable hasn't verified, and Microsoft hasn't said who is behind the attacks. It's a separate fix from [NemesIIS](/nemesiis/) (CVE-2026-142748), Microsoft's 8 Dec .NET Framework update, and you need both.",
+  "updated": "2026-12-16",
+  "verdict": "now",
+  "tile_line": "Under attack. Some IIS sites can crash without a login.",
+  "tldr": "Attackers can bypass access rules on IIS sites using Forms authentication or URL-based authorization. Microsoft sees attacks and says some sites can crash with any login method. Install the 10 Dec Windows update and restart affected servers.",
+  "summary": "Depending on the app, attackers can read protected data, reach restricted functions or even run code. Microsoft says it issued an emergency update because the flaw was public and under attack. The 10 Dec Windows update and the 8 Dec .NET Framework update for [NemesIIS](/nemesiis/) fix different flaws.",
   "status": {
     "exploit": "none",
     "attacks": "seen",
@@ -35,10 +38,11 @@
       "due": "2026-12-13"
     },
     "no_login": true,
-    "scare": 2.9
+    "scare": 3.2
   },
   "status_cite": {
     "exploit": [
+      1,
       5
     ],
     "attacks": [
@@ -47,6 +51,7 @@
     ],
     "no_login": [
       1,
+      2,
       3
     ],
     "kev": [
@@ -55,35 +60,65 @@
   },
   "affected": [
     {
-      "label": "IIS serves an ASP.NET app",
-      "text": "On Windows 10, Windows 11 or Windows Server 2016 to 2025, the versions Microsoft lists.",
+      "label": "You run IIS (including IIS Express in Visual Studio)",
+      "text": "Microsoft lists IIS on Windows 10, Windows 11 and Windows Server 2016 through 2025. It also lists IIS Express in some Visual Studio releases. Check the update for your product below.",
       "cite": [
-        1
+        1,
+        2,
+        3
       ]
     },
     {
-      "label": "Forms auth with config-based rules",
-      "text": "Microsoft says exploitation needs \"an affected application to use ASP.NET Forms authentication and configuration-based access restrictions on a protected endpoint\", and that these settings \"are not present in every deployment\".",
+      "label": "The affected component still needs its fix",
+      "text": "For Windows, check for the 10 Dec 2026 out-of-band update or one that replaces it. Examples include KB5143584 for Server 2022, KB5143580 for Server 2025, KB5143582 for Server 2019 and KB5143581 for Server 2016. For IIS Express, check your Visual Studio version below.",
       "cite": [
-        1
-      ]
-    },
-    {
-      "label": "10 Dec update not installed",
-      "text": "The out-of-band updates of 10 Dec 2026, for example KB5143584 for Server 2022, KB5143580 for Server 2025, KB5143582 for Server 2019 and KB5143581 for Server 2016. Microsoft says \"You are not protected until the restart is complete\".",
-      "cite": [
-        1
+        1,
+        2,
+        3,
+        7
       ]
     }
   ],
   "do": [
     {
       "label": "Install the update, then restart",
-      "text": "Install the 10 Dec 2026 out-of-band update for your Windows version, listed in Microsoft's advisory, and restart. Microsoft says to update all affected systems, not only internet-facing or business-critical ones. If you haven't installed the 8 Dec Patch Tuesday update yet, the out-of-band update includes it, with one restart. It's separate from the 8 Dec .NET Framework update for [NemesIIS](/nemesiis/): Microsoft says to install both. It also says configuration changes and perimeter controls \"aren't substitutes for the security update\".",
+      "text": "Install the 10 Dec Windows security update and restart the server. Start with internet-facing and business-critical servers, then update the rest. Restarting IIS alone won't do it. The update includes the 8 Dec Windows fixes but leaves out the 8 Dec .NET Framework fix for [NemesIIS](/nemesiis/). Install both where needed before restarting. One restart covers both. For Hotpatch, see below.",
       "cite": [
         1,
         2,
         7
+      ]
+    },
+    {
+      "label": "Why it's Patch now, even without Forms authentication",
+      "text": "CISA's catalog still lists both ASP.NET Forms authentication and configuration-based access restrictions as requirements. Microsoft's updated guidance says either Forms authentication or URL-based authorization can expose protected pages. An example is a rule that blocks access to a private path. Microsoft says some sites can also go down regardless of how users sign in. Follow Microsoft's broader guidance.",
+      "cite": [
+        1,
+        2,
+        6,
+        10
+      ]
+    },
+    {
+      "label": "Visual Studio and IIS Express",
+      "text": "Keep IIS Express off the internet. Update Visual Studio to 15.9.87 (2017), 16.11.65 (2019) or 17.14.47 (2022). For Visual Studio 2026, install 18.11.6 on the long-term servicing channel or 18.13.1 on the stable channel. Microsoft's advisory lists all five branches as Critical. Its release notes say that rating applies to Windows IIS and excludes IIS Express.",
+      "cite": [
+        1,
+        2,
+        3,
+        8,
+        11,
+        12,
+        13,
+        14,
+        15
+      ]
+    },
+    {
+      "label": "Azure App Service for Windows",
+      "text": "Microsoft says it patched the platform. Restart apps and deployment slots that were running during the update and check that they work. For custom Windows containers, rebuild with an updated Windows base image, test and redeploy.",
+      "cite": [
+        9
       ]
     },
     {
@@ -95,24 +130,44 @@
       ]
     },
     {
-      "label": "Can't patch yet: Azure WAF",
-      "text": "Microsoft published Azure WAF steps as a stopgap: turn on managed rules 930100 and 930110 and add its custom rule `CVE2026105519`.",
+      "label": "If you can't patch immediately",
+      "text": "Limit access to the users and networks that need the app. If you use Azure Web Application Firewall, turn on managed rules 930100 and 930110 and add Microsoft's custom rule `CVE2026105519`. Microsoft says these measures can't replace the update.",
       "cite": [
-        4
+        2,
+        4,
+        10
       ]
     },
     {
       "label": "Look for signs of a break-in",
-      "text": "Microsoft Defender detects `Exploit:Win32/IISMemLeak.BT`, and Defender for Endpoint alerts include \"Possible IIS web shell\" and \"Suspicious IIS worker process behavior\". If you suspect a break-in on a classic ASP.NET server, Microsoft says to check whether its machine keys were exposed and rotate any that were, because \"Attackers may use stolen machine keys to maintain access after the security update is installed\"; it adds that rotating keys alone doesn't remove an attacker.",
+      "text": "Start with web server request logs. Microsoft says the access bypass itself leaves no evidence on disk. Microsoft Defender detects `Exploit:Win32/IISMemLeak.BT`, and Defender for Endpoint alerts include \"Possible IIS web shell\" and \"Suspicious IIS worker process behavior\".",
       "cite": [
+        10,
         2
+      ]
+    },
+    {
+      "label": "Replace keys if you suspect an attack",
+      "text": "On classic ASP.NET servers, Microsoft advises checking for exposed secrets. If you suspect attackers used this flaw, Microsoft Threat Intelligence says to treat ASP.NET machine keys as exposed and replace them. Microsoft warns that \"Attackers may use stolen machine keys to maintain access after the security update is installed\". Plan the change carefully because it can affect sign-ins and protected data. Replacing keys alone won't remove an attacker.",
+      "cite": [
+        10,
+        2
+      ]
+    },
+    {
+      "label": "Is working attack code public?",
+      "text": "Microsoft rates the code used to exploit the flaw as functional. That rating doesn't tell us whether anyone can download working code. On 10 Dec 2026, Tenable said it hadn't verified a GitHub repository's claim to offer a proof of concept. Microsoft confirms attacks but doesn't name the attackers in its guidance.",
+      "cite": [
+        1,
+        2,
+        5
       ]
     }
   ],
   "related": [
     "nemesiis"
   ],
-  "versions_skip": "Fixes ship as out-of-band Windows updates for each Windows version (one KB per version), not as a release we can list.",
+  "versions_skip": "Windows and Visual Studio have separate security updates for each supported branch.",
   "sources": [
     {
       "title": "Microsoft MSRC: CVE-2026-105519, IIS Remote Code Execution Vulnerability, affected versions and updates",
@@ -148,9 +203,47 @@
       "title": "Microsoft support: KB5143584, Windows Server 2022 out-of-band update",
       "url": "https://support.microsoft.com/help/5143584",
       "date": "2026-12-10"
+    },
+    {
+      "title": "Microsoft Visual Studio 2022 release notes for 17.14.47 and the IIS Express severity distinction",
+      "url": "https://learn.microsoft.com/en-us/visualstudio/releases/2022/release-notes"
+    },
+    {
+      "title": "Microsoft on IIS updates for Azure App Service for Windows",
+      "url": "https://azure.github.io/AppService/2026/12/11/iis-security-update-app-service-windows.html",
+      "date": "2026-12-11"
+    },
+    {
+      "title": "Microsoft Threat Intelligence on both IIS attacks, the Autohunt worm, access restrictions and investigation",
+      "url": "https://www.microsoft.com/en-us/security/blog/2026/12/11/critical-asp-net-iis-vulnerabilities-exploitation-mitigation-microsoft-defender-guidance/",
+      "date": "2026-12-11"
+    },
+    {
+      "title": "Microsoft Visual Studio 2017 release notes on the IIS Express fix",
+      "url": "https://learn.microsoft.com/en-us/visualstudio/releases/2017/vs2017-relnotes"
+    },
+    {
+      "title": "Microsoft Visual Studio 2019 release notes on the IIS Express fix",
+      "url": "https://learn.microsoft.com/en-us/visualstudio/releases/2019/release-notes"
+    },
+    {
+      "title": "Microsoft Visual Studio 2026 release notes on the IIS Express fix",
+      "url": "https://learn.microsoft.com/en-us/visualstudio/releases/2026/release-notes"
+    },
+    {
+      "title": "Microsoft Visual Studio 2026 release history for the long-term and stable channels",
+      "url": "https://learn.microsoft.com/en-us/visualstudio/releases/2026/release-history"
+    },
+    {
+      "title": "Microsoft Visual Studio 2026 long-term servicing channel release notes for 18.11.6 and IIS Express",
+      "url": "https://learn.microsoft.com/en-us/visualstudio/releases/2026/release-notes-v18.11"
     }
   ],
   "changes": [
+    {
+      "date": "2026-12-16",
+      "text": "Correction: we previously said sites needed both Forms authentication and configuration-based restrictions. Microsoft says Forms authentication or URL-based authorization can expose protected pages. Some sites can crash regardless of how users sign in. Changed the verdict to Patch now and added IIS Express, Azure App Service and key replacement guidance."
+    },
     {
       "date": "2026-12-11",
       "text": "Published."

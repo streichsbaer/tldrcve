@@ -22,7 +22,10 @@
     "ransomware",
     "threatdown",
     "siemens",
-    "sentron powermanager"
+    "sentron powermanager",
+    "nemesiis autohunt",
+    "trend micro",
+    "partner portal"
   ],
   "cves": [
     "CVE-2026-142748"
@@ -34,8 +37,8 @@
   "disclosed": "2026-12-08",
   "updated": "2026-12-16",
   "verdict": "now",
-  "tile_line": "One IIS attack encrypted 232 files in 57 seconds.",
-  "tldr": "Attackers can run code without a login on IIS sites using classic ASP.NET. Exploit code is public, CISA lists the flaw in KEV and ThreatDown links it to a ransomware attack. Install the 8 Dec .NET Framework update, restart and check for a break-in.",
+  "tile_line": "Exploited. Trend Micro Partner Portal passwords leaked.",
+  "tldr": "Attackers can run code without a login on IIS sites using classic ASP.NET. Exploit code is public and Trend Micro says an attack exposed Partner Portal passwords. Install the 8 Dec .NET Framework update, restart and check for a break-in.",
   "summary": "ASP.NET can turn part of a web address into code when it compiles a page. Adam Kues of Searchlight Cyber found the bug with help from OpenAI's models and reported it with OpenAI on 2 Dec 2026. Microsoft patched it six days later.",
   "status": {
     "exploit": "public",
@@ -56,7 +59,11 @@
       8,
       9,
       7,
-      11
+      11,
+      14,
+      15,
+      16,
+      19
     ],
     "no_login": [
       1
@@ -88,14 +95,22 @@
   "do": [
     {
       "label": "Install the update, then restart",
-      "text": "Install the 8 Dec 2026 .NET Framework security update for your Windows version and restart the server. Rapid7 recommends an emergency update. We'd start with internet-facing servers. The [IIS2Bleed](/iis2bleed/) fix is a separate Windows update.",
+      "text": "Install the 8 Dec 2026 .NET Framework security update and restart the server. Rapid7 recommends an emergency update. We'd start with internet-facing servers. Also install the 10 Dec Windows update for the [IIS access bypass](/iis-access-bypass/) where it applies. It includes the 8 Dec Windows update for [IIS2Bleed](/iis2bleed/), but you still need the separate .NET Framework fix. If you install both before restarting, one server restart covers both.",
       "cite": [
         1,
         5,
         8,
         10,
         11,
-        13
+        13,
+        17
+      ]
+    },
+    {
+      "label": "Azure App Service for Windows",
+      "text": "Microsoft says the .NET Framework rollout finished on 14 Dec 2026. If you use App Service Environment, check Settings > Configuration for an available upgrade. For custom Windows containers, check that your image includes the Windows and .NET Framework updates. Rebuild, test and redeploy it if needed.",
+      "cite": [
+        18
       ]
     },
     {
@@ -114,6 +129,23 @@
         8,
         9,
         11
+      ]
+    },
+    {
+      "label": "If Trend Micro contacted you about its Partner Portal",
+      "text": "Trend Micro says a NemesIIS attack on one IIS server exposed some partners' names, company names, email addresses, usernames and portal passwords. It reset the affected passwords and said on 15 Dec 2026 that it had seen no unauthorized logins using the leaked information. It said its products, services and contracts were unaffected. Change that password anywhere else you used it and watch for emails impersonating Trend Micro.",
+      "cite": [
+        14
+      ]
+    },
+    {
+      "label": "How the worm spreads",
+      "text": "Microsoft saw a worm called NemesIIS Autohunt infect internet-facing IIS servers running ASP.NET on .NET Framework. Each infected server looks for others to infect. BleepingComputer and Security Affairs report that ESET also identified it. Trend Micro named the flaw in its notice but did not say this worm was involved.",
+      "cite": [
+        19,
+        14,
+        15,
+        16
       ]
     },
     {
@@ -149,11 +181,12 @@
     },
     {
       "label": "Can't patch yet: block at the edge",
-      "text": "Searchlight shared mitigations with Cloudflare and Akamai; Akamai's is rule 3000993. Microsoft published custom Azure WAF rules for Front Door and Application Gateway, and says they complement patching and don't replace it. Our note: a WAF only covers traffic that goes through it.",
+      "text": "Microsoft advises restricting access to the users and networks that need the app. Searchlight shared mitigations with Cloudflare and Akamai; Akamai's is rule 3000993. Microsoft published custom Azure WAF rules for Front Door and Application Gateway, and says they complement patching and don't replace it. Our note: a WAF only covers traffic that goes through it.",
       "cite": [
         3,
         5,
-        6
+        6,
+        19
       ]
     },
     {
@@ -186,7 +219,8 @@
     }
   ],
   "related": [
-    "iis2bleed"
+    "iis2bleed",
+    "iis-access-bypass"
   ],
   "versions_skip": "Fixes ship as .NET Framework updates for each Windows version (one KB per version), not as a single release we can list.",
   "sources": [
@@ -254,12 +288,42 @@
       "title": "Microsoft on the Windows update for IIS2Bleed",
       "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-145705",
       "date": "2026-12-08"
+    },
+    {
+      "title": "Trend Micro Japan on the Partner Portal data leak, password resets and advice for affected customers (Japanese)",
+      "url": "https://www.trendmicro.com/ja_jp/about/announce/announces-20261215-01.html",
+      "date": "2026-12-15"
+    },
+    {
+      "title": "BleepingComputer on ESET’s report of self-spreading NemesIIS malware",
+      "url": "https://www.bleepingcomputer.com/news/security/hackers-automate-nemesiis-exploitation-with-self-spreading-malware/",
+      "date": "2026-12-15"
+    },
+    {
+      "title": "Security Affairs reproduces ESET Research’s description of NemesIIS Autohunt",
+      "url": "https://securityaffairs.com/205607/hacking/eset-identified-a-self-spreading-worm-that-exploits-the-nemesiis-vulnerability.html",
+      "date": "2026-12-15"
+    },
+    {
+      "title": "Microsoft MSRC blog: customer guidance for the out-of-band IIS update",
+      "url": "https://www.microsoft.com/en-us/msrc/blog/2026/12/customer-guidance-for-the-out-of-band-iis-security-update-cve-2026-105519",
+      "date": "2026-12-10"
+    },
+    {
+      "title": "Azure App Service on the .NET Framework rollout and custom Windows containers",
+      "url": "https://azure.github.io/AppService/2026/12/08/dotnet-framework-security-update-app-service-windows.html",
+      "date": "2026-12-08"
+    },
+    {
+      "title": "Microsoft Threat Intelligence on both IIS attacks, the Autohunt worm, access restrictions and investigation",
+      "url": "https://www.microsoft.com/en-us/security/blog/2026/12/11/critical-asp-net-iis-vulnerabilities-exploitation-mitigation-microsoft-defender-guidance/",
+      "date": "2026-12-11"
     }
   ],
   "changes": [
     {
       "date": "2026-12-16",
-      "text": "In one attack ThreatDown attributes to NemesIIS, Weaxor had encrypted 232 files by the first alert. ThreatDown recommends changing keys and credentials on any server that may have been exposed. Siemens added SENTRON Powermanager V8, V9 and V10 to its list of affected products."
+      "text": "Trend Micro says an attack exposed Partner Portal passwords. Change any you reused elsewhere. Microsoft also reported a worm that looks for vulnerable servers. Added the separate 10 Dec IIS update and Azure guidance. In one attack ThreatDown attributes to NemesIIS, Weaxor had encrypted 232 files by the first alert. ThreatDown recommends changing keys and credentials on any server that may have been exposed. Siemens added SENTRON Powermanager V8, V9 and V10 to its list of affected products."
     },
     {
       "date": "2026-12-12",
