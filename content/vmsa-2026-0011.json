@@ -46,15 +46,21 @@
   ],
   "product": "VMware vCenter / ESX",
   "disclosed": "2026-11-24",
-  "updated": "2026-11-25",
+  "updated": "2026-12-16",
   "verdict": "now",
-  "tile_line": "No-login vCenter bypass, public exploit. No attacks yet.",
-  "tldr": "Broadcom fixed 23 VMware bugs on 24 Nov 2026; three let anyone who can reach vCenter or an ESX host in with no login. Exploit code for the vCenter one is public; no attacks reported yet. Patch vCenter first, then ESX.",
-  "summary": "The vCenter bypass (9.8) is in the VMware Directory Service, like the exploited [vCenter zero-day](/vcenter-zero-day/), but Broadcom calls it \"a new and distinct issue\"; vCenter 8.0 U3m fixes both. The exploit code, posted on GitHub on 24 Nov 2026, makes a deliberately failed directory login that leaves the connection acting as the account it named, by default `administrator@vsphere.local`, then can add a new admin account; we found no independent report yet that it works. The two ESX bugs (9.8 each) are in the I/O filter service, port 9080 on ESX 8, and need no access to any VM; CrowdStrike and DEVCORE reported them.",
+  "tile_line": "vCenter login bypass exploited. In CISA KEV.",
+  "tldr": "Attackers have used a second VMware vCenter login bypass, now in CISA KEV. Check for a break-in and patch vCenter first, then ESX. vCenter 8.0 U3m fixes both November bypasses, but vCenter 9 needs a newer build than the first patch.",
+  "summary": "Broadcom fixed 23 bugs on 24 Nov 2026. It calls CVE-2026-123903 “a new and distinct issue” in the same directory service as the [earlier vCenter bypass](/vcenter-zero-day/). CrowdStrike and DEVCORE reported two ESX bugs that let attackers run code on hosts without logging in.",
   "status": {
     "exploit": "public",
-    "attacks": "none",
-    "kev": null,
+    "attacks": "seen",
+    "kev": {
+      "added": "2026-12-15",
+      "due": "2026-12-18",
+      "cves": [
+        "CVE-2026-123903"
+      ]
+    },
     "no_login": true,
     "scare": 3.3
   },
@@ -63,8 +69,8 @@
       7
     ],
     "attacks": [
-      1,
-      2
+      4,
+      7
     ],
     "kev": [
       4
@@ -86,29 +92,53 @@
     },
     {
       "label": "An attacker can reach that system",
-      "text": "The vCenter bypass needs network access to vCenter (Broadcom doesn't say which port; the public exploit talks to its directory service on LDAP port 389, or 636 with TLS); the ESX bugs need network access to the host's I/O filter service (the IOFilterVP firewall rule, port 9080 on ESX 8). No login, no user action and no VM access are needed. On ESX 8, the command lists which addresses may reach that service; Broadcom's KB uses it to check the restriction.",
+      "text": "The login bypass requires network access to the VMware Directory Service on vCenter. The ESX bugs require access to the host's I/O filter service (the IOFilterVP firewall rule, port 9080 on ESX 8). No login, user action or access to a virtual machine is needed. On ESX 8, the command lists which addresses may reach that service.",
       "cmd": "esxcli network firewall ruleset allowedip list -r iofiltervp",
       "cite": [
         1,
         2,
         3,
-        7
+        4
       ]
     }
   ],
   "do": [
     {
-      "label": "Patch vCenter and ESX",
-      "text": "vCenter: 9.1.2, 9.0.2.0300 or 8.0 U3m. ESX: 9.1.2 (ESXi-9.1.2.0-25946735), 9.0.2.0200 (ESXi-9.0.2.0200-25953133) or 8.0 U3m (ESXi80U3m-25926933), including vSAN Witness Appliances. VMware Cloud Foundation 5.x applies vCenter and ESX 8.0 U3m through Broadcom's asynchronous patching guide (KB 88287). Updating ESX 9.1 or 8.0 restarts each host, and the vCenter updates can't use Quick Patch. Broadcom's Q&A says no ESX update here can be live-patched, but the ESX 9.0.2.0200 release notes call it live-patchable with no reboot. On ESX 9.0, two moderate bugs (CVE-2026-123914 and CVE-2026-123915) are still waiting for a patch. Broadcom's advisory gives no order; we'd patch vCenter first: its bypass has public exploit code, and Broadcom lists no workaround for it; its Q&A leaves firewall limits to you. Then ESX, starting with hosts that untrusted networks or many machines can reach. After patching, we'd also check the `Administrators` group in vCenter's single sign-on domain for accounts you don't recognise, since the public exploit can add one there.",
+      "label": "Did the earlier vCenter update cover you?",
+      "text": "If you installed vCenter 8.0 U3m for CVE-2026-123890, it also fixed CVE-2026-123903. On vCenter 9.1, check for 9.1.2 or later. On 9.0, you need 9.0.2.0300 or later. The earlier 9.0.2.0200 vCenter update leaves this second bug open. Check ESX separately.",
       "cite": [
         1,
         2,
-        5,
-        7
+        9
+      ]
+    },
+    {
+      "label": "Preserve evidence before patching",
+      "text": "CISA flags CVE-2026-123903 for forensic triage under its directive for US federal civilian agencies. Where possible, collect evidence that an update could erase, then patch promptly. If you've already patched, we'd still check for a break-in.",
+      "cite": [
+        4,
+        8,
+        10
+      ]
+    },
+    {
+      "label": "Install the vCenter and ESX updates",
+      "text": "We'd patch vCenter first, then ESX, starting with hosts reachable from untrusted networks. The ESX fixes for the two critical I/O filter bugs are in 9.1.2 (ESXi-9.1.2.0-25946735), 9.0.2.0200 (ESXi-9.0.2.0200-25953133) and 8.0 U3m (ESXi80U3m-25926933), including vSAN Witness Appliances. VMware Cloud Foundation 5.x applies vCenter and ESX 8.0 U3m through Broadcom's asynchronous patching guide (KB 88287). Updating ESX 9.1 or 8.0 restarts each host, and the vCenter updates can't use Quick Patch. Broadcom's Q&A says no ESX update here can be live-patched, but the ESX 9.0.2.0200 release notes call it live-patchable with no reboot. On ESX 9.0, two moderate bugs (CVE-2026-123914 and CVE-2026-123915) are still waiting for a patch.",
+      "cite": [
+        1,
+        2,
+        5
       ],
       "versions": [
         "vcenter",
         "esx"
+      ]
+    },
+    {
+      "label": "Check for added administrators and stolen keys",
+      "text": "HivePro reports that an attacker added an administrator and stole the key used to sign vCenter login tokens. It saw no forged tokens. Patching leaves added accounts in place. HivePro recommends checking single sign-on groups such as `Administrators` for unauthorised accounts. If vCenter was exposed before patching, it recommends replacing the token-signing certificate and private key. It also recommends resetting vCenter and ESXi credentials.",
+      "cite": [
+        7
       ]
     },
     {
@@ -129,13 +159,12 @@
     },
     {
       "label": "Why it's Patch now",
-      "text": "Exploit code for the vCenter bypass has been public on GitHub since 24 Nov 2026. It needs only network access to vCenter and no password; the account it names by default, `administrator@vsphere.local`, is one Broadcom advises keeping. Broadcom says the bug is in vCenter itself, whether or not you use Enhanced Linked Mode, and lists no workaround. Broadcom's advisory and Q&A still mention no exploitation, and none of the 23 bugs is on CISA's exploited list (catalog of 24 Nov 2026). We found no public exploit for the ESX bugs, and no independent confirmation yet that the vCenter one works.",
+      "text": "Of the 23 bugs in this advisory, only CVE-2026-123903 appeared in CISA's 15 Dec 2026 KEV catalog. HivePro reports that an attacker adapted publicly available code to break into a vCenter server. Anyone who can reach the affected vCenter service can bypass login, even if you don't use Enhanced Linked Mode. Broadcom lists no workaround for this bug.",
       "cite": [
-        7,
-        8,
-        2,
         1,
-        4
+        2,
+        4,
+        7
       ]
     }
   ],
@@ -158,7 +187,7 @@
       "severity": "critical",
       "url": "https://support.broadcom.com/web/ecx/support-content-notification/-/external/content/SecurityAdvisories/0/39626",
       "title": "Login bypass in the directory service",
-      "text": "Anyone with network access to vCenter can bypass authentication and get into the system (9.8). Exploit code has been public since 24 Nov 2026 and can add an admin account. It's in the VMware Directory Service, like the exploited [vCenter zero-day](/vcenter-zero-day/), but Broadcom calls it a new and distinct bug.",
+      "text": "Anyone with network access to the affected vCenter service can bypass login (9.8). HivePro reports that an attacker gained administrator access. CISA added this bug to KEV on 15 Dec 2026.",
       "verdict": "now"
     },
     {
@@ -328,7 +357,7 @@
       "date": "24 Nov"
     },
     {
-      "title": "Broadcom: VMSA-2026-0011 Q&A, scope, 8.0 U3m already fixes vCenter, ESX needs this update, no exploitation stated",
+      "title": "Broadcom's VMSA-2026-0011 Q&A on the two vCenter fixes and separate ESX update",
       "url": "https://github.com/vmware/vcf-security-and-compliance-guidelines/blob/main/security-advisories/vmsa-2026-0011/README.md",
       "date": "24 Nov"
     },
@@ -337,8 +366,9 @@
       "url": "https://knowledge.broadcom.com/external/article/463535"
     },
     {
-      "title": "CISA KEV catalog: none of the 23 listed (catalog 2026.11.24)",
-      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"
+      "title": "CISA Known Exploited Vulnerabilities catalog, listing dates and forensic triage",
+      "url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
+      "date": "2026-12-15"
     },
     {
       "title": "Broadcom: ESX 9.0.2.0200 release notes, live-patchable, no reboot",
@@ -351,16 +381,31 @@
       "date": "19 Nov"
     },
     {
-      "title": "dinosn on GitHub: CVE-2026-123903 exploit code, failed SASL bind, claims administrator@vsphere.local, adds an admin account",
-      "url": "https://github.com/dinosn/CVE-2026-123903",
-      "date": "24 Nov"
+      "title": "HivePro on the vCenter break-in, rogue administrator and stolen signing key",
+      "url": "https://www.hivepro.com/threat-advisory/ai-driven-actor-hijacks-vcenter-sso-via-cve-2026-123903",
+      "date": "2026-12-10"
     },
     {
-      "title": "Broadcom KB 446352: keep the administrator@vsphere.local account",
-      "url": "https://knowledge.broadcom.com/external/article/446352"
+      "title": "CISA guidance on preserving evidence, patching and checking for compromise",
+      "url": "https://www.cisa.gov/news-events/directives/bod-26-04-implementation-guidance-prioritizing-security-updates-based-risk",
+      "date": "2026-12-10"
+    },
+    {
+      "title": "Broadcom's earlier vCenter fixes for CVE-2026-123890",
+      "url": "https://support.broadcom.com/web/ecx/support-content-notification/-/external/content/SecurityAdvisories/0/39495",
+      "date": "2026-11-19"
+    },
+    {
+      "title": "CISA directive on deadlines and forensic triage for US federal civilian agencies",
+      "url": "https://www.cisa.gov/news-events/directives/bod-26-04-prioritizing-security-updates-based-risk",
+      "date": "2026-06-10"
     }
   ],
   "changes": [
+    {
+      "date": "2026-12-16",
+      "text": "CISA added the vCenter login bypass (CVE-2026-123903) to KEV on 15 Dec. We previously reported no known attacks. HivePro describes a break-in that left an extra administrator account. Check for compromise even if you've patched."
+    },
     {
       "date": "2026-11-25",
       "text": "Exploit code for the vCenter login bypass (CVE-2026-123903) was posted on GitHub on 24 Nov 2026. Raised to Patch now, scare 2.9 to 3.3; patch vCenter first. Still no attacks reported and none of the 23 on CISA's exploited list."
@@ -369,5 +414,6 @@
       "date": "2026-11-24",
       "text": "Published."
     }
-  ]
+  ],
+  "recheck": "2026-12-18"
 }

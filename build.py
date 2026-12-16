@@ -310,6 +310,11 @@ def attack_label(status: dict) -> tuple:
     return ATTACK_LABELS[status["attacks"]]
 
 
+def kev_label(kev: dict) -> str:
+    ids = kev.get("cves")
+    return f"{', '.join(ids)} on CISA's exploited list" if ids else "On CISA's exploited list"
+
+
 def checklist(c: dict) -> str:
     s = c["status"]
     rows = []  # (key, state, text); state: yes | part | no
@@ -334,7 +339,7 @@ def checklist(c: dict) -> str:
     if kev:
         due = date.fromisoformat(kev["due"])
         when = f"fix by {nice_date(kev['due'])}" if due >= date.today() else f"since {nice_date(kev['added'])}"
-        rows.append(("kev", "yes", f"On CISA's exploited list ({when})"))
+        rows.append(("kev", "yes", f"{kev_label(kev)} ({when})"))
     elif s.get("cisa_alert"):
         rows.append(("kev", "part", "CISA says patch now (not on its exploited list)"))
     else:
@@ -989,7 +994,8 @@ def upcoming(all_c: list, start: date, end: date) -> list:
                             "match": page_search(c)})
         kev = c["status"].get("kev")
         if kev and within(kev.get("due")):
-            out.append({"date": kev["due"], "kind": "deadline", "title": f'CISA deadline: {c["name"]}', "product": c["product"],
+            target = ", ".join(kev.get("cves", [])) or c["name"]
+            out.append({"date": kev["due"], "kind": "deadline", "title": f'CISA deadline: {target}', "product": c["product"],
                         "note": "CISA's fix-by date for US federal civilian agencies.", "expected": False, "url": f'/{c["slug"]}/', "source": "",
                         "match": page_search(c)})
     return sorted(out, key=lambda e: (e["date"], e["kind"], e["title"]))
@@ -2222,6 +2228,12 @@ def editor_checks(all_c: list) -> list:
                 warnings.append(f'{c["slug"]}.status_cite.{k}: checklist fact has no source')
             elif any(not 1 <= x <= n_src for x in cs):
                 warnings.append(f'{c["slug"]}.status_cite.{k}: cite out of range (1..{n_src})')
+        kev = c["status"].get("kev") or {}
+        if "cves" in kev:
+            ids = kev["cves"]
+            if (not isinstance(ids, list) or not ids or any(i not in c["cves"] for i in ids)
+                    or len(set(ids)) != len(ids)):
+                warnings.append(f'{c["slug"]}: kev.cves must list distinct CVEs from this page')
         if c["status"].get("attempts_only") and c["status"].get("attacks") != "none":
             warnings.append(f'{c["slug"]}: attempts_only conflicts with confirmed attacks')
         if c["status"].get("mitigation_only") and (c.get("verdict") != "now" or c.get("fixed_in") or is_incident(c)):
@@ -2395,7 +2407,7 @@ def feed_entries(all_c: list, weeks: bool = True) -> list:
         if not is_topic(c):  # topics have no exploit or attack status
             tags += [("exploit", exploit_label(c)[1]), ("attacks", attack_label(s)[1])]
         if s.get("kev"):
-            tags.append(("kev", "On CISA's exploited list"))
+            tags.append(("kev", kev_label(s["kev"])))
         tags += [("product", c["product"])] + [("cve", x) for x in c["cves"]]
         out.append({
             "id": LEGACY_GUIDS.get(f'{c["slug"]}-{d}-{nth}', f'{c["slug"]}-{d}-{nth}'), "date": d, "url": f'{SITE_URL}/{c["slug"]}/', "page": c,

@@ -101,7 +101,7 @@ Copy the shape of an existing file (`content/nginx2root.json` is a good model).
 | `status.attacks` | `seen` (a credible, named report) or `none` |
 | `status.attempts_only` | Optional `true` with `attacks: "none"` when sensors recorded probes but successful exploitation remains unconfirmed. Cite the observations under `status_cite.attacks` |
 | `status.mitigation_only` | Optional `true` for an urgent vulnerability with vendor hardening guidance and no fix yet. The verdict stays `now` and reads "Harden now". Remove the flag when a patch ships |
-| `status.kev` | `{"added": "...", "due": "..."}` from CISA's KEV catalog, or `null` |
+| `status.kev` | `{"added": "...", "due": "..."}` from CISA's KEV catalog, or `null`. On a roundup, use `status.kev.cves` to identify the CVEs the listing covers when only some are listed |
 | `status.cisa_alert` | Optional `true`: CISA alert, but not on KEV |
 | `status.no_login` | Optional `true`/`false`; leave out when it depends |
 | `status.needs` | Required when `no_login` is `false`: exactly what access the attacker needs |
