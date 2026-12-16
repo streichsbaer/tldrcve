@@ -213,11 +213,11 @@
     },
     {
       "product": "Ceph RGW S3 API",
-      "text": "Ceph fixed the same issue in its S3 API as CVE-2026-54330 in Squid 19.2.6 and Tentacle 20.2.4. Check Swift links separately.",
+      "text": "For the earlier S3 flaw CVE-2026-54330, use Squid 19.2.7 or later, or Tentacle 20.2.5 or later. The first fixes in 19.2.6 and 20.2.4 broke some upload clients. If you run multisite, follow Ceph's upgrade steps before updating any cluster.",
       "cite": [
-        24,
         25,
-        34
+        34,
+        36
       ]
     },
     {
@@ -241,7 +241,7 @@
     },
     {
       "product": "Incus 6.x",
-      "text": "The advisory covers versions before 7.5.0. The CVE record starts at 7.0.0, when Incus replaced MinIO with its own S3 server. If your local buckets use open-source MinIO, restrict the signing key. Upstream MinIO has no fix.",
+      "text": "The advisory lists the built-in S3 server in Incus 7 before 7.5.0. Incus 7.0 replaced MinIO with that server. If your 6.x local buckets use open-source MinIO, restrict the signing key. Upstream MinIO has no fix.",
       "cite": [
         1,
         3,
@@ -269,7 +269,7 @@
     },
     {
       "product": "OpenStack Swift S3 API",
-      "text": "Swift fixed the same issue in its S3 API (CVE-2026-71191) and a related flaw (CVE-2026-71192) in 2.35.4, 2.36.3, 2.37.3 and 2.38.1. Use the later versions above if you also use TempURL.",
+      "text": "Swift fixed two earlier S3 flaws, CVE-2026-71191 and CVE-2026-71192, in 2.35.4, 2.36.3, 2.37.3 and 2.38.1. Use the later versions above if you also use TempURL.",
       "cite": [
         26,
         27
@@ -481,9 +481,13 @@
       "url": "https://docs.ceph.com/en/latest/security/CVE-2026-54330/"
     },
     {
-      "title": "JuiceFS merged the MinIO fix into its main branch",
+      "title": "JuiceFS merged the MinIO fix",
       "url": "https://github.com/juicedata/juicefs/pull/7562",
       "date": "21 Sep 2026"
+    },
+    {
+      "title": "Ceph recommends Tentacle 20.2.5 for all users on that line",
+      "url": "https://docs.ceph.com/en/latest/releases/tentacle/#v20-2-5-tentacle"
     }
   ],
   "changes": [
