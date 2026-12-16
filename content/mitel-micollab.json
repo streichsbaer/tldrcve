@@ -39,10 +39,10 @@
   "product": "Mitel MiCollab",
   "disclosed": "2026-11-16",
   "news": "2026-11-25",
-  "updated": "2026-11-26",
+  "updated": "2026-12-16",
   "verdict": "now",
   "tile_line": "Exploited before the patch, no login. In CISA KEV.",
-  "tldr": "Five bugs in the conferencing part of Mitel MiCollab (AWV) need no login. Attackers used them before the 16 Nov patch, in one case reaching a domain controller within an hour. Patch now and check for a break-in.",
+  "tldr": "Attackers exploited five MiCollab conferencing bugs without a login before the 16 Nov patch. Apply the AWV patch and check for a break-in. Also follow [Mitel's separate December hardening guidance](/mitel-hardening/).",
   "summary": "Accenture's APEX Labs saw web-shell activity at one victim before 23:00 UTC on 15 Nov, a day before Mitel's patch: the attacker ran its first command 12 minutes after its first request, had root within 30 minutes, used MiCollab's stored LDAP credentials to log in to a domain controller at 32 minutes and later stole databases, and it filtered its requests out of MiCollab's local logs. Accenture links a second organisation's MiCollab server to the same attacker from 9 Nov but doesn't know how it was broken into, and Mitel says using the five bugs together \"can significantly amplify their impact\" without saying how. A GitHub repository claiming an exploit for CVE-2026-133323 doesn't match Mitel's description, so we don't count it as a public exploit; NVD scores the two worst bugs 9.8.",
   "status": {
     "exploit": "none",
@@ -97,6 +97,14 @@
       "cite": [
         1,
         8
+      ]
+    },
+    {
+      "label": "Also check the December warning",
+      "text": "The November patch covers the conferencing bugs on this page. Mitel also reports attacks on MiCollab and MiVoice Business SVI. See the [December hardening steps](/mitel-hardening/) for KB000129466 and the impact on service.",
+      "cite": [
+        1,
+        9
       ]
     },
     {
@@ -164,12 +172,24 @@
     {
       "title": "Accenture APEX Labs: exploited before the patch, from first request to domain controller in 32 minutes, reverse proxy no help, indicators and advice",
       "url": "https://accenture.github.io/cyber-intelligence/micollab-exploitation/"
+    },
+    {
+      "title": "Mitel MISA-2026-0015, affected releases, active attacks and hardening guidance",
+      "url": "https://www.mitel.com/support/security-advisories/mitel-product-security-advisory-misa-2026-0015",
+      "date": "2026-12-10"
     }
   ],
   "changes": [
     {
+      "date": "2026-12-16",
+      "text": "Mitel issued separate hardening guidance in December. We'd check KB000129466 even if you applied the November conferencing patch."
+    },
+    {
       "date": "2026-11-26",
       "text": "Published."
     }
+  ],
+  "related": [
+    "mitel-hardening"
   ]
 }

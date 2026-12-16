@@ -33,6 +33,7 @@ METER = ["#8fd19e", "#ffd84d", "#ff9f43", "#ff5e57"]
 # Editorial labels for incident previews. Describe what happened without inferring a cause.
 INCIDENT_TYPES = {
     "agent-framework-pypi": "Supply chain attack",
+    "ai-hulud": "Supply chain attack",
     "apexx-breach": "Third-party data breach",
     "azure-apim-secrets": "Secret exposure",
     "cia-odni-breach": "Reported intelligence system breach",
@@ -117,7 +118,7 @@ def page_card(c):
     elif c.get("bugs"):  # a release roundup: count every bug instead of listing IDs
         heading = f"{build.cve_list(c)} · {build.nice_date(c['disclosed'])}"
     else:
-        heading = " · ".join(c["cves"][:2]) + (f" +{len(c['cves']) - 2} more" if len(c["cves"]) > 2 else "") or "No CVE yet"
+        heading = " · ".join(c["cves"][:2]) + (f" +{len(c['cves']) - 2} more" if len(c["cves"]) > 2 else "") or c.get("advisory_id", "No CVE yet")
     return f"""{header("tldrcve.com/" + c["slug"])}
 <div class="main"><div class="ids">{html.escape(heading)}</div><h1>{html.escape(c["name"])}</h1>
 <p class="line">{html.escape(c["tile_line"])}</p></div>

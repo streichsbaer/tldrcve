@@ -163,6 +163,8 @@ def zone(scare: float, zones: list = None):
 
 def zones_of(c: dict) -> list:
     """The meter's zones for a page: patch urgency, how bad an incident is, or how much a topic asks of you."""
+    if c.get("status", {}).get("mitigation_only"):
+        return [*ZONES[:-1], (ZONES[-1][0], ZONES[-1][1], "Attacks are under way. Apply the hardening steps now.")]
     return {"incident": INCIDENT_ZONES, "topic": TOPIC_ZONES}.get(c.get("kind"), ZONES)
 
 
@@ -295,6 +297,19 @@ def mini_meter(scare: float, zones: list = None) -> str:
 
 # ---------- Brief page ----------
 
+def exploit_label(c: dict) -> tuple:
+    status = c["status"]["exploit"]
+    if status == "none" and c.get("advisory_id") and not c["cves"]:
+        return "no", "No public exploit described in the advisory"
+    return EXPLOIT_LABELS[status]
+
+
+def attack_label(status: dict) -> tuple:
+    if status.get("attempts_only"):
+        return "part", "Probes seen, exploitation unconfirmed"
+    return ATTACK_LABELS[status["attacks"]]
+
+
 def checklist(c: dict) -> str:
     s = c["status"]
     rows = []  # (key, state, text); state: yes | part | no
@@ -313,8 +328,8 @@ def checklist(c: dict) -> str:
     if "no_login" in s:
         rows.append(("no_login",) + (("yes", "Works without logging in") if s["no_login"]
                     else ("no", f"Needs {s.get('needs', 'a login')} first")))
-    rows.append(("exploit",) + EXPLOIT_LABELS[s["exploit"]])
-    rows.append(("attacks",) + ATTACK_LABELS[s["attacks"]])
+    rows.append(("exploit",) + exploit_label(c))
+    rows.append(("attacks",) + attack_label(s))
     kev = s.get("kev")
     if kev:
         due = date.fromisoformat(kev["due"])
@@ -362,6 +377,8 @@ def cve_list(c: dict) -> str:
     if c.get("bugs"):  # count every bug in the release, including ones with their own page
         n = len(c["bugs"])  # say "CVEs" only when every bug has a CVE ID; otherwise "advisories"
         return f"{n} CVEs" if all(b["cve"].startswith("CVE-") for b in c["bugs"]) else f"{n} advisories"
+    if not ids:
+        return c.get("advisory_id", "")
     return ", ".join(ids) if len(ids) <= 3 else f"{len(ids)} CVEs"
 
 
@@ -389,10 +406,12 @@ def badge(c: dict, lg: bool = False) -> str:
     if is_topic(c):  # on the page itself, the action level sits next to the badge
         tag = f'<span class="tag tag--soft">{zone_for(c)[0]}</span>' if lg else ""
         return f'<span class="verdict verdict--topic{size}">Topic</span>{tag}'
-    return f'<span class="verdict verdict--{c["verdict"]}{size}">{VERDICTS[c["verdict"]]}</span>'
+    return f'<span class="verdict verdict--{c["verdict"]}{size}">{badge_text(c)}</span>'
 
 
 def badge_text(c: dict) -> str:
+    if c.get("status", {}).get("mitigation_only"):
+        return "Harden now"
     return "Incident" if is_incident(c) else "Topic" if is_topic(c) else VERDICTS[c["verdict"]]
 
 
@@ -666,6 +685,8 @@ def source_details(c: dict) -> str:
 def brief(c: dict) -> str:
     s = c["status"]
     kicker = [product_full(c), *(c["cves"] if len(c["cves"]) <= 3 and not c.get("bugs") else [*(["Release roundup"] if c.get("bugs") else []), cve_list(c)])]
+    if not c["cves"] and c.get("advisory_id"):
+        kicker.append(c["advisory_id"])
     if s.get("aka"):
         kicker.append(f"aka {s['aka']}")
     inc = is_incident(c)
@@ -1860,6 +1881,7 @@ def how_page() -> str:
       <div class="pane__head"><h2>Verdicts</h2></div>
       <dl class="defs">
         <dt><span class="verdict verdict--now">Patch now</span></dt><dd>Working exploit or attacks seen, and common setups are exposed.</dd>
+        <dt><span class="verdict verdict--now">Harden now</span></dt><dd>The same urgency applies when the vendor has hardening steps and is still working on a patch.</dd>
         <dt><span class="verdict verdict--if">Patch now if…</span></dt><dd>Serious, but only under conditions we list. Each page shows you how to check them.</dd>
         <dt><span class="verdict verdict--cycle">Next cycle</span></dt><dd>Real, but hard to reach or low impact. Patch on your normal schedule.</dd>
         <dt><span class="verdict verdict--watch">Watching</span></dt><dd>People are talking about it, but too little is known to act on. We say what would change that, and update the page when it does.</dd>
@@ -1873,6 +1895,7 @@ def how_page() -> str:
         <dt>Public exploit code is out</dt><dd>Working code anyone can download. A blog post or video doesn't count, and neither do the fake exploits that show up after every big CVE.</dd>
         <dt>Shown working</dt><dd>A researcher demonstrated it, but hasn't published the code.</dd>
         <dt>Attacks seen in the wild</dt><dd>A credible report from the vendor, CISA or a named security team.</dd>
+        <dt>Probes seen, exploitation unconfirmed</dt><dd>Researchers saw traffic that could be scanning. They could not confirm successful exploitation.</dd>
         <dt>On CISA's exploited list</dt><dd>Listed in CISA's <a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog">Known Exploited Vulnerabilities</a> catalog. The fix-by date is CISA's deadline for US federal civilian agencies, which is a good default for everyone else.</dd>
       </dl>
     </section>
@@ -2199,6 +2222,10 @@ def editor_checks(all_c: list) -> list:
                 warnings.append(f'{c["slug"]}.status_cite.{k}: checklist fact has no source')
             elif any(not 1 <= x <= n_src for x in cs):
                 warnings.append(f'{c["slug"]}.status_cite.{k}: cite out of range (1..{n_src})')
+        if c["status"].get("attempts_only") and c["status"].get("attacks") != "none":
+            warnings.append(f'{c["slug"]}: attempts_only conflicts with confirmed attacks')
+        if c["status"].get("mitigation_only") and (c.get("verdict") != "now" or c.get("fixed_in") or is_incident(c)):
+            warnings.append(f'{c["slug"]}: mitigation_only requires an urgent vulnerability without a fix')
         if c["status"].get("no_login") is False and not c["status"].get("needs"):
             warnings.append(f'{c["slug"]}.status: no_login is false, so set "needs" (e.g. "a LiteLLM admin key")')
         if len(c["name"]) > NAME_MAX:
@@ -2366,7 +2393,7 @@ def feed_entries(all_c: list, weeks: bool = True) -> list:
         s = c["status"]
         tags = [("type", "New page" if new else "Update"), ("verdict", badge_text(c)), ("scare", scare_label(c))]
         if not is_topic(c):  # topics have no exploit or attack status
-            tags += [("exploit", EXPLOIT_LABELS[s["exploit"]][1]), ("attacks", ATTACK_LABELS[s["attacks"]][1])]
+            tags += [("exploit", exploit_label(c)[1]), ("attacks", attack_label(s)[1])]
         if s.get("kev"):
             tags.append(("kev", "On CISA's exploited list"))
         tags += [("product", c["product"])] + [("cve", x) for x in c["cves"]]
@@ -2450,7 +2477,8 @@ def write_feed(pages: list, prefix: str, title: str, about: str, weeks: bool) ->
                     "kind": "topic", "product": c["product"], "cves": c["cves"], "scare": s["scare"], "scare_label": scare_label(c)}
         return {"type": "new" if e["tags"][0][1] == "New page" else "update", "slug": c["slug"], "json": e["json"],
                 "product": c["product"], "cves": c["cves"], "verdict": c["verdict"], "scare": s["scare"],
-                "exploit": s["exploit"], "attacks": s["attacks"], "kev": s.get("kev"), "no_login": s.get("no_login")}
+                "exploit": s["exploit"], "attacks": s["attacks"], "kev": s.get("kev"), "no_login": s.get("no_login"),
+                **status_qualifiers(s)}
 
     feed = {
         "version": "https://jsonfeed.org/version/1.1", "title": title, "home_page_url": f"{SITE_URL}{prefix}/",
@@ -2504,6 +2532,10 @@ def page_data(c: dict) -> dict:
             **c, **extra, **({"safe_versions": safe} if safe else {})}
 
 
+def status_qualifiers(s: dict) -> dict:
+    return {key: s[key] for key in ("attempts_only", "mitigation_only") if s.get(key)}
+
+
 def index_row(c: dict) -> dict:
     s = c["status"]
     row = {k: c[k] for k in ("slug", "name", "cves", "product", "verdict") if k in c}
@@ -2514,8 +2546,8 @@ def index_row(c: dict) -> dict:
                     "audiences": [{"who": a["who"], "level": a["level"], "level_label": zone(a["level"], TOPIC_ZONES)[0]}
                                   for a in c.get("audiences", [])]})
     else:
-        row.update({"exploit": s["exploit"], "attacks": s["attacks"], "kev": s["kev"]})
-    row.update({k: c[k] for k in ("tldr", "ghsa", "also_in", "aliases") if c.get(k)})
+        row.update({"exploit": s["exploit"], "attacks": s["attacks"], "kev": s["kev"], **status_qualifiers(s)})
+    row.update({k: c[k] for k in ("tldr", "ghsa", "also_in", "aliases", "advisory_id") if c.get(k)})
     if "no_login" in s:
         row["no_login"] = s["no_login"]
     row.update({k: c[k] for k in ("disclosed", "news", "updated") if c.get(k)})
