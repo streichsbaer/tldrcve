@@ -42,6 +42,39 @@ class Versions(unittest.TestCase):
             directory.glob.assert_not_called()
 
 
+class EvidenceLabels(unittest.TestCase):
+    def setUp(self):
+        self.page = {"slug": "sample", "name": "Sample", "product": "Test", "tile_line": "Example",
+                     "verdict": "now", "cves": [], "disclosed": "2026-12-10", "tldr": "Sample.",
+                     "summary": "Example.", "changes": [{"date": "2026-12-15", "text": "Published."}],
+                     "status": {"exploit": "none", "attacks": "seen", "scare": 3.5, "kev": None}}
+
+    def test_attempts_are_qualified_on_page_and_in_feeds(self):
+        self.assertIn("Attacks seen in the wild", build.checklist(self.page))
+        self.page["status"].update(attacks="none", attempts_only=True)
+        self.assertEqual(build.index_row(self.page)["attacks"], "none")
+        label = "Probes seen, exploitation unconfirmed"
+        self.assertIn(label, build.checklist(self.page))
+        self.assertIn(("attacks", label), build.feed_entries([self.page], weeks=False)[0]["tags"])
+        self.assertTrue(build.index_row(self.page)["attempts_only"])
+
+    def test_hardening_until_a_patch_is_available(self):
+        self.page["advisory_id"] = "MISA-2026-0015"
+        self.page["status"]["mitigation_only"] = True
+        for output in (build.badge(self.page), cards.page_card(self.page), build.index_row(self.page)["verdict_label"]):
+            self.assertIn("Harden now", output)
+        self.assertIn("No public exploit described in the advisory", build.checklist(self.page))
+        self.assertIn("MISA-2026-0015", cards.page_card(self.page))
+        self.assertNotIn("Patch now", build.zone_for(self.page)[1])
+        self.assertIn("MISA-2026-0015", build.feed_entries([self.page], weeks=False)[0]["title"])
+        self.page["status"].pop("mitigation_only")
+        self.page["cves"] = ["CVE-2026-12345"]
+        self.assertIn("Patch now", build.badge(self.page))
+        self.assertIn("Patch now", build.zone_for(self.page)[1])
+        self.assertIn("CVE-2026-12345", cards.page_card(self.page))
+        self.assertNotIn("MISA-2026-0015", cards.page_card(self.page))
+
+
 class Cards(unittest.TestCase):
     def test_incident_headings_use_type_and_disclosure_date_even_with_cves(self):
         for path in (build.ROOT / "content").glob("*.json"):

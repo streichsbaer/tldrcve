@@ -1,0 +1,211 @@
+{
+  "slug": "ai-hulud",
+  "kind": "incident",
+  "name": "AI Hulud",
+  "aliases": [
+    "ai hulud",
+    "shai-hulud",
+    "air research lab",
+    "github actions",
+    "claude code",
+    "cursor",
+    "vscode",
+    "vs code",
+    "gemini cli",
+    "developer tools",
+    "credential theft",
+    "malicious workflows",
+    "supply chain"
+  ],
+  "cves": [],
+  "product": "GitHub repositories",
+  "orgs": [
+    {
+      "name": "GitHub account holders",
+      "url": "https://github.com/"
+    }
+  ],
+  "disclosed": "2026-12-10",
+  "updated": "2026-12-16",
+  "recheck": "2026-12-17",
+  "verdict": "if",
+  "tile_line": "Malicious settings in about 385 GitHub repositories.",
+  "tldr": "Attackers changed settings in about 385 GitHub repositories so coding tools could run malware that steals logins. Review changes before opening a project. If the malware ran, check the machine first because revoking a token could wipe your home folder.",
+  "summary": "AIR traced the campaign to about 50 GitHub accounts. Some familiar names belonged to personal copies of projects whose original repositories were unaffected. AIR gives no count of infected computers.",
+  "incident": {
+    "checks": {
+      "confirmed": {
+        "state": "yes",
+        "cite": [
+          1
+        ]
+      },
+      "taken": {
+        "state": "part",
+        "cite": [
+          1
+        ]
+      },
+      "reach": {
+        "state": "yes",
+        "cite": [
+          1
+        ]
+      },
+      "entry": {
+        "state": "part",
+        "cite": [
+          1
+        ]
+      },
+      "contained": {
+        "state": "no",
+        "cite": [
+          1
+        ]
+      }
+    }
+  },
+  "root_cause": {
+    "tags": [
+      "stolen-login",
+      "supply-chain"
+    ],
+    "text": "The attackers used stolen GitHub tokens to change settings and workflows. AIR doesn't say how they obtained the first tokens. It confirmed that malware ran in automated jobs with access to secrets. What reached the attacker's server remains unknown.",
+    "cite": [
+      1
+    ]
+  },
+  "timeline": [
+    {
+      "date": "2026-08-26",
+      "who": "record",
+      "text": "AIR dates the registration of the campaign's domains to 26 Aug. It found test repositories from within days of registration.",
+      "cite": [
+        1
+      ]
+    },
+    {
+      "date": "2026-12-04",
+      "who": "record",
+      "text": "After a rehearsal on 3 Dec, the attackers added a malicious GitHub Action to real workflows. AIR traced this activity from 4 to 6 Dec.",
+      "cite": [
+        1
+      ]
+    },
+    {
+      "date": "2026-12-07",
+      "who": "record",
+      "text": "In 44 minutes, attackers added project settings to 345 repositories across 39 accounts.",
+      "cite": [
+        1
+      ]
+    },
+    {
+      "date": "2026-12-10",
+      "who": "record",
+      "text": "AIR counted about 385 repositories with malicious settings and over 400 in the wider campaign, including some the attacker created. The attacker's server domain stopped resolving between 8 and 10 Dec. On 10 Dec the malicious Action was still available and someone used a victim's token again.",
+      "cite": [
+        1
+      ]
+    }
+  ],
+  "status": {
+    "exploit": "none",
+    "attacks": "seen",
+    "kev": null,
+    "scare": 3.2
+  },
+  "status_cite": {
+    "exploit": [
+      1
+    ],
+    "attacks": [
+      1
+    ],
+    "kev": [
+      4
+    ]
+  },
+  "affected": [
+    {
+      "label": "Your project contains a malicious workflow or settings file",
+      "text": "We'd review changes on GitHub before opening a local copy. AIR flags workflow steps using `deploy-pipeline-action` and a `.github/setup.js` file larger than 1 MB. Check Claude Code and Gemini CLI settings, Cursor rules and VS Code tasks. AIR says GitHub code search finds only a fraction of the files. Check push times and the account security log because attackers faked commit dates. Finding a file alone can't tell you whether the malware ran.",
+      "cite": [
+        1
+      ]
+    }
+  ],
+  "do": [
+    {
+      "label": "Keep the affected project closed",
+      "text": "AIR says to keep the project out of Claude Code, Gemini CLI, Cursor and VS Code until you've removed the malicious files. We'd check the GitHub Actions run history to see whether an affected workflow ran the added step.",
+      "cite": [
+        1
+      ]
+    },
+    {
+      "label": "Check the machine before revoking tokens",
+      "text": "AIR cites earlier reports that revoking a token can trigger a wipe of your home folder. It lists a `~/.cheopis/` folder as a warning sign. If you suspect the malware ran, we'd get help from your security team before revoking anything.",
+      "cite": [
+        1
+      ]
+    },
+    {
+      "label": "Check the account for signs the malware ran",
+      "text": "AIR says a repository the attacker created in your account with the description `Abra Teams Live` shows the malware ran with a working token. That alone can't tell you whether it stole data. AIR found only a README in each of the ten repositories it checked. The attacks on automated jobs from 4 to 6 Dec created no such repositories. An empty search doesn't rule out a run in GitHub Actions.",
+      "cite": [
+        1
+      ]
+    },
+    {
+      "label": "Replace credentials from a clean device",
+      "text": "AIR recommends revoking all personal access tokens, OAuth grants, SSH keys and deploy keys for the affected accounts. Replace every secret in the affected repositories and organisations. Removing the files alone can leave attackers with access.",
+      "cite": [
+        1
+      ]
+    },
+    {
+      "label": "Remove the malicious changes last",
+      "text": "Remove the malicious workflow steps, project files and repositories the attacker created. Look for `deploy-pipeline-action` and the test versions `deploy-hook-action` and `deploy-utils-action`. Check who created each repository before removing it.",
+      "cite": [
+        1
+      ]
+    },
+    {
+      "label": "Review project settings before you trust a folder",
+      "text": "In interactive sessions, Claude Code waits for workspace trust before running settings hooks. A trusted parent folder can cover the project. Automated Claude Code sessions can run those hooks without a prompt. VS Code restricts tasks in Restricted Mode. We'd review unexpected changes even in a project you've opened before.",
+      "cite": [
+        1,
+        2,
+        3
+      ]
+    }
+  ],
+  "versions_skip": "The incident involves changes to projects and workflows. AIR gives no software version to install.",
+  "sources": [
+    {
+      "title": "AIR Research Lab on AI Hulud, affected repositories and the order of recovery steps",
+      "url": "https://www.air.security/blog-posts/ai-hulud",
+      "date": "2026-12-10"
+    },
+    {
+      "title": "Claude Code documentation on workspace trust and hooks in interactive and automated sessions",
+      "url": "https://code.claude.com/docs/en/hooks"
+    },
+    {
+      "title": "Microsoft on VS Code tasks and Restricted Mode",
+      "url": "https://code.visualstudio.com/docs/editing/workspaces/workspace-trust"
+    },
+    {
+      "title": "CISA Known Exploited Vulnerabilities catalog, checked 16 Dec 2026",
+      "url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json"
+    }
+  ],
+  "changes": [
+    {
+      "date": "2026-12-16",
+      "text": "Published."
+    }
+  ]
+}

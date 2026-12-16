@@ -85,6 +85,7 @@ Copy the shape of an existing file (`content/nginx2root.json` is a good model).
 | `name` | Display name or nickname, **≤ 18 chars** (one line on every card) |
 | `aliases` | Lowercase search terms: products, nicknames, related CVE IDs |
 | `cves` | CVE IDs; `[]` if none assigned yet |
+| `advisory_id` | Optional vendor bulletin ID. When the bulletin names no CVEs, leave `cves` empty and show this ID on the page and card |
 | `ghsa` | Optional: GitHub advisory IDs. Each CVE and GHSA ID also works as a URL (`tldrcve.com/CVE-…`) |
 | `product` | Main product. The card label must stay ≤ 26 chars |
 | `also_in` | Optional: other products that bundle it, shown as "Product (First +N more)" |
@@ -98,6 +99,8 @@ Copy the shape of an existing file (`content/nginx2root.json` is a good model).
 | `summary` | **More details**, under the TL;DR: 1-3 sentences with only what the TL;DR leaves out, such as how the bug works, who found it, numbers, where sources disagree, related bugs, useful trivia and the one setting or command that matters most. Never repeat the TL;DR, but don't drop facts either: each one belongs in the TL;DR, here, or a section below |
 | `status.exploit` | `public` (working code anyone can download), `demonstrated` (shown, code not public) or `none` |
 | `status.attacks` | `seen` (a credible, named report) or `none` |
+| `status.attempts_only` | Optional `true` with `attacks: "none"` when sensors recorded probes but successful exploitation remains unconfirmed. Cite the observations under `status_cite.attacks` |
+| `status.mitigation_only` | Optional `true` for an urgent vulnerability with vendor hardening guidance and no fix yet. The verdict stays `now` and reads "Harden now". Remove the flag when a patch ships |
 | `status.kev` | `{"added": "...", "due": "..."}` from CISA's KEV catalog, or `null` |
 | `status.cisa_alert` | Optional `true`: CISA alert, but not on KEV |
 | `status.no_login` | Optional `true`/`false`; leave out when it depends |

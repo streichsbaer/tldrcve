@@ -1,0 +1,40 @@
+{
+  "id": "mitel",
+  "name": "MiCollab and MiVB SVI",
+  "about": "Mitel is working on fixes for MISA-2026-0015. Apply the hardening steps in KB000129466 with your partner and plan for service disruption.",
+  "feed": null,
+  "latest_from": [
+    "https://www.mitel.com/support/security-advisories/mitel-product-security-advisory-misa-2026-0015"
+  ],
+  "filter": "mitel",
+  "checked": "2026-12-16",
+  "lines": [],
+  "unfixed": [
+    {
+      "line": "MiCollab",
+      "note": "Through 10.3.0.18. Check the script for your version.",
+      "pages": [
+        "mitel-hardening"
+      ]
+    },
+    {
+      "line": "MiVoice Business SVI",
+      "note": "The 10 Dec revision lists versions through R2.1.0.9. The original bulletin included R2.1.0.9-2. If you run that build, we'd check with your partner before ruling it out.",
+      "pages": [
+        "mitel-hardening"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "Mitel MISA-2026-0015, affected releases, active attacks and hardening guidance",
+      "url": "https://www.mitel.com/support/security-advisories/mitel-product-security-advisory-misa-2026-0015",
+      "date": "2026-12-10"
+    },
+    {
+      "title": "Mitel MISA-2026-0015, revision 1.0 archived on 4 Dec 2026",
+      "url": "https://web.archive.org/web/20261204085718/https://www.mitel.com/support/security-advisories/mitel-product-security-advisory-misa-2026-0015",
+      "date": "2026-12-02"
+    }
+  ]
+}
