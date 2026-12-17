@@ -1,0 +1,224 @@
+{
+  "slug": "redis-cloud-breach",
+  "name": "Redis Cloud breach",
+  "aliases": [
+    "redis",
+    "redis stack",
+    "redis 8",
+    "rediscloud",
+    "terraform provider",
+    "github actions",
+    "redisjson",
+    "redisearch",
+    "redistimeseries",
+    "jsonpath_rs",
+    "memtier_benchmark",
+    "backups",
+    "redis labs"
+  ],
+  "cves": [],
+  "product": "Redis Cloud",
+  "kind": "incident",
+  "orgs": [
+    {
+      "name": "Redis",
+      "url": "https://github.com/redis"
+    }
+  ],
+  "disclosed": "2026-12-16",
+  "updated": "2026-12-17",
+  "verdict": "if",
+  "recheck": "2026-12-18",
+  "tile_line": "Aikido reports backup theft from 26 databases.",
+  "tldr": "Aikido reports that an intruder took 8.4 MB of backup data from 26 entry-level Redis Cloud databases bought through third parties. Check for a notice from Redis. Revoke any tokens or credentials in affected backups.",
+  "summary": "An attacker also used two Redis engineers' GitHub accounts to add malicious workflows. Aikido says some ran inside Redis and exposed credentials. How the intruder reached the backups remains unclear, and neither Aikido nor Datadog identified a malicious software release.",
+  "incident": {
+    "checks": {
+      "confirmed": {
+        "state": "yes",
+        "cite": [
+          1
+        ]
+      },
+      "taken": {
+        "state": "yes",
+        "cite": [
+          1
+        ]
+      },
+      "reach": {
+        "state": "yes",
+        "cite": [
+          1
+        ]
+      },
+      "entry": {
+        "state": "part",
+        "cite": [
+          1
+        ]
+      },
+      "contained": {
+        "state": "part",
+        "cite": [
+          1
+        ]
+      }
+    }
+  },
+  "root_cause": {
+    "tags": [
+      "stolen-login"
+    ],
+    "text": "According to Aikido's account of Redis's notice, the attacker used a compromised access key to read credentials on a service that manages software test results. Aikido doesn't say how the attacker got that key or whether the stolen credentials led to the backups.",
+    "cite": [
+      1
+    ]
+  },
+  "timeline": [
+    {
+      "date": "2026-12-13",
+      "who": "press",
+      "text": "According to Aikido, the intruder accessed the Redis service that stores test results and read credentials.",
+      "cite": [
+        1
+      ]
+    },
+    {
+      "date": "2026-12-14",
+      "who": "record",
+      "text": "Aikido traced malicious GitHub workflows to at least nine public repositories, including RediSearch and RedisJSON. Aikido thinks they probably ran there. Public records don't confirm that.",
+      "cite": [
+        1,
+        2
+      ]
+    },
+    {
+      "date": "2026-12-14",
+      "who": "record",
+      "text": "At 18:56 UTC, version 2.21.0 of the Redis Cloud Terraform provider shipped. One of the compromised accounts pushed the release tag. Public records don't show who controlled the account at that moment.",
+      "cite": [
+        1,
+        3
+      ]
+    },
+    {
+      "date": "2026-12-16",
+      "who": "record",
+      "text": "Aikido notified Redis and published its investigation. In its report that day, Datadog could not confirm whether the workflows ran or anyone stole credentials.",
+      "cite": [
+        1,
+        2
+      ]
+    },
+    {
+      "date": "2026-12-16",
+      "who": "press",
+      "text": "In its 16 Dec update, Aikido reported that Redis confirmed the internal workflows ran and disclosed the backup theft. Redis revoked GitHub tokens, disabled GitHub Actions across 208 repositories and replaced three GitHub App keys, according to Aikido.",
+      "cite": [
+        1
+      ]
+    }
+  ],
+  "status": {
+    "exploit": "none",
+    "attacks": "seen",
+    "kev": null,
+    "scare": 3.1
+  },
+  "status_cite": {
+    "exploit": [
+      1,
+      2
+    ],
+    "attacks": [
+      1,
+      2
+    ],
+    "kev": [
+      4
+    ]
+  },
+  "affected": [
+    {
+      "label": "Did you buy Redis Cloud through another service?",
+      "text": "The reported theft involves entry-level databases bought through third parties. The count is databases. Aikido doesn't say how many people or organisations had data in them. If you only run Redis yourself, skip to the software checks below.",
+      "cite": [
+        1
+      ]
+    }
+  ],
+  "do": [
+    {
+      "label": "Check with the database owner",
+      "text": "Aikido says Redis contacted the affected owners. Check with the service you bought through too. If you're unsure, contact Redis Support with your subscription and database IDs and ask which backups were affected.",
+      "cite": [
+        1
+      ]
+    },
+    {
+      "label": "Review what the backups held",
+      "text": "Aikido doesn't list the data fields taken. For a database Redis confirms was affected, we'd identify what it stored, revoke any tokens or credentials in the backup and review their use for unexpected activity.",
+      "cite": [
+        1
+      ]
+    },
+    {
+      "label": "Check software installed since 14 Dec 2026",
+      "text": "Include Redis 8 and Redis Stack, which bundle modules from the affected repositories. Aikido also flags the Rust package `jsonpath_rs` and Redis benchmarking tools such as `memtier_benchmark`. Check packages, container images, Helm charts and Terraform providers. Save versions, installation dates, package hashes, image digests and deployment logs.",
+      "cite": [
+        1,
+        2
+      ]
+    },
+    {
+      "label": "Check the Redis Cloud Terraform provider",
+      "text": "Aikido says Redis was still checking version 2.21.0 against its source and build records. The researchers found no malicious workflow in the provider repository. The release date alone can't establish whether the build is safe.",
+      "cite": [
+        1,
+        3
+      ]
+    },
+    {
+      "label": "Before changing versions",
+      "text": "Aikido recommends pausing automatic upgrades and keeping versions pinned to releases from before 14 Dec 2026 while Redis checks releases and replaces its APT signing key. Ask Redis Support about your current and target versions before switching. Keep APT signature checks on.",
+      "cite": [
+        1,
+        2
+      ]
+    },
+    {
+      "label": "What remains open",
+      "text": "We'll check again by 18 Dec 2026 for changes to the scope of the backup theft, the Terraform provider review and Redis's signing key guidance.",
+      "cite": [
+        1,
+        3
+      ]
+    }
+  ],
+  "versions_skip": "No compromised software release or fixed build has been identified.",
+  "sources": [
+    {
+      "title": "Aikido's investigation and account of Redis's notice, updated 17 Dec 2026",
+      "url": "https://www.aikido.dev/blog/redis-github-accounts-compromised"
+    },
+    {
+      "title": "Datadog on the Redis repositories and software checks, 16 Dec 2026",
+      "url": "https://securitylabs.datadoghq.com/pulse/#redis-github-accounts-compromised-secret-dumping-workflows"
+    },
+    {
+      "title": "Redis Cloud Terraform provider 2.21.0 release on GitHub",
+      "url": "https://github.com/RedisLabs/terraform-provider-rediscloud/releases/tag/v2.21.0"
+    },
+    {
+      "title": "CISA Known Exploited Vulnerabilities catalog for 16 Dec 2026",
+      "url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json"
+    }
+  ],
+  "changes": [
+    {
+      "date": "2026-12-17",
+      "text": "Published."
+    }
+  ]
+}
