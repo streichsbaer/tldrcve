@@ -81,7 +81,7 @@
     },
     {
       "label": "Two more fixes in the same update",
-      "text": "The same build also fixes CVE-2026-58067, which lets an attacker exhaust the server’s memory without logging in, and CVE-2026-58071, which briefly allows access to the proxied appliance API as Portal Administrator after an administrator session starts. Neither appears on CISA’s 16 Dec list.",
+      "text": "The same build fixes CVE-2026-58067 and CVE-2026-58071. Neither requires a login. The first lets an attacker exhaust the server’s memory. The second briefly lets an attacker access the proxied appliance API as Portal Administrator after an administrator session starts. Neither appears on CISA’s 16 Dec list.",
       "cite": [
         1,
         6,

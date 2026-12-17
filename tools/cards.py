@@ -231,7 +231,51 @@ def weekly_card(wk):
 <p class="blurb">new CISA KEV entries came after {html.escape(review["event"])}.</p></div>{bars}</div></div>"""
 
 
+def kernel_card(v, n_bugs):
+    """Show how many issues still lack a confirmed fix on each tracked kernel."""
+    groups = {}
+    for line in reversed(v["lines"]):
+        family, _, release = line["line"].partition(" ")
+        unresolved = build.open_issues(v, line["key"])
+        # Debian uses package versions. Group the other distributions by release
+        # when they have the same outstanding issues.
+        label, value = (line["line"], line["latest"]) if family == "Debian" or not release else (family, release)
+        groups.setdefault(label, {}).setdefault(frozenset(unresolved), []).append(value)
+
+    rows = []
+    for label, buckets in reversed(groups.items()):
+        chips = []
+        for issues, values in buckets.items():
+            status = f"{len(issues)} open" if issues else f"All {n_bugs} fixed"
+            color = "pending" if issues else "fixed"
+            chips.append(f'<span class="chip {color}"><span>{html.escape(" · ".join(values))}</span>'
+                         f'<b>{status}</b></span>')
+        rows.append(f'<div class="dist"><strong>{html.escape(label)}</strong>{"".join(chips)}</div>')
+
+    checked = build.nice_date(v["checked"])
+    return f"""{header("tldrcve.com/versions/" + v["id"])}
+<style>
+.kernel {{gap:9px;padding-bottom:8px}}
+.kernel h1 {{font-size:80px}}
+.kernel .heading {{display:flex;align-items:center;justify-content:space-between;margin-bottom:7px}}
+.kernel .kick {{text-align:right;font-size:26px}}
+.kernel .kick small {{display:block;margin-top:9px;font-size:22px;letter-spacing:0;text-transform:none}}
+.kernel .dist {{display:flex;gap:14px;align-items:center}}
+.kernel strong {{flex:0 0 190px;font:700 32px/1 "Instrument Sans"}}
+.kernel .chip {{white-space:nowrap}}
+.kernel .chip span {{font:600 29px/1 "IBM Plex Mono"}}
+.kernel .chip b {{font:700 29px/1 "Instrument Sans"}}
+.kernel .pending b {{background:#fff0c2;color:#815100}}
+.kernel .fixed b {{background:#dff3e4;color:#22663f}}
+</style>
+<div class="main kernel">
+<div class="heading"><h1>{html.escape(v["name"])}</h1><div class="kick">Safe versions<small>{n_bugs} tracked issues · {checked}</small></div></div>
+{"".join(rows)}</div>"""
+
+
 def product_card(v, n_bugs):
+    if v["id"] == "linux-kernel":
+        return kernel_card(v, n_bugs)
     lines = [(l["line"], l["latest"], False) for l in build.safe_lines(v)] + [(u["line"], build.fix_label(u), True) for u in v.get("unfixed", [])]
     fixed = [x for x in lines if not x[2]]
     nofix = [x for x in lines if x[2]]

@@ -527,11 +527,19 @@ def fold_items(entries: list, slug=None) -> str:
     return "\n".join(out)
 
 
+def open_issues(v: dict, key: str) -> set:
+    """Count an issue once per release, including pending vendor assessments."""
+    return {page for u in v.get("unfixed", []) if key in u.get("keys", []) for page in u["pages"]}
+
+
 def safe_lines(v: dict, slug=None) -> list:
-    """Keep tracked releases for refreshes, but only recommend lines with a confirmed fix."""
-    blocked = {key for u in v.get("unfixed", []) if slug is None or slug in u["pages"]
-               for key in u.get("keys", [])}
-    return [line for line in v["lines"] if line["key"] not in blocked]
+    """A brief needs its own fix. The product list needs every tracked fix."""
+    result = []
+    for line in v["lines"]:
+        issues = open_issues(v, line["key"])
+        if not issues or (slug is not None and slug not in issues):
+            result.append(line)
+    return result
 
 
 def fix_label(u: dict) -> str:

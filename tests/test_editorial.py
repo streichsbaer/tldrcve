@@ -41,6 +41,23 @@ class Urgency(unittest.TestCase):
 
 
 class Versions(unittest.TestCase):
+    def test_kernel_card_groups_releases_with_the_same_open_issues(self):
+        v = {"id": "linux-kernel", "name": "Linux kernel", "checked": "2026-12-17",
+             "lines": [{"key": line, "line": line, "latest": version}
+                       for line, version in [("Debian 13", "6.12.1"), ("Debian 12", "6.1.1"),
+                                             ("Ubuntu 24.04", "6.8.2"), ("Ubuntu 22.04", "5.15.2"),
+                                             ("RHEL 9", "5.14.2")]],
+             "unfixed": [{"keys": ["Ubuntu 24.04", "Ubuntu 22.04"], "pages": ["a"], "unconfirmed": True},
+                         {"keys": ["Ubuntu 24.04", "Ubuntu 22.04", "Debian 12"], "pages": ["b"]},
+                         {"keys": ["RHEL 9", "Debian 12"], "pages": ["b"]}]}
+        card = cards.product_card(v, 3)
+        self.assertIn("6.12.1</span><b>All 3 fixed", card)
+        self.assertIn("6.1.1</span><b>1 open", card)
+        self.assertIn("22.04 · 24.04</span><b>2 open", card)
+        self.assertIn("9</span><b>1 open", card)
+        self.assertNotIn("more", card)
+        self.assertEqual(card.count('class="chip fixed"'), 1)
+
     def test_partial_fixes_are_scoped_to_the_brief_and_product(self):
         v = {"id": "sample", "name": "Sample", "filter": "sample", "checked": "2026-12-17",
              "lines": [{"line": name, "key": name, "latest": ver}

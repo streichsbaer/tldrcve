@@ -1,7 +1,7 @@
 {
   "id": "linux-kernel",
   "name": "Linux kernel",
-  "about": "Check the individual brief for fixes on your distribution. The list here excludes tracked releases with outstanding fixes below.",
+  "about": "An open issue means a fix is missing or the distribution is still checking whether the kernel is affected. Only kernels with no open issues appear in green. Check each brief for fixes on your distribution.",
   "feed": "distro-kernel",
   "latest_from": [
     "https://security-tracker.debian.org/tracker/source-package/linux",
@@ -94,7 +94,7 @@
     },
     {
       "line": "SCTP on Ubuntu LTS and RHEL 8, 9 and 10",
-      "note": "SCTP (CVE-2026-143534) has fixes for five upstream lines and in Debian. The CVE record lists no fix for 5.10 or 5.15. Ubuntu and Red Hat still list the standard kernels on these lines as affected. If you don't use SCTP, block the module while you wait for a fix.",
+      "note": "SCTP (CVE-2026-143534) has fixes for five upstream lines and in Debian. Kernel.org marks 5.10 and 5.15 as end of life. The CVE record lists no upstream fix for either branch. Ubuntu and Red Hat still list the standard kernels on these lines as affected. If you don't use SCTP, block the module while you wait for a fix.",
       "pages": [
         "linux-sctp-root"
       ],
@@ -166,7 +166,7 @@
       "url": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/commit/?id=1e575bda30acc0bf01f799cee798d4a1c100d538"
     },
     {
-      "title": "kernel.org: newest stable kernels",
+      "title": "Kernel.org, stable releases and end-of-life status",
       "url": "https://www.kernel.org/releases.json"
     },
     {

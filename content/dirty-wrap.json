@@ -89,16 +89,17 @@
     },
     {
       "label": "What about Linux 5.10 and 5.15?",
-      "text": "The researcher says every supported stable branch received a fix on 14 Dec. The CVE record lists no fix for 5.10 or 5.15. Kernel.org still lists both as long-term branches, with the latest releases dated 1 Dec. We’d check your distribution’s advisory before assuming either is fixed.",
+      "text": "The researcher confirmed the bug on both branches. Kernel.org marks both as end of life. Their final releases on 1 Dec 2026 predate the 14 Dec stable updates. The CVE record lists no upstream fix for either branch. Check whether your distribution has backported the fix. If it hasn’t, move to a supported kernel with a confirmed fix.",
       "cite": [
         1,
         2,
-        20
+        20,
+        21
       ]
     },
     {
       "label": "Ubuntu and Red Hat",
-      "text": "As of 17 Dec 2026, Ubuntu still marks the standard 22.04, 24.04, 26.04 and 26.10 kernels as needing evaluation. Red Hat lists RHEL 8, 9 and 10 as affected without a fixed kernel. We’d check the advisory for the exact package before assuming a recent update covers this. Red Hat describes damage to read-only files in memory. The researcher went further and demonstrated root access on RHEL 8.10.",
+      "text": "As of 17 Dec 2026, Ubuntu still marks all the standard kernels it lists from 14.04 through 26.10 as needing evaluation. Red Hat lists RHEL 8, 9 and 10 as affected without a fixed kernel. We’d check the advisory for the exact package before assuming a recent update covers this. Red Hat describes damage to read-only files in memory. The researcher went further and demonstrated root access on RHEL 8.10.",
       "cite": [
         2,
         4,
@@ -116,7 +117,7 @@
     },
     {
       "label": "If a fix is unavailable",
-      "text": "We’d pause untrusted workloads. Ubuntu describes blocking and unloading the tls module. A blacklist alone is insufficient. Network bonding, Mellanox mlx5 and some Chelsio drivers can depend on the module, so we’d check those dependencies before making changes. A module block cannot disable built-in support.",
+      "text": "We’d pause untrusted workloads. Ubuntu describes blocking and unloading the tls module. A blacklist alone is insufficient. Users on the oss-security mailing list report that network bonding, Mellanox mlx5 and some Chelsio drivers can depend on the module. We’d check those dependencies before making changes. A module block cannot disable built-in support.",
       "cite": [
         2,
         4,
@@ -226,8 +227,12 @@
       "url": "https://patchwork.kernel.org/project/netdevbpf/patch/20261123063842.64536-1-juanagusnicco@gmail.com/"
     },
     {
-      "title": "Kernel.org, long-term releases and dates checked on 17 Dec 2026",
+      "title": "Kernel.org, release dates and end-of-life status on 17 Dec 2026",
       "url": "https://www.kernel.org/releases.json"
+    },
+    {
+      "title": "Linux patch submission, tests on older kernel branches",
+      "url": "https://patchwork.kernel.org/api/1.2/patches/15011643/"
     }
   ],
   "status_cite": {
