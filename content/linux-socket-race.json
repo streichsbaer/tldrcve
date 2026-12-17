@@ -22,7 +22,7 @@
   "product": "Linux kernel",
   "disclosed": "2026-10-21",
   "news": "2026-11-23",
-  "updated": "2026-11-24",
+  "updated": "2026-12-17",
   "verdict": "cycle",
   "tile_line": "Scored 9.8; Red Hat: weak-order CPUs only, crash only.",
   "tldr": "A Linux TCP race is scored 9.8, but it only matters on weakly ordered CPUs such as Arm and POWER, and Red Hat says it needs hard timing and can only crash the machine. No exploit, no attacks. Update your kernel as usual.",
@@ -83,11 +83,12 @@
   "do": [
     {
       "label": "Update the kernel as usual",
-      "text": "Debian 13 has the fix in 6.12.118-1 (DSA-6652-1). Debian 12, Ubuntu 20.04 to 26.10 and Ubuntu 18.04's 5.4 kernels (`linux-hwe-5.4` and the cloud and Raspberry Pi 5.4 kernels) are still listed as vulnerable, and Red Hat has deferred the fix for RHEL 9 and 10, so take it when your distro ships it. Red Hat, Ubuntu and Debian list no workaround.",
+      "text": "Debian 13 has the fix in 6.12.118-1 (DSA-6652-1). Ubuntu 26.10 fixed its standard kernel in 7.3.0-15.15. Debian 12 fixed its optional linux-6.12 kernel in 6.12.118-1~deb12u1 (DLA-4961-1). The default Debian 12 kernel, Ubuntu 20.04 to 26.04 and Ubuntu 18.04's 5.4 kernels (`linux-hwe-5.4` and the cloud and Raspberry Pi 5.4 kernels) are still listed as vulnerable, and Red Hat has deferred the fix for RHEL 9 and 10, so take it when your distro ships it. Red Hat, Ubuntu and Debian list no workaround.",
       "cite": [
         4,
         5,
-        6
+        6,
+        12
       ],
       "versions": [
         "linux-kernel"
@@ -131,12 +132,11 @@
       "url": "https://access.redhat.com/security/cve/CVE-2026-99676"
     },
     {
-      "title": "Ubuntu: priority Medium, releases still vulnerable",
-      "url": "https://ubuntu.com/security/CVE-2026-99676",
-      "date": "23 Nov"
+      "title": "Ubuntu, priority Medium and package status by release",
+      "url": "https://ubuntu.com/security/CVE-2026-99676"
     },
     {
-      "title": "Debian tracker: fixed in Debian 13 6.12.118-1 (DSA-6652-1), Debian 12 vulnerable",
+      "title": "Debian tracker, fixed Debian 13 and optional Debian 12 kernels, vulnerable default Debian 12 kernel",
       "url": "https://security-tracker.debian.org/tracker/CVE-2026-99676"
     },
     {
@@ -160,9 +160,17 @@
       "title": "Linux netdev (lore archive): Eric Dumazet's reply naming the ordering bug lost on weakly ordered arches in 5.5",
       "url": "https://lore.kernel.org/netdev/CAL4Wiipe-=JDzTvr5_SZaZ7b+QEkMyE0Tjh1x=ryJe50yFxKiw@mail.gmail.com/",
       "date": "21 Oct"
+    },
+    {
+      "title": "Debian 12 update for the optional linux-6.12 kernel, DLA-4961-1",
+      "url": "https://www.debian.org/lts/security/2026/dla-4961"
     }
   ],
   "changes": [
+    {
+      "date": "2026-12-17",
+      "text": "Ubuntu 26.10 has a fix in its standard kernel. The tracked Ubuntu LTS kernels still need an update. Debian 12 has a fix for its optional 6.12 kernel only."
+    },
     {
       "date": "2026-11-24",
       "text": "Linked the sibling bug NoisyTCP (CVE-2026-99288), fixed in the same patch series."
@@ -175,5 +183,6 @@
       "date": "2026-11-24",
       "text": "Published."
     }
-  ]
+  ],
+  "recheck": "2026-12-18"
 }

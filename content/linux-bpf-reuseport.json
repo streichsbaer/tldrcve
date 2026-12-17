@@ -23,7 +23,7 @@
   "product": "Linux kernel",
   "disclosed": "2026-04-26",
   "news": "2026-12-07",
-  "updated": "2026-12-12",
+  "updated": "2026-12-17",
   "verdict": "if",
   "tile_line": "Local user to root. Public exploit, in CISA KEV.",
   "tldr": "A race in the Linux kernel lets anyone who can run code on a machine, even an unprivileged user, become root. Exploit code is public and it's in CISA KEV. If untrusted users, containers or exposed apps run on your Linux hosts, update the kernel and reboot.",
@@ -58,7 +58,7 @@
   "affected": [
     {
       "label": "Linux 4.5 or later, unpatched",
-      "text": "Upstream fixes are in 5.10.259, 5.15.210, 6.1.176, 6.6.143, 6.12.94, 6.18.36, 7.0.13 and 7.1. Distro kernels carry the fix under their own versions (see the Safe versions box). Red Hat lists RHEL 10 as affected with no fix yet. What counts is the kernel you're running: a fixed package only helps after a reboot, unless Ubuntu Livepatch has patched it live (LSN-0123-1 includes this bug), in which case `uname -r` still shows the old version; `canonical-livepatch status` shows your kernel type and Livepatch version, and you're covered at 123.8 or later if Ubuntu lists your kernel type. This shows the running kernel.",
+      "text": "Upstream fixes are in 5.10.259, 5.15.210, 6.1.176, 6.6.143, 6.12.94, 6.18.36, 7.0.13 and 7.1. Distro kernels carry the fix under their own versions (see the Safe versions box). What counts is the kernel you're running: a fixed package only helps after a reboot, unless Ubuntu Livepatch has patched it live (LSN-0123-1 includes this bug), in which case `uname -r` still shows the old version; `canonical-livepatch status` shows your kernel type and Livepatch version, and you're covered at 123.8 or later if Ubuntu lists your kernel type. This shows the running kernel.",
       "cmd": "uname -r",
       "cite": [
         1,
@@ -93,8 +93,8 @@
       ]
     },
     {
-      "label": "RHEL 10: no fix yet",
-      "text": "Red Hat lists RHEL 10, RHEL for NVIDIA 26 and OpenShift 4 and 5 as affected, with no fixed kernel yet and no mitigation. Our advice until it ships: limit who and what can run code on those hosts. We'll check again by 15 Dec 2026.",
+      "label": "RHEL 10 and OpenShift",
+      "text": "Red Hat fixed RHEL 10.2 in 6.12.0-211.82.1.el10_2 and 10.3 in 6.12.0-264.27.1.el10_3. Red Hat still lists affected kernels for RHEL for NVIDIA 26 and CoreOS images for OpenShift 4 and 5. We’d limit who can run code there until patched.",
       "cite": [
         3
       ]
@@ -115,7 +115,9 @@
       "Ubuntu 24.04": "6.8.0-146.146",
       "Ubuntu 22.04": "5.15.0-198.208",
       "RHEL 9": "5.14.0-741.35.1.el9_9",
-      "RHEL 8": "4.18.0-553.197.1.el8_10"
+      "RHEL 8": "4.18.0-553.197.1.el8_10",
+      "RHEL 10.3": "6.12.0-264.27.1.el10_3",
+      "RHEL 10.2": "6.12.0-211.82.1.el10_2"
     }
   },
   "sources": [
@@ -129,7 +131,7 @@
       "url": "https://security-tracker.debian.org/tracker/CVE-2026-52910"
     },
     {
-      "title": "Red Hat: CVE-2026-52910, no capability needed, fixed RHEL 8 and 9 kernels, RHEL 10 affected",
+      "title": "Red Hat, CVE-2026-52910 fixes and outstanding affected products",
       "url": "https://security.access.redhat.com/data/csaf/v2/vex/2026/cve-2026-52910.json"
     },
     {
@@ -166,9 +168,13 @@
   ],
   "changes": [
     {
+      "date": "2026-12-17",
+      "text": "Red Hat has released kernel fixes for RHEL 10.2 and 10.3."
+    },
+    {
       "date": "2026-12-12",
       "text": "Published."
     }
   ],
-  "recheck": "2026-12-15"
+  "recheck": "2026-12-18"
 }

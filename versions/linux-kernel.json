@@ -1,7 +1,7 @@
 {
   "id": "linux-kernel",
   "name": "Linux kernel",
-  "about": "The newest release on each Linux kernel line we track. Each one fixes every Linux kernel bug we cover, except the bugs listed below as not fixed yet.",
+  "about": "An open issue means a fix is missing or the distribution is still checking whether the kernel is affected. Only kernels with no open issues appear in green. Check each brief for fixes on your distribution.",
   "feed": "distro-kernel",
   "latest_from": [
     "https://security-tracker.debian.org/tracker/source-package/linux",
@@ -9,17 +9,17 @@
     "https://access.redhat.com/hydra/rest/securitydata/csaf.json?package=kernel"
   ],
   "filter": "linux",
-  "checked": "2026-12-12",
+  "checked": "2026-12-17",
   "lines": [
     {
       "line": "Debian 13",
       "key": "Debian 13",
-      "latest": "6.12.121-1"
+      "latest": "6.12.122-1"
     },
     {
       "line": "Debian 12",
       "key": "Debian 12",
-      "latest": "6.1.194-1"
+      "latest": "6.1.195-1"
     },
     {
       "line": "Ubuntu 26.04",
@@ -42,14 +42,14 @@
     {
       "line": "RHEL 10.3",
       "key": "RHEL 10.3",
-      "latest": "6.12.0-264.24.1.el10_3",
-      "released": "2026-12-05"
+      "latest": "6.12.0-264.27.1.el10_3",
+      "released": "2026-12-15"
     },
     {
       "line": "RHEL 10.2",
       "key": "RHEL 10.2",
-      "latest": "6.12.0-211.80.1.el10_2",
-      "released": "2026-12-05"
+      "latest": "6.12.0-211.82.1.el10_2",
+      "released": "2026-12-15"
     },
     {
       "line": "RHEL 9",
@@ -64,41 +64,75 @@
       "released": "2026-12-11"
     }
   ],
-  "older": "Ubuntu 26.10: 7.3.0-11.12. Cloud and HWE kernels have their own versions.",
+  "older": "Check Ubuntu 26.10, cloud and hardware enablement kernels separately in your distribution’s package tracker.",
   "unfixed": [
     {
-      "line": "Ubuntu and RHEL 8, 9 and 10",
-      "note": "SCTP (CVE-2026-143534) has fixes for five upstream lines and in Debian. The CVE record lists no fix for 5.10 or 5.15. Ubuntu and Red Hat still list the standard kernels on these lines as affected. If you don't use SCTP, block the module while you wait for a fix.",
+      "line": "Dirty Wrap on RHEL 8, 9 and 10",
+      "keys": [
+        "RHEL 10.3",
+        "RHEL 10.2",
+        "RHEL 9",
+        "RHEL 8"
+      ],
+      "note": "Dirty Wrap (CVE-2026-145930) affects these kernels. Red Hat lists no fix yet.",
+      "pages": [
+        "dirty-wrap"
+      ]
+    },
+    {
+      "line": "Dirty Wrap on Ubuntu",
+      "keys": [
+        "Ubuntu 26.04",
+        "Ubuntu 24.04",
+        "Ubuntu 22.04"
+      ],
+      "unconfirmed": true,
+      "note": "Ubuntu is still evaluating the standard kernels for Dirty Wrap (CVE-2026-145930).",
+      "pages": [
+        "dirty-wrap"
+      ]
+    },
+    {
+      "line": "SCTP on Ubuntu LTS and RHEL 8, 9 and 10",
+      "note": "SCTP (CVE-2026-143534) has fixes for five upstream lines and in Debian. Kernel.org marks 5.10 and 5.15 as end of life. The CVE record lists no upstream fix for either branch. Ubuntu and Red Hat still list the standard kernels on these lines as affected. If you don't use SCTP, block the module while you wait for a fix.",
       "pages": [
         "linux-sctp-root"
+      ],
+      "keys": [
+        "Ubuntu 26.04",
+        "Ubuntu 24.04",
+        "Ubuntu 22.04",
+        "RHEL 10.3",
+        "RHEL 10.2",
+        "RHEL 9",
+        "RHEL 8"
       ]
     },
     {
-      "line": "All lines except Debian 13 and RHEL 8",
-      "note": "The socket race (CVE-2026-99676) is fixed upstream in 6.12.118, 6.18.64 and 7.3.5 and in Debian 13's 6.12.118-1; Debian 12 and Ubuntu still list it as vulnerable, and Red Hat has deferred the fix for RHEL 9 and 10 (RHEL 8 isn't affected).",
+      "line": "Socket race on the default Debian 12 kernel, Ubuntu LTS and RHEL 9 and 10",
+      "note": "The socket race (CVE-2026-99676) remains open on the default Debian 12 kernel and the Ubuntu LTS lines tracked here. Debian 12 fixed its optional linux-6.12 kernel in 6.12.118-1~deb12u1. Ubuntu 26.10 has a fix. Red Hat has deferred the fix for RHEL 9 and 10. RHEL 8 is unaffected.",
       "pages": [
         "linux-socket-race"
+      ],
+      "keys": [
+        "Debian 12",
+        "Ubuntu 26.04",
+        "Ubuntu 24.04",
+        "Ubuntu 22.04",
+        "RHEL 10.3",
+        "RHEL 10.2",
+        "RHEL 9"
       ]
     },
     {
-      "line": "Ubuntu, RHEL 10.2 and RHEL 9.8 EUS",
-      "note": "NoisyTCP (CVE-2026-99288): Ubuntu's fix is in progress, and Red Hat lists no fixed kernel for RHEL 10.2 or RHEL 9.8 EUS yet. RHEL 9.9 is fixed.",
-      "pages": [
-        "noisytcp"
-      ]
-    },
-    {
-      "line": "Ubuntu",
-      "note": "Nfs2root (CVE-2026-99362) is fixed in Debian 13, Debian 12, RHEL 8, RHEL 9, RHEL 10.2 and RHEL 10.3. Ubuntu's fixes are in progress for 26.04 and 26.10, and 16.04 to 24.04 are still listed as vulnerable.",
+      "line": "Nfs2root on Ubuntu 22.04 and 24.04",
+      "note": "Ubuntu lists fixes in progress for CVE-2026-99362 on these standard kernels. Ubuntu 26.04 and 26.10 have fixes.",
       "pages": [
         "nfs2root"
-      ]
-    },
-    {
-      "line": "RHEL 10.2 and 10.3",
-      "note": "BPF reuseport (CVE-2026-52910): Red Hat lists RHEL 10 as affected with no fixed kernel yet. Debian, Ubuntu, RHEL 8 and RHEL 9 are fixed.",
-      "pages": [
-        "linux-bpf-reuseport"
+      ],
+      "keys": [
+        "Ubuntu 22.04",
+        "Ubuntu 24.04"
       ]
     }
   ],
@@ -132,7 +166,7 @@
       "url": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/commit/?id=1e575bda30acc0bf01f799cee798d4a1c100d538"
     },
     {
-      "title": "kernel.org: newest stable kernels",
+      "title": "Kernel.org, stable releases and end-of-life status",
       "url": "https://www.kernel.org/releases.json"
     },
     {
@@ -144,7 +178,7 @@
       "url": "https://security-tracker.debian.org/tracker/CVE-2026-99676"
     },
     {
-      "title": "Ubuntu: socket race (CVE-2026-99676) still vulnerable",
+      "title": "Ubuntu, socket race fixes by kernel",
       "url": "https://ubuntu.com/security/CVE-2026-99676"
     },
     {
@@ -160,7 +194,7 @@
       "url": "https://security-tracker.debian.org/tracker/CVE-2026-99288"
     },
     {
-      "title": "Ubuntu: NoisyTCP (CVE-2026-99288) fixes in progress",
+      "title": "Ubuntu, NoisyTCP fixes by kernel",
       "url": "https://ubuntu.com/security/CVE-2026-99288"
     },
     {
@@ -168,15 +202,15 @@
       "url": "https://security-tracker.debian.org/tracker/CVE-2026-99362"
     },
     {
-      "title": "Ubuntu: Nfs2root (CVE-2026-99362) fixes in progress",
+      "title": "Ubuntu, Nfs2root fixes by kernel",
       "url": "https://ubuntu.com/security/CVE-2026-99362"
     },
     {
-      "title": "Red Hat: Nfs2root (CVE-2026-99362) CVE data, fixed for RHEL 8, 9, 10.2 and 10.3",
-      "url": "https://access.redhat.com/hydra/rest/securitydata/cve/CVE-2026-99362.json"
+      "title": "Red Hat, Nfs2root fixes by release",
+      "url": "https://security.access.redhat.com/data/csaf/v2/vex/2026/cve-2026-99362.json"
     },
     {
-      "title": "Red Hat VEX: CVE-2026-52910, fixed kernels for RHEL 8.10 (RHSA-2026:113721) and 9.9 (RHSA-2026:113789), RHEL 10 affected",
+      "title": "Red Hat, BPF reuseport fixes for RHEL 8, 9 and 10",
       "url": "https://security.access.redhat.com/data/csaf/v2/vex/2026/cve-2026-52910.json"
     },
     {
@@ -214,6 +248,34 @@
     {
       "title": "Red Hat RHSA-2026:109165 for RHEL 10.2",
       "url": "https://access.redhat.com/hydra/rest/securitydata/csaf/RHSA-2026:109165.json"
+    },
+    {
+      "title": "Linux CVE record, affected versions and stable fixes",
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-145930"
+    },
+    {
+      "title": "Debian security tracker, fixes by release",
+      "url": "https://security-tracker.debian.org/tracker/CVE-2026-145930"
+    },
+    {
+      "title": "Ubuntu assessment and temporary mitigation",
+      "url": "https://ubuntu.com/security/CVE-2026-145930"
+    },
+    {
+      "title": "Red Hat security assessment, affected and unaffected kernels",
+      "url": "https://security.access.redhat.com/data/csaf/v2/vex/2026/cve-2026-145930.json"
+    },
+    {
+      "title": "Red Hat kernel update for RHEL 10.2 on 15 Dec",
+      "url": "https://security.access.redhat.com/data/csaf/v2/advisories/2026/rhsa-2026_115014.json"
+    },
+    {
+      "title": "Red Hat kernel update for RHEL 10.3 on 15 Dec",
+      "url": "https://security.access.redhat.com/data/csaf/v2/advisories/2026/rhsa-2026_115622.json"
+    },
+    {
+      "title": "Red Hat NoisyTCP fixes by release",
+      "url": "https://security.access.redhat.com/data/csaf/v2/vex/2026/cve-2026-99288.json"
     }
   ]
 }

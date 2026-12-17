@@ -165,6 +165,9 @@ def zones_of(c: dict) -> list:
     """The meter's zones for a page: patch urgency, how bad an incident is, or how much a topic asks of you."""
     if c.get("status", {}).get("mitigation_only"):
         return [*ZONES[:-1], (ZONES[-1][0], ZONES[-1][1], "Attacks are under way. Apply the hardening steps now.")]
+    status = c.get("status", {})
+    if status.get("attacks") == "none" and status.get("exploit") == "public" and not (is_incident(c) or is_topic(c)):
+        return [*ZONES[:-1], (ZONES[-1][0], ZONES[-1][1], "Working exploit code is public. Patch now.")]
     return {"incident": INCIDENT_ZONES, "topic": TOPIC_ZONES}.get(c.get("kind"), ZONES)
 
 
@@ -504,13 +507,13 @@ def bug_list(c: dict) -> str:
 """
 
 
-def fold_items(entries: list) -> str:
+def fold_items(entries: list, slug=None) -> str:
     out = []
     for i, e in enumerate(entries, 1):
         body = f"<p>{text(e['text'])}{cite_marks(e)}</p>" if e.get("text") else ""
         cmd = f"<pre><code>{html.escape(e['cmd'])}</code></pre>" if e.get("cmd") else ""
         if e.get("versions"):
-            cmd += versions_embed(e["versions"])
+            cmd += versions_embed(e["versions"], slug)
         hint = '<span class="fold__hint">command</span>' if e.get("cmd") else ""
         if e.get("pending"):
             hint = pending_badge(e["pending"]) + hint
@@ -524,13 +527,32 @@ def fold_items(entries: list) -> str:
     return "\n".join(out)
 
 
-def versions_embed(pids: list) -> str:
+def open_issues(v: dict, key: str) -> set:
+    """Count an issue once per release, including pending vendor assessments."""
+    return {page for u in v.get("unfixed", []) if key in u.get("keys", []) for page in u["pages"]}
+
+
+def safe_lines(v: dict, slug=None) -> list:
+    """A brief needs its own fix. The product list needs every tracked fix."""
+    result = []
+    for line in v["lines"]:
+        issues = open_issues(v, line["key"])
+        if not issues or (slug is not None and slug not in issues):
+            result.append(line)
+    return result
+
+
+def fix_label(u: dict) -> str:
+    return "Unconfirmed" if u.get("unconfirmed") else "No fix"
+
+
+def versions_embed(pids: list, slug=None) -> str:
     """Latest safe versions for each product, from versions/<id>.json, shown compactly inside an upgrade step."""
     checked = min(VERSIONS[pid]["checked"] for pid in pids)
     rows = []
     for pid in pids:
         v = VERSIONS[pid]
-        chips = "".join(f'<span class="vchip"><span>{text(l["line"])}</span><b>{html.escape(l["latest"])}</b></span>' for l in v["lines"])
+        chips = "".join(f'<span class="vchip"><span>{text(l["line"])}</span><b>{html.escape(l["latest"])}</b></span>' for l in safe_lines(v, slug))
         older = f'<span class="safe__note">{text(v["older"])}</span>' if v.get("older") else ""
         rows.append(f'''        <div class="safe__prod">
           <a class="safe__name" href="/versions/{pid}/">{html.escape(v["name"])} →</a>
@@ -768,7 +790,7 @@ def brief(c: dict) -> str:
         <h2 id="h-do">{"Clean up" if inc else "What to do"}</h2>
         <button class="link-btn" type="button" data-expand-all>Expand all</button>
       </div>{related}
-{fold_items(c["do"])}
+{fold_items(c["do"], c["slug"])}
     </section>
 
 {product_fixes_pane(c)}    <p class="disclaimer">{"This page shows what's known so far. It can't tell you you weren't hit." if is_incident(c) else "This page shows what's known so far and what we'd do. It can't tell you you're safe." if is_topic(c) else "This page shows you how to check. It can't tell you you're safe."}</p>
@@ -817,6 +839,8 @@ def versions_checks(all_c: list) -> list:
             for key, fixed in fixes.items():
                 if key not in lines:
                     warnings.append(f'{c["slug"]}.fixed_in.{pid}.{key}: no such line in versions/{pid}.json')
+                elif lines[key] not in safe_lines(VERSIONS[pid], c["slug"]):
+                    warnings.append(f'{c["slug"]}.fixed_in.{pid}.{key}: line also marked unfixed')
                 elif vkey(lines[key]["latest"]) < vkey(fixed):
                     warnings.append(f'versions/{pid}.json: {key} latest {lines[key]["latest"]} is older than the fix {fixed} '
                                     f'on {c["slug"]}; run python3 tools/versions.py')
@@ -831,6 +855,8 @@ def versions_checks(all_c: list) -> list:
             warnings.append(f'{c["slug"]}: has versions_skip but is listed by versions/{covered[0]}.json; remove versions_skip')
     for pid, v in VERSIONS.items():
         for u in v.get("unfixed", []):
+            for key in set(u.get("keys", [])) - {l["key"] for l in v["lines"]}:
+                warnings.append(f"versions/{pid}.json: unknown unfixed key {key}")
             for slug in set(u["pages"]) - slugs:
                 warnings.append(f"versions/{pid}.json: unfixed line {u['line']!r} names page {slug}, which does not exist")
         if not product_pages(pid, all_c):
@@ -842,19 +868,19 @@ def versions_checks(all_c: list) -> list:
 
 def version_rows(v: dict, dated: bool) -> str:
     out = []
-    for l in v["lines"]:
+    for l in safe_lines(v):
         note = f'<span class="vline__note">{text(l["note"])}</span>' if l.get("note") else ""
         out.append(f'''          <tr><th scope="row">{text(l["line"])}{note}</th><td class="vline__good">{html.escape(l["latest"])}</td>
             {f'<td>{nice_date(l["released"])}</td>' if l.get("released") else ("<td></td>" if dated else "")}</tr>''')
     for u in v.get("unfixed", []):
         out.append(f'''          <tr class="vline--nofix"><th scope="row">{text(u["line"])}<span class="vline__note">{text(u["note"])}</span></th>
-            <td><span class="nofix">No fix</span></td>{"<td></td>" if dated else ""}</tr>''')
+            <td><span class="nofix">{fix_label(u)}</span></td>{"<td></td>" if dated else ""}</tr>''')
     return "\n".join(out)
 
 
 def product_search(v: dict, pages: list) -> str:
     words = [v["id"], v["name"], v["filter"]]
-    words += [l["line"] for l in v["lines"]] + [l["latest"] for l in v["lines"]] + [u["line"] for u in v.get("unfixed", [])]
+    words += [l["line"] for l in v["lines"]] + [l["latest"] for l in safe_lines(v)] + [u["line"] for u in v.get("unfixed", [])]
     for c in pages:
         words += [c["name"], *c["cves"], *c.get("ghsa", []), *c.get("aliases", [])]
     return " ".join(words).lower()
@@ -870,7 +896,7 @@ def versions_page(v: dict, all_c: list) -> str:
             fix = "Fixed in " + html.escape(" · ".join(sorted(c["fixed_in"][pid].values(), key=vkey, reverse=True)))
             for u in v.get("unfixed", []):
                 if c["slug"] in u["pages"]:
-                    fix += f' · <span class="nofix">{text(u["line"])}: no fix</span>'
+                    fix += f' · <span class="nofix">{text(u["line"])}: {fix_label(u).lower()}</span>'
         else:
             fix = '<span class="nofix">No fix yet</span>'
         bugs.append(f'''      <li class="vbug"><a href="/{c["slug"]}/">
@@ -882,8 +908,8 @@ def versions_page(v: dict, all_c: list) -> str:
     upd = "\n".join(f'        <li><time datetime="{d}">{nice_date(d)}</time><span><a href="/{c["slug"]}/">{html.escape(c["name"])}</a>: {text(t)}</span></li>'
                      for d, c, t in updates)
     srcs = " · ".join(f'<a href="{html.escape(s["url"])}">{text(s["title"])}</a>' for s in v["sources"])
-    head = "Run at least this" if v["lines"] else "No fix yet"
-    dated = any(l.get("released") for l in v["lines"])
+    head = "Run at least this" if safe_lines(v) else "No fix yet"
+    dated = any(l.get("released") for l in safe_lines(v))
     body = f"""  <main class="wrap brief versions-page">
     <div class="toolbar"><a class="back" href="/versions/">{ICONS["back"]}All safe versions</a></div>
     <header class="brief-head">
@@ -933,8 +959,8 @@ def versions_index(all_c: list) -> str:
         n = len(pages)
         nofix = bool(v.get("unfixed"))
         n_nofix += nofix
-        chips = "".join(f'<span class="vchip"><span>{text(l["line"])}</span><b>{html.escape(l["latest"])}</b></span>' for l in v["lines"])
-        chips += "".join(f'<span class="vchip vchip--nofix"><span>{text(u["line"])}</span><b>No fix</b></span>' for u in v.get("unfixed", []))
+        chips = "".join(f'<span class="vchip"><span>{text(l["line"])}</span><b>{html.escape(l["latest"])}</b></span>' for l in safe_lines(v))
+        chips += "".join(f'<span class="vchip vchip--nofix"><span>{text(u["line"])}</span><b>{fix_label(u)}</b></span>' for u in v.get("unfixed", []))
         cards.append(f'''      <li class="vcard" data-search="{html.escape(product_search(v, pages))}" data-nofix="{int(nofix)}"><a href="/versions/{pid}/">
         <span class="vcard__top"><span class="vcard__name">{html.escape(v["name"])}</span><span class="vcard__meta">{n} bug{"s" if n != 1 else ""} · checked {nice_date(v["checked"])}</span></span>
         <span class="vchips">{chips}</span>
@@ -1046,7 +1072,7 @@ def week_data(w: str, all_c: list) -> dict:
                  key=lambda c: c["status"]["scare"], reverse=True)
     changed = sorted(((ch["date"], c, ch["text"]) for c in all_c for ch in c["changes"]
                       if ch["text"] != "Published." and in_week(ch["date"])), key=lambda x: (x[0], x[1]["slug"]), reverse=True)
-    releases = sorted(((l["released"], pid, v, l) for pid, v in VERSIONS.items() for l in v["lines"] if in_week(l.get("released"))),
+    releases = sorted(((l["released"], pid, v, l) for pid, v in VERSIONS.items() for l in safe_lines(v) if in_week(l.get("released"))),
                       key=lambda x: (x[0], x[1]), reverse=True)
     return {"week": w, "start": mon.isoformat(), "end": sun.isoformat(), "new": new, "changed": changed,
             "releases": releases, "ahead": upcoming(all_c, sun + timedelta(days=1), sun + timedelta(days=AHEAD_DAYS))}
@@ -2560,7 +2586,7 @@ def version_data(pid: str, all_c: list) -> dict:
     """versions/<id>.json as published, plus its URLs and the pages it covers."""
     v = VERSIONS[pid]
     return {"url": f"{SITE_URL}/versions/{pid}/", "json": f"{SITE_URL}/versions/{pid}.json", **v,
-            "pages": [c["slug"] for c in product_pages(pid, all_c)]}
+            "lines": safe_lines(v), "pages": [c["slug"] for c in product_pages(pid, all_c)]}
 
 
 def page_data(c: dict) -> dict:
@@ -2568,7 +2594,7 @@ def page_data(c: dict) -> dict:
     pids = list(dict.fromkeys(pid for d in c["do"] for pid in d.get("versions", [])))
     safe = [{"id": pid, "name": VERSIONS[pid]["name"], "url": f"{SITE_URL}/versions/{pid}/",
              "json": f"{SITE_URL}/versions/{pid}.json", "checked": VERSIONS[pid]["checked"],
-             "lines": [{k: l[k] for k in ("line", "latest", "released", "note") if k in l} for l in VERSIONS[pid]["lines"]],
+             "lines": [{k: l[k] for k in ("line", "latest", "released", "note") if k in l} for l in safe_lines(VERSIONS[pid], c["slug"])],
              **({"older": VERSIONS[pid]["older"]} if VERSIONS[pid].get("older") else {})} for pid in pids]
     extra = {}
     if is_topic(c):  # spell out each audience's level and each claim's state for readers of the raw data
@@ -2693,7 +2719,7 @@ def write_data(all_c: list) -> None:
         lines.append(f'- [{flat(a["title"])}]({SITE_URL}/insights/{a["slug"]}/) · {a["published"]}')
     lines += ["", "## Safe versions", "", f"- [All products]({SITE_URL}/versions/): newest safe release per product line"]
     for pid, v in VERSIONS.items():
-        latest = ", ".join(l["latest"] for l in v["lines"])
+        latest = ", ".join(l["latest"] for l in safe_lines(v))
         lines.append(f'- [{v["name"]}]({SITE_URL}/versions/{pid}/): {latest} (checked {v["checked"]})')
     lines += ["", "## About", "",
               f"- [Home]({SITE_URL}/): latest pages",

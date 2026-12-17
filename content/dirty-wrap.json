@@ -1,0 +1,262 @@
+{
+  "slug": "dirty-wrap",
+  "name": "Dirty Wrap",
+  "aliases": [
+    "DirtyWrap",
+    "kernel TLS",
+    "Linux kernel",
+    "kTLS",
+    "local privilege escalation",
+    "container",
+    "page cache"
+  ],
+  "cves": [
+    "CVE-2026-145930"
+  ],
+  "product": "Linux kernel",
+  "disclosed": "2026-10-30",
+  "news": "2026-12-16",
+  "updated": "2026-12-17",
+  "recheck": "2026-12-18",
+  "verdict": "now",
+  "tile_line": "Public code turns a local Linux account into root.",
+  "tldr": "An ordinary user can take over a Linux machine through its kernel TLS support. Working attack code is public. If you run untrusted code, including in containers, install a fixed kernel and reboot or restrict that code until you can patch.",
+  "summary": "The bug lets a user change the copy of a read-only file held in memory. The researcher reports gaining full control on six distributions in their default configurations. We found no confirmed attacks in the wild.",
+  "status": {
+    "exploit": "public",
+    "attacks": "none",
+    "kev": null,
+    "scare": 3.2,
+    "no_login": false,
+    "needs": "a way to run code on the machine, even as an ordinary user"
+  },
+  "changes": [
+    {
+      "date": "2026-12-17",
+      "text": "Published."
+    }
+  ],
+  "affected": [
+    {
+      "label": "The running kernel lacks the fix",
+      "text": "The upstream bug dates to Linux 4.20, but distributions can copy changes into older kernels. The researcher confirmed it on RHEL 8.10 with a 4.18 kernel. Red Hat lists RHEL 6 and 7 kernels as unaffected. Compare the running kernel with your distribution’s advisory.",
+      "cmd": "uname -r",
+      "cite": [
+        1,
+        2,
+        5,
+        11
+      ]
+    },
+    {
+      "label": "Kernel TLS is available",
+      "text": "On systems that ship the kernel configuration in /boot, check CONFIG_TLS. A value of y means built in and m means a module. If the file is missing, check with your distribution. A module can load later even if `lsmod | grep -w tls` shows nothing now.",
+      "cmd": "grep '^CONFIG_TLS=' \"/boot/config-$(uname -r)\"",
+      "cite": [
+        2,
+        4,
+        7,
+        10,
+        11,
+        14
+      ]
+    },
+    {
+      "label": "Untrusted code can run locally",
+      "text": "An attacker needs to run code as a local user. The researcher also reports exposure from containers on some systems. We’d check shared servers and machines that run other people’s builds first.",
+      "cite": [
+        2,
+        4,
+        5
+      ]
+    }
+  ],
+  "do": [
+    {
+      "label": "Install a fixed kernel and reboot",
+      "text": "Debian 12 fixed this in 6.1.195-1 and Debian 13 in 6.12.122-1. We’d install your distribution’s security update, reboot into the new kernel and check the running release again. Upstream stable fixes start at 6.1.195, 6.6.165, 6.12.122, 6.18.68 and 7.3.9. The mainline fix is in 7.4-rc6.",
+      "versions": [
+        "linux-kernel"
+      ],
+      "cite": [
+        1,
+        2,
+        3,
+        9,
+        11,
+        17
+      ]
+    },
+    {
+      "label": "What about Linux 5.10 and 5.15?",
+      "text": "The researcher confirmed the bug on both branches. Kernel.org marks both as end of life. Their final releases on 1 Dec 2026 predate the 14 Dec stable updates. The CVE record lists no upstream fix for either branch. Check whether your distribution has backported the fix. If it hasn’t, move to a supported kernel with a confirmed fix.",
+      "cite": [
+        1,
+        2,
+        20,
+        21
+      ]
+    },
+    {
+      "label": "Ubuntu and Red Hat",
+      "text": "As of 17 Dec 2026, Ubuntu still marks all the standard kernels it lists from 14.04 through 26.10 as needing evaluation. Red Hat lists RHEL 8, 9 and 10 as affected without a fixed kernel. We’d check the advisory for the exact package before assuming a recent update covers this. Red Hat describes damage to read-only files in memory. The researcher went further and demonstrated root access on RHEL 8.10.",
+      "cite": [
+        2,
+        4,
+        5
+      ]
+    },
+    {
+      "label": "SUSE and OpenShift",
+      "text": "SUSE lists affected default kernels on SUSE Linux Enterprise Server 15 SP2 through SP6 with long-term service pack support, 15 SP7, 16.0 and 16.1. The researcher reports container exposure on 16.1 on AWS. Red Hat lists affected CoreOS images for OpenShift 4 and 5. We’d check each host running containers.",
+      "cite": [
+        2,
+        5,
+        12
+      ]
+    },
+    {
+      "label": "If a fix is unavailable",
+      "text": "We’d pause untrusted workloads. Ubuntu describes blocking and unloading the tls module. A blacklist alone is insufficient. Users on the oss-security mailing list report that network bonding, Mellanox mlx5 and some Chelsio drivers can depend on the module. We’d check those dependencies before making changes. A module block cannot disable built-in support.",
+      "cite": [
+        2,
+        4,
+        6,
+        7,
+        13
+      ]
+    },
+    {
+      "label": "Why it’s Patch now",
+      "text": "The researcher published working code and reports that some systems load the module automatically. CISA has not listed this flaw as exploited. The public demonstration shows what is possible, not how often it happens.",
+      "cite": [
+        2,
+        4,
+        5,
+        8
+      ]
+    },
+    {
+      "label": "An older TLS fix is not enough",
+      "text": "The Linux patch describes a problem introduced by an earlier correction for CVE-2024-0646. Check for CVE-2026-145930 specifically, even if the earlier update is installed. Kyle Zeng posted the first proposed patch on 30 Oct 2026. The patch Linux accepted was submitted on 23 Nov. The researcher announced Dirty Wrap on 16 Dec.",
+      "cite": [
+        1,
+        2,
+        15,
+        16,
+        18,
+        19
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "Linux CVE record, affected versions and stable fixes",
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-145930"
+    },
+    {
+      "title": "Researcher’s disclosure on oss-security, impact, testing and public code",
+      "url": "https://www.openwall.com/lists/oss-security/2026/12/16/3"
+    },
+    {
+      "title": "Debian security tracker, fixes by release",
+      "url": "https://security-tracker.debian.org/tracker/CVE-2026-145930"
+    },
+    {
+      "title": "Ubuntu assessment and temporary mitigation",
+      "url": "https://ubuntu.com/security/CVE-2026-145930"
+    },
+    {
+      "title": "Red Hat security assessment, affected and unaffected kernels",
+      "url": "https://security.access.redhat.com/data/csaf/v2/vex/2026/cve-2026-145930.json"
+    },
+    {
+      "title": "oss-security follow-up on bonding and Mellanox network drivers",
+      "url": "https://www.openwall.com/lists/oss-security/2026/12/16/17"
+    },
+    {
+      "title": "Linux kernel configuration, TLS as a module or built in",
+      "url": "https://raw.githubusercontent.com/torvalds/linux/master/net/tls/Kconfig"
+    },
+    {
+      "title": "CISA Known Exploited Vulnerabilities catalog, checked 17 Dec 2026",
+      "url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json"
+    },
+    {
+      "title": "Debian upgrade guidance on rebooting after a kernel upgrade",
+      "url": "https://www.debian.org/releases/stable/release-notes/upgrading.en.html"
+    },
+    {
+      "title": "Linux manual for lsmod, currently loaded modules",
+      "url": "https://man7.org/linux/man-pages/man8/lsmod.8.html"
+    },
+    {
+      "title": "Linux manual for uname, running kernel release",
+      "url": "https://man7.org/linux/man-pages/man1/uname.1.html"
+    },
+    {
+      "title": "SUSE Enterprise Server kernel status",
+      "url": "https://www.suse.com/security/cve/CVE-2026-145930.html"
+    },
+    {
+      "title": "oss-security follow-up on Chelsio and bonding dependencies",
+      "url": "https://www.openwall.com/lists/oss-security/2026/12/16/7"
+    },
+    {
+      "title": "Debian handbook, the configuration for the running kernel",
+      "url": "https://www.debian.org/doc/manuals/debian-handbook/sect.kernel-compilation.en.html"
+    },
+    {
+      "title": "Linux kernel patch and the earlier fixes it references",
+      "url": "https://github.com/torvalds/linux/commit/80a141905909ae1f46938180e7fb8c7291363c9a.patch"
+    },
+    {
+      "title": "CVE-2024-0646 and the earlier kernel change",
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2024-0646"
+    },
+    {
+      "title": "Debian 12 kernel security update DLA-4991-1",
+      "url": "https://www.debian.org/lts/security/2026/dla-4991"
+    },
+    {
+      "title": "Kernel mailing list, Kyle Zeng’s first public patch on 30 Oct 2026",
+      "url": "https://patchwork.kernel.org/project/netdevbpf/patch/20261030042138.73739-1-kylebot@openai.com/"
+    },
+    {
+      "title": "Kernel mailing list, accepted fix submitted on 23 Nov 2026",
+      "url": "https://patchwork.kernel.org/project/netdevbpf/patch/20261123063842.64536-1-juanagusnicco@gmail.com/"
+    },
+    {
+      "title": "Kernel.org, release dates and end-of-life status on 17 Dec 2026",
+      "url": "https://www.kernel.org/releases.json"
+    },
+    {
+      "title": "Linux patch submission, tests on older kernel branches",
+      "url": "https://patchwork.kernel.org/api/1.2/patches/15011643/"
+    }
+  ],
+  "status_cite": {
+    "no_login": [
+      2,
+      5
+    ],
+    "exploit": [
+      2
+    ],
+    "attacks": [
+      2,
+      4,
+      5,
+      8
+    ],
+    "kev": [
+      8
+    ]
+  },
+  "fixed_in": {
+    "linux-kernel": {
+      "Debian 12": "6.1.195-1",
+      "Debian 13": "6.12.122-1"
+    }
+  }
+}
