@@ -1,0 +1,138 @@
+{
+  "slug": "php-2026-12-17",
+  "name": "PHP Dec release",
+  "aliases": [
+    "php",
+    "php-fpm",
+    "mod_php",
+    "php-cgi",
+    "php 8.2",
+    "php 8.3",
+    "php 8.4",
+    "php 8.5",
+    "php 8.6",
+    "December security release"
+  ],
+  "cves": [],
+  "product": "PHP",
+  "disclosed": "2026-12-16",
+  "updated": "2026-12-17",
+  "verdict": "watch",
+  "recheck": "2026-12-17",
+  "tile_line": "Critical flaws need non-default or uncommon setups.",
+  "tldr": "PHP plans security fixes for 8.2 through 8.6 on 17 Dec 2026 between 14:00 and 14:30 UTC. The critical flaws require non-default settings or uncommon setups. Check where you run PHP and prepare to update promptly.",
+  "summary": "PHP hasn't named the affected features, settings or fixed versions yet. Its announcement gives no CVE IDs and reports no attacks. You can't tell from a version number alone whether a critical flaw affects your site.",
+  "status": {
+    "exploit": "none",
+    "attacks": "none",
+    "kev": null,
+    "scare": 1.8
+  },
+  "status_cite": {
+    "exploit": [
+      1,
+      4
+    ],
+    "attacks": [
+      1,
+      4
+    ],
+    "kev": [
+      5
+    ]
+  },
+  "affected": [
+    {
+      "label": "Which PHP version runs your site?",
+      "text": "The release covers every supported branch. The command below checks the command line only. Check the version your web server uses too, including PHP-FPM or the Apache module. Older branches fall outside the announcement and may still be vulnerable.",
+      "cmd": "php -v",
+      "cite": [
+        1,
+        2,
+        6,
+        8
+      ]
+    }
+  ],
+  "do": [
+    {
+      "label": "Check the fixed versions",
+      "text": "PHP plans to publish the fixes and technical details together. We'll update this page on 17 Dec 2026 with the affected setups and fixed versions as PHP confirms them. Those details or evidence of attacks would change our advice. The [19 Nov releases](/php-2026-11-19/) cover the previous round of fixes.",
+      "pending": {
+        "expected": "2026-12-17"
+      },
+      "cite": [
+        1,
+        3,
+        4
+      ]
+    },
+    {
+      "label": "List settings you changed",
+      "text": "Note which settings differ from PHP's defaults. This command lists the configuration files used by the command line. Your web server can load different files. Check its settings separately before ruling out a critical flaw.",
+      "cmd": "php --ini",
+      "cite": [
+        1,
+        6,
+        7,
+        8
+      ]
+    },
+    {
+      "label": "Plan the rollout",
+      "text": "Include application servers, container images and build systems. Check where each gets its PHP updates. Once fixes arrive, update packages or rebuild and redeploy images, then restart any PHP-FPM workers still running the old version.",
+      "cite": [
+        1,
+        8
+      ]
+    },
+    {
+      "label": "Check support for older branches",
+      "text": "PHP 8.2 gets upstream security fixes through 31 Dec 2026. PHP 8.1 and older no longer do. Check with your distributor for backported fixes or plan a move to a supported branch.",
+      "cite": [
+        2,
+        8
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "PHP security team announcement of 16 Dec 2026",
+      "url": "https://www.php.net/archive/2026.php#2026-12-16-1"
+    },
+    {
+      "title": "PHP support dates by branch",
+      "url": "https://www.php.net/supported-versions.php"
+    },
+    {
+      "title": "PHP active releases and publication dates",
+      "url": "https://www.php.net/releases/active.php"
+    },
+    {
+      "title": "PHP security advisories on GitHub",
+      "url": "https://github.com/php/php-src/security/advisories"
+    },
+    {
+      "title": "CISA Known Exploited Vulnerabilities catalog for 16 Dec 2026",
+      "url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json"
+    },
+    {
+      "title": "PHP command line options for version and configuration files",
+      "url": "https://www.php.net/manual/en/features.commandline.options.php"
+    },
+    {
+      "title": "PHP configuration files and how each installation finds them",
+      "url": "https://www.php.net/manual/en/configuration.file.php"
+    },
+    {
+      "title": "Aikido on preparing servers, containers and build systems for the PHP update",
+      "url": "https://www.aikido.dev/blog/php-security-release-17-december-2026"
+    }
+  ],
+  "changes": [
+    {
+      "date": "2026-12-17",
+      "text": "Published."
+    }
+  ]
+}

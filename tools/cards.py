@@ -47,6 +47,7 @@ INCIDENT_TYPES = {
     "popup-maker": "Supply chain attack",
     "posthog-breach": "API key theft",
     "q-dir-desktopok-trojan": "Supply chain attack",
+    "redis-cloud-breach": "Customer data breach",
     "sap-github-incident": "Suspicious activity",
     "todoist-breach": "Customer data breach",
 }
@@ -279,13 +280,17 @@ def product_card(v, n_bugs):
     lines = [(l["line"], l["latest"], False) for l in build.safe_lines(v)] + [(u["line"], build.fix_label(u), True) for u in v.get("unfixed", [])]
     fixed = [x for x in lines if not x[2]]
     nofix = [x for x in lines if x[2]]
-    shown = fixed[:4] + nofix[:1] if nofix else fixed[:5]
+    pending = not fixed and any(u.get("unconfirmed") for u in v.get("unfixed", []))
+    if pending:
+        shown = nofix[:2]
+    else:
+        shown = fixed[:4] + nofix[:1] if nofix else fixed[:5]
     chips = "".join(f'<span class="chip{" nofix" if nf else ""}"><span>{html.escape(a)}</span><b>{html.escape(b)}</b></span>'
                     for a, b, nf in shown)
     if len(lines) > len(shown):
         chips += f'<span class="more">+{len(lines) - len(shown)} more</span>'
     return f"""{header("tldrcve.com/versions/" + v["id"])}
-<div class="main"><div class="kick">Latest safe versions</div><h1{h1_size(v["name"])}>{html.escape(v["name"])}</h1>
+<div class="main"><div class="kick">{"Version status" if pending else "Latest safe versions"}</div><h1{h1_size(v["name"])}>{html.escape(v["name"])}</h1>
 <div class="chips">{chips}</div></div>"""
 
 

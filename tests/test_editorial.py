@@ -41,6 +41,17 @@ class Urgency(unittest.TestCase):
 
 
 class Versions(unittest.TestCase):
+    def test_pending_release_card_shows_both_groups_without_claiming_a_safe_version(self):
+        v = {"id": "sample", "name": "Sample", "lines": [{"line": "2", "key": "2", "latest": "2.1"}],
+             "unfixed": [{"line": "2", "keys": ["2"], "pages": ["pending"], "unconfirmed": True},
+                         {"line": "1 and older", "pages": ["previous"]}]}
+        card = cards.product_card(v, 2)
+        self.assertIn("Version status", card)
+        self.assertIn("2</span><b>Unconfirmed", card)
+        self.assertIn("1 and older</span><b>No fix", card)
+        self.assertNotIn("2.1", card)
+        self.assertNotIn("more", card)
+
     def test_kernel_card_groups_releases_with_the_same_open_issues(self):
         v = {"id": "linux-kernel", "name": "Linux kernel", "checked": "2026-12-17",
              "lines": [{"key": line, "line": line, "latest": version}

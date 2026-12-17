@@ -61,11 +61,10 @@
       "title": "PHP releases",
       "product": "PHP",
       "kind": "release",
-      "expected": true,
-      "note": "Not announced yet: PHP releases on a four-week cycle, and the last ones were on 19 Nov.",
+      "note": "PHP plans security releases for 8.2 through 8.6 between 14:00 and 14:30 UTC. Prepare to update promptly.",
       "source": {
-        "title": "php.net: PHP's regular four-week release cycle",
-        "url": "https://www.php.net/archive/2026.php#2026-11-18-1"
+        "title": "PHP security team announcement of 16 Dec 2026",
+        "url": "https://www.php.net/archive/2026.php#2026-12-16-1"
       }
     },
     {

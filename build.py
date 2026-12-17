@@ -2719,7 +2719,7 @@ def write_data(all_c: list) -> None:
         lines.append(f'- [{flat(a["title"])}]({SITE_URL}/insights/{a["slug"]}/) · {a["published"]}')
     lines += ["", "## Safe versions", "", f"- [All products]({SITE_URL}/versions/): newest safe release per product line"]
     for pid, v in VERSIONS.items():
-        latest = ", ".join(l["latest"] for l in safe_lines(v))
+        latest = ", ".join(l["latest"] for l in safe_lines(v)) or "No safe version confirmed"
         lines.append(f'- [{v["name"]}]({SITE_URL}/versions/{pid}/): {latest} (checked {v["checked"]})')
     lines += ["", "## About", "",
               f"- [Home]({SITE_URL}/): latest pages",
