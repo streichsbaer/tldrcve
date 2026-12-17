@@ -414,6 +414,8 @@ table.data td:nth-child(n+2):not(:last-child) { white-space: nowrap; }
 .nofix { color: var(--now); font-weight: 650; font-family: var(--sans); }
 .vline--nofix th, .vline--nofix td { background: var(--now-bg); }
 .vchip--nofix b { color: var(--now); background: var(--now-bg); font-family: var(--sans); font-weight: 650; }
+.vline--pending th, .vline--pending td, .vchip--pending b { background: var(--if-bg); }
+.vline--pending .nofix, .vchip--pending b, .vfix--pending { color: var(--if); font: 650 0.9rem/1.15 var(--sans); }
 .vcard[hidden] { display: none; }
 
 /* ---------- Release roundup: bug list ---------- */

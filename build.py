@@ -542,7 +542,14 @@ def safe_lines(v: dict, slug=None) -> list:
     return result
 
 
+def show_current_builds(v: dict) -> bool:
+    """Keep branch details through a pending release and after the fix ships."""
+    return v["id"] != "linux-kernel" and (v["id"] == "php" or any(u.get("keys") for u in v.get("unfixed", [])))
+
+
 def fix_label(u: dict) -> str:
+    if u.get("expected"):
+        return "Due " + nice_date(u["expected"])
     return "Unconfirmed" if u.get("unconfirmed") else "No fix"
 
 
@@ -853,8 +860,14 @@ def versions_checks(all_c: list) -> list:
                             f'versions/<product>.json (fix pending), or "versions_skip": "<reason>"')
         if covered and c.get("versions_skip"):
             warnings.append(f'{c["slug"]}: has versions_skip but is listed by versions/{covered[0]}.json; remove versions_skip')
+    pending_dates = {c["slug"]: {d["pending"]["expected"] for d in c["do"] if d.get("pending", {}).get("expected")}
+                     for c in all_c}
     for pid, v in VERSIONS.items():
         for u in v.get("unfixed", []):
+            dates = [pending_dates.get(page, set()) for page in u["pages"]]
+            if u.get("expected") or any(dates):
+                if not u.get("keys") or not dates or any(u.get("expected") not in ds for ds in dates):
+                    warnings.append(f"versions/{pid}.json: scheduled fixes need tracked keys and matching pending dates")
             for key in set(u.get("keys", [])) - {l["key"] for l in v["lines"]}:
                 warnings.append(f"versions/{pid}.json: unknown unfixed key {key}")
             for slug in set(u["pages"]) - slugs:
@@ -873,7 +886,8 @@ def version_rows(v: dict, dated: bool) -> str:
         out.append(f'''          <tr><th scope="row">{text(l["line"])}{note}</th><td class="vline__good">{html.escape(l["latest"])}</td>
             {f'<td>{nice_date(l["released"])}</td>' if l.get("released") else ("<td></td>" if dated else "")}</tr>''')
     for u in v.get("unfixed", []):
-        out.append(f'''          <tr class="vline--nofix"><th scope="row">{text(u["line"])}<span class="vline__note">{text(u["note"])}</span></th>
+        state = "pending" if u.get("expected") else "nofix"
+        out.append(f'''          <tr class="vline--{state}"><th scope="row">{text(u["line"])}<span class="vline__note">{text(u["note"])}</span></th>
             <td><span class="nofix">{fix_label(u)}</span></td>{"<td></td>" if dated else ""}</tr>''')
     return "\n".join(out)
 
@@ -889,7 +903,7 @@ def product_search(v: dict, pages: list) -> str:
 def versions_page(v: dict, all_c: list) -> str:
     pid = v["id"]
     pages = sorted(product_pages(pid, all_c), key=lambda c: c["disclosed"], reverse=True)
-    unfixed_pages = {slug for u in v.get("unfixed", []) for slug in u["pages"]}
+    scheduled = {slug: u for u in v.get("unfixed", []) if u.get("expected") for slug in u["pages"]}
     bugs = []
     for c in pages:
         if pid in c.get("fixed_in", {}):
@@ -899,6 +913,8 @@ def versions_page(v: dict, all_c: list) -> str:
                     fix += f' · <span class="nofix">{text(u["line"])}: {fix_label(u).lower()}</span>'
         else:
             fix = '<span class="nofix">No fix yet</span>'
+            if c["slug"] in scheduled:
+                fix = f'<span class="vfix--pending">{fix_label(scheduled[c["slug"]])}</span>'
         bugs.append(f'''      <li class="vbug"><a href="/{c["slug"]}/">
         <span class="vbug__top"><span class="vbug__name">{html.escape(c["name"])}</span>{badge(c)}</span>
         <span class="vbug__meta">{html.escape(cve_list(c) or "No CVE yet")} · {nice_date(c["disclosed"])}</span>
@@ -909,6 +925,8 @@ def versions_page(v: dict, all_c: list) -> str:
                      for d, c, t in updates)
     srcs = " · ".join(f'<a href="{html.escape(s["url"])}">{text(s["title"])}</a>' for s in v["sources"])
     head = "Run at least this" if safe_lines(v) else "No fix yet"
+    if scheduled and not safe_lines(v):
+        head = "Fixes pending"
     dated = any(l.get("released") for l in safe_lines(v))
     body = f"""  <main class="wrap brief versions-page">
     <div class="toolbar"><a class="back" href="/versions/">{ICONS["back"]}All safe versions</a></div>
@@ -960,7 +978,9 @@ def versions_index(all_c: list) -> str:
         nofix = bool(v.get("unfixed"))
         n_nofix += nofix
         chips = "".join(f'<span class="vchip"><span>{text(l["line"])}</span><b>{html.escape(l["latest"])}</b></span>' for l in safe_lines(v))
-        chips += "".join(f'<span class="vchip vchip--nofix"><span>{text(u["line"])}</span><b>{fix_label(u)}</b></span>' for u in v.get("unfixed", []))
+        for u in v.get("unfixed", []):
+            state = "pending" if u.get("expected") else "nofix"
+            chips += f'<span class="vchip vchip--{state}"><span>{text(u["line"])}</span><b>{fix_label(u)}</b></span>'
         cards.append(f'''      <li class="vcard" data-search="{html.escape(product_search(v, pages))}" data-nofix="{int(nofix)}"><a href="/versions/{pid}/">
         <span class="vcard__top"><span class="vcard__name">{html.escape(v["name"])}</span><span class="vcard__meta">{n} bug{"s" if n != 1 else ""} · checked {nice_date(v["checked"])}</span></span>
         <span class="vchips">{chips}</span>
@@ -2141,6 +2161,20 @@ def watch_checks(all_c: list) -> tuple:
     return warnings, notes
 
 
+def release_card_checks(v: dict, card: str) -> list:
+    """A pending build may appear on the card only with its own branch and status."""
+    errors = []
+    for line in v["lines"]:
+        state = "pending" if open_issues(v, line["key"]) else "fixed"
+        pair = f'<span>{html.escape(line["line"])}</span><b>{html.escape(line["latest"])}</b>'
+        if card.count(pair) != 1 or f'class="chip {state}">{pair}' not in card:
+            errors.append(f'versions/{v["id"]}: card must show {line["line"]} {line["latest"]} once as {state}')
+    for gap in v.get("unfixed", []):
+        if gap.get("expected") and long_date(gap["expected"]) not in card:
+            errors.append(f'versions/{v["id"]}: card missing scheduled fix date {gap["expected"]}')
+    return errors
+
+
 def card_checks(all_c: list) -> tuple:
     """Link-preview images are rendered by tools/cards.py. Returns (missing, stale) warnings.
     A page with no card at all always fails --strict; a card that's only out of date fails --public."""
@@ -2151,8 +2185,15 @@ def card_checks(all_c: list) -> tuple:
     missing = [s for s in keys if not (ASSETS / "og" / f"{s}.png").exists()]
     stale = [s for s, k in keys.items() if s not in missing and made.get(s) != k]
     fix = "run python3 tools/cards.py"
-    return ([f"no link-preview image for {', '.join(missing)}: {fix}"] if missing else [],
-            [f"link-preview image out of date for {', '.join(stale)}: {fix}"] if stale else [])
+    errors = []
+    for pid, v in VERSIONS.items():
+        if not show_current_builds(v):
+            continue
+        card = cards.product_card(v, len(product_pages(pid, all_c)))
+        errors.extend(release_card_checks(v, card))
+    if missing:
+        errors.append(f"no link-preview image for {', '.join(missing)}: {fix}")
+    return errors, [f"link-preview image out of date for {', '.join(stale)}: {fix}"] if stale else []
 
 
 def topic_checks(c: dict) -> list:

@@ -274,23 +274,59 @@ def kernel_card(v, n_bugs):
 {"".join(rows)}</div>"""
 
 
+def release_card(v):
+    """Show current builds separately from the recommendation for each group."""
+    groups = {}
+    for line in v["lines"]:
+        gaps = [u for u in v.get("unfixed", []) if line["key"] in u.get("keys", [])]
+        if not gaps:
+            label = "Latest safe versions"
+        else:
+            dates = sorted({u["expected"] for u in gaps if u.get("expected")})
+            label = "Current builds · Open issues"
+            if dates:
+                label = "Current builds · Fixes due " + ", ".join(map(build.long_date, dates))
+        state = "pending" if gaps else "fixed"
+        groups.setdefault(label, []).append(
+            f'<span class="chip {state}"><span>{html.escape(line["line"])}</span><b>{html.escape(line["latest"])}</b></span>')
+    rows = "".join(f'<div class="label">{label}</div><div class="chips">{"".join(chips)}</div>'
+                   for label, chips in groups.items())
+    older = "".join(f'<span class="chip nofix"><span>{html.escape(u["line"])}</span><b>{build.fix_label(u)}</b></span>'
+                    for u in v.get("unfixed", []) if not u.get("keys"))
+    compact = " compact" if len(groups) > 1 else ""
+    return f"""{header("tldrcve.com/versions/" + v["id"])}
+<style>
+.releases {{gap:14px}}
+.releases.compact {{gap:7px}}
+.releases.compact h1 {{font-size:64px}}
+.releases.compact .label {{font-size:28px}}
+.releases .heading {{display:flex;align-items:center;justify-content:space-between}}
+.releases .label {{font:700 35px/1.15 "Instrument Sans"}}
+.releases .chip {{white-space:nowrap}}
+.releases .chip span {{padding:11px 10px}}
+.releases .chip b {{padding:11px 12px}}
+.releases .pending b {{background:#fff0c2;color:#815100}}
+</style>
+<div class="main releases{compact}">
+<div class="heading"><h1{h1_size(v["name"])}>{html.escape(v["name"])}</h1><div class="kick">Safe versions</div></div>
+{rows}<div class="chips">{older}</div></div>"""
+
+
 def product_card(v, n_bugs):
     if v["id"] == "linux-kernel":
         return kernel_card(v, n_bugs)
+    if build.show_current_builds(v):
+        return release_card(v)
     lines = [(l["line"], l["latest"], False) for l in build.safe_lines(v)] + [(u["line"], build.fix_label(u), True) for u in v.get("unfixed", [])]
     fixed = [x for x in lines if not x[2]]
     nofix = [x for x in lines if x[2]]
-    pending = not fixed and any(u.get("unconfirmed") for u in v.get("unfixed", []))
-    if pending:
-        shown = nofix[:2]
-    else:
-        shown = fixed[:4] + nofix[:1] if nofix else fixed[:5]
+    shown = fixed[:4] + nofix[:1] if nofix else fixed[:5]
     chips = "".join(f'<span class="chip{" nofix" if nf else ""}"><span>{html.escape(a)}</span><b>{html.escape(b)}</b></span>'
                     for a, b, nf in shown)
     if len(lines) > len(shown):
         chips += f'<span class="more">+{len(lines) - len(shown)} more</span>'
     return f"""{header("tldrcve.com/versions/" + v["id"])}
-<div class="main"><div class="kick">{"Version status" if pending else "Latest safe versions"}</div><h1{h1_size(v["name"])}>{html.escape(v["name"])}</h1>
+<div class="main"><div class="kick">Latest safe versions</div><h1{h1_size(v["name"])}>{html.escape(v["name"])}</h1>
 <div class="chips">{chips}</div></div>"""
 
 

@@ -41,16 +41,44 @@ class Urgency(unittest.TestCase):
 
 
 class Versions(unittest.TestCase):
-    def test_pending_release_card_shows_both_groups_without_claiming_a_safe_version(self):
-        v = {"id": "sample", "name": "Sample", "lines": [{"line": "2", "key": "2", "latest": "2.1"}],
-             "unfixed": [{"line": "2", "keys": ["2"], "pages": ["pending"], "unconfirmed": True},
-                         {"line": "1 and older", "pages": ["previous"]}]}
+    def test_scheduled_release_keeps_all_builds_visible_until_verified(self):
+        lines = [dict(key=k, line=k, latest=k + ".12") for k in ("8.6", "8.5", "8.4", "8.3", "8.2")]
+        pending = {"line": "8.2 to 8.6", "keys": [l["key"] for l in lines], "pages": ["notice"],
+                   "expected": "2026-12-17", "note": "Security release planned."}
+        v = {"id": "php", "name": "PHP", "lines": lines,
+             "unfixed": [pending, {"line": "8.1 and older", "pages": ["previous"], "note": "Unsupported."}]}
         card = cards.product_card(v, 2)
-        self.assertIn("Version status", card)
-        self.assertIn("2</span><b>Unconfirmed", card)
-        self.assertIn("1 and older</span><b>No fix", card)
-        self.assertNotIn("2.1", card)
+        self.assertIn("Current builds · Fixes due 17 Dec 2026", card)
+        self.assertIn("8.1 and older</span><b>No fix", card)
         self.assertNotIn("more", card)
+        self.assertEqual(card.count('class="chip pending"'), 5)
+        self.assertEqual(build.safe_lines(v), [])
+        self.assertIn("Due 17 Dec", build.version_rows(v, False))
+        self.assertEqual(build.release_card_checks(v, card), [])
+        for broken in (card.replace("8.2.12", ""), card.replace("chip pending", "chip fixed"),
+                       card.replace("17 Dec 2026", ""), card + card):
+            self.assertTrue(build.release_card_checks(v, broken))
+        pending["keys"].remove("8.6")
+        lines[0]["latest"] = "8.6.13"
+        card = cards.product_card(v, 2)
+        self.assertIn('class="chip fixed"><span>8.6</span><b>8.6.13</b>', card)
+        self.assertEqual(card.count('class="chip pending"'), 4)
+        self.assertEqual(build.safe_lines(v), lines[:1])
+        v["unfixed"].remove(pending)
+        card = cards.product_card(v, 2)
+        self.assertEqual(card.count('class="chip fixed"'), 5)
+        self.assertNotIn("Fixes due", card)
+        self.assertNotIn("more", card)
+
+    def test_scheduled_fix_requires_branches_and_matching_announcement(self):
+        gap = {"line": "2", "keys": ["2"], "pages": ["notice"], "expected": "2026-12-17"}
+        v = {"id": "sample", "lines": [{"key": "2", "latest": "2.1"}], "unfixed": [gap]}
+        notice = {"slug": "notice", "do": [{"pending": {"expected": "2026-12-17"}}]}
+        with patch.object(build, "VERSIONS", {"sample": v}):
+            self.assertEqual(build.versions_checks([notice]), [])
+            for change in ({"keys": []}, {"expected": None}, {"expected": "2026-12-18"}):
+                with patch.dict(gap, change):
+                    self.assertIn("scheduled fixes", build.versions_checks([notice])[0])
 
     def test_kernel_card_groups_releases_with_the_same_open_issues(self):
         v = {"id": "linux-kernel", "name": "Linux kernel", "checked": "2026-12-17",
@@ -83,9 +111,13 @@ class Versions(unittest.TestCase):
             self.assertNotIn("2.2", build.versions_embed(["sample"], "partial"))
             self.assertEqual([l["key"] for l in build.version_data("sample", [c])["lines"]], ["A"])
             self.assertEqual([l["latest"] for l in build.page_data(c)["safe_versions"][0]["lines"]], ["1.1"])
-            for fragment in (build.version_rows(v, False), cards.product_card(v, 1)):
-                self.assertIn("Unconfirmed", fragment)
-                self.assertNotIn(">2.2<", fragment)
+            rows = build.version_rows(v, False)
+            self.assertIn("Unconfirmed", rows)
+            self.assertNotIn(">2.2<", rows)
+            card = cards.product_card(v, 1)
+            self.assertIn("Current builds · Open issues", card)
+            self.assertIn('class="chip pending"><span>B</span><b>2.2</b>', card)
+            self.assertEqual(build.release_card_checks(v, card), [])
             self.assertNotIn("2.2", build.product_search(v, []))
             self.assertIn("1.1", build.product_search(v, []))
             for line in v["lines"]:
