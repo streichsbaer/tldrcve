@@ -1,0 +1,188 @@
+{
+  "slug": "veeam-console",
+  "name": "Veeam VSPC",
+  "aliases": [
+    "Veeam Service Provider Console",
+    "VSPC",
+    "KB4893",
+    "management agent",
+    "service provider console"
+  ],
+  "cves": [
+    "CVE-2026-58073",
+    "CVE-2026-58072"
+  ],
+  "product": "Service Provider Console",
+  "disclosed": "2026-08-04",
+  "news": "2026-12-16",
+  "updated": "2026-12-17",
+  "recheck": "2026-12-18",
+  "verdict": "now",
+  "tile_line": "Two flaws under attack. One exposes agent credentials.",
+  "tldr": "Attackers can steal agent credentials or write files on the Veeam Service Provider Console server. CISA confirms attacks on both flaws. If you run a version before 9.3, save evidence, upgrade and check for a break-in.",
+  "summary": "The two bugs require different levels of access. Veeam released the first fixed build on 29 Jul 2026 and published the advisory on 4 Aug. CISA does not say whether attackers used the two bugs together.",
+  "status": {
+    "exploit": "none",
+    "attacks": "seen",
+    "kev": {
+      "added": "2026-12-16",
+      "due": "2026-12-19"
+    },
+    "scare": 3.5
+  },
+  "changes": [
+    {
+      "date": "2026-12-17",
+      "text": "Published."
+    }
+  ],
+  "affected": [
+    {
+      "label": "You run Service Provider Console",
+      "text": "Check the management server for Veeam Service Provider Console (VSPC). These flaws are specific to the console. Check it separately from Veeam Backup & Replication.",
+      "cite": [
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "label": "The console predates 9.3",
+      "text": "Veeam names version 9 builds through 9.2.1.33875. Both CVE records give a broader range, all versions below 9.3. On an older major version, we’d treat it as exposed and ask Veeam for a supported upgrade path. Check the build that ran while the server was reachable.",
+      "cite": [
+        1,
+        2,
+        3,
+        4
+      ]
+    }
+  ],
+  "do": [
+    {
+      "label": "Save evidence first",
+      "text": "CISA advises collecting evidence before changing the system when possible. We’d preserve volatile data first and save management server logs, agent registrations and recent file changes immediately, then patch and coordinate containment.",
+      "cite": [
+        1,
+        8
+      ]
+    },
+    {
+      "label": "Upgrade the console",
+      "text": "The first fixed build is 9.3.0.35057. Veeam also lists 9.3 Patch 1 (9.3.0.35706) and 9.4 (9.4.0.37477). We’d check the installed build again after upgrading.",
+      "versions": [
+        "veeam-console"
+      ],
+      "cite": [
+        1,
+        2,
+        5
+      ]
+    },
+    {
+      "label": "Two more fixes in the same update",
+      "text": "The same build also fixes CVE-2026-58067, which lets an attacker exhaust the server’s memory without logging in, and CVE-2026-58071, which briefly allows access to the proxied appliance API as Portal Administrator after an administrator session starts. Neither appears on CISA’s 16 Dec list.",
+      "cite": [
+        1,
+        6,
+        9
+      ]
+    },
+    {
+      "label": "Check agent credentials",
+      "text": "CVE-2026-58073 lets an attacker impersonate a managed agent and obtain its credentials without logging in. We’d investigate unexpected agent connections and replace credentials that may have leaked.",
+      "cite": [
+        1,
+        3,
+        8
+      ]
+    },
+    {
+      "label": "Investigate unexpected files",
+      "text": "CVE-2026-58072 requires low privileges. An attacker can write files on the management server and could run code there. We’d investigate new files and processes even if you have since upgraded.",
+      "cite": [
+        1,
+        4,
+        8
+      ]
+    },
+    {
+      "label": "Why it’s Patch now",
+      "text": "CISA confirms attacks on both flaws. Veeam rates the credential attack as difficult but says it needs no login. Its score for the file write indicates additional conditions without specifying them. We found no verified public exploit in the advisory or CVE records.",
+      "cite": [
+        1,
+        3,
+        4,
+        6,
+        9
+      ]
+    },
+    {
+      "label": "US federal deadline",
+      "text": "For US federal civilian agencies, CISA gives publicly exposed consoles until 19 Dec 2026 and requires forensic triage. Its table gives internal systems 14 days from listing because CISA rates both attacks as non-automatable.",
+      "cite": [
+        3,
+        4,
+        6,
+        7
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "Veeam KB4893, affected builds, privileges and first fix",
+      "url": "https://www.veeam.com/kb4893"
+    },
+    {
+      "title": "Veeam build numbers, versions and release dates",
+      "url": "https://www.veeam.com/kb4464"
+    },
+    {
+      "title": "CVE-2026-58073, affected range, agent impersonation and CISA assessment",
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-58073"
+    },
+    {
+      "title": "CVE-2026-58072, affected range, file writes and CISA assessment",
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-58072"
+    },
+    {
+      "title": "Veeam KB4788, version 9 releases and updates",
+      "url": "https://www.veeam.com/kb4788"
+    },
+    {
+      "title": "CISA Known Exploited Vulnerabilities catalog, dates and forensic triage",
+      "url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json"
+    },
+    {
+      "title": "CISA directive 26-04, federal deadlines in Table 1",
+      "url": "https://www.cisa.gov/news-events/directives/bod-26-04-prioritizing-security-updates-based-risk"
+    },
+    {
+      "title": "CISA guidance on preserving evidence before containment and patching",
+      "url": "https://www.cisa.gov/news-events/directives/bod-26-04-implementation-guidance-prioritizing-security-updates-based-risk"
+    },
+    {
+      "title": "CISA confirmation of active exploitation on 16 Dec 2026",
+      "url": "https://www.cisa.gov/news-events/alerts/2026/12/16/cisa-adds-22-known-exploited-vulnerabilities-catalog"
+    }
+  ],
+  "status_cite": {
+    "exploit": [
+      1,
+      3,
+      4
+    ],
+    "attacks": [
+      6,
+      9
+    ],
+    "kev": [
+      6
+    ]
+  },
+  "fixed_in": {
+    "veeam-console": {
+      "9": "9.3.0.35057"
+    }
+  }
+}

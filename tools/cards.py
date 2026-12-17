@@ -232,7 +232,7 @@ def weekly_card(wk):
 
 
 def product_card(v, n_bugs):
-    lines = [(l["line"], l["latest"], False) for l in v["lines"]] + [(u["line"], "No fix", True) for u in v.get("unfixed", [])]
+    lines = [(l["line"], l["latest"], False) for l in build.safe_lines(v)] + [(u["line"], build.fix_label(u), True) for u in v.get("unfixed", [])]
     fixed = [x for x in lines if not x[2]]
     nofix = [x for x in lines if x[2]]
     shown = fixed[:4] + nofix[:1] if nofix else fixed[:5]

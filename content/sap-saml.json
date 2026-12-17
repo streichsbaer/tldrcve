@@ -1,0 +1,148 @@
+{
+  "slug": "sap-saml",
+  "name": "SAP SAML login",
+  "aliases": [
+    "SAP NetWeaver",
+    "AS ABAP",
+    "SAP_BASIS",
+    "ABAP Platform",
+    "SAML2",
+    "single sign-on",
+    "3849308"
+  ],
+  "cves": [
+    "CVE-2026-120017"
+  ],
+  "product": "SAP NetWeaver AS ABAP",
+  "disclosed": "2026-11-10",
+  "news": "2026-12-16",
+  "updated": "2026-12-17",
+  "recheck": "2026-12-18",
+  "verdict": "if",
+  "tile_line": "Exploited. Attackers can pose as admins via SAML.",
+  "tldr": "Attackers can pose as SAP administrators without a password. CISA confirms exploitation. If your SAP ABAP system accepts SAML single sign-on, check SAP Note 3849308, save evidence and apply the fix immediately where it applies.",
+  "summary": "In some configurations, SAP does not properly verify the signed login message sent by an identity provider. A takeover can put connected systems at risk too.",
+  "status": {
+    "exploit": "none",
+    "attacks": "seen",
+    "kev": {
+      "added": "2026-12-16",
+      "due": "2026-12-19"
+    },
+    "scare": 2.9,
+    "no_login": true
+  },
+  "changes": [
+    {
+      "date": "2026-12-17",
+      "text": "Published."
+    }
+  ],
+  "affected": [
+    {
+      "label": "Your SAP component is listed",
+      "text": "Check the installed SAP_BASIS release on each NetWeaver AS ABAP and ABAP Platform system. SAP lists 702, 731, 740, 750 through 758, 816 and 920 through 922. The component number alone does not tell you whether the fix is installed.",
+      "cite": [
+        1,
+        2
+      ]
+    },
+    {
+      "label": "SAP accepts SAML logins",
+      "text": "Check whether the system acts as a SAML 2.0 service provider, accepting sign-ins from an identity provider. SAP says only certain configurations are affected. The public bulletin does not specify the settings, so check the note before ruling out a system that uses SAML.",
+      "cite": [
+        1,
+        2
+      ]
+    },
+    {
+      "label": "The fix is missing",
+      "text": "Check the implementation status of Security Note 3849308 on each system. If the applicable fix is installed, check when it went in to assess past exposure.",
+      "cite": [
+        1,
+        2
+      ]
+    }
+  ],
+  "do": [
+    {
+      "label": "Save evidence first",
+      "text": "CISA advises collecting evidence before changing the system when possible. We’d preserve volatile data first and save sign-in records, security audit logs and changes to privileged accounts immediately, then patch and coordinate containment.",
+      "cite": [
+        2,
+        5
+      ]
+    },
+    {
+      "label": "Apply SAP Note 3849308",
+      "text": "Use the correction for your component and support package in SAP’s 10 Nov 2026 note. The detailed instructions require an SAP login. We’d verify the correction on each affected system after installation.",
+      "cite": [
+        1,
+        2
+      ]
+    },
+    {
+      "label": "Look for impersonation",
+      "text": "We’d compare privileged SAP sessions with the identity provider’s login records. Investigate unexplained sessions, account changes and access to connected systems. CISA confirms attacks. The public SAP notice and CVE record do not identify working public attack code.",
+      "cite": [
+        1,
+        2,
+        3,
+        5,
+        6
+      ]
+    },
+    {
+      "label": "US federal deadline",
+      "text": "The 19 Dec 2026 deadline and forensic triage requirement cover both publicly exposed and internal systems at US federal civilian agencies.",
+      "cite": [
+        2,
+        3,
+        4
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "SAP November Patch Day, Security Note 3849308 and affected components",
+      "url": "https://support.sap.com/en/my-support/knowledge-base/security-notes-news/november-2026.html"
+    },
+    {
+      "title": "SAP CVE record, affected configurations and CISA assessment",
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-120017"
+    },
+    {
+      "title": "CISA Known Exploited Vulnerabilities catalog, dates and forensic triage",
+      "url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json"
+    },
+    {
+      "title": "CISA directive 26-04, federal deadlines in Table 1",
+      "url": "https://www.cisa.gov/news-events/directives/bod-26-04-prioritizing-security-updates-based-risk"
+    },
+    {
+      "title": "CISA guidance on preserving evidence before containment and patching",
+      "url": "https://www.cisa.gov/news-events/directives/bod-26-04-implementation-guidance-prioritizing-security-updates-based-risk"
+    },
+    {
+      "title": "CISA confirmation of active exploitation on 16 Dec 2026",
+      "url": "https://www.cisa.gov/news-events/alerts/2026/12/16/cisa-adds-22-known-exploited-vulnerabilities-catalog"
+    }
+  ],
+  "status_cite": {
+    "no_login": [
+      2
+    ],
+    "exploit": [
+      1,
+      2
+    ],
+    "attacks": [
+      3,
+      6
+    ],
+    "kev": [
+      3
+    ]
+  },
+  "versions_skip": "SAP publishes the correction in Security Note 3849308 behind a customer login. The public list gives affected components without fixed support package levels."
+}

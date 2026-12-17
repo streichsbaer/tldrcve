@@ -32,7 +32,44 @@ class Rechecks(unittest.TestCase):
         self.assertEqual(build.recheck_notes(page, today), ([], []))
 
 
+class Urgency(unittest.TestCase):
+    def test_public_exploit_does_not_imply_attacks(self):
+        c = {"status": {"scare": 3.2, "attacks": "none", "exploit": "public"}}
+        self.assertEqual(build.zone_for(c), ("Drop everything", "Working exploit code is public. Patch now."))
+        c["status"]["attacks"] = "seen"
+        self.assertEqual(build.zone_for(c), build.zone(3.2))
+
+
 class Versions(unittest.TestCase):
+    def test_partial_fixes_are_scoped_to_the_brief_and_product(self):
+        v = {"id": "sample", "name": "Sample", "filter": "sample", "checked": "2026-12-17",
+             "lines": [{"line": name, "key": name, "latest": ver}
+                       for name, ver in (("A", "1.1"), ("B", "2.2"))],
+             "unfixed": [{"line": "B", "keys": ["B"], "pages": ["partial"],
+                          "unconfirmed": True, "note": "Still under review."}]}
+        c = {"slug": "partial", "do": [{"versions": ["sample"]}], "verdict": "now",
+             "fixed_in": {"sample": {"A": "1.1"}}, "status": {"scare": 3.1}}
+        with patch.object(build, "VERSIONS", {"sample": v}):
+            self.assertEqual(build.versions_checks([c]), [])
+            self.assertIn("2.2", build.versions_embed(["sample"], "other"))
+            self.assertNotIn("2.2", build.versions_embed(["sample"], "partial"))
+            self.assertEqual([l["key"] for l in build.version_data("sample", [c])["lines"]], ["A"])
+            self.assertEqual([l["latest"] for l in build.page_data(c)["safe_versions"][0]["lines"]], ["1.1"])
+            for fragment in (build.version_rows(v, False), cards.product_card(v, 1)):
+                self.assertIn("Unconfirmed", fragment)
+                self.assertNotIn(">2.2<", fragment)
+            self.assertNotIn("2.2", build.product_search(v, []))
+            self.assertIn("1.1", build.product_search(v, []))
+            for line in v["lines"]:
+                line["released"] = "2026-12-15"
+            with patch.object(build, "WEEKS", []):
+                releases = build.week_data("2026-W51", [])["releases"]
+                self.assertEqual([r[3]["key"] for r in releases], ["A"])
+            c["fixed_in"]["sample"]["B"] = "2.2"
+            self.assertIn("also marked unfixed", build.versions_checks([c])[0])
+            v["unfixed"][0]["keys"] = ["typo"]
+            self.assertIn("unknown unfixed key", build.versions_checks([c])[0])
+
     def test_help_and_invalid_flags_never_start_a_refresh(self):
         for flag, code in [("--help", 0), ("--chec", 2)]:
             with (patch("sys.argv", ["versions.py", flag]), patch("sys.stderr"),
