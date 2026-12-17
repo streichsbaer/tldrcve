@@ -233,14 +233,16 @@ class Citations(unittest.TestCase):
 
 
 class Cards(unittest.TestCase):
-    def test_roundup_counts_as_one_brief_on_both_index_cards(self):
-        pages = [{"slug": "roundup", "cves": ["CVE-2026-12345", "CVE-2026-12346"]},
+    def test_index_cards_count_distinct_cves_including_roundups(self):
+        pages = [{"slug": "roundup", "cves": ["CVE-2026-12345", "CVE-2026-12346", "CVE-2026-12349",
+                                             "cve-2026-12345"]},
+                 {"slug": "unassigned", "cves": []},
                  {"slug": "incident", "kind": "incident", "cves": ["CVE-2026-12347"]},
-                 {"slug": "topic", "kind": "topic", "cves": []}]
+                 {"slug": "topic", "kind": "topic", "cves": ["CVE-2026-12348"]}]
         with patch.multiple(build, WEEKS=[], VERSIONS={}, INSIGHTS=[]), patch.object(cards, "page_card", return_value=""):
             docs = cards.documents(pages)
-        self.assertIn("1 vulnerability brief and 1 incident", docs["default"])
-        self.assertIn("<h1>1 vulnerability brief</h1>", docs["cves"])
+        self.assertIn("3 CVEs and 1 incident covered so far.", docs["default"])
+        self.assertIn("<h1>3 CVEs</h1>", docs["cves"])
 
     def test_incident_headings_use_type_and_disclosure_date_even_with_cves(self):
         for path in (build.ROOT / "content").glob("*.json"):

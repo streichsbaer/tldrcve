@@ -1464,6 +1464,12 @@ def home(all_c: list) -> str:
 
 # ---------- All CVEs ----------
 
+def cve_count(all_c: list) -> int:
+    """Count each CVE once, including all IDs covered by release roundups."""
+    return len({ident.upper() for c in all_c if not is_incident(c) and not is_topic(c)
+                for ident in c["cves"]})
+
+
 def cves_page(all_c: list) -> str:
     vulns = [c for c in all_c if not is_incident(c) and not is_topic(c)]  # incidents have their own list and topics
     incs = [c for c in all_c if is_incident(c)]                            # stand alone, but a search here finds both
@@ -1489,7 +1495,7 @@ def cves_page(all_c: list) -> str:
     body = f"""  <main class="wrap list-page" data-list>
     <header class="page-head">
       <h1>All CVEs</h1>
-      <p>{len(vulns)} vulnerability briefs. A release roundup can cover several CVEs. For attacks that already happened, see <a href="/incidents/">Incidents</a>.</p>
+      <p>{cve_count(all_c)} vulnerabilities people are actually asking about. Nothing else. Attacks that already happened are under <a href="/incidents/">Incidents</a>.</p>
     </header>
 
     <div class="controls">
