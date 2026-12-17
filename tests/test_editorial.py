@@ -225,7 +225,23 @@ class ProductFixes(unittest.TestCase):
                 self.assertTrue(any("product_fixes[0]" in w and message in w for w in warnings))
 
 
+class Citations(unittest.TestCase):
+    def test_only_long_consecutive_citations_collapse(self):
+        self.assertIn(">37–53</a>", build.cite_marks({"cite": list(range(37, 54))}))
+        self.assertIn(">1,2,3,5,6</a>", build.cite_marks({"cite": [1, 2, 3, 5, 6]}))
+        self.assertIn(">1,2,3</a>", build.cite_marks({"cite": [1, 2, 3]}))
+
+
 class Cards(unittest.TestCase):
+    def test_roundup_counts_as_one_brief_on_both_index_cards(self):
+        pages = [{"slug": "roundup", "cves": ["CVE-2026-12345", "CVE-2026-12346"]},
+                 {"slug": "incident", "kind": "incident", "cves": ["CVE-2026-12347"]},
+                 {"slug": "topic", "kind": "topic", "cves": []}]
+        with patch.multiple(build, WEEKS=[], VERSIONS={}, INSIGHTS=[]), patch.object(cards, "page_card", return_value=""):
+            docs = cards.documents(pages)
+        self.assertIn("1 vulnerability brief and 1 incident", docs["default"])
+        self.assertIn("<h1>1 vulnerability brief</h1>", docs["cves"])
+
     def test_incident_headings_use_type_and_disclosure_date_even_with_cves(self):
         for path in (build.ROOT / "content").glob("*.json"):
             page = json.loads(path.read_text())

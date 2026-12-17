@@ -367,7 +367,11 @@ def checklist_html(rows: list, cites: dict) -> str:
 def cite_marks(e: dict) -> str:
     if not e.get("cite"):
         return ""
-    nums = ",".join(str(n) for n in e["cite"])
+    refs = e["cite"]
+    if len(refs) >= 5 and refs == list(range(refs[0], refs[0] + len(refs))):
+        nums = f"{refs[0]}–{refs[-1]}"
+    else:
+        nums = ",".join(str(n) for n in refs)
     return f'<sup class="cite"><a href="#sources">{nums}</a></sup>'
 
 
@@ -1485,7 +1489,7 @@ def cves_page(all_c: list) -> str:
     body = f"""  <main class="wrap list-page" data-list>
     <header class="page-head">
       <h1>All CVEs</h1>
-      <p>{len(vulns)} vulnerabilities people are actually asking about. Nothing else. Attacks that already happened are under <a href="/incidents/">Incidents</a>.</p>
+      <p>{len(vulns)} vulnerability briefs. A release roundup can cover several CVEs. For attacks that already happened, see <a href="/incidents/">Incidents</a>.</p>
     </header>
 
     <div class="controls">
