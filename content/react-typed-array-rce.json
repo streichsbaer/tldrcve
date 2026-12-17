@@ -29,10 +29,10 @@
   ],
   "disclosed": "2026-10-14",
   "news": "2026-11-10",
-  "updated": "2026-11-22",
+  "updated": "2026-12-17",
   "verdict": "if",
   "tile_line": "Only Next 16 apps returning typed arrays from use cache.",
-  "tldr": "A React Server Components bug lets an attacker call a Server Action with their own arguments. Lab exploit public, no attacks. In Next.js only with Cache Components and a use cache function returning several typed arrays; upgrade to Next.js 16.4.1+.",
+  "tldr": "A React Server Components bug lets an attacker call a Server Action with their own arguments. Lab exploit public, no attacks. In Next.js only with Cache Components and a use cache function returning several typed arrays; upgrade to Next.js 16.5.2+.",
   "summary": "The bug is in how React Server Components package several typed arrays (binary data) in one response; React says it only affects \"extremely rare cases\". Turning that into command execution depends on what the app's Server Actions do. The fix has been out since 14 Oct; the CVE ID came on 10 Nov.",
   "status": {
     "exploit": "public",
@@ -82,11 +82,13 @@
   "do": [
     {
       "label": "Upgrade",
-      "text": "Next.js 16.4.1 or later (16.4.5 also fixes the [Next.js image bug](/nextjs-image-rce/)). Other setups: `react-server-dom-*` 19.0.9, 19.1.10, 19.2.9 or 19.3.1. Next.js says to upgrade even if your app has no such function.",
+      "text": "Next.js 16.4.1 fixed this issue. Use 16.5.2 or later to cover the [December middleware bypass](/nextjs-middleware/) too. See also the [Next.js image bug](/nextjs-image-rce/). Other setups: `react-server-dom-*` 19.0.9, 19.1.10, 19.2.9 or 19.3.1. Next.js says to upgrade even if your app has no such function.",
       "cmd": "npm ls next",
       "cite": [
         1,
-        2
+        2,
+        10,
+        11
       ],
       "versions": [
         "nextjs",
@@ -103,7 +105,7 @@
   ],
   "fixed_in": {
     "nextjs": {
-      "16.4": "16.4.1"
+      "16": "16.4.1"
     },
     "react-server-components": {
       "19.3": "19.3.1",
@@ -155,9 +157,21 @@
       "title": "Cloudflare Zero Wire: no exploitation reported as of 11 Nov",
       "url": "https://radar.cloudflare.com/zero-wire/rsc-typed-array-rce",
       "date": "11 Nov"
+    },
+    {
+      "title": "Next.js, separate query parameter bypass and December fixes",
+      "url": "https://github.com/vercel/next.js/security/advisories/GHSA-v3w4-h9c5-whmh"
+    },
+    {
+      "title": "Next.js 16.5.2 security release",
+      "url": "https://github.com/vercel/next.js/releases/tag/v16.5.2"
     }
   ],
   "changes": [
+    {
+      "date": "2026-12-17",
+      "text": "Updated the recommended Next.js release to cover the separate December middleware bypass."
+    },
     {
       "date": "2026-11-22",
       "text": "Added Safe versions."

@@ -1,0 +1,338 @@
+{
+  "slug": "nextjs-middleware",
+  "name": "Next.js middleware",
+  "aliases": [
+    "vercel",
+    "nextjs",
+    "middleware bypass",
+    "authorization bypass",
+    "proxy",
+    "x-middleware-subrequest"
+  ],
+  "cves": [
+    "CVE-2025-29927"
+  ],
+  "product": "Next.js",
+  "disclosed": "2025-03-21",
+  "updated": "2026-12-17",
+  "recheck": "2026-12-18",
+  "verdict": "if",
+  "tile_line": "Under attack. Login checks in middleware can fail.",
+  "tldr": "Attackers can skip login checks on self-hosted Next.js sites that rely on middleware alone. CISA confirms attacks. If that’s your setup, preserve logs, update immediately and check permissions again inside each protected route.",
+  "summary": "The exploited bug dates to March 2025. A second bypass published on 15 Dec 2026 affects some apps that check query parameters. The newer flaw has different conditions, even if you already installed the March fix.",
+  "status": {
+    "exploit": "public",
+    "attacks": "seen",
+    "kev": {
+      "added": "2026-12-16",
+      "due": "2026-12-19"
+    },
+    "scare": 3.1,
+    "no_login": true
+  },
+  "changes": [
+    {
+      "date": "2026-12-17",
+      "text": "Published."
+    }
+  ],
+  "news": "2026-12-16",
+  "affected": [
+    {
+      "label": "Check the deployed app",
+      "text": "For CVE-2025-29927, the first fixes were 12.3.5, 13.5.9, 14.2.25 and 15.2.3. Those four releases needed a follow-up fix. Check the deployed version against its own branch. The advisory and the CVE version table start at 11.1.4, but the CVE description says 1.11.4. GitHub’s database starts at 12.0.0. Follow the maintainer’s 11.x workaround while upgrading.",
+      "cmd": "npm ls next",
+      "cite": [
+        1,
+        2,
+        3,
+        13,
+        14,
+        16,
+        22,
+        23
+      ]
+    },
+    {
+      "label": "Check where it runs",
+      "text": "Check self-hosted deployments, including those using `next start` and standalone builds. Vercel says its own hosting, Netlify, Cloudflare Workers and static exports were unaffected by the March bug. Check the December issue separately below.",
+      "cite": [
+        2,
+        10,
+        15
+      ]
+    },
+    {
+      "label": "Does middleware control access alone?",
+      "text": "Look for protected routes that rely on middleware to turn away requests without a valid login. If the destination enforces the same permissions independently, skipping that middleware won’t grant access.",
+      "cite": [
+        1,
+        2,
+        6,
+        15
+      ]
+    }
+  ],
+  "do": [
+    {
+      "label": "Preserve evidence and patch",
+      "text": "We’d save application and proxy logs before changing an exposed deployment. Upgrade to 16.5.2 or 15.5.31 for both Next.js fixes, rebuild and redeploy. Next.js plans security releases for 15.x through 31 Jan 2027.",
+      "versions": [
+        "nextjs"
+      ],
+      "cite": [
+        1,
+        6,
+        9,
+        10,
+        11,
+        12,
+        13
+      ]
+    },
+    {
+      "label": "Protect the destination",
+      "text": "Enforce permissions in the route that serves the data. If you cannot patch the March flaw immediately, block external requests containing the `x-middleware-subrequest` header before they reach Next.js. This does not fix the December issue.",
+      "cite": [
+        1,
+        2,
+        6,
+        10
+      ]
+    },
+    {
+      "label": "Check for unauthorized access",
+      "text": "We’d look for that header on incoming external requests and compare successful requests to protected routes against login and permission records. Next.js uses the header internally too, so its presence alone does not prove a break-in.",
+      "cite": [
+        2,
+        6,
+        9
+      ]
+    },
+    {
+      "label": "Why the March fixes needed a follow-up",
+      "text": "Middleware fetching data from an external host could send it an internal request ID (CVE-2025-30218). The CVE record describes the leak without a hosting restriction. Vercel says other hosting providers were unaffected because the issue was specific to how Vercel prevents recursion. It says its own customers were already protected. The advisory lists ranges up to the first March fixes, but the CVE record and GitHub’s database name only those four releases. The follow-up fixes were 12.3.6, 13.5.10, 14.2.26 and 15.2.4.",
+      "cite": [
+        21,
+        22,
+        23,
+        24
+      ]
+    },
+    {
+      "label": "A second bypass in December",
+      "text": "GHSA-v3w4-h9c5-whmh affects 15.5.0 through 15.5.29 and 16.0.0 through 16.5.1. Check middleware matchers (called Proxy in 16) with `has` or `missing` query conditions. When a parameter repeats, the matcher and route can read different values. If your hosting platform evaluates these rules, check with your provider too. A route that enforces its own permissions is protected.",
+      "cite": [
+        10,
+        11,
+        12,
+        17,
+        18,
+        19
+      ]
+    },
+    {
+      "label": "Check header rules, redirects and rewrites",
+      "text": "After the December fix, `next.config` rules for headers, redirects and rewrites still test only one value of a repeated query parameter. We’d enforce permissions in the destination route even if those rules already check a parameter.",
+      "cite": [
+        10,
+        18,
+        19
+      ]
+    },
+    {
+      "label": "On Vercel? Check Server Actions",
+      "text": "The same releases fix CVE-2026-154798 on 13.0.0 through 15.5.29 and 16.0.0 through 16.5.1. On Vercel, a Server Action in the App Router that redirects through another app route to an attacker-controlled site can leak platform credentials. Vercel’s exclusion for the March bug does not cover this issue.",
+      "cite": [
+        2,
+        11,
+        12,
+        20
+      ]
+    },
+    {
+      "label": "Which bug is under attack?",
+      "text": "CISA marked exploitation of CVE-2025-29927 active on 25 Mar 2025 and added it to its exploited list on 16 Dec 2026. Wiz lists public exploit code but still shows no CISA listing. We follow CISA. The listing does not establish attacks on the December bypass.",
+      "cite": [
+        3,
+        4,
+        5,
+        7,
+        10
+      ]
+    },
+    {
+      "label": "US federal deadline",
+      "text": "For US federal civilian agencies, CISA requires forensic triage and sets a 19 Dec 2026 deadline for affected internal and publicly exposed systems. That deadline applies to the March flaw.",
+      "cite": [
+        3,
+        4,
+        8,
+        9
+      ]
+    },
+    {
+      "label": "What else does the update fix?",
+      "text": "The December releases cover eight advisories in all. They also address [two image crashes](/nextjs-image-rce/), cross-site scripting through link prefetch in the App Router and a certificate trust issue when Turbopack downloads Google Fonts.",
+      "cite": [
+        11,
+        12,
+        27,
+        28
+      ]
+    },
+    {
+      "label": "Two more checks for self-hosted apps",
+      "text": "A custom `distDir` inside a public directory can expose build files and Server Action encryption keys. The default `.next` directory is unaffected. A streaming App Router route that exports `GET` without its own `HEAD` handler can run out of memory if it keeps producing data that goes unread.",
+      "cite": [
+        11,
+        12,
+        25,
+        26
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "Next.js advisory, affected releases, first fixes and temporary protection",
+      "url": "https://github.com/vercel/next.js/security/advisories/GHSA-f82v-jwr5-mffw"
+    },
+    {
+      "title": "Vercel postmortem, hosting exclusions and disclosure timeline",
+      "url": "https://vercel.com/blog/postmortem-on-next-js-middleware-bypass"
+    },
+    {
+      "title": "Next.js CVE record, version discrepancy and CISA assessment",
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2025-29927"
+    },
+    {
+      "title": "CISA Known Exploited Vulnerabilities catalog, checked 17 Dec 2026",
+      "url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json"
+    },
+    {
+      "title": "CISA, evidence of active exploitation on 16 Dec 2026",
+      "url": "https://www.cisa.gov/news-events/alerts/2026/12/16/cisa-adds-22-known-exploited-vulnerabilities-catalog"
+    },
+    {
+      "title": "Datadog Security Labs, affected setups, public demonstration and signs to check",
+      "url": "https://securitylabs.datadoghq.com/articles/nextjs-middleware-auth-bypass/"
+    },
+    {
+      "title": "Wiz, public exploit status",
+      "url": "https://www.wiz.io/vulnerability-database/cve/cve-2025-29927"
+    },
+    {
+      "title": "CISA directive 26-04, Table 1",
+      "url": "https://www.cisa.gov/news-events/directives/bod-26-04-prioritizing-security-updates-based-risk"
+    },
+    {
+      "title": "CISA guidance for forensic triage and evidence collection",
+      "url": "https://www.cisa.gov/news-events/directives/bod-26-04-implementation-guidance-prioritizing-security-updates-based-risk"
+    },
+    {
+      "title": "Next.js, separate query parameter bypass and December fixes",
+      "url": "https://github.com/vercel/next.js/security/advisories/GHSA-v3w4-h9c5-whmh"
+    },
+    {
+      "title": "Next.js 16.5.2 security release",
+      "url": "https://github.com/vercel/next.js/releases/tag/v16.5.2"
+    },
+    {
+      "title": "Next.js 15.5.31 security release",
+      "url": "https://github.com/vercel/next.js/releases/tag/v15.5.31"
+    },
+    {
+      "title": "Next.js release support and the extension for version 15",
+      "url": "https://nextjs.org/support-policy"
+    },
+    {
+      "title": "npm documentation for listing installed dependencies",
+      "url": "https://docs.npmjs.com/cli/v11/commands/npm-ls"
+    },
+    {
+      "title": "March 2025 announcement archived on oss-security",
+      "url": "https://www.openwall.com/lists/oss-security/2025/03/23/3"
+    },
+    {
+      "title": "GitHub Advisory Database, npm version ranges",
+      "url": "https://api.github.com/advisories/GHSA-f82v-jwr5-mffw"
+    },
+    {
+      "title": "Next.js, Middleware renamed to Proxy in 16",
+      "url": "https://nextjs.org/docs/app/api-reference/file-conventions/proxy"
+    },
+    {
+      "title": "Next.js 15, query matching fix and unchanged header, redirect and rewrite behavior",
+      "url": "https://github.com/vercel/next.js/commit/d096649521336124120a1c182ba8fd1a9f57192f"
+    },
+    {
+      "title": "Next.js 16, query matching fix and unchanged header, redirect and rewrite behavior",
+      "url": "https://github.com/vercel/next.js/commit/8851c44be404e51d66a6cb036fbda159c02e53f6"
+    },
+    {
+      "title": "Next.js, platform credential disclosure CVE-2026-154798",
+      "url": "https://github.com/vercel/next.js/security/advisories/GHSA-4f2j-f7g9-g3gf"
+    },
+    {
+      "title": "Vercel, middleware requests to external hosts and platform protections",
+      "url": "https://vercel.com/changelog/cve-2025-30218-5DREmEH765PoeAsrNNQj3O"
+    },
+    {
+      "title": "Next.js, follow-up advisory CVE-2025-30218 and patched versions",
+      "url": "https://github.com/vercel/next.js/security/advisories/GHSA-223j-4rm8-mrmf"
+    },
+    {
+      "title": "CVE-2025-30218, the four affected versions in the CVE record",
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2025-30218"
+    },
+    {
+      "title": "GitHub Advisory Database, exact releases for CVE-2025-30218",
+      "url": "https://api.github.com/advisories?cve_id=CVE-2025-30218"
+    },
+    {
+      "title": "Next.js, private files in a public build directory",
+      "url": "https://github.com/vercel/next.js/security/advisories/GHSA-rq6j-fh97-5944"
+    },
+    {
+      "title": "Next.js, streaming responses and automatic HEAD handling",
+      "url": "https://github.com/vercel/next.js/security/advisories/GHSA-88fg-wmqf-r2vf"
+    },
+    {
+      "title": "Next.js, cross-site scripting through link prefetch",
+      "url": "https://github.com/vercel/next.js/security/advisories/GHSA-v7pf-f7p7-pj9g"
+    },
+    {
+      "title": "Next.js, Turbopack font downloads",
+      "url": "https://github.com/vercel/next.js/security/advisories/GHSA-ccxq-p9j9-rxm5"
+    }
+  ],
+  "status_cite": {
+    "no_login": [
+      1,
+      6,
+      15
+    ],
+    "exploit": [
+      6,
+      7
+    ],
+    "attacks": [
+      3,
+      4,
+      5
+    ],
+    "kev": [
+      4
+    ]
+  },
+  "ghsa": [
+    "GHSA-f82v-jwr5-mffw",
+    "GHSA-v3w4-h9c5-whmh"
+  ],
+  "fixed_in": {
+    "nextjs": {
+      "16": "16.5.2",
+      "15": "15.5.31"
+    }
+  }
+}

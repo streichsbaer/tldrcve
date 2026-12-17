@@ -1,0 +1,42 @@
+{
+  "id": "pgbouncer",
+  "name": "PgBouncer",
+  "about": "The PostgreSQL connection pooler. Version 1.26.2 fixes ten issues, including logins with expired passwords. Check distribution packages separately.",
+  "feed": "github:pgbouncer/pgbouncer:major",
+  "latest_from": [
+    "https://www.pgbouncer.org/",
+    "https://api.github.com/repos/pgbouncer/pgbouncer/releases/latest"
+  ],
+  "filter": "pgbouncer",
+  "checked": "2026-12-17",
+  "lines": [
+    {
+      "key": "1",
+      "line": "1.x",
+      "latest": "1.26.2",
+      "released": "2026-12-15"
+    }
+  ],
+  "sources": [
+    {
+      "title": "PgBouncer 1.26.2 changelog, all ten flaws and the settings that matter",
+      "url": "https://www.pgbouncer.org/changelog.html"
+    },
+    {
+      "title": "PgBouncer release announcement, 15 Dec 2026",
+      "url": "https://www.pgbouncer.org/2026/12/pgbouncer-1-26-2"
+    },
+    {
+      "title": "PgBouncer releases",
+      "url": "https://www.pgbouncer.org/"
+    },
+    {
+      "title": "Latest PgBouncer release on GitHub",
+      "url": "https://api.github.com/repos/pgbouncer/pgbouncer/releases/latest"
+    },
+    {
+      "title": "Debian security tracker for PgBouncer, checked 17 Dec 2026",
+      "url": "https://security-tracker.debian.org/tracker/source-package/pgbouncer"
+    }
+  ]
+}

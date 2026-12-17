@@ -1,0 +1,167 @@
+{
+  "slug": "cisco-vpn-login",
+  "name": "Cisco VPN login",
+  "aliases": [
+    "ssl vpn",
+    "firepower",
+    "adaptive security appliance",
+    "secure firewall",
+    "remote access vpn",
+    "armadin",
+    "watchtowr",
+    "authentication bypass"
+  ],
+  "cves": [
+    "CVE-2026-131525",
+    "CVE-2026-131526",
+    "CVE-2026-131527",
+    "CVE-2026-131529"
+  ],
+  "product": "Cisco ASA and FTD",
+  "disclosed": "2026-12-16",
+  "updated": "2026-12-17",
+  "recheck": "2026-12-18",
+  "verdict": "if",
+  "tile_line": "Attackers can join a VPN without signing in.",
+  "tldr": "Attackers can get into some Cisco remote access VPNs without a password. Cisco reports no known attacks on these four flaws. Check the login method for every SSL VPN tunnel group and install the December fixes.",
+  "summary": "The September fix for the [exploited Cisco VPN flaw](/cisco-vpn/) leaves these login bugs unresolved. Cisco credits Armadin and watchTowr. Each bug can occur independently.",
+  "status": {
+    "exploit": "none",
+    "attacks": "none",
+    "kev": null,
+    "scare": 2.8,
+    "no_login": true
+  },
+  "changes": [
+    {
+      "date": "2026-12-17",
+      "text": "Published."
+    }
+  ],
+  "affected": [
+    {
+      "label": "An affected firewall release",
+      "text": "Check the exact ASA or Threat Defense (FTD) release and platform in Cisco Software Checker. The four CVE records list the same builds, but Cisco says releases can differ by flaw. Check all four IDs. Cisco fixed its cloud service, Secure Access, with no customer action needed.",
+      "cite": [
+        1,
+        4,
+        5,
+        6,
+        7
+      ]
+    },
+    {
+      "label": "Remote access SSL VPN is on",
+      "text": "Look for `webvpn` with an enabled interface in the running configuration. For FTD, check Devices > VPN > Remote Access in Firewall Management Center. These flaws require remote access SSL VPN.",
+      "cite": [
+        1
+      ]
+    },
+    {
+      "label": "Check every tunnel group",
+      "text": "Cisco lists login methods with interactive follow-up steps, including LDAP, RADIUS and LOCAL. Check `DefaultWEBVPNGroup` too. Cisco rules out firewalls where every group uses digital certificates with Simple Certificate Enrollment Protocol (SCEP) enrollment disabled.",
+      "cite": [
+        1
+      ]
+    }
+  ],
+  "do": [
+    {
+      "label": "Choose a fixed release",
+      "text": "Cisco lists no workaround. Select all advisories in Software Checker and look for “Combined First Fixed” to cover the [separate flaw under attack](/cisco-vpn/) too. Check hardware compatibility before upgrading.",
+      "cite": [
+        1,
+        2
+      ]
+    },
+    {
+      "label": "ASA fixes",
+      "text": "Cisco lists 9.20.4.54, 9.22.3.50 and 9.24.10.3. Migrate from 9.18 and earlier or 9.23 to a fixed release.",
+      "cite": [
+        1
+      ]
+    },
+    {
+      "label": "FTD fixes",
+      "text": "Use 7.4.12-HZ-3 or 7.6.10-ES-1 on those branches. For 10.1 use 10.1.1-F-2 on Secure Firewall 200 Series and 10.1.1-E-1 elsewhere. Migrate from 7.2 and earlier, 7.7 or 10.0. Cisco expects 7.4.13 and 7.6.11 in January 2027.",
+      "cite": [
+        1
+      ]
+    },
+    {
+      "label": "ASA 9.19 and FTD 7.3",
+      "text": "Cisco lists affected builds on both branches in its CVE records but has no row for either in its fix table. We’d check Software Checker and move to a supported fixed branch.",
+      "cite": [
+        1,
+        4,
+        5,
+        6,
+        7
+      ]
+    },
+    {
+      "label": "What each bug allows",
+      "text": "CVE-2026-131525 allows a connection without authentication. CVE-2026-131527 and CVE-2026-131529 let someone take over a login in progress. CVE-2026-131526 lets someone cancel a login challenge. We’d check VPN sessions against successful sign-ins and investigate unexplained connections.",
+      "cite": [
+        1,
+        4,
+        5,
+        6,
+        7
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "Cisco, four SSL VPN login flaws, exposure checks and fixed versions",
+      "url": "https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-asaftd-authbypass-h79qD82x"
+    },
+    {
+      "title": "Cisco, separate exploited VPN web server flaw CVE-2026-131524",
+      "url": "https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-asaftd-vpn-rce-r4rHZ4QV"
+    },
+    {
+      "title": "CISA Known Exploited Vulnerabilities catalog, checked 17 Dec 2026",
+      "url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json"
+    },
+    {
+      "title": "Cisco CVE-2026-131525, affected builds and CISA assessment",
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-131525"
+    },
+    {
+      "title": "Cisco CVE-2026-131526, affected builds and CISA assessment",
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-131526"
+    },
+    {
+      "title": "Cisco CVE-2026-131527, affected builds and CISA assessment",
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-131527"
+    },
+    {
+      "title": "Cisco CVE-2026-131529, affected builds and CISA assessment",
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-131529"
+    }
+  ],
+  "status_cite": {
+    "no_login": [
+      1
+    ],
+    "exploit": [
+      1,
+      4,
+      5,
+      6,
+      7
+    ],
+    "attacks": [
+      1,
+      3
+    ],
+    "kev": [
+      3
+    ]
+  },
+  "related": [
+    "cisco-vpn"
+  ],
+  "versions_skip": "FTD 10.1 requires different hot fixes by platform. Cisco Software Checker matches each build and platform to a combined fix."
+}

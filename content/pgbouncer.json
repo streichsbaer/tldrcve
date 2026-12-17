@@ -1,0 +1,313 @@
+{
+  "slug": "pgbouncer",
+  "name": "PgBouncer",
+  "aliases": [
+    "postgresql",
+    "postgres",
+    "connection pooling",
+    "scram",
+    "auth_query",
+    "expired passwords"
+  ],
+  "cves": [
+    "CVE-2026-145678",
+    "CVE-2026-145679",
+    "CVE-2026-145680",
+    "CVE-2026-145681",
+    "CVE-2026-145682",
+    "CVE-2026-145683",
+    "CVE-2026-145684",
+    "CVE-2026-145685",
+    "CVE-2026-145686",
+    "CVE-2026-145687"
+  ],
+  "product": "PgBouncer",
+  "disclosed": "2026-12-15",
+  "updated": "2026-12-17",
+  "recheck": "2026-12-18",
+  "verdict": "if",
+  "tile_line": "Expired passwords can still leave accounts open.",
+  "tldr": "If PgBouncer looks up passwords in PostgreSQL, a stranger may be able to sign in as a user whose password expired. No attacks reported. Upgrade to 1.26.2 even if you use a different login method, since it fixes nine other flaws.",
+  "summary": "The release fixes ten flaws. A logged-in user could run queries as someone else in a different database. Two flaws can disrupt the pooler before anyone signs in.",
+  "status": {
+    "exploit": "none",
+    "attacks": "none",
+    "kev": null,
+    "scare": 2.8
+  },
+  "changes": [
+    {
+      "date": "2026-12-17",
+      "text": "Published."
+    }
+  ],
+  "affected": [
+    {
+      "label": "You run an older PgBouncer",
+      "text": "Run this in the PgBouncer admin console. Version 1.26.2 fixes all ten flaws. For an older package, check for backported fixes. PostgreSQL on its own is outside the scope of this release. A missing password from an `auth_query` lookup can let expired accounts in. Other flaws apply without that lookup, so check older versions whatever your login method.",
+      "cmd": "SHOW VERSION;",
+      "cite": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        8,
+        17
+      ]
+    }
+  ],
+  "do": [
+    {
+      "label": "Upgrade every instance",
+      "text": "Install PgBouncer 1.26.2 or a package with the fixes. Restart each pooler with the new binary and recheck the running version. We’d limit connections to trusted applications until every instance is fixed.",
+      "versions": [
+        "pgbouncer"
+      ],
+      "cite": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "label": "Test LDAP and PAM logins after upgrading",
+      "text": "Version 1.26.2 rejects passwords over the supported length. Older versions shortened them for LDAP and PAM. If you use either method, we’d check that users can still sign in.",
+      "cite": [
+        1,
+        21
+      ]
+    },
+    {
+      "label": "Check distribution packages",
+      "text": "On 17 Dec Debian listed all ten issues as open for Debian 12 and 13. Ubuntu was still evaluating the expired-password issue for 22.04, 24.04 and 26.04 LTS. If a provider runs the pooler for you, ask which fixes it has applied.",
+      "cite": [
+        5,
+        6
+      ]
+    },
+    {
+      "label": "Why Debian’s list is broader",
+      "text": "Debian 12 ships 1.18.0 and Debian 13 ships 1.24.1. Both predate the affected ranges in the records for CVE-2026-145679 and CVE-2026-145685. Debian 12 also predates those for CVE-2026-145681 and CVE-2026-145687. The tracker still flags them. We’d check Debian’s package updates before ruling anything out.",
+      "cite": [
+        5,
+        9,
+        11,
+        15,
+        17
+      ]
+    },
+    {
+      "label": "Check for both login fixes",
+      "text": "If your distributor backports fixes to an older version, check for both CVE-2026-145678 and CVE-2026-145680. The expired-password fix depends on the SCRAM fix for accounts with an empty stored password.",
+      "cite": [
+        19,
+        20
+      ]
+    },
+    {
+      "label": "Check the login settings",
+      "text": "Use the admin console to check the global settings. Then look in the configuration file’s `[databases]` section for overrides of `auth_user` and `auth_query`. The expired-password bypass requires a lookup that returns NULL for the password, whether configured globally or per database.",
+      "cmd": "SHOW CONFIG;",
+      "cite": [
+        1,
+        3,
+        4,
+        8
+      ]
+    },
+    {
+      "label": "Check expired accounts",
+      "text": "CVE-2026-145678 affects 1.6.0 through 1.26.1. The default lookup returns NULL for expired passwords. Someone who knows the role name could then sign in as that user. This affects plain, MD5 and SCRAM logins, even after the fix for CVE-2025-2291. We’d review logins for expired and passwordless roles.",
+      "cite": [
+        1,
+        4,
+        8
+      ]
+    },
+    {
+      "label": "Review removed users too",
+      "text": "With `auth_type = scram-sha-256`, CVE-2026-145680 can let someone sign in as a user even after you remove them from `auth_file` and reload the configuration. Check entries with no password in that file too. With `auth_user` set, this also covers passwordless entries such as the built-in `pgbouncer` user when `auth_query` returns no row.",
+      "cite": [
+        1,
+        4,
+        10,
+        20
+      ]
+    },
+    {
+      "label": "Check replication logins",
+      "text": "CVE-2026-145679 affects 1.25.0 through 1.26.1 with `auth_type = hba` and LDAP rules for non-replication connections. PgBouncer can apply the wrong login rule to a replication connection.",
+      "cite": [
+        1,
+        4,
+        9
+      ]
+    },
+    {
+      "label": "Check who ran each query",
+      "text": "With `auth_query` and `plain`, `trust`, `cert` or `peer` authentication, queries could run as the lookup account (CVE-2026-145682). In transaction or statement pooling, a user could run queries as another user in another database (CVE-2026-145683). Default session pooling rules out only the second flaw. We’d investigate unexpected access across databases.",
+      "cite": [
+        1,
+        4,
+        12,
+        13
+      ]
+    },
+    {
+      "label": "Check for crashes before login",
+      "text": "CVE-2026-145687 can crash versions 1.23.0 through 1.26.1 with connection logging on, the default. CVE-2026-145686 can stall the pooler during clear-text password checks against a stored SCRAM secret. It can also crash the pooler if `max_packet_size` exceeds the default.",
+      "cite": [
+        1,
+        4,
+        16,
+        17
+      ]
+    },
+    {
+      "label": "Don’t stop at 1.25.2",
+      "text": "The fix for CVE-2026-6665 was incomplete. A malicious database server could still cause a buffer overflow. The changelog describes CVE-2026-145685 as affecting releases before 1.26.2. Its CVE record specifies 1.25.2 through 1.26.1, and the earlier flaw covers versions before 1.25.2.",
+      "cite": [
+        1,
+        15,
+        18
+      ]
+    },
+    {
+      "label": "When a database is killed or removed",
+      "text": "Using `KILL` or removing a database from the configuration and reloading can crash PgBouncer if a client is waiting (CVE-2026-145684). Version 1.26.2 also fixes a separate crash if a client is still signing in. Another fix covers errors handling prepared statements under memory pressure (CVE-2026-145681).",
+      "cite": [
+        1,
+        11,
+        14,
+        22
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "PgBouncer 1.26.2 changelog, all ten flaws and the settings that matter",
+      "url": "https://www.pgbouncer.org/changelog.html"
+    },
+    {
+      "title": "PgBouncer release announcement, 15 Dec 2026",
+      "url": "https://www.pgbouncer.org/2026/12/pgbouncer-1-26-2"
+    },
+    {
+      "title": "PgBouncer usage, admin console and rolling restarts",
+      "url": "https://www.pgbouncer.org/usage.html"
+    },
+    {
+      "title": "PgBouncer authentication, password lookup and connection logging",
+      "url": "https://www.pgbouncer.org/config.html"
+    },
+    {
+      "title": "Debian security tracker for PgBouncer, checked 17 Dec 2026",
+      "url": "https://security-tracker.debian.org/tracker/source-package/pgbouncer"
+    },
+    {
+      "title": "Ubuntu status for CVE-2026-145678, checked 17 Dec 2026",
+      "url": "https://ubuntu.com/security/CVE-2026-145678"
+    },
+    {
+      "title": "CISA Known Exploited Vulnerabilities catalog, checked 17 Dec 2026",
+      "url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json"
+    },
+    {
+      "title": "CVE-2026-145678, affected releases and CISA assessment",
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-145678"
+    },
+    {
+      "title": "CVE-2026-145679, affected releases and CISA assessment",
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-145679"
+    },
+    {
+      "title": "CVE-2026-145680, affected releases and CISA assessment",
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-145680"
+    },
+    {
+      "title": "CVE-2026-145681, affected releases and CISA assessment",
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-145681"
+    },
+    {
+      "title": "CVE-2026-145682, affected releases and CISA assessment",
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-145682"
+    },
+    {
+      "title": "CVE-2026-145683, affected releases and CISA assessment",
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-145683"
+    },
+    {
+      "title": "CVE-2026-145684, affected releases and CISA assessment",
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-145684"
+    },
+    {
+      "title": "CVE-2026-145685, affected releases and CISA assessment",
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-145685"
+    },
+    {
+      "title": "CVE-2026-145686, affected releases and CISA assessment",
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-145686"
+    },
+    {
+      "title": "CVE-2026-145687, affected releases and CISA assessment",
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-145687"
+    },
+    {
+      "title": "PgBouncer, earlier SCRAM overflow CVE-2026-6665",
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-6665"
+    },
+    {
+      "title": "PgBouncer, why the CVE-2026-145678 fix depends on the SCRAM fix",
+      "url": "https://github.com/pgbouncer/pgbouncer/commit/d297aaa800d6a91d5017b9ecd9c0178ec4b89f21"
+    },
+    {
+      "title": "PgBouncer, SCRAM fix for empty stored passwords (CVE-2026-145680)",
+      "url": "https://github.com/pgbouncer/pgbouncer/commit/8b0b641b06fff10624f0ca0c8307e72d8ddee9a8"
+    },
+    {
+      "title": "PgBouncer, password length checks for LDAP and PAM",
+      "url": "https://github.com/pgbouncer/pgbouncer/commit/c91f1d65fd3ce12bd1fc83668108b607911c065f"
+    },
+    {
+      "title": "PgBouncer, separate crash during login when a pool closes",
+      "url": "https://github.com/pgbouncer/pgbouncer/commit/1863e82cd963bae0d12f1393694ffcae1113e18c"
+    }
+  ],
+  "status_cite": {
+    "exploit": [
+      1,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17
+    ],
+    "attacks": [
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17
+    ],
+    "kev": [
+      7
+    ]
+  },
+  "fixed_in": {
+    "pgbouncer": {
+      "1": "1.26.2"
+    }
+  }
+}

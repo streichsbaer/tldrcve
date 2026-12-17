@@ -26,7 +26,7 @@
     "librsvg"
   ],
   "disclosed": "2026-10-14",
-  "updated": "2026-11-24",
+  "updated": "2026-12-17",
   "verdict": "if",
   "tile_line": "Only with sharp below 0.35.5 on glibc Linux.",
   "tldr": "A memory bug in the SVG library inside sharp may let an attacker with no login run code through Next.js image optimization. No attacks reported. On glibc Linux, make sure sharp is 0.35.5 or later; a Next.js upgrade may not pull it in.",
@@ -41,13 +41,17 @@
   "affected": [
     {
       "label": "sharp older than 0.35.5",
-      "text": "Next.js 10.0.0 to 15.5.27 or 16.0.0 to 16.4.0 with `sharp` below 0.35.5, which bundles the unfixed librsvg. Next.js 15.5.28 and 15.5.29 still accept `sharp` 0.34.x, so an old lockfile can keep the bug after upgrading Next.js; 16.4.1 and later require 0.35.5.",
+      "text": "Next.js 10.0.0 to 15.5.27 or 16.0.0 to 16.4.0 with `sharp` below 0.35.5, which bundles the unfixed librsvg. Next.js 15.5.28, 15.5.29 and 15.5.31 still accept `sharp` 0.34.x, so an old lockfile can keep the bug after upgrading Next.js. For this dependency, 16.4.1 requires at least 0.35.5 and 16.5.2 requires at least 0.35.6.",
       "cmd": "npm ls sharp",
       "cite": [
         1,
         5,
         6,
-        7
+        7,
+        15,
+        16,
+        17,
+        18
       ]
     },
     {
@@ -72,12 +76,17 @@
   "do": [
     {
       "label": "Upgrade Next.js and check sharp",
-      "text": "Go to 16.4.5 or 15.5.29, which fix this and the SVG bypass, then check that `npm ls sharp` shows 0.35.5 or later. Vercel says upgrading Next.js makes package managers provide a fixed `sharp`, but 15.5.28 and 15.5.29 still accept 0.34.x, so on 15.x update `sharp` yourself if it doesn't. Rebuild and redeploy.",
+      "text": "16.4.5 and 15.5.29 covered both November’s SVG bypass and the earlier Next.js image fix. Use 16.5.2 or 15.5.31 to cover the [December middleware bypass](/nextjs-middleware/) too. Check for `sharp` 0.35.5 or later. Next.js 15.5.31 still accepts 0.34.x, so update `sharp` separately if needed. Rebuild and redeploy.",
       "cmd": "npm ls next sharp",
       "cite": [
         1,
         2,
-        7
+        7,
+        12,
+        13,
+        14,
+        15,
+        16
       ],
       "versions": [
         "nextjs",
@@ -85,11 +94,22 @@
       ]
     },
     {
+      "label": "Check for December image crashes",
+      "text": "On self-hosted sites, CVE-2026-154799 affects PNGs from untrusted hosts allowed by `images.remotePatterns`. CVE-2026-154800 affects TIFF files served from your own site, such as user uploads. Both can crash the server without a login on 15.5.0 through 15.5.29 and 16.0.0 through 16.5.1. Upgrade Next.js even if `sharp` is current.",
+      "cite": [
+        13,
+        14,
+        19,
+        20
+      ]
+    },
+    {
       "label": "Can't upgrade Next.js? Upgrade sharp",
-      "text": "Vercel's workaround: make sure the `sharp` Next.js uses is 0.35.5 or later. Fresh installs get it automatically.",
+      "text": "Vercel says fresh installs automatically get a fixed copy of `sharp`, but Next.js 15.5.31 still allows an older release. Check that Next.js uses 0.35.5 or later.",
       "cite": [
         1,
-        6
+        6,
+        15
       ],
       "versions": [
         "sharp"
@@ -98,8 +118,8 @@
   ],
   "fixed_in": {
     "nextjs": {
-      "16.4": "16.4.5",
-      "15.5": "15.5.29"
+      "16": "16.4.5",
+      "15": "15.5.29"
     },
     "sharp": {
       "0.35": "0.35.5"
@@ -157,9 +177,49 @@
     {
       "title": "Next.js docs: dangerouslyAllowSVG enables SVG pass-through",
       "url": "https://nextjs.org/docs/app/api-reference/components/image#dangerouslyallowsvg"
+    },
+    {
+      "title": "Next.js, separate query parameter bypass and December fixes",
+      "url": "https://github.com/vercel/next.js/security/advisories/GHSA-v3w4-h9c5-whmh"
+    },
+    {
+      "title": "Next.js 16.5.2 security release",
+      "url": "https://github.com/vercel/next.js/releases/tag/v16.5.2"
+    },
+    {
+      "title": "Next.js 15.5.31 security release",
+      "url": "https://github.com/vercel/next.js/releases/tag/v15.5.31"
+    },
+    {
+      "title": "npm, Next.js 15.5.31 accepts sharp 0.34.x",
+      "url": "https://registry.npmjs.org/next/15.5.31"
+    },
+    {
+      "title": "npm, Next.js 16.5.2 requires sharp 0.35.6 or later in the 0.35 line",
+      "url": "https://registry.npmjs.org/next/16.5.2"
+    },
+    {
+      "title": "npm, Next.js 15.5.28 and its sharp dependency",
+      "url": "https://registry.npmjs.org/next/15.5.28"
+    },
+    {
+      "title": "npm, Next.js 16.4.1 and its sharp dependency",
+      "url": "https://registry.npmjs.org/next/16.4.1"
+    },
+    {
+      "title": "Next.js, PNG denial of service CVE-2026-154799",
+      "url": "https://github.com/vercel/next.js/security/advisories/GHSA-7v27-pfr2-q832"
+    },
+    {
+      "title": "Next.js, TIFF denial of service CVE-2026-154800",
+      "url": "https://github.com/vercel/next.js/security/advisories/GHSA-8887-pcm3-cj28"
     }
   ],
   "changes": [
+    {
+      "date": "2026-12-17",
+      "text": "Updated the Next.js recommendation for the December image crashes and middleware bypass. Added the sharp dependency range for 15.5.31."
+    },
     {
       "date": "2026-11-24",
       "text": "Corrected the SVG bypass range (15.0.0 onwards). Vercel's claim that upgrading Next.js pulls in a fixed sharp conflicts with 15.x's dependency range. Explained why CISA's \"poc\" doesn't make the exploit public. With SVG support on, Next.js passes SVGs through instead of handing them to sharp."
