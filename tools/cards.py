@@ -359,7 +359,7 @@ def shoot(browser, html_file, png, profile):
 
 def documents(all_c):
     n_inc = sum(1 for c in all_c if build.is_incident(c))
-    n_cve = build.cve_count(all_c)
+    n_cve = sum(1 for c in all_c if not build.is_incident(c) and not build.is_topic(c))
     cards = {"default": default_card(n_cve, n_inc), **{c["slug"]: page_card(c) for c in all_c}}
     talked = "The ones people are actually talking about, in plain English."
     cards["cves"] = text_card("tldrcve.com/cves", None, count(n_cve, "CVE"), talked)

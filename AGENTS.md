@@ -118,6 +118,8 @@ Copy the shape of an existing file (`content/nginx2root.json` is a good model).
 
 ### Card, TL;DR and More details
 
+The All CVEs page and the homepage and All CVEs link cards count one entry per vulnerability page, including pages without an assigned CVE. Each release roundup adds one entry, regardless of how many advisories it covers. Updating an existing page adds none. Count incidents separately and exclude topics. Keep the shared “CVEs” label and template wording. The roundup’s own card shows its full advisory count and disclosure date.
+
 Each layer has one job, from a glance to the proof:
 
 | | Link card | TL;DR | More details |

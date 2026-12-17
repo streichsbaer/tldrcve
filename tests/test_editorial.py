@@ -233,16 +233,20 @@ class Citations(unittest.TestCase):
 
 
 class Cards(unittest.TestCase):
-    def test_index_cards_count_distinct_cves_including_roundups(self):
-        pages = [{"slug": "roundup", "cves": ["CVE-2026-12345", "CVE-2026-12346", "CVE-2026-12349",
-                                             "cve-2026-12345"]},
-                 {"slug": "unassigned", "cves": []},
-                 {"slug": "incident", "kind": "incident", "cves": ["CVE-2026-12347"]},
-                 {"slug": "topic", "kind": "topic", "cves": ["CVE-2026-12348"]}]
-        with patch.multiple(build, WEEKS=[], VERSIONS={}, INSIGHTS=[]), patch.object(cards, "page_card", return_value=""):
+    def test_roundup_counts_once_on_index_and_shared_cards(self):
+        base = dict(product="Example", name="Example", tile_line="Check your version.",
+                    status={"scare": 2}, disclosed="2026-12-15", verdict="if")
+        ids = ["CVE-2026-12345", "CVE-2026-12346", "CVE-2026-12347"]
+        pages = [dict(base, slug="roundup", cves=ids, bugs=[{"cve": ident} for ident in ids]),
+                 dict(base, slug="unassigned", cves=[]),
+                 dict(base, slug="incident", kind="incident", cves=["CVE-2026-12348"]),
+                 dict(base, slug="topic", kind="topic", cves=["CVE-2026-12349"])]
+        with patch.multiple(build, WEEKS=[], VERSIONS={}, INSIGHTS=[]):
             docs = cards.documents(pages)
-        self.assertIn("3 CVEs and 1 incident covered so far.", docs["default"])
-        self.assertIn("<h1>3 CVEs</h1>", docs["cves"])
+        self.assertIn("2 vulnerabilities people are actually asking about.", build.cves_page(pages))
+        self.assertIn("2 CVEs and 1 incident covered so far.", docs["default"])
+        self.assertIn("<h1>2 CVEs</h1>", docs["cves"])
+        self.assertIn("3 CVEs · 15 Dec", docs["roundup"])
 
     def test_incident_headings_use_type_and_disclosure_date_even_with_cves(self):
         for path in (build.ROOT / "content").glob("*.json"):
