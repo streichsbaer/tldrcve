@@ -30,26 +30,31 @@
     "IIS"
   ],
   "disclosed": "2026-12-08",
-  "updated": "2026-12-16",
-  "verdict": "if",
-  "tile_line": "IIS can leak passwords and keys over HTTP/2 or HTTP/3.",
-  "tldr": "IIS and other apps using Windows HTTP.sys can leak passwords and keys over HTTP/2 or HTTP/3. Previdian saw probes but couldn't confirm a successful attack. Install the 8 Dec Windows update, then replace any secrets that may have leaked.",
-  "summary": "Researchers used a key from a leaked `web.config` file to run code on a test site. The bug can also crash Windows. On 14 Dec 2026, Etherscan confirmed exploitation on some servers and named both IIS2Bleed and [NemesIIS](/nemesiis/) without saying which flaw the attackers used.",
+  "updated": "2026-12-17",
+  "verdict": "now",
+  "tile_line": "Under attack. IIS can leak passwords and keys.",
+  "tldr": "IIS and other apps using Windows HTTP.sys can leak passwords and keys over HTTP/2 or HTTP/3. Microsoft reports exploitation and CISA lists the flaw in KEV. Install the 8 Dec Windows update and replace any secrets that may have leaked.",
+  "summary": "Researchers used a key from a leaked `web.config` file to run code on a test site. The bug can also crash Windows. HTTP/2 is on by default for HTTPS sites on IIS 10.",
   "status": {
     "exploit": "demonstrated",
-    "attacks": "none",
-    "kev": null,
+    "attacks": "seen",
+    "kev": {
+      "added": "2026-12-16",
+      "due": "2026-12-19"
+    },
     "no_login": true,
-    "scare": 2.6,
-    "attempts_only": true
+    "scare": 3.3
   },
   "status_cite": {
     "exploit": [
-      3
-    ],
-    "attacks": [
+      3,
       6,
       9
+    ],
+    "attacks": [
+      1,
+      4,
+      10
     ],
     "no_login": [
       1,
@@ -69,8 +74,8 @@
       ]
     },
     {
-      "label": "It serves HTTP/2 or HTTP/3",
-      "text": "IIS 10 uses HTTP/2 by default for HTTPS. HTTP/1.1 is unaffected. The researchers' check below prints `2` for HTTP/2. Behind a content delivery network it tests that network. It doesn't test HTTP/3. Windows Server 2022 leaves HTTP/3 off by default, but the researchers advise assuming it's on for recent Windows versions. A missing `Alt-Svc` header doesn't rule it out.",
+      "label": "The server uses a vulnerable HTTP version",
+      "text": "Check for HTTP/2 and HTTP/3. IIS 10 uses HTTP/2 by default for HTTPS. HTTP/1.1 is unaffected. The researchers' check below prints `2` for HTTP/2. Behind a content delivery network it tests that network. It doesn't test HTTP/3. Windows Server 2022 leaves HTTP/3 off by default, but the researchers advise assuming it's on for recent Windows versions. A missing `Alt-Svc` header doesn't rule it out.",
       "cmd": "curl -so /dev/null -w '%{http_version}\\n' --http2 https://your-site/",
       "cite": [
         3
@@ -79,11 +84,15 @@
   ],
   "do": [
     {
-      "label": "Install the December update",
-      "text": "Install the 8 Dec 2026 Windows security update for your version. Microsoft's advisory lists each update. We'd plan a restart.",
+      "label": "Install the Windows update",
+      "text": "Install the 8 Dec 2026 Windows security update for your version. Microsoft lists the updates in its advisory. The 10 Dec cumulative [IIS access bypass](/iis-access-bypass/) update includes the 8 Dec Windows fixes where it applies. Restart the server after installing it. For Hotpatch devices, follow the package release notes. CISA lists 19 Dec 2026 as the deadline for publicly exposed systems at US federal civilian agencies.",
       "cite": [
         1,
-        3
+        3,
+        4,
+        11,
+        12,
+        2
       ]
     },
     {
@@ -133,19 +142,36 @@
     },
     {
       "label": "What did Previdian see?",
-      "text": "Previdian's chart shows 61 probes on 10 Dec and 13 on 11 Dec 2026 across six honeypots, with none from 12 to 15 Dec. Its blog covers the 61 on 10 Dec. An earlier assessment on the dashboard lists just one attempt. We used the daily chart for the total of 74. These could be scans. The sensors can't establish whether a target was vulnerable or an attack succeeded.",
+      "text": "Previdian's chart shows 61 probes on 10 Dec and 13 on 11 Dec 2026 across six honeypots, with none from 12 Dec through our check on 17 Dec. Its blog covers the 61 on 10 Dec. An earlier assessment on the dashboard lists just one attempt. We used the daily chart for the total of 74. These could be scans. The sensors can't establish whether a target was vulnerable or an attack succeeded.",
       "cite": [
         6,
         9
       ]
     },
     {
-      "label": "Why the verdict depends on your setup",
-      "text": "Check whether IIS or another app serves HTTP/2 or HTTP/3 through HTTP.sys. Microsoft rates the leak 7.5 out of 10 and calls exploitation less likely. The researchers say they'll release their exploit later. Previdian lists scanners and unverified claims of exploit code. We'd raise the verdict if someone confirms exploitation of IIS2Bleed or publishes a working exploit.",
+      "label": "Why it's Patch now",
+      "text": "Microsoft’s 16 Dec revision says it has reliable evidence of exploitation. The same advisory’s status field still says “Exploited:No” and rates exploitation less likely. We follow the dated update and CISA’s listing. IIS 10 uses HTTP/2 by default for HTTPS. Microsoft rates the leak 7.5 out of 10.",
       "cite": [
         1,
         3,
+        4,
+        10
+      ]
+    },
+    {
+      "label": "Is the demonstrated exploit public?",
+      "text": "The researchers say they will release their exploit later. Previdian lists public scanners and unverified claims of exploit code. Its 11 Dec blog predates the CISA listing.",
+      "cite": [
+        3,
+        6,
         9
+      ]
+    },
+    {
+      "label": "What happened at Etherscan?",
+      "text": "On 14 Dec, Etherscan reported a break-in and named both IIS2Bleed and [NemesIIS](/nemesiis/). Its 16 Dec update says someone accessed some web servers between 9 and 11 Dec. Etherscan secured the servers, applied updates and rotated keys and credentials. Neither notice identifies which flaw the attackers used.",
+      "cite": [
+        7
       ]
     },
     {
@@ -158,7 +184,8 @@
     }
   ],
   "related": [
-    "nemesiis"
+    "nemesiis",
+    "iis-access-bypass"
   ],
   "versions_skip": "Fixes ship as Windows security updates for each Windows version, not as a release we can list.",
   "sources": [
@@ -178,8 +205,9 @@
       "date": "2026-12-08"
     },
     {
-      "title": "CISA: Known Exploited Vulnerabilities catalog (not listed)",
-      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"
+      "title": "CISA Known Exploited Vulnerabilities catalog, CVE-2026-145705",
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-145705",
+      "date": "2026-12-16"
     },
     {
       "title": "Siemens ProductCERT SSA-774070 V1.2, affected products and recommended updates",
@@ -187,14 +215,13 @@
       "date": "2026-12-14"
     },
     {
-      "title": "Previdian sensor chart for 10 and 11 Dec and assessment for CVE-2026-145705, checked 16 Dec 2026",
-      "url": "https://previdian.com/CVE-2026-145705",
-      "date": "2026-12-16"
+      "title": "Previdian sensor observations and unverified claims of public code, checked 17 Dec 2026",
+      "url": "https://previdian.com/CVE-2026-145705"
     },
     {
-      "title": "Etherscan on exploitation of some of its servers and the two flaws under review",
+      "title": "Etherscan on unauthorized access and its response, updated 16 Dec",
       "url": "https://status.etherscan.io/incidents/q6ybsk24b2rw",
-      "date": "2026-12-14"
+      "date": "2026-12-16"
     },
     {
       "title": "ThreatDown on the 8 Dec .NET Framework update for NemesIIS",
@@ -205,9 +232,25 @@
       "title": "Previdian on the 10 Dec probes, public scanners and limits of the evidence, updated 11 Dec",
       "url": "https://blog.previdian.com/iis2bleed-cve-2026-145705-what-we-know-so-far/",
       "date": "2026-12-11"
+    },
+    {
+      "title": "Microsoft December security data, CVE-2026-145705 revision history and exploitation assessment",
+      "url": "https://api.msrc.microsoft.com/cvrf/v3.0/cvrf/2026-Dec"
+    },
+    {
+      "title": "CISA directive BOD 26-04 on remediation timelines and public exposure",
+      "url": "https://www.cisa.gov/news-events/directives/bod-26-04-prioritizing-security-updates-based-risk"
+    },
+    {
+      "title": "Microsoft on the 10 Dec cumulative Windows update and restarting the server",
+      "url": "https://www.microsoft.com/en-us/msrc/blog/2026/12/customer-guidance-for-the-out-of-band-iis-security-update-cve-2026-105519"
     }
   ],
   "changes": [
+    {
+      "date": "2026-12-17",
+      "text": "Raised the verdict to Patch now. We previously had evidence of probes. Microsoft reported reliable evidence of exploitation on 16 Dec, and CISA added the flaw to its exploited list. Added Etherscan’s update on securing the affected servers."
+    },
     {
       "date": "2026-12-16",
       "text": "We previously said there were no attacks. Previdian recorded probes on 10 and 11 Dec. Etherscan confirmed a break-in but didn't say whether attackers used IIS2Bleed or NemesIIS. Successful exploitation of IIS2Bleed remains unconfirmed. Siemens added SENTRON Powermanager V8, V9 and V10 to its list of affected products."
@@ -222,5 +265,5 @@
       "text": "Published."
     }
   ],
-  "recheck": "2026-12-17"
+  "recheck": "2026-12-18"
 }

@@ -59,6 +59,16 @@ class EvidenceLabels(unittest.TestCase):
         self.assertIn(("attacks", label), build.feed_entries([self.page], weeks=False)[0]["tags"])
         self.assertTrue(build.index_row(self.page)["attempts_only"])
 
+    def test_unverified_public_code_keeps_attack_status(self):
+        self.page["status"]["exploit_unverified"] = True
+        label = "Public code reported, working exploit unverified"
+        self.assertIn(label, build.checklist(self.page))
+        self.assertNotIn("No public exploit", build.checklist(self.page))
+        self.assertIn(("exploit", label), build.feed_entries([self.page], weeks=False)[0]["tags"])
+        row = build.index_row(self.page)
+        self.assertTrue(row["exploit_unverified"])
+        self.assertEqual(row["attacks"], "seen")
+
     def test_kev_scope_on_a_roundup(self):
         listed, other = "CVE-2026-123903", "CVE-2026-123910"
         self.page.update(cves=[listed, other], do=[])

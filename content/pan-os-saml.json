@@ -27,7 +27,7 @@
   "product": "Palo Alto Networks PAN-OS",
   "disclosed": "2026-12-09",
   "news": "2026-12-10",
-  "updated": "2026-12-12",
+  "updated": "2026-12-17",
   "verdict": "now",
   "tile_line": "Attacks on SAML sign-in. No login needed. In CISA KEV.",
   "tldr": "A PAN-OS flaw lets someone without a login knock a firewall offline or make it contact internal services. Palo Alto reports attack attempts and CISA lists it as exploited. If any service uses SAML, install the hotfix or switch sign-in methods now.",
@@ -101,11 +101,8 @@
       ]
     },
     {
-      "label": "If your hotfix is still pending",
-      "text": "Palo Alto expects 11.2.4-h26, 11.2.13-h7, 11.1.4-h41, 11.1.7-h15, 10.2.7-h42, 10.2.13-h30 and 10.2.16-h15 on 16 Dec 2026. You can move to a fixed release on the same branch now (11.2.16-h4, 11.1.16-h8 or 10.2.18-h16 or later).",
-      "pending": {
-        "expected": "2026-12-16"
-      },
+      "label": "Seven more hotfixes are available",
+      "text": "Palo Alto removed the remaining estimates on 14 Dec 2026. If you were waiting for a fix, check the table above for your build. You can also move to 11.2.16-h4, 11.1.16-h8 or 10.2.18-h16 or later on the corresponding branch.",
       "cite": [
         1
       ]
@@ -127,7 +124,7 @@
     },
     {
       "label": "Check Frontier Virtual Patching rules",
-      "text": "Palo Alto says Frontier Virtual Patching (ATP Plus) on PAN-OS 12.2.4 and later provided early coverage on 5 Dec 2026. Install ATP signatures as they become available. On 12.2.4 and 12.2.5, Frontier Virtual Patching can interrupt GlobalProtect SAML sign-in (PAN-341106). Palo Alto says to keep profiles with that feature enabled off rules for client traffic to the firewall’s GlobalProtect portals and gateways. In our reading, that workaround removes Frontier Virtual Patching protection for that GlobalProtect traffic. We’d install the hotfix and use the Threat Prevention signatures above with PAN-OS Shield until then.",
+      "text": "Palo Alto says Frontier Virtual Patching (ATP Plus) on PAN-OS 12.2.4 and later provided early coverage on 5 Dec 2026. Install ATP signatures as they become available. On 12.2.4, Frontier Virtual Patching can interrupt GlobalProtect SAML sign-in (PAN-341106). Palo Alto says to keep profiles with that feature enabled off rules for client traffic to the firewall’s GlobalProtect portals and gateways. In our reading, that workaround removes Frontier Virtual Patching protection for that GlobalProtect traffic. We’d install the hotfix and use the Threat Prevention signatures above with PAN-OS Shield until then. We previously listed 12.2.5 here too. It no longer appears in the 12.2 release notes index. Check with support before relying on this workaround on that build.",
       "cite": [
         1,
         10,
@@ -143,7 +140,7 @@
     },
     {
       "label": "The hotfixes also cover an admin bug",
-      "text": "All 14 PAN-OS hotfixes released for this SAML bug also fix CVE-2026-0343. That separate flaw lets a logged-in administrator with network access run code as root. Palo Alto reports no known attacks on it.",
+      "text": "All 21 PAN-OS hotfixes listed for this SAML bug also fix CVE-2026-0343. That separate flaw lets a logged-in administrator with network access run code as root. Palo Alto reports no known attacks on it.",
       "cite": [
         1,
         8,
@@ -159,19 +156,26 @@
       "12.1.7": "12.1.7-h16",
       "12.1.4": "12.1.4-h16",
       "11.2.16": "11.2.16-h4",
+      "11.2.13": "11.2.13-h7",
       "11.2.10": "11.2.10-h20",
       "11.2.7": "11.2.7-h26",
+      "11.2.4": "11.2.4-h26",
       "11.1.16": "11.1.16-h8",
       "11.1.13": "11.1.13-h19",
       "11.1.10": "11.1.10-h39",
+      "11.1.7": "11.1.7-h15",
       "11.1.6": "11.1.6-h43",
+      "11.1.4": "11.1.4-h41",
       "10.2.18": "10.2.18-h16",
-      "10.2.10": "10.2.10-h46"
+      "10.2.16": "10.2.16-h15",
+      "10.2.13": "10.2.13-h30",
+      "10.2.10": "10.2.10-h46",
+      "10.2.7": "10.2.7-h42"
     }
   },
   "sources": [
     {
-      "title": "Palo Alto Networks advisory on affected SAML profiles, attack attempts, fixes and workarounds, updated 11 Dec",
+      "title": "Palo Alto Networks on SAML sign-in, attack attempts and fixes for all 21 maintenance releases, updated 14 Dec",
       "url": "https://security.paloaltonetworks.com/CVE-2026-0342",
       "date": "2026-12-09"
     },
@@ -214,8 +218,8 @@
       "url": "https://docs.paloaltonetworks.com/ngfw/release-notes/12-2/pan-os-12-2-4-known-and-addressed-issues/pan-os-12-2-4-known-issues"
     },
     {
-      "title": "Palo Alto Networks lists the same sign-in issue in 12.2.5",
-      "url": "https://docs.paloaltonetworks.com/ngfw/release-notes/12-2/pan-os-12-2-5-known-and-addressed-issues/pan-os-12-2-5-known-issues"
+      "title": "Palo Alto Networks 12.2 release notes index, checked 17 Dec",
+      "url": "https://docs.paloaltonetworks.com/ngfw/release-notes/12-2"
     },
     {
       "title": "Palo Alto Networks on PAN-OS Shield protection for GlobalProtect",
@@ -223,6 +227,10 @@
     }
   ],
   "changes": [
+    {
+      "date": "2026-12-17",
+      "text": "Palo Alto now lists hotfixes for the seven remaining builds. We previously listed them as expected on 16 Dec. All 21 listed fixes also cover the separate administrator flaw. We could no longer verify the sign-in workaround for 12.2.5."
+    },
     {
       "date": "2026-12-12",
       "text": "Published."

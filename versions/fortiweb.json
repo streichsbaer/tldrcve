@@ -1,0 +1,53 @@
+{
+  "id": "fortiweb",
+  "name": "FortiWeb",
+  "about": "Fortinet’s web application firewall. Check the branch you run. Fortinet names a fix for 7.2, but we could not verify its availability.",
+  "feed": null,
+  "latest_from": [
+    "https://cveawg.mitre.org/api/cve/CVE-2026-142383",
+    "https://docs.fortinet.com/product/fortiweb",
+    "https://docs.fortinet.com/product/fortiweb/7.2"
+  ],
+  "filter": "fortiweb",
+  "checked": "2026-12-17",
+  "lines": [
+    {
+      "line": "8.0",
+      "key": "8.0",
+      "latest": "8.0.8"
+    },
+    {
+      "line": "7.6",
+      "key": "7.6",
+      "latest": "7.6.11"
+    },
+    {
+      "line": "7.4",
+      "key": "7.4",
+      "latest": "7.4.14"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Fortinet CVE record, affected versions and fixes",
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-142383",
+      "date": "2026-12-09"
+    },
+    {
+      "title": "Fortinet release notes for FortiWeb 8.0.8",
+      "url": "https://docs.fortinet.com/document/fortiweb/8.0.8/release-notes"
+    },
+    {
+      "title": "Fortinet release notes for FortiWeb 7.6.11",
+      "url": "https://docs.fortinet.com/document/fortiweb/7.6.11/release-notes"
+    },
+    {
+      "title": "Fortinet release notes for FortiWeb 7.4.14",
+      "url": "https://docs.fortinet.com/document/fortiweb/7.4.14/release-notes"
+    },
+    {
+      "title": "Fortinet 7.2 documentation index, checked 17 Dec 2026",
+      "url": "https://docs.fortinet.com/product/fortiweb/7.2"
+    }
+  ]
+}

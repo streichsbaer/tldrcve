@@ -98,6 +98,7 @@ Copy the shape of an existing file (`content/nginx2root.json` is a good model).
 | `tldr` | **Required, ≤ 256 chars.** The answer, in up to three short, plain sentences, in this order: what it is, how scary (exploit, attacks, KEV), who is affected, what to do. Don't open with the page's nickname ("NoisyTCP: …"; the title is right above); the product as the subject ("SGLang, a popular AI model server, …") is fine. No commands, lists of several fixed versions, or dates that go stale (KEV due dates); one affected range or one version to update to is fine. Used at the top of the page and as the meta description, the feed item and the "Copy TL;DR" text. Every claim must already be on the page; update it whenever the verdict, status or fix changes. When it corrects something the page said before, add a `changes[]` entry so feed readers see the correction |
 | `summary` | **More details**, under the TL;DR: 1-3 sentences with only what the TL;DR leaves out, such as how the bug works, who found it, numbers, where sources disagree, related bugs, useful trivia and the one setting or command that matters most. Never repeat the TL;DR, but don't drop facts either: each one belongs in the TL;DR, here, or a section below |
 | `status.exploit` | `public` (working code anyone can download), `demonstrated` (shown, code not public) or `none` |
+| `status.exploit_unverified` | Optional `true` with `exploit: "none"` when public code is reported but no source verifies that the download works. Explain the reports and uncertainty on the page. Cite both under `status_cite.exploit` |
 | `status.attacks` | `seen` (a credible, named report) or `none` |
 | `status.attempts_only` | Optional `true` with `attacks: "none"` when sensors recorded probes but successful exploitation remains unconfirmed. Cite the observations under `status_cite.attacks` |
 | `status.mitigation_only` | Optional `true` for an urgent vulnerability with vendor hardening guidance and no fix yet. The verdict stays `now` and reads "Harden now". Remove the flag when a patch ships |
@@ -125,7 +126,11 @@ Each layer has one job, from a glance to the proof:
 | Text we write | `name`, `tile_line` (the card also shows the CVEs, verdict and scare level) | `tldr` | `summary` |
 | Time | Redrawn when it changes, but platforms cache it when shared | Always current | Current; dated facts carry their dates |
 
+For an existing vulnerability, keep the strongest accurate explanation of the verdict on the card. Before changing `tile_line`, compare the current and proposed cards on their own. What changed about who is exposed, the harm they face or why they should act? A newly named victim alone belongs in the article and changelog. Keep the current line if the new one would make a widespread risk sound limited to one organization. Correct inaccurate or misleading cards promptly.
+
 For incidents, keep the card and the opening of the TL;DR focused on what happened and who was affected. Put service restoration and other operational updates in the timeline, clean-up steps and changelog. Change the card when new evidence changes the incident or its impact.
+
+When reviewing an update, explain why each changed card better represents the risk. Check the rendered card at sharing size. If the card inputs are unchanged, keep the existing image and its entry in `assets/og/cards.json`.
 
 Below them, the checklist, "Are you affected?", "What to do" and the sources hold the detail and the proof. Social posts are written per post, outside this repo; they start from the TL;DR but add a headline line with the name, CVE and decision.
 

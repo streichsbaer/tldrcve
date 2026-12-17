@@ -1,0 +1,92 @@
+{
+  "id": "hotd0g",
+  "title": "Hotd0g report says an iPhone app can reach other apps' files",
+  "cves": [],
+  "product": "iOS",
+  "disclosed": "2026-12-11",
+  "evaluated": "2026-12-16",
+  "decision": "watch",
+  "why": "The researcher published proof-of-concept code that we haven't tested. The stated range ends at a release candidate. We couldn't verify a fix or workaround for the shipping version of iOS 27.3. We found no confirmed attacks in the sources below.",
+  "page_if": [
+    "Apple identifies affected releases, a fix or a workaround",
+    "Independent testing confirms the impact on a shipping release of iOS 27.3 or later",
+    "A credible report links the flaw to attacks on iPhone users"
+  ],
+  "recheck": "2026-12-17",
+  "facts": [
+    {
+      "text": "Apple normally keeps each app's files separate. The researcher says an app running on the phone can read and change files outside its own space, including files belonging to other apps. The report excludes the Keychain, privacy permissions (TCC) and live Health data.",
+      "cite": [
+        1,
+        2
+      ]
+    },
+    {
+      "text": "The researcher's write-up covers iOS 15.0 through the iOS 27.3 release candidate. GitHub dates the original repository to 11 Dec 2026. A public fork existed that same day. The researcher says they reported the issue to Apple on 24 July 2026.",
+      "cite": [
+        1,
+        3,
+        7
+      ]
+    },
+    {
+      "text": "Apple released iOS 27.3 and 26.7.4 on 14 Dec 2026. Neither bulletin identifies a Hotd0g fix. Both list sandbox fixes for FaceTime (CVE-2026-132466) and TCC (CVE-2026-132413), a protected file fix for Siri (CVE-2026-132382) and a privacy fix for Photos Storage (CVE-2026-132437). Only the 27.3 bulletin lists the Shortcuts fix credited to Owen Pawling (CVE-2026-132450, using sensitive data without asking).",
+      "cite": [
+        1,
+        4,
+        8
+      ]
+    },
+    {
+      "text": "Our advice is to avoid apps you don't trust and install available iOS updates in Settings > General > Software Update. If you no longer trust an app, choose Delete App. Removing it from the Home Screen leaves it installed. These precautions don't establish that the flaw is fixed.",
+      "cite": [
+        1,
+        2,
+        5,
+        6
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "The researcher's Hotd0g report, scope and disclosure history",
+      "url": "https://github.com/lostfnm/hotd0g"
+    },
+    {
+      "title": "Apple Platform Security on how the iOS sandbox separates apps",
+      "url": "https://support.apple.com/guide/security/security-of-runtime-process-sec15bfe098e/web"
+    },
+    {
+      "title": "GitHub metadata for a public fork of Hotd0g created on 11 Dec 2026",
+      "url": "https://api.github.com/repos/vanhvungve/hotd0g"
+    },
+    {
+      "title": "Apple security notes for iOS 27.3 and iPadOS 27.3",
+      "url": "https://support.apple.com/en-us/150141",
+      "date": "2026-12-14"
+    },
+    {
+      "title": "Apple on updating an iPhone or iPad",
+      "url": "https://support.apple.com/en-us/118575"
+    },
+    {
+      "title": "Apple on removing an app from the Home Screen and deleting it from an iPhone",
+      "url": "https://support.apple.com/guide/iphone/remove-or-delete-apps-iph248b543ca/ios"
+    },
+    {
+      "title": "GitHub creation date for the original Hotd0g repository",
+      "url": "https://api.github.com/repos/lostfnm/hotd0g"
+    },
+    {
+      "title": "Apple security notes for iOS 26.7.4 and iPadOS 26.7.4",
+      "url": "https://support.apple.com/en-us/150142",
+      "date": "2026-12-14"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-16",
+      "text": "Watch for confirmation of the affected releases and a fix. We couldn't verify a workaround."
+    }
+  ]
+}
