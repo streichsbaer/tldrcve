@@ -36,7 +36,7 @@
     "Spring Boot"
   ],
   "disclosed": "2026-11-19",
-  "updated": "2026-12-12",
+  "updated": "2026-12-17",
   "verdict": "cycle",
   "tile_line": "CISA says 9.1, Apache says Low. Off-by-default features.",
   "tldr": "Apache's November Tomcat bugs mostly affect optional features. No known attacks. If your cluster uses TLS-PSK with TLS 1.3, get the December release even if you installed the November update.",
@@ -50,7 +50,7 @@
   "affected": [
     {
       "label": "Check your Tomcat release and cluster setup",
-      "text": "Nine fixes shipped in 11.0.29, 10.1.62 and 9.0.124. Those exact releases have the TLS-PSK bug. Check for the deprecated EncryptInterceptor even on newer versions. Spring Boot embeds Tomcat, so check the version your build uses.",
+      "text": "Nine fixes shipped in 11.0.29, 10.1.62 and 9.0.124. Apache lists those releases for the TLS-PSK bug. Debian flags earlier packages too. Check for the deprecated EncryptInterceptor even on newer versions. Spring Boot embeds Tomcat, so check the version your build uses.",
       "cmd": "$CATALINA_HOME/bin/version.sh",
       "cite": [
         1,
@@ -59,7 +59,8 @@
         7,
         8,
         14,
-        18
+        18,
+        21
       ]
     },
     {
@@ -78,7 +79,7 @@
   "do": [
     {
       "label": "Upgrade to 11.0.30, 10.1.63 or 9.0.125 or later",
-      "text": "Apache released 11.0.30 and 9.0.125 on 8 Dec 2026 and 10.1.63 on 9 Dec. Its security pages still mark the fixes as unreleased, but its release announcements and version table confirm all three shipped. Tomcat 8.5 is unsupported and 9.0 support ends on 31 Mar 2027.",
+      "text": "Apache released 11.0.30 and 9.0.125 on 8 Dec 2026 and 10.1.63 on 9 Dec. These versions also fix the [17 bugs disclosed on 15 Dec 2026](/tomcat-2026-12-15/). Tomcat 8.5 is unsupported and 9.0 support ends on 31 Mar 2027. The TLS-PSK entries still mention waiting for the fix. Apache's dated release notices confirm it shipped.",
       "versions": [
         "tomcat"
       ],
@@ -93,19 +94,20 @@
     },
     {
       "label": "Spring Boot: set the Tomcat version",
-      "text": "Spring Boot 4.2.0, 4.1.3 and 4.0.10 all manage Tomcat 11.0.27. In builds using that version, set `tomcat.version` to `11.0.30` or later. HTTP/2 is off unless you set `server.http2.enabled`.",
+      "text": "Spring Boot 4.2.0, 4.1.3 and 4.0.10 all manage Tomcat 11.0.27. With Maven and `spring-boot-starter-parent`, set `tomcat.version` to `11.0.30` or later. HTTP/2 is off by default in Spring Boot. Check `server.http2.enabled`. Importing the Maven bill of materials alone does not enable that property override.",
       "cite": [
         14,
         15,
         16,
         18,
         19,
-        20
+        20,
+        22
       ]
     },
     {
       "label": "Clusters using TLS-PSK or EncryptInterceptor",
-      "text": "On the affected releases a node can join a TLS-PSK cluster without the key if you use TLS 1.3 (CVE-2026-133325). Use TLS 1.2 until you update. Apache deprecated EncryptInterceptor (CVE-2026-95517) without fixing it. Move those clusters to TLS-PSK. Apache's affected ranges for EncryptInterceptor stop before the November releases, but the same pages say the flaws remain unaddressed and tell all users to switch.",
+      "text": "On the affected releases a node can join a TLS-PSK cluster without the key if you use TLS 1.3 (CVE-2026-133325). Use TLS 1.2 until you update. Apache deprecated EncryptInterceptor (CVE-2026-95517) without fixing it. Move those clusters to TLS-PSK. Apache's affected ranges for EncryptInterceptor stop before the November releases, but the same pages say the flaws remain unaddressed and tell all users to switch. For CVE-2026-133325, Debian also flags Bookworm and Trixie packages based on 10.1.60. Check your distribution's advisory.",
       "cite": [
         1,
         2,
@@ -113,7 +115,20 @@
         7,
         8,
         12,
-        18
+        18,
+        21,
+        23
+      ]
+    },
+    {
+      "label": "What Apache announced in November",
+      "text": "Apache's security pages give 4 Sep 2026 as the public date for the EncryptInterceptor flaws. We use 19 Nov 2026 for the batch because Apache issued the advisory that day. The November update also completed an earlier fix for redirects in `LoadBalancerDrainingValve` (CVE-2026-25854). Apache tracks the remaining flaw as CVE-2026-117517.",
+      "cite": [
+        1,
+        2,
+        3,
+        8,
+        24
       ]
     },
     {
@@ -141,7 +156,7 @@
       "severity": "critical",
       "url": "https://lists.apache.org/thread/b53dmjwf81667pw1r27zxx8s6hw71bdn",
       "title": "Cluster TLS-PSK on TLS 1.3 lets any node join",
-      "text": "Only clusters secured with TLS-PSK on TLS 1.3, and only on 11.0.29, 10.1.62 and 9.0.124 (Apache also lists 11.0.28, which was never released). Fixed in 11.0.30, 10.1.63 and 9.0.125.",
+      "text": "Apache lists upstream 11.0.29, 10.1.62 and 9.0.124 with TLS-PSK on TLS 1.3. It also lists 11.0.28, which never shipped. Debian flags earlier packages too. Fixed upstream in 11.0.30, 10.1.63 and 9.0.125.",
       "verdict": "if"
     },
     {
@@ -224,12 +239,12 @@
       "date": "19 Nov"
     },
     {
-      "title": "Apache Tomcat 10 security page: fixed in 10.1.62",
+      "title": "Apache Tomcat 10 security page, November and December fixes",
       "url": "https://tomcat.apache.org/security-10.html",
       "date": "19 Nov"
     },
     {
-      "title": "Apache Tomcat 9 security page: fixed in 9.0.124",
+      "title": "Apache Tomcat 9 security page, November and December fixes",
       "url": "https://tomcat.apache.org/security-9.html",
       "date": "19 Nov"
     },
@@ -302,9 +317,30 @@
     {
       "title": "Spring Boot 4.0.10 dependency list for Tomcat",
       "url": "https://repo.maven.apache.org/maven2/org/springframework/boot/spring-boot-dependencies/4.0.10/spring-boot-dependencies-4.0.10.pom"
+    },
+    {
+      "title": "Debian security tracker for tomcat10",
+      "url": "https://security-tracker.debian.org/tracker/source-package/tomcat10"
+    },
+    {
+      "title": "Spring Boot properties for managed dependency versions",
+      "url": "https://docs.spring.io/spring-boot/appendix/dependency-versions/properties.html"
+    },
+    {
+      "title": "Apache Tomcat 11 changelog, unreleased 11.0.28",
+      "url": "https://tomcat.apache.org/tomcat-11.0-doc/changelog.html"
+    },
+    {
+      "title": "Apache announcement for CVE-2026-117517 and the incomplete redirect fix",
+      "url": "https://lists.apache.org/thread/jshmkv50msc5lgwwqzt2b98w3t2n2v7w",
+      "date": "19 Nov"
     }
   ],
   "changes": [
+    {
+      "date": "2026-12-17",
+      "text": "Corrected the Maven override instructions and added Debian's wider cluster warning. Apache now lists the December releases as shipped. Linked the 17 bugs disclosed on 15 Dec. Clarified the EncryptInterceptor advisory date and the earlier redirect fix."
+    },
     {
       "date": "2026-12-12",
       "text": "The December releases fix the TLS-PSK cluster bug. If you installed the November update and use TLS-PSK with TLS 1.3, update again. EncryptInterceptor remains unfixed."

@@ -367,7 +367,11 @@ def checklist_html(rows: list, cites: dict) -> str:
 def cite_marks(e: dict) -> str:
     if not e.get("cite"):
         return ""
-    nums = ",".join(str(n) for n in e["cite"])
+    refs = e["cite"]
+    if len(refs) >= 5 and refs == list(range(refs[0], refs[0] + len(refs))):
+        nums = f"{refs[0]}–{refs[-1]}"
+    else:
+        nums = ",".join(str(n) for n in refs)
     return f'<sup class="cite"><a href="#sources">{nums}</a></sup>'
 
 

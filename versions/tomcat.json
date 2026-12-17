@@ -1,14 +1,14 @@
 {
   "id": "tomcat",
   "name": "Apache Tomcat",
-  "about": "The latest releases fix ten of the eleven November bugs, including cluster TLS-PSK. EncryptInterceptor remains unfixed.",
+  "about": "These builds fix all 17 bugs disclosed on 15 Dec 2026 and ten of the eleven November bugs, including cluster TLS-PSK. EncryptInterceptor remains unfixed.",
   "feed": "endoflife:tomcat",
   "latest_from": [
     "https://tomcat.apache.org/",
     "https://tomcat.apache.org/whichversion.html"
   ],
   "filter": "tomcat",
-  "checked": "2026-12-12",
+  "checked": "2026-12-17",
   "lines": [
     {
       "line": "11.0",
@@ -30,7 +30,7 @@
       "note": "Support ends 31 Mar 2027."
     }
   ],
-  "older": "Tomcat 8.5 reached end of life on 31 Mar 2024 and gets no fixes; 10.0 and older are also unsupported. Spring Boot embeds Tomcat and pins its own version.",
+  "older": "Tomcat 9.0 remains supported through 31 Mar 2027. Tomcat 10.0, 8.5, 8.0 and 7.0 are unsupported. Support for 8.5 ended on 31 Mar 2024. If Spring Boot embeds Tomcat, check the version your build uses.",
   "unfixed": [
     {
       "line": "Cluster EncryptInterceptor",
@@ -54,8 +54,20 @@
       "url": "https://tomcat.apache.org/tomcat-85-eol.html"
     },
     {
-      "title": "Apache Tomcat 11 security page for the two cluster bugs",
+      "title": "Apache Tomcat 11 security page, affected versions and fixes in 11.0.30",
       "url": "https://tomcat.apache.org/security-11.html"
+    },
+    {
+      "title": "Apache Tomcat 10 security page, affected versions and fixes in 10.1.63",
+      "url": "https://tomcat.apache.org/security-10.html"
+    },
+    {
+      "title": "Apache Tomcat 9 security page, affected versions and fixes in 9.0.125",
+      "url": "https://tomcat.apache.org/security-9.html"
+    },
+    {
+      "title": "Spring Boot managed Tomcat dependencies",
+      "url": "https://docs.spring.io/spring-boot/4.2/appendix/dependency-versions/coordinates.html"
     }
   ]
 }
