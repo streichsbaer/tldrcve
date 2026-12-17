@@ -1,33 +1,27 @@
 {
   "id": "nextjs",
   "name": "Next.js",
-  "about": "The newest Next.js release on each supported major. Each one fixes every Next.js bug we cover.",
-  "feed": "npm:next",
+  "about": "The latest stable release on each supported major. Both December releases address eight advisories, including image crashes, platform credential disclosure and a middleware bypass. On 15.x also check the installed version of `sharp` for the earlier image issue.",
+  "feed": "npm:next:major",
   "latest_from": [
     "https://registry.npmjs.org/next",
     "https://github.com/vercel/next.js/releases"
   ],
   "filter": "next.js",
-  "checked": "2026-12-03",
+  "checked": "2026-12-17",
   "lines": [
     {
-      "line": "16.5",
-      "key": "16.5",
-      "latest": "16.5.0",
-      "released": "2026-12-02"
+      "line": "16.x",
+      "key": "16",
+      "latest": "16.5.2",
+      "released": "2026-12-15"
     },
     {
-      "line": "16.4",
-      "key": "16.4",
-      "latest": "16.4.6",
-      "released": "2026-11-09"
-    },
-    {
-      "line": "15.5",
-      "key": "15.5",
-      "latest": "15.5.29",
-      "released": "2026-11-03",
-      "note": "Security releases until 31 Jan 2027."
+      "line": "15.x",
+      "key": "15",
+      "latest": "15.5.31",
+      "released": "2026-12-15",
+      "note": "Security releases through 31 Jan 2027."
     }
   ],
   "sources": [
@@ -42,6 +36,43 @@
     {
       "title": "Next.js GHSA-7qx7: fixed in 16.4.5 and 15.5.29",
       "url": "https://github.com/vercel/next.js/security/advisories/GHSA-7qx7-33qx-rqx2"
+    },
+    {
+      "title": "Next.js, March 2025 middleware bypass",
+      "url": "https://github.com/vercel/next.js/security/advisories/GHSA-f82v-jwr5-mffw"
+    },
+    {
+      "title": "Next.js, separate query parameter bypass and December fixes",
+      "url": "https://github.com/vercel/next.js/security/advisories/GHSA-v3w4-h9c5-whmh"
+    },
+    {
+      "title": "Next.js 16.5.2 security release",
+      "url": "https://github.com/vercel/next.js/releases/tag/v16.5.2"
+    },
+    {
+      "title": "Next.js 15.5.31 security release",
+      "url": "https://github.com/vercel/next.js/releases/tag/v15.5.31"
+    },
+    {
+      "title": "npm, Next.js 15.5.31 still accepts sharp 0.34.x",
+      "url": "https://registry.npmjs.org/next/15.5.31"
+    },
+    {
+      "title": "Next.js, Cache Components fix in 16.4.1",
+      "url": "https://github.com/vercel/next.js/security/advisories/GHSA-673q-mjm6-r5xr"
+    },
+    {
+      "title": "Next.js, PNG denial of service CVE-2026-154799",
+      "url": "https://github.com/vercel/next.js/security/advisories/GHSA-7v27-pfr2-q832"
+    },
+    {
+      "title": "Next.js, TIFF denial of service CVE-2026-154800",
+      "url": "https://github.com/vercel/next.js/security/advisories/GHSA-8887-pcm3-cj28"
+    },
+    {
+      "title": "Next.js, platform credential disclosure CVE-2026-154798",
+      "url": "https://github.com/vercel/next.js/security/advisories/GHSA-4f2j-f7g9-g3gf"
     }
-  ]
+  ],
+  "older": "The December middleware bypass affects 15.5.0 through 15.5.29 and 16.0.0 through 16.5.1. The first releases covering both the March and December bypasses on these branches are 15.5.31 and 16.5.2."
 }

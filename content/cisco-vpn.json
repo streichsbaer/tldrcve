@@ -67,7 +67,7 @@
     },
     {
       "label": "Upgrade for both advisories",
-      "text": "Cisco has no workaround. Use the December SSL VPN fixes below for broader protection. Cisco Software Checker calls the earliest release covering all the advisories selected “Combined First Fixed”. Check platform compatibility before you upgrade.",
+      "text": "Cisco has no workaround. Check the December [SSL VPN login fixes](/cisco-vpn-login/) too. Cisco Software Checker calls the earliest release covering all the advisories selected “Combined First Fixed”. Check platform compatibility before you upgrade.",
       "cite": [
         1,
         3
@@ -185,5 +185,8 @@
       5
     ]
   },
-  "versions_skip": "Cisco’s first fixes differ from the recommended upgrades. Some higher-numbered hot fixes are vulnerable and FTD 10.1 needs a platform-specific fix. Use Cisco Software Checker."
+  "versions_skip": "Cisco’s first fixes differ from the recommended upgrades. Some higher-numbered hot fixes are vulnerable and FTD 10.1 needs a platform-specific fix. Use Cisco Software Checker.",
+  "related": [
+    "cisco-vpn-login"
+  ]
 }
