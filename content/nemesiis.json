@@ -35,10 +35,10 @@
     "IIS"
   ],
   "disclosed": "2026-12-08",
-  "updated": "2026-12-16",
+  "updated": "2026-12-17",
   "verdict": "now",
   "tile_line": "One IIS attack encrypted 232 files in 57 seconds.",
-  "tldr": "Attackers can run code without a login on IIS sites using classic ASP.NET. Exploit code is public and Trend Micro says an attack exposed Partner Portal passwords. Install the 8 Dec .NET Framework update, restart and check for a break-in.",
+  "tldr": "Attackers can run code without a login on IIS sites using classic ASP.NET. Exploit code is public and Microsoft saw a worm spread between vulnerable servers. Install the 8 Dec .NET Framework update, restart and check for a break-in.",
   "summary": "ASP.NET can turn part of a web address into code when it compiles a page. Adam Kues of Searchlight Cyber found the bug with help from OpenAI's models and reported it with OpenAI on 2 Dec 2026. Microsoft patched it six days later.",
   "status": {
     "exploit": "public",
@@ -133,7 +133,7 @@
     },
     {
       "label": "If Trend Micro contacted you about its Partner Portal",
-      "text": "Trend Micro says a NemesIIS attack on one IIS server exposed some partners' names, company names, email addresses, usernames and portal passwords. It reset the affected passwords and said on 15 Dec 2026 that it had seen no unauthorized logins using the leaked information. It said its products, services and contracts were unaffected. Change that password anywhere else you used it and watch for emails impersonating Trend Micro.",
+      "text": "Trend Micro says a NemesIIS attack exposed data from one of its affected IIS servers. The data included some partners' names, company names, email addresses, usernames and portal passwords. It reset the affected passwords and said on 15 Dec 2026 that it had seen no unauthorized logins using the leaked information. It said its products, services and contracts were unaffected. Change that password anywhere else you used it and watch for emails impersonating Trend Micro.",
       "cite": [
         14
       ]
@@ -321,6 +321,11 @@
     }
   ],
   "changes": [
+    {
+      "date": "2026-12-17",
+      "minor": true,
+      "text": "Clarified that the partner data came from one of Trend Micro’s affected servers and highlighted the worm in the summary."
+    },
     {
       "date": "2026-12-16",
       "text": "Trend Micro says an attack exposed Partner Portal passwords. Change any you reused elsewhere. Microsoft also reported a worm that looks for vulnerable servers. Added the separate 10 Dec IIS update and Azure guidance. In one attack ThreatDown attributes to NemesIIS, Weaxor had encrypted 232 files by the first alert. ThreatDown recommends changing keys and credentials on any server that may have been exposed. Siemens added SENTRON Powermanager V8, V9 and V10 to its list of affected products."
