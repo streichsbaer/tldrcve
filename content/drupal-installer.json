@@ -28,7 +28,7 @@
   ],
   "product": "Drupal core",
   "disclosed": "2026-11-18",
-  "updated": "2026-11-29",
+  "updated": "2026-12-17",
   "verdict": "now",
   "tile_line": "Both bugs exploited, no login. Both in CISA KEV.",
   "tldr": "Drupal's installer, `install.php`, can let someone with no login take over a site. Drupal's 18 Nov fix was incomplete, and both bugs are exploited and in CISA KEV. Block `install.php`, check for a takeover, then update and run `update.php`.",
@@ -65,7 +65,7 @@
   "affected": [
     {
       "label": "Drupal core, not updated",
-      "text": "Affected: before 10.6.23, 11.0.0 up to 11.3.22, and 11.4.0 up to 11.4.13; 11.4.14, 11.3.23 and 10.6.23 are fixed. Sites that installed only the 18 Nov releases (11.4.13, 11.3.22 or 10.6.22) are still affected. Drupal 11.2 and below, 10.5 and below, and Drupal 8 and 9 are end-of-life and get no fix. The command prints your version.",
+      "text": "The second November installer bug affects versions before 10.6.23, 11.0.0 through 11.3.22 and 11.4.0 through 11.4.13. The 18 Nov fixes (11.4.13, 11.3.22 and 10.6.22) left this bug open. The first releases covering both were 10.6.23, 11.3.23 and 11.4.14. Check your current version with Drush.",
       "cmd": "drush status --field=drupal-version",
       "cite": [
         15,
@@ -111,7 +111,7 @@
     },
     {
       "label": "Check for a takeover, before update.php",
-      "text": "Drupal's guide says to run its checks before database updates, because the update rewrites the install state they read, and to copy your web server logs somewhere safe now, since some hosts keep them only a few days. The command prints the install state: anything other than `done` means the site is vulnerable now, but `done` doesn't prove it's safe, because a successful attack also sets it. Drupal says any site that left its installer reachable after the first fix may still have been compromised, and a site that was taken over may no longer be in the vulnerable state, so a clean-looking site isn't proof. Check your logs for changes to user 1, the site's first admin account, or made by it; make sure user 1's email address is one you control, and consider resetting its password. The public proof of concept replaces user 1's name, email and password, so the old admin password stops working; content is left in place. In your web logs since 18 Nov 2026, an installed site answers every installer request with `200`, so that alone isn't a sign; Drupal says to look into `POST` requests to `/core/install.php` that return `302` or `303`, much larger responses, and many installer requests from one address within minutes. If you find signs, follow Drupal's \"Your Drupal site got hacked\" guide and assume the attacker had admin rights and may have run code on the server. Federal Civilian Executive Branch (FCEB) agencies must also do CISA's forensic triage.",
+      "text": "Drupal's guide says to run its checks before database updates, because the update rewrites the install state they read, and to copy your web server logs somewhere safe now, since some hosts keep them only a few days. A value other than `done` means Drupal records an unfinished installation. Investigate past exposure even if you’ve since blocked the installer or patched the code. A value of `done` doesn’t rule out a takeover. Both a successful attack and the database update can set it. Drupal says any site that left its installer reachable after the first fix may still have been compromised, and a site that was taken over may no longer be in the vulnerable state, so a clean-looking site isn't proof. Check your logs for changes to user 1, the site's first admin account, or made by it; make sure user 1's email address is one you control, and consider resetting its password. The public proof of concept replaces user 1's name, email and password, so the old admin password stops working; content is left in place. In your web logs since 18 Nov 2026, an installed site answers every installer request with `200`, so that alone isn't a sign; Drupal says to look into `POST` requests to `/core/install.php` that return `302` or `303`, much larger responses, and many installer requests from one address within minutes. If you find signs, follow Drupal's \"Your Drupal site got hacked\" guide and assume the attacker had admin rights and may have run code on the server. Federal Civilian Executive Branch (FCEB) agencies must also do CISA's forensic triage.",
       "cite": [
         20,
         15,
@@ -122,16 +122,27 @@
       "cmd": "drush state:get install_task"
     },
     {
+      "label": "If you already ran the database update",
+      "text": "Check any site whose installer was reachable remotely at any point since 18 Nov 2026, even if you patched later. The November database update sets `install_task` to `done` and can fill in a missing install time. Compare the recorded time with your deployment log and a backup from before 18 Nov. Follow the rest of Drupal’s checks for sites that have already updated.",
+      "cite": [
+        15,
+        20
+      ]
+    },
+    {
       "label": "Update Drupal",
-      "text": "11.4.14, 11.3.23 or 10.6.23 (25 Nov 2026), then run `update.php` once you've done the checks above. Drupal says the code update closes the hole right away, and the update hook then repairs sites stuck in the vulnerable state. The 25 Nov release notes say they also fix the theme registry bug the 18 Nov releases introduced (\"Theme hook field not found\", seen with Search API), and that a Symfony security update from the same day isn't included, so update Symfony too. 11.3 and 10.6 get security fixes only until Drupal 11.5.0 comes out in December 2026; on 11.2, 10.5 or older, move to a supported line.",
+      "text": "After the checks above, update core and run `update.php`. The code fix blocks the installer attack immediately. Database updates repair the recorded install state. The 25 Nov releases fixed the “Theme hook field not found” error seen with Search API but omitted a Symfony security update. The 16 Dec core releases include Symfony security updates. Check which packages your site uses. Use a current release with the [December JSON:API fix](/drupal-jsonapi/). Drupal 11.3 is unsupported. On Drupal 10, install 10.6.24 now and move to a supported branch.",
       "cite": [
         15,
         16,
         17,
         18,
-        9,
-        10,
-        20
+        20,
+        21,
+        22,
+        23,
+        24,
+        25
       ],
       "versions": [
         "drupal"
@@ -152,9 +163,7 @@
   ],
   "fixed_in": {
     "drupal": {
-      "11.4": "11.4.14",
-      "11.3": "11.3.23",
-      "10.6": "10.6.23"
+      "11.4": "11.4.14"
     }
   },
   "sources": [
@@ -253,9 +262,33 @@
       "title": "Drupal docs: checking whether your site was compromised through the installer, run the checks before database updates",
       "url": "https://www.drupal.org/docs/administering-a-drupal-site/security-in-drupal/checking-whether-your-site-was-compromised-through-the-installer",
       "date": "26 Nov"
+    },
+    {
+      "title": "Drupal SA-CORE-2026-020, active attacks, affected versions and fixes",
+      "url": "https://www.drupal.org/sa-core-2026-020"
+    },
+    {
+      "title": "Drupal 11.4.15 release notes and upgrade path for 11.3",
+      "url": "https://www.drupal.org/project/drupal/releases/11.4.15"
+    },
+    {
+      "title": "Drupal 12.0.1 release notes and JSON:API debug settings",
+      "url": "https://www.drupal.org/project/drupal/releases/12.0.1"
+    },
+    {
+      "title": "Drupal 11.5.1 release notes and security coverage",
+      "url": "https://www.drupal.org/project/drupal/releases/11.5.1"
+    },
+    {
+      "title": "Drupal 10.6.24, final security release and known problems with nested references",
+      "url": "https://www.drupal.org/project/drupal/releases/10.6.24"
     }
   ],
   "changes": [
+    {
+      "date": "2026-12-17",
+      "text": "Updated the upgrade advice for the end of Drupal 10 and 11.3 support and linked the separate JSON:API fix. Added checks for sites that already ran database updates."
+    },
     {
       "date": "2026-11-29",
       "text": "CISA added the second bug, CVE-2026-136716, to its exploited list (KEV) on 27 Nov, so both bugs are in KEV now."
