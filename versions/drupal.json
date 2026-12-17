@@ -1,60 +1,62 @@
 {
   "id": "drupal",
   "name": "Drupal core",
-  "about": "The newest Drupal core release on each line that still gets security fixes.",
+  "about": "These supported releases fix the JSON:API data leak. Check contributed modules separately.",
   "feed": "endoflife:drupal",
   "latest_from": [
     "https://www.drupal.org/project/drupal/releases",
     "https://www.drupal.org/security/core"
   ],
   "filter": "drupal",
-  "checked": "2026-12-03",
+  "checked": "2026-12-17",
   "lines": [
+    {
+      "line": "12.0",
+      "key": "12.0",
+      "latest": "12.0.1",
+      "released": "2026-12-16"
+    },
+    {
+      "line": "11.5",
+      "key": "11.5",
+      "latest": "11.5.1",
+      "released": "2026-12-16"
+    },
     {
       "line": "11.4",
       "key": "11.4",
-      "latest": "11.4.14",
-      "released": "2026-11-25"
-    },
-    {
-      "line": "11.3",
-      "key": "11.3",
-      "latest": "11.3.23",
-      "released": "2026-11-25",
-      "note": "Security fixes end when Drupal 11.5.0 comes out in December 2026."
-    },
-    {
-      "line": "10.6",
-      "key": "10.6",
-      "latest": "10.6.23",
-      "released": "2026-11-25",
-      "note": "Security fixes end when Drupal 11.5.0 comes out in December 2026."
+      "latest": "11.4.15",
+      "released": "2026-12-16"
     }
   ],
-  "older": "Drupal 11.2 and below, 10.5 and below, and Drupal 8 and 9 are end-of-life and get no security fixes: move to a supported line.",
+  "older": "Drupal 11.3 and earlier 11.x releases are unsupported. Move to 11.4.15 or later. Drupal 10 support ended on 11 Dec 2026. Install the final 10.6.24 fix now and migrate. Drupal 8 and 9 are also unsupported.",
   "sources": [
     {
-      "title": "Drupal SA-CORE-2026-017: fixed in 11.4.13, 11.3.22 and 10.6.22; 11.2 and 10.5 and below end-of-life",
-      "url": "https://www.drupal.org/sa-core-2026-017"
+      "title": "Drupal SA-CORE-2026-020, active attacks, affected versions and fixes",
+      "url": "https://www.drupal.org/sa-core-2026-020"
     },
     {
-      "title": "Drupal SA-CORE-2026-019: installer access bypass, fixed in 11.4.14, 11.3.23 and 10.6.23",
-      "url": "https://www.drupal.org/sa-core-2026-019"
+      "title": "Drupal 12.0.1 release notes and JSON:API debug settings",
+      "url": "https://www.drupal.org/project/drupal/releases/12.0.1"
     },
     {
-      "title": "Drupal 11.4.14 release, 25 Nov 2026",
-      "url": "https://www.drupal.org/project/drupal/releases/11.4.14"
+      "title": "Drupal 11.5.1 release notes and security coverage",
+      "url": "https://www.drupal.org/project/drupal/releases/11.5.1"
     },
     {
-      "title": "Drupal 11.3.23 release, 25 Nov 2026: security coverage until Drupal 11.5.0 in December 2026",
-      "url": "https://www.drupal.org/project/drupal/releases/11.3.23"
+      "title": "Drupal 11.4.15 release notes and upgrade path for 11.3",
+      "url": "https://www.drupal.org/project/drupal/releases/11.4.15"
     },
     {
-      "title": "Drupal 10.6.23 release, 25 Nov 2026: security coverage until Drupal 11.5.0 in December 2026",
-      "url": "https://www.drupal.org/project/drupal/releases/10.6.23"
+      "title": "Drupal 10.6.24, final security release and known problems with nested references",
+      "url": "https://www.drupal.org/project/drupal/releases/10.6.24"
     },
     {
-      "title": "endoflife.date: Drupal release cycles and end-of-life dates",
+      "title": "Drupal core supported releases and maintenance dates",
+      "url": "https://www.drupal.org/project/drupal"
+    },
+    {
+      "title": "endoflife.date Drupal release history",
       "url": "https://endoflife.date/drupal"
     }
   ]
