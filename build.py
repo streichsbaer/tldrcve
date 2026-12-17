@@ -299,6 +299,8 @@ def mini_meter(scare: float, zones: list = None) -> str:
 
 def exploit_label(c: dict) -> tuple:
     status = c["status"]["exploit"]
+    if status == "none" and c["status"].get("exploit_unverified"):
+        return "part", "Public code reported, working exploit unverified"
     if status == "none" and c.get("advisory_id") and not c["cves"]:
         return "no", "No public exploit described in the advisory"
     return EXPLOIT_LABELS[status]
@@ -2265,6 +2267,8 @@ def editor_checks(all_c: list) -> list:
             if (not isinstance(ids, list) or not ids or any(i not in c["cves"] for i in ids)
                     or len(set(ids)) != len(ids)):
                 warnings.append(f'{c["slug"]}: kev.cves must list distinct CVEs from this page')
+        if c["status"].get("exploit_unverified") and c["status"].get("exploit") != "none":
+            warnings.append(f'{c["slug"]}: exploit_unverified requires exploit none')
         if c["status"].get("attempts_only") and c["status"].get("attacks") != "none":
             warnings.append(f'{c["slug"]}: attempts_only conflicts with confirmed attacks')
         if c["status"].get("mitigation_only") and (c.get("verdict") != "now" or c.get("fixed_in") or is_incident(c)):
@@ -2576,7 +2580,7 @@ def page_data(c: dict) -> dict:
 
 
 def status_qualifiers(s: dict) -> dict:
-    return {key: s[key] for key in ("attempts_only", "mitigation_only") if s.get(key)}
+    return {key: s[key] for key in ("attempts_only", "mitigation_only", "exploit_unverified") if s.get(key)}
 
 
 def index_row(c: dict) -> dict:
