@@ -1,0 +1,29 @@
+{
+  "id": "wechat-android",
+  "name": "WeChat on Android",
+  "about": "WeChat for Android on Google Play. Version 8.0.80 includes the app fixes for BADFRIEND.",
+  "feed": null,
+  "latest_from": [
+    "https://play.google.com/store/apps/details?id=com.tencent.mm&hl=en"
+  ],
+  "filter": "wechat",
+  "checked": "2026-12-18",
+  "lines": [
+    {
+      "line": "Google Play",
+      "key": "play",
+      "latest": "8.0.80"
+    }
+  ],
+  "older": "If you use WeChat 8.0.79, update unless you can confirm you have the special build 8301 with the fixes. This listing covers Google Play only.",
+  "sources": [
+    {
+      "title": "Google Play, WeChat for Android and version notes",
+      "url": "https://play.google.com/store/apps/details?id=com.tencent.mm&hl=en"
+    },
+    {
+      "title": "Citizen Lab, BADFRIEND findings, Android tests and disclosure timeline",
+      "url": "https://citizenlab.ca/research/candirus-zero-click-exploit-against-android-wechat-users/"
+    }
+  ]
+}

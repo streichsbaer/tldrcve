@@ -42,6 +42,7 @@ INCIDENT_TYPES = {
     "entra-device-code-phishing": "Device code phishing",
     "hashicorp-ci-hack": "Unauthorised access",
     "hexpm-break-in": "Unauthorised access",
+    "keenadu-android": "Supply chain attack",
     "latitude-sh-incident": "Infrastructure compromise",
     "mailbird-malware": "Supply chain attack",
     "onepassword-breach": "Customer data breach",
@@ -52,6 +53,7 @@ INCIDENT_TYPES = {
     "redis-cloud-breach": "Customer data breach",
     "sap-github-incident": "Suspicious activity",
     "todoist-breach": "Customer data breach",
+    "yotpo-breach": "Third-party data breach",
 }
 
 CSS = """

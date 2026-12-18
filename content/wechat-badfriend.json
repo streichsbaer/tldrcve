@@ -1,0 +1,179 @@
+{
+  "slug": "wechat-badfriend",
+  "name": "WeChat on Android",
+  "product": "WeChat for Android",
+  "aliases": [
+    "badfriend",
+    "candiru",
+    "wechat",
+    "weixin",
+    "zero-click",
+    "spyware",
+    "friend request",
+    "cve-2026-51936",
+    "sqlcipher",
+    "citizen lab"
+  ],
+  "cves": [],
+  "disclosed": "2026-12-17",
+  "updated": "2026-12-18",
+  "recheck": "2026-12-19",
+  "verdict": "if",
+  "tile_line": "A friend request could run code inside WeChat.",
+  "tldr": "An attacker could run code inside WeChat on Android even if you ignored a friend request. Citizen Lab verified that Tencent had blocked the attack by 10 Oct 2026. Update older copies of WeChat or Weixin on Android.",
+  "summary": "Citizen Lab linked the attack, called BADFRIEND, to spyware maker Candiru. It combined two server flaws with four Android app bugs to run code with WeChat’s permissions. The researchers demonstrated it, but the logs they found do not confirm a victim’s phone was compromised.",
+  "status": {
+    "exploit": "demonstrated",
+    "attacks": "none",
+    "kev": null,
+    "scare": 2.8,
+    "suspected_attempts": true
+  },
+  "status_cite": {
+    "exploit": [
+      1,
+      2
+    ],
+    "attacks": [
+      1,
+      2
+    ],
+    "kev": [
+      8
+    ]
+  },
+  "affected": [
+    {
+      "label": "You used WeChat or Weixin on Android before the server fix",
+      "text": "These checks concern past exposure. By 10 Oct 2026, Citizen Lab had verified that server changes blocked the attack. The Record reports fixes for both apps. Citizen Lab tested WeChat on Android. Its version numbers below apply only to WeChat. These findings do not establish the same risk on iPhones.",
+      "cite": [
+        1,
+        2
+      ]
+    },
+    {
+      "label": "Your app lacked the fixes",
+      "text": "Citizen Lab reproduced the attack on Google Play version 8.0.77 and a website build of 8.0.79. A special 8.0.79 build numbered 8301 had fixes on 8 Oct 2026. If you see 8.0.79 and cannot confirm the build, update. The first regular release with the fixes was 8.0.80 on 28 Oct 2026.",
+      "cite": [
+        1
+      ]
+    },
+    {
+      "label": "A malicious friend request reached your account",
+      "text": "You did not have to accept the request or follow a link. Citizen Lab found that the last step worked most reliably when someone who had used a mini app reopened WeChat or brought it back on screen. That did not happen automatically on a fresh install with a new account. Other common actions in WeChat could also trigger it.",
+      "cite": [
+        1,
+        2
+      ]
+    }
+  ],
+  "do": [
+    {
+      "label": "Update WeChat on Android",
+      "text": "Install the latest update from your usual official source. In Google Play, tap your profile icon, then Manage apps & device. Under Updates available, tap See details and choose Update next to WeChat. If your organization manages the app, ask it to confirm the fixes.",
+      "cite": [
+        1,
+        3,
+        4,
+        9
+      ],
+      "versions": [
+        "wechat-android"
+      ]
+    },
+    {
+      "label": "If you use Weixin on Android",
+      "text": "Get the latest Android update from Tencent’s official Weixin site. The Google Play version shown here applies only to WeChat. The Record reports fixes for both apps.",
+      "cite": [
+        2,
+        10
+      ]
+    },
+    {
+      "label": "What changed on the servers",
+      "text": "Citizen Lab reported the flaws on 1 Oct 2026 and verified by 10 Oct that the server changes blocked this attack. Tencent told The Record the impact was limited and it had implemented a full fix. The app update also fixes bugs on your phone.",
+      "cite": [
+        1,
+        2
+      ]
+    },
+    {
+      "label": "What the evidence shows",
+      "text": "On 6 Oct 2026, Citizen Lab told Tencent it had evidence of active exploitation. Logs showed launches against numbers in Israel, Finland, China and Yemen. Citizen Lab says the server may have been used for development, testing or demonstrations. The logs do not establish that anyone’s phone was compromised. The researchers reproduced the attack themselves. Neither cited report offers a complete working exploit to download.",
+      "cite": [
+        1,
+        2
+      ]
+    },
+    {
+      "label": "If you think someone targeted you",
+      "text": "An update cannot tell you what happened before you installed it. If you suspect targeting because of your journalism, activism or human rights work, we recommend contacting Access Now’s free Digital Security Helpline from a trusted device.",
+      "cite": [
+        1,
+        5
+      ]
+    },
+    {
+      "label": "Why a database fix appears in the report",
+      "text": "One of the six bugs was CVE-2026-51936 in SQLCipher, a database library bundled with WeChat. The library fixed it in 4.15.0, but WeChat used an older copy. That identifier covers only the library flaw. WeChat users get the fix by updating the app.",
+      "cite": [
+        1,
+        6,
+        7
+      ]
+    }
+  ],
+  "fixed_in": {
+    "wechat-android": {
+      "play": "8.0.80"
+    }
+  },
+  "sources": [
+    {
+      "title": "Citizen Lab, BADFRIEND findings, Android tests and disclosure timeline",
+      "url": "https://citizenlab.ca/research/candirus-zero-click-exploit-against-android-wechat-users/"
+    },
+    {
+      "title": "The Record, Tencent response and the role of friend requests",
+      "url": "https://therecord.media/spyware-maker-candiru-developed-zero-click-exploit-targeting-wechat"
+    },
+    {
+      "title": "Google Play, WeChat for Android and version notes",
+      "url": "https://play.google.com/store/apps/details?id=com.tencent.mm&hl=en"
+    },
+    {
+      "title": "Google Play Help, how to update Android apps",
+      "url": "https://support.google.com/googleplay/answer/113412?hl=en"
+    },
+    {
+      "title": "Access Now, Digital Security Helpline for civil society",
+      "url": "https://www.accessnow.org/help/"
+    },
+    {
+      "title": "CVE record for the SQLCipher component flaw",
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-51936"
+    },
+    {
+      "title": "Zetetic, SQLCipher 4.15.0 security fix",
+      "url": "https://www.zetetic.net/blog/2026/04/28/sqlcipher-4.15.0-release/"
+    },
+    {
+      "title": "CISA, Known Exploited Vulnerabilities catalog",
+      "url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json"
+    },
+    {
+      "title": "WeChat, official download options",
+      "url": "https://www.wechat.com/en/"
+    },
+    {
+      "title": "Tencent, official Weixin downloads for Android",
+      "url": "https://weixin.qq.com/"
+    }
+  ],
+  "changes": [
+    {
+      "date": "2026-12-18",
+      "text": "Published."
+    }
+  ]
+}
