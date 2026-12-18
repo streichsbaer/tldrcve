@@ -1,0 +1,312 @@
+{
+  "slug": "keycloak-broker",
+  "name": "Keycloak login",
+  "aliases": [
+    "identity broker",
+    "identity brokering",
+    "single sign-on",
+    "sso",
+    "red hat build of keycloak",
+    "rhbk",
+    "rh-sso",
+    "post broker login",
+    "mfa bypass",
+    "account takeover",
+    "webauthn passwordless",
+    "passkey"
+  ],
+  "cves": [
+    "CVE-2026-127227",
+    "CVE-2026-114461"
+  ],
+  "product": "Keycloak",
+  "disclosed": "2026-12-15",
+  "updated": "2026-12-18",
+  "verdict": "if",
+  "tile_line": "Two login flaws can let users steal accounts.",
+  "tldr": "A user can take over another Keycloak account without the victim’s password. We found no confirmed attacks in the sources checked. Update now if you use external sign-in or passwordless WebAuthn, including passkeys on the default login form.",
+  "summary": "Both flaws let login checks for one person count toward another person’s sign-in. Through an external login, an attacker could even take over a realm administrator’s account. Check passwordless sign-in separately, even in realms with only local users.",
+  "status": {
+    "exploit": "none",
+    "exploit_unverified": true,
+    "attacks": "none",
+    "kev": null,
+    "no_login": false,
+    "needs": "a valid external account and the target’s username for the broker flaw, or low-level privileges for the passwordless flaw",
+    "scare": 2.9
+  },
+  "status_cite": {
+    "exploit": [
+      1,
+      13,
+      14,
+      16,
+      17,
+      20,
+      21,
+      22
+    ],
+    "attacks": [
+      1,
+      12,
+      13,
+      14,
+      16,
+      19,
+      20,
+      21
+    ],
+    "kev": [
+      12
+    ],
+    "no_login": [
+      1,
+      16,
+      18,
+      19
+    ]
+  },
+  "affected": [
+    {
+      "label": "Keycloak handles sign-in for one of your apps",
+      "text": "Check with the team that runs single sign-on, even if the app lives elsewhere. Ask whether it uses Keycloak or Red Hat Single Sign-On and which realm handles your users. A realm is a group of users and applications with its own login rules. If neither product handles your logins, this flaw does not apply.",
+      "cite": [
+        1,
+        3,
+        8
+      ]
+    },
+    {
+      "label": "Your realm uses external sign-in or passwordless WebAuthn",
+      "text": "In each realm, check Identity providers for external logins. Under Authentication, look for flows that use WebAuthn Passwordless Authenticator. Also check the Enable Passkeys switch under Realm Settings > Login. The default login form can offer passkeys without a separate authenticator step. If passkeys are enabled, verify that your build includes the fix.",
+      "cite": [
+        1,
+        3,
+        16,
+        18,
+        19
+      ]
+    },
+    {
+      "label": "The running server lacks the update",
+      "text": "Check each deployed server or container against its distributor’s advisory. Keycloak identifies the external login issue in 26.8.2 and lists both fixes in 26.8.3. Its release notes give no full range for earlier community builds. For a hosted or bundled copy, ask the supplier to confirm both fixes.",
+      "cite": [
+        1,
+        2,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        16,
+        23,
+        24,
+        25
+      ]
+    }
+  ],
+  "do": [
+    {
+      "label": "Update the login service",
+      "text": "For community Keycloak, upgrade to 26.8.3. The release fixes several other flaws, including a token exchange bypass (CVE-2026-133222). For the Red Hat build, apply 26.4.19 or 26.6.10 on the corresponding branch. For Red Hat Single Sign-On 7.6, apply 7.6.15. Use the matching package or image advisory and verify the running build on every node.",
+      "cite": [
+        1,
+        2,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        15,
+        16,
+        23,
+        24,
+        25
+      ],
+      "versions": [
+        "keycloak"
+      ]
+    },
+    {
+      "label": "External sign-in (CVE-2026-127227)",
+      "text": "Keycloak can accept a login from another service. Red Hat says an attacker needs a valid account through that service and the target’s username. The attacker can then sign in as a local user, even a realm administrator, without the victim’s password or second factor.",
+      "cite": [
+        1,
+        3,
+        18
+      ]
+    },
+    {
+      "label": "Passwordless sign-in (CVE-2026-114461)",
+      "text": "A user with limited privileges can take over another account through the WebAuthn Passwordless Authenticator. This flaw lets the user switch identities during login and bypass the victim’s security checks. Update even if your realm has no external identity provider. Red Hat’s CVE record rates this flaw Important, while its security statement calls it Critical. Both describe account takeover.",
+      "cite": [
+        2,
+        3,
+        16,
+        19
+      ]
+    },
+    {
+      "label": "Why Red Hat lists unaffected builds",
+      "text": "The CVE record includes the repaired releases. For example, Red Hat lists its new 26.6.10 build as unaffected and also lists affected 26.6 images with exceptions for updated builds. Check the exact package or image you run.",
+      "cite": [
+        1,
+        5,
+        7
+      ]
+    },
+    {
+      "label": "Check custom login steps",
+      "text": "The shared fix stops login progress from carrying over when the selected user changes. If you maintain custom authenticators, review the upgrade guide and test flows that change the selected user.",
+      "cite": [
+        2,
+        10,
+        11,
+        16
+      ]
+    },
+    {
+      "label": "Look for unexpected administrator activity",
+      "text": "Review saved user and admin events for unfamiliar logins, role changes and changes to identity providers. Check which events you recorded. A missing log entry alone cannot rule out misuse. If you suspect misuse, we recommend ending affected sessions and checking the connected apps. Signing everyone out of a realm leaves outstanding access tokens valid until they expire.",
+      "cite": [
+        1,
+        3
+      ]
+    },
+    {
+      "label": "What we know about attacks",
+      "text": "The CVE record and GitHub advisory for the external login flaw link to public reports, including an exploitation guide. We could not verify working exploit code or confirm attacks for either flaw. As of 18 Dec, CIRCL listed all 22 external login sightings and the one passwordless sighting as “seen”, a category that includes mentions. Neither CVE appeared in CISA’s 17 Dec exploited list.",
+      "cite": [
+        1,
+        12,
+        13,
+        14,
+        16,
+        17,
+        20,
+        21,
+        22
+      ]
+    }
+  ],
+  "changes": [
+    {
+      "date": "2026-12-18",
+      "text": "Published."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Red Hat CVE record, required account, impact and affected packages",
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-127227"
+    },
+    {
+      "title": "Keycloak 26.8.3, issues 56244 and 56248",
+      "url": "https://www.keycloak.org/2026/12/keycloak-2683-released"
+    },
+    {
+      "title": "Keycloak Server Administration Guide, identity providers, sessions and audit events",
+      "url": "https://www.keycloak.org/docs/latest/server_admin/"
+    },
+    {
+      "title": "Red Hat build of Keycloak 26.4.19, package update",
+      "url": "https://access.redhat.com/errata/RHSA-2026:115617"
+    },
+    {
+      "title": "Red Hat build of Keycloak 26.6.10, package update",
+      "url": "https://access.redhat.com/errata/RHSA-2026:115628"
+    },
+    {
+      "title": "Red Hat build of Keycloak 26.4.19, OpenShift images",
+      "url": "https://access.redhat.com/errata/RHSA-2026:115616"
+    },
+    {
+      "title": "Red Hat build of Keycloak 26.6.10, OpenShift images",
+      "url": "https://access.redhat.com/errata/RHSA-2026:115627"
+    },
+    {
+      "title": "Red Hat Single Sign-On 7.6.15, security update",
+      "url": "https://access.redhat.com/errata/RHSA-2026:115640"
+    },
+    {
+      "title": "Red Hat Single Sign-On 7.6.15, OpenShift image",
+      "url": "https://access.redhat.com/errata/RHSA-2026:115641"
+    },
+    {
+      "title": "Keycloak fix for both login flaws, binding the authentication session to one user",
+      "url": "https://github.com/keycloak/keycloak/commit/af9472e700d3d63fef7aa6cbebf183c7a19e2890"
+    },
+    {
+      "title": "Keycloak Upgrading Guide, custom authenticators and session resets",
+      "url": "https://www.keycloak.org/docs/latest/upgrading/"
+    },
+    {
+      "title": "CISA Known Exploited Vulnerabilities catalog, checked 18 Dec 2026",
+      "url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json"
+    },
+    {
+      "title": "CIRCL Vulnerability-Lookup, references and sighting categories",
+      "url": "https://vulnerability.circl.lu/vuln/cve-2026-127227"
+    },
+    {
+      "title": "CIRCL sightings checked on 18 Dec 2026",
+      "url": "https://vulnerability.circl.lu/api/sighting/?vuln_id=cve-2026-127227&date_from=1970-01-01"
+    },
+    {
+      "title": "Keycloak downloads, current community release",
+      "url": "https://www.keycloak.org/downloads"
+    },
+    {
+      "title": "Red Hat, separate WebAuthn passwordless login flaw",
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-114461"
+    },
+    {
+      "title": "GitHub advisory database, GHSA identifier and public references",
+      "url": "https://github.com/advisories/GHSA-rhfc-r2wr-85hh"
+    },
+    {
+      "title": "Red Hat, external login and target username requirements",
+      "url": "https://access.redhat.com/security/cve/CVE-2026-127227"
+    },
+    {
+      "title": "Red Hat, passwordless login impact and attacker privileges",
+      "url": "https://access.redhat.com/security/cve/CVE-2026-114461"
+    },
+    {
+      "title": "CIRCL, WebAuthn sightings checked on 18 Dec 2026",
+      "url": "https://vulnerability.circl.lu/api/sighting/?vuln_id=cve-2026-114461&date_from=1970-01-01"
+    },
+    {
+      "title": "CIRCL, WebAuthn references and sighting categories",
+      "url": "https://vulnerability.circl.lu/vuln/cve-2026-114461"
+    },
+    {
+      "title": "GitHub advisory database, WebAuthn identifier",
+      "url": "https://api.github.com/advisories?cve_id=CVE-2026-114461"
+    },
+    {
+      "title": "Red Hat Single Sign-On 7.6.15 for Enterprise Linux 7",
+      "url": "https://access.redhat.com/errata/RHSA-2026:115635"
+    },
+    {
+      "title": "Red Hat Single Sign-On 7.6.15 for Enterprise Linux 8",
+      "url": "https://access.redhat.com/errata/RHSA-2026:115636"
+    },
+    {
+      "title": "Red Hat Single Sign-On 7.6.15 for Enterprise Linux 9",
+      "url": "https://access.redhat.com/errata/RHSA-2026:115637"
+    }
+  ],
+  "ghsa": [
+    "GHSA-rhfc-r2wr-85hh",
+    "GHSA-77pf-798h-5vj8"
+  ],
+  "fixed_in": {
+    "keycloak": {
+      "26": "26.8.3"
+    }
+  },
+  "recheck": "2026-12-19"
+}

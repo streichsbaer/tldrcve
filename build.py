@@ -312,6 +312,8 @@ def exploit_label(c: dict) -> tuple:
 
 
 def attack_label(status: dict) -> tuple:
+    if status.get("suspected_attempts"):
+        return "part", "Suspected attempts, no confirmed compromise"
     if status.get("attempts_only"):
         return "part", "Probes seen, exploitation unconfirmed"
     return ATTACK_LABELS[status["attacks"]]
@@ -1965,7 +1967,7 @@ def how_page() -> str:
       <div class="pane__head"><h2>Verdicts</h2></div>
       <dl class="defs">
         <dt><span class="verdict verdict--now">Patch now</span></dt><dd>Working exploit or attacks seen, and common setups are exposed.</dd>
-        <dt><span class="verdict verdict--now">Harden now</span></dt><dd>The same urgency applies when the vendor has hardening steps and is still working on a patch.</dd>
+        <dt><span class="verdict verdict--now">Harden now</span></dt><dd>No vendor patch is available. Take protective steps immediately. If support has ended, move to a supported version.</dd>
         <dt><span class="verdict verdict--if">Patch now if…</span></dt><dd>Serious, but only under conditions we list. Each page shows you how to check them.</dd>
         <dt><span class="verdict verdict--cycle">Next cycle</span></dt><dd>Real, but hard to reach or low impact. Patch on your normal schedule.</dd>
         <dt><span class="verdict verdict--watch">Watching</span></dt><dd>People are talking about it, but too little is known to act on. We say what would change that, and update the page when it does.</dd>
@@ -1979,6 +1981,7 @@ def how_page() -> str:
         <dt>Public exploit code is out</dt><dd>Working code anyone can download. A blog post or video doesn't count, and neither do the fake exploits that show up after every big CVE.</dd>
         <dt>Shown working</dt><dd>A researcher demonstrated it, but hasn't published the code.</dd>
         <dt>Attacks seen in the wild</dt><dd>A credible report from the vendor, CISA or a named security team.</dd>
+        <dt>Suspected attempts, no confirmed compromise</dt><dd>A vendor or security team reports possible attempts to exploit the flaw. It has not confirmed that anyone broke in.</dd>
         <dt>Probes seen, exploitation unconfirmed</dt><dd>Researchers saw traffic that could be scanning. They could not confirm successful exploitation.</dd>
         <dt>On CISA's exploited list</dt><dd>We show the due date from CISA's <a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog">Known Exploited Vulnerabilities</a> catalog. US federal civilian agencies use <a href="https://www.cisa.gov/news-events/directives/bod-26-04-prioritizing-security-updates-based-risk#table1">CISA's timeline</a> to determine each system's deadline. It depends on public exposure, whether attackers can automate the attack and how much control they could gain. After the catalog due date, we show when CISA added the flaw.</dd>
       </dl>
@@ -2343,6 +2346,9 @@ def editor_checks(all_c: list) -> list:
                 warnings.append(f'{c["slug"]}: kev.cves must list distinct CVEs from this page')
         if c["status"].get("exploit_unverified") and c["status"].get("exploit") != "none":
             warnings.append(f'{c["slug"]}: exploit_unverified requires exploit none')
+        if c["status"].get("suspected_attempts") and (
+                c["status"].get("attacks") != "none" or c["status"].get("attempts_only") or is_incident(c) or is_topic(c)):
+            warnings.append(f'{c["slug"]}: suspected_attempts requires a vulnerability with attacks none and no attempts_only')
         if c["status"].get("attempts_only") and c["status"].get("attacks") != "none":
             warnings.append(f'{c["slug"]}: attempts_only conflicts with confirmed attacks')
         if c["status"].get("mitigation_only") and (c.get("verdict") != "now" or c.get("fixed_in") or is_incident(c)):
@@ -2654,7 +2660,7 @@ def page_data(c: dict) -> dict:
 
 
 def status_qualifiers(s: dict) -> dict:
-    return {key: s[key] for key in ("attempts_only", "mitigation_only", "exploit_unverified") if s.get(key)}
+    return {key: s[key] for key in ("attempts_only", "suspected_attempts", "mitigation_only", "exploit_unverified") if s.get(key)}
 
 
 def index_row(c: dict) -> dict:

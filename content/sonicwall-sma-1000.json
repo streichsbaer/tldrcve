@@ -1,0 +1,165 @@
+{
+  "slug": "sonicwall-sma-1000",
+  "name": "SonicWall SMA 1000",
+  "aliases": [
+    "sonicwall",
+    "sma1000",
+    "sma 1000",
+    "6210",
+    "7210",
+    "8200v",
+    "snwlid-2026-0024",
+    "12.4.3-04052",
+    "vpn",
+    "management api"
+  ],
+  "cves": [
+    "CVE-2026-152654"
+  ],
+  "product": "Secure Mobile Access 1000",
+  "disclosed": "2026-12-17",
+  "updated": "2026-12-18",
+  "verdict": "if",
+  "tile_line": "No login needed to change gateway settings.",
+  "tldr": "Anyone who can reach an affected SonicWall SMA 1000 management interface can change settings without a login. SonicWall reports suspected attempts and no confirmed compromise. Restrict access now and apply the hotfix as soon as it’s available.",
+  "summary": "The flaw affects the management console’s programming interface. Attackers could read the appliance configuration and may take control of the operating system if they can also reach Secure Shell (SSH).",
+  "status": {
+    "exploit": "none",
+    "attacks": "none",
+    "suspected_attempts": true,
+    "kev": null,
+    "no_login": true,
+    "scare": 2.9
+  },
+  "status_cite": {
+    "exploit": [
+      1,
+      7,
+      8
+    ],
+    "attacks": [
+      1
+    ],
+    "kev": [
+      6
+    ],
+    "no_login": [
+      1,
+      2
+    ]
+  },
+  "affected": [
+    {
+      "label": "You run an affected SMA 1000 model",
+      "text": "Check for a 6210, 7210 or 8200v. SonicWall excludes the SMA 100 line and the SSL VPN feature on its firewalls.",
+      "cite": [
+        1
+      ]
+    },
+    {
+      "label": "You run vulnerable 12.4 firmware",
+      "text": "In the Appliance Management Console (AMC), open System Status or Maintenance and check the hotfixes link. SonicWall lists 12.4.3-03670 and older 12.4 builds as affected. It excludes 12.5.0-03082 and earlier 12.5 builds. If your build is outside these ranges and the fix is unclear, ask SonicWall to verify it and keep access restricted.",
+      "cite": [
+        1,
+        2,
+        4
+      ]
+    },
+    {
+      "label": "Someone untrusted can reach management",
+      "text": "Check firewall rules for management on TCP port 8443, including internal routes. A public VPN page alone cannot tell you whether the management interface is exposed. On a single interface, verify that the firewall limits management to trusted networks. Blocking SSH alone still leaves the management flaw reachable.",
+      "cite": [
+        1,
+        2,
+        3
+      ]
+    }
+  ],
+  "do": [
+    {
+      "label": "Restrict both services immediately",
+      "text": "Use an upstream firewall to allow management on TCP 8443 only from trusted admin networks. Block inbound SSH on TCP 22 or allow only specific admin addresses. Attackers can change the appliance’s own SSH settings. These restrictions reduce exposure while you arrange the update.",
+      "cite": [
+        1,
+        3
+      ]
+    },
+    {
+      "label": "Check whether the hotfix is available",
+      "text": "SonicWall lists 12.4.3-04052 or later on the 12.4 line as fixed. The same advisory calls for an immediate upgrade and says to install the fix “once it is released”. Check MySonicWall for the file now. We could not verify availability behind the login. We’ll check again on 19 Dec 2026.",
+      "cite": [
+        1,
+        5
+      ]
+    },
+    {
+      "label": "Install as soon as available",
+      "text": "In AMC, go to System Configuration > Maintenance, then Update under System software updates. Select the correct file and click Install Update. Plan for an automatic restart and verify the version on the AMC home page afterwards.",
+      "cite": [
+        1,
+        4,
+        5
+      ]
+    },
+    {
+      "label": "Check for access before the update",
+      "text": "Review appliance and central logs, especially if management was ever reachable from untrusted networks. Look for management requests that succeeded without an admin login, unexpected configuration exports, unfamiliar SSH keys or logins, and changes to allowed hosts, accounts, startup scripts or scheduled tasks. We recommend preserving the logs and investigating any unexplained changes.",
+      "cite": [
+        1
+      ]
+    },
+    {
+      "label": "What SonicWall reported",
+      "text": "SonicWall says it was told of suspected attempts. It has not confirmed successful exploitation on customer systems. We found no public exploit code in the advisory. As of 18 Dec, both CIRCL sightings were tagged “seen”, which includes ordinary mentions. Neither was tagged as a published proof of concept. CISA’s 17 Dec exploited list omitted this CVE.",
+      "cite": [
+        1,
+        6,
+        7,
+        8
+      ]
+    }
+  ],
+  "changes": [
+    {
+      "date": "2026-12-18",
+      "text": "Published."
+    }
+  ],
+  "sources": [
+    {
+      "title": "SonicWall SNWLID-2026-0024, affected models, hotfix, suspected attempts and compromise checks",
+      "url": "https://psirt.global.sonicwall.com/vuln-detail/SNWLID-2026-0024"
+    },
+    {
+      "title": "SonicWall CVE record, management access and impact",
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-152654"
+    },
+    {
+      "title": "SonicWall, securing management and remote access",
+      "url": "https://www.sonicwall.com/support/knowledge-base/sma-1000-best-practices-securing-the-network-configuration-on-sma-cms/kA1VN0000000GL00AM"
+    },
+    {
+      "title": "SonicWall, checking the installed version and hotfixes",
+      "url": "https://www.sonicwall.com/support/technical-documentation/docs/sma_1000-12-4-admin_guide/Content/Administration/System-Administration/upgrading-rolling-back-or-resetting-the-system.htm"
+    },
+    {
+      "title": "SonicWall, installing system updates and verifying the restart",
+      "url": "https://www.sonicwall.com/support/technical-documentation/docs/sma_1000-12-4-admin_guide/Content/Administration/System-Administration/installing-system-updates.htm"
+    },
+    {
+      "title": "CISA Known Exploited Vulnerabilities catalog, checked 18 Dec 2026",
+      "url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json"
+    },
+    {
+      "title": "CIRCL Vulnerability-Lookup, references and sighting categories",
+      "url": "https://vulnerability.circl.lu/vuln/cve-2026-152654"
+    },
+    {
+      "title": "CIRCL sightings checked on 18 Dec 2026",
+      "url": "https://vulnerability.circl.lu/api/sighting/?vuln_id=cve-2026-152654&date_from=1970-01-01"
+    }
+  ],
+  "advisory_id": "SNWLID-2026-0024",
+  "recheck": "2026-12-19",
+  "versions_skip": "SonicWall names a fixed build but also describes release as pending. We could not verify download availability and will check again on 19 Dec 2026."
+}
