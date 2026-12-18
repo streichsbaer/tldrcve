@@ -42,6 +42,8 @@ INCIDENT_TYPES = {
     "entra-device-code-phishing": "Device code phishing",
     "hashicorp-ci-hack": "Unauthorised access",
     "hexpm-break-in": "Unauthorised access",
+    "ghostbroker": "Mobile malware",
+    "hostelworld-breach": "Booking data breach",
     "keenadu-android": "Supply chain attack",
     "latitude-sh-incident": "Infrastructure compromise",
     "mailbird-malware": "Supply chain attack",
@@ -324,7 +326,8 @@ def product_card(v, n_bugs):
     lines = [(l["line"], l["latest"], False) for l in build.safe_lines(v)] + [(u["line"], build.fix_label(u), True) for u in v.get("unfixed", [])]
     fixed = [x for x in lines if not x[2]]
     nofix = [x for x in lines if x[2]]
-    shown = fixed[:4] + nofix[:1] if nofix else fixed[:5]
+    limit = 6 if v["id"] == "grafana" else 5
+    shown = fixed[:4] + nofix[:1] if nofix else fixed[:limit]
     chips = "".join(f'<span class="chip{" nofix" if nf else ""}"><span>{html.escape(a)}</span><b>{html.escape(b)}</b></span>'
                     for a, b, nf in shown)
     if len(lines) > len(shown):

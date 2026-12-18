@@ -1,0 +1,211 @@
+{
+  "slug": "ghostbroker",
+  "name": "GhostBroker",
+  "product": "AuroraEx",
+  "aliases": [
+    "auroraex",
+    "auratunnel",
+    "darkswordbroker",
+    "android",
+    "ios",
+    "iphone",
+    "crypto wallets",
+    "ghostlock",
+    "dirty frag",
+    "vitremote",
+    "cve-2026-43499",
+    "cve-2026-43284",
+    "cve-2025-43520"
+  ],
+  "cves": [],
+  "disclosed": "2026-12-17",
+  "updated": "2026-12-18",
+  "recheck": "2026-12-19",
+  "verdict": "if",
+  "status": {
+    "exploit": "none",
+    "attacks": "seen",
+    "kev": null,
+    "scare": 2.9,
+    "campaign_used_public_exploits": true
+  },
+  "changes": [
+    {
+      "date": "2026-12-18",
+      "text": "Published."
+    }
+  ],
+  "kind": "incident",
+  "orgs": [
+    {
+      "name": "Research by ESET",
+      "url": "https://www.eset.com/blog/en/research/trading-trouble-ghostbroker-roots-android-devices-darkswordbroker-targets-ios/"
+    }
+  ],
+  "status_cite": {
+    "exploit": [
+      1
+    ],
+    "attacks": [
+      1,
+      2
+    ],
+    "kev": [
+      3
+    ]
+  },
+  "incident": {
+    "checks": {
+      "confirmed": {
+        "state": "yes",
+        "cite": [
+          1,
+          2
+        ]
+      },
+      "taken": {
+        "state": "no",
+        "cite": [
+          1,
+          2
+        ]
+      },
+      "reach": {
+        "state": "yes",
+        "cite": [
+          1,
+          2
+        ]
+      },
+      "entry": {
+        "state": "yes",
+        "cite": [
+          1,
+          2
+        ]
+      },
+      "contained": {
+        "state": "unknown",
+        "cite": [
+          1,
+          2
+        ]
+      }
+    }
+  },
+  "root_cause": {
+    "tags": [
+      "known-bug"
+    ],
+    "text": "The fake investment platform offered apps outside the official stores. The iPhone app targeted a bug Apple had already fixed and had a second way to reach app data. The Android app was in circulation before Google published its November 2026 security bulletin.",
+    "cite": [
+      1,
+      4,
+      5
+    ]
+  },
+  "tile_line": "Malicious trading and VPN apps target crypto wallets.",
+  "tldr": "A fake investment site offered apps that can take control of Android phones or steal wallet data on iPhones. ESET saw few detections. If you installed AURORAEX or AuraTunnel from AuroraEx, remove it and secure your accounts from another device.",
+  "summary": "ESET found two malicious apps on the invitation-only AuroraEx platform. On vulnerable Android phones, GhostBroker could show the operator your screen and let them control it. AuraTunnel worked as a free iPhone VPN, but also carried DarkSwordBroker, which targeted saved credentials, Apple Notes and data from more than 150 wallet apps.",
+  "timeline": [
+    {
+      "date": "2026-10-30",
+      "who": "record",
+      "text": "Someone submitted the Android app to VirusTotal. ESET estimates distribution began in late October 2026.",
+      "cite": [
+        1
+      ]
+    },
+    {
+      "date": "2026-11-02",
+      "who": "record",
+      "text": "ESET found the Android sample on VirusTotal the day Google published its security bulletin. The same investment platform also offered AuraTunnel for iPhones.",
+      "cite": [
+        1,
+        4
+      ]
+    },
+    {
+      "date": "2026-12-17",
+      "who": "record",
+      "text": "ESET published its findings. The figure of more than 150 counts wallet apps targeted. The reports do not confirm theft from a particular victim, establish the number of people affected or say whether the campaign has ended.",
+      "cite": [
+        1,
+        2
+      ]
+    }
+  ],
+  "affected": [
+    {
+      "label": "Check what you installed from AuroraEx",
+      "text": "On Android, look for AURORAEX. On iPhone, look for AuraTunnel, advertised as a free virtual private network (VPN). A visit to the site alone does not establish a phone infection. Our advice if you sent money or shared credentials is to check your accounts even if you never installed an app.",
+      "cite": [
+        1,
+        2
+      ]
+    }
+  ],
+  "do": [
+    {
+      "label": "On Android, remove AURORAEX and restart",
+      "text": "In Settings, open Security, then Device admin apps. Deactivate AURORAEX. In Accessibility, disable “vitRemote remote control”. Uninstall AURORAEX, then restart the phone. Menu names vary by device. ESET found that the app’s elevated access was temporary.",
+      "cite": [
+        1
+      ]
+    },
+    {
+      "label": "On iPhone, delete AuraTunnel",
+      "text": "Touch and hold AuraTunnel, choose Remove App, then Delete App. If you installed a developer profile for it, go to Settings, General, VPN & Device Management. Remove only the profile linked to AuraTunnel.",
+      "cite": [
+        1
+      ]
+    },
+    {
+      "label": "Protect your money from a trusted device",
+      "text": "Removal cannot undo theft. Change passwords, turn on two-step verification where available and check transactions for unauthorized activity. ESET advises anyone with exposed cryptocurrency wallets to transfer assets to a new wallet created on a clean device.",
+      "cite": [
+        1
+      ]
+    },
+    {
+      "label": "Check the Android security patch level",
+      "text": "Install available Android updates and check for a security patch level of 5 Nov 2026 or later. It covers CVE-2026-43499 and CVE-2026-43284. ESET says Google Play Protect covers known versions of GhostBroker when enabled on devices with Google Play services.",
+      "cite": [
+        1,
+        4
+      ]
+    },
+    {
+      "label": "Update iOS after removing AuraTunnel",
+      "text": "Open Settings, General, Software Update and install the latest available iOS update. Apple fixed CVE-2025-43520 in iOS 26.1 and 18.7.2. CISA listed that flaw in March 2026. ESET found a separate way the app could reach wallet data. An update alone cannot rule out exposure or replace removing the app.",
+      "cite": [
+        1,
+        3,
+        5
+      ]
+    }
+  ],
+  "versions_skip": "This campaign distributed malicious apps to remove. System updates alone cannot recover stolen data or funds.",
+  "sources": [
+    {
+      "title": "ESET, AuroraEx findings and removal instructions",
+      "url": "https://www.eset.com/blog/en/research/trading-trouble-ghostbroker-roots-android-devices-darkswordbroker-targets-ios/"
+    },
+    {
+      "title": "BleepingComputer, GhostBroker and DarkSwordBroker coverage",
+      "url": "https://www.bleepingcomputer.com/news/security/new-ghostbroker-android-malware-uses-133-exploits-to-root-devices/"
+    },
+    {
+      "title": "CISA, exploitation listing for the separate Apple flaw",
+      "url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json"
+    },
+    {
+      "title": "Android, November 2026 security bulletin",
+      "url": "https://source.android.com/docs/security/bulletin/2026/2026-11-01.html"
+    },
+    {
+      "title": "Apple, iOS 26.1 security fixes",
+      "url": "https://support.apple.com/en-us/125632"
+    }
+  ]
+}

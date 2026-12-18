@@ -304,6 +304,10 @@ def mini_meter(scare: float, zones: list = None) -> str:
 
 def exploit_label(c: dict) -> tuple:
     status = c["status"]["exploit"]
+    if c["status"].get("code_availability_unknown"):
+        return "part", "Shown working, code availability unknown"
+    if c["status"].get("campaign_used_public_exploits"):
+        return "yes", "Campaign used public exploits"
     if status == "none" and c["status"].get("exploit_unverified"):
         return "part", "Public code reported, working exploit unverified"
     if status == "none" and c.get("advisory_id") and not c["cves"]:
@@ -1980,6 +1984,7 @@ def how_page() -> str:
         <dt>Works without logging in</dt><dd>The attacker needs no account, password or certificate.</dd>
         <dt>Public exploit code is out</dt><dd>Working code anyone can download. A blog post or video doesn't count, and neither do the fake exploits that show up after every big CVE.</dd>
         <dt>Shown working</dt><dd>A researcher demonstrated it, but hasn't published the code.</dd>
+        <dt>Shown working, code availability unknown</dt><dd>Researchers demonstrated the flaw. We could not establish whether anyone can download the code.</dd>
         <dt>Attacks seen in the wild</dt><dd>A credible report from the vendor, CISA or a named security team.</dd>
         <dt>Suspected attempts, no confirmed compromise</dt><dd>A vendor or security team reports possible attempts to exploit the flaw. It has not confirmed that anyone broke in.</dd>
         <dt>Probes seen, exploitation unconfirmed</dt><dd>Researchers saw traffic that could be scanning. They could not confirm successful exploitation.</dd>
@@ -2011,6 +2016,7 @@ def how_page() -> str:
       <div class="pane__body"><p>Each answer has a source. We mark containment as unconfirmed when the evidence is unclear.</p></div>
       <dl class="defs">
 {checks}
+        <dt>Campaign used public exploits</dt><dd>This feed label means the attackers used publicly available exploit code. The malware itself may still be private.</dd>
       </dl>
     </section>
 
@@ -2346,6 +2352,13 @@ def editor_checks(all_c: list) -> list:
                 warnings.append(f'{c["slug"]}: kev.cves must list distinct CVEs from this page')
         if c["status"].get("exploit_unverified") and c["status"].get("exploit") != "none":
             warnings.append(f'{c["slug"]}: exploit_unverified requires exploit none')
+        if c["status"].get("code_availability_unknown") and (
+                c["status"].get("exploit") != "demonstrated" or is_incident(c) or is_topic(c)):
+            warnings.append(f'{c["slug"]}: code_availability_unknown requires a demonstrated vulnerability')
+        if c["status"].get("campaign_used_public_exploits") and (
+                not is_incident(c) or c["status"].get("attacks") != "seen" or
+                c["status"].get("exploit") != "none" or c["status"].get("exploit_unverified")):
+            warnings.append(f'{c["slug"]}: campaign_used_public_exploits requires a confirmed incident with exploit none and no exploit_unverified')
         if c["status"].get("suspected_attempts") and (
                 c["status"].get("attacks") != "none" or c["status"].get("attempts_only") or is_incident(c) or is_topic(c)):
             warnings.append(f'{c["slug"]}: suspected_attempts requires a vulnerability with attacks none and no attempts_only')
@@ -2660,7 +2673,9 @@ def page_data(c: dict) -> dict:
 
 
 def status_qualifiers(s: dict) -> dict:
-    return {key: s[key] for key in ("attempts_only", "suspected_attempts", "mitigation_only", "exploit_unverified") if s.get(key)}
+    keys = ("attempts_only", "suspected_attempts", "mitigation_only", "exploit_unverified",
+            "code_availability_unknown", "campaign_used_public_exploits")
+    return {key: s[key] for key in keys if s.get(key)}
 
 
 def index_row(c: dict) -> dict:

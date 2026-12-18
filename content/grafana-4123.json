@@ -1,0 +1,263 @@
+{
+  "slug": "grafana-4123",
+  "name": "Grafana link flaw",
+  "product": "Grafana",
+  "aliases": [
+    "grafana oss",
+    "grafana enterprise",
+    "image renderer",
+    "open redirect",
+    "cross-site scripting",
+    "xss",
+    "ssrf",
+    "grafana labs"
+  ],
+  "cves": [
+    "CVE-2025-4123"
+  ],
+  "disclosed": "2025-05-21",
+  "updated": "2026-12-18",
+  "recheck": "2026-12-19",
+  "verdict": "now",
+  "status": {
+    "exploit": "none",
+    "attacks": "seen",
+    "kev": {
+      "added": "2026-12-16",
+      "due": "2026-12-30"
+    },
+    "scare": 3.4,
+    "exploit_unverified": true
+  },
+  "changes": [
+    {
+      "date": "2026-12-18",
+      "text": "Published."
+    }
+  ],
+  "ghsa": [
+    "GHSA-q53q-gxq9-mgrj"
+  ],
+  "news": "2026-12-16",
+  "tile_line": "Attackers can hijack accounts with a link.",
+  "tldr": "Opening a malicious Grafana link can let an attacker take over your account. CISA added the bug to its catalog of known attacks in December 2026. If you run Grafana yourself, check for the May 2025 fix and upgrade any vulnerable servers now.",
+  "summary": "A link can redirect the browser to a malicious plugin that runs code as the user. With Grafana Image Renderer installed, an attacker could also read resources the server can reach. Grafana says the browser attack needs no Editor permissions and works if anonymous access is enabled.",
+  "status_cite": {
+    "exploit": [
+      6,
+      7
+    ],
+    "attacks": [
+      1
+    ],
+    "kev": [
+      1
+    ]
+  },
+  "affected": [
+    {
+      "label": "You run Grafana yourself",
+      "text": "Check who operates the service. Grafana says its open source and Enterprise editions were affected. Grafana Cloud was unaffected, and Amazon Managed Grafana and Azure Managed Grafana confirmed their services were secure when Grafana announced the fix.",
+      "cite": [
+        2,
+        3
+      ]
+    },
+    {
+      "label": "Your server lacks the May 2025 fix",
+      "text": "Grafana traced the flaw back to at least version 8. Earlier versions remain uncertain. The command below reports the local tool’s version. Where available, check the running server’s version in the Health API response at `/api/health`. Check distribution packages for backported fixes. Debian lists its unstable source package as unfixed.",
+      "cite": [
+        2,
+        4,
+        8,
+        9,
+        18
+      ],
+      "cmd": "grafana cli -v"
+    }
+  ],
+  "do": [
+    {
+      "label": "Upgrade vulnerable Grafana servers now",
+      "text": "Back up the configuration, plugins and database. Follow Grafana’s upgrade guide and verify each running server after the upgrade. Move older installations to a supported line. The builds below also address a separate signup flaw, CVE-2026-88965, on servers that allow users to sign up.",
+      "cite": [
+        2,
+        4,
+        10,
+        11,
+        12,
+        13,
+        14,
+        18,
+        19,
+        20
+      ],
+      "versions": [
+        "grafana"
+      ]
+    },
+    {
+      "label": "If you cannot upgrade immediately",
+      "text": "Grafana says enabling its recommended Content Security Policy blocks the browser attack. Check that the policy is enforced. Grafana 12.0.0 shipped with it switched off. The advisory gives no assurance that this protects the image renderer.",
+      "cite": [
+        2,
+        3,
+        15,
+        16
+      ]
+    },
+    {
+      "label": "Check older releases against the correct list",
+      "text": "Grafana shipped security builds on 21 May 2025. The regular releases with the fix were 10.4.19, 11.2.10, 11.3.7, 11.4.5, 11.5.5, 11.6.2 and 12.0.1. These lines no longer receive updates. On the Grafana Safe Versions page, “Fixed in” shows the earliest stable build Grafana lists for each supported line. All of those builds already contained this fix.",
+      "cite": [
+        2,
+        4,
+        12,
+        14,
+        19,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26
+      ]
+    },
+    {
+      "label": "Why some scanners may disagree",
+      "text": "The CVE record starts affected ranges at the very builds Grafana names as fixed. Grafana lists 10.4.18, 11.2.9, 11.3.6, 11.4.4, 11.5.4, 11.6.1 and 12.0.0 with the suffix `+security-01`. Docker tags use `-security-01` instead. The tagged 12.0.0 security build contains the fix.",
+      "cite": [
+        2,
+        3,
+        5,
+        17,
+        12
+      ]
+    },
+    {
+      "label": "What changed in December",
+      "text": "CISA listed the flaw as exploited on 16 Dec 2026. GitHub links to reported exploit code and CIRCL lists reports of public demonstrations. We could not verify that a download works. The evidence of attacks comes from CISA.",
+      "cite": [
+        1,
+        6,
+        7
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "CISA, exploitation listing and dates for CVE-2025-4123",
+      "url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json"
+    },
+    {
+      "title": "Grafana, initial scope and security releases on 21 May 2025",
+      "url": "https://grafana.com/blog/grafana-security-release-high-severity-security-fix-for-cve-2025-4123/"
+    },
+    {
+      "title": "Grafana, advisory and image renderer risk",
+      "url": "https://grafana.com/security/security-advisories/cve-2025-4123/"
+    },
+    {
+      "title": "Grafana, regular releases with the fix",
+      "url": "https://grafana.com/blog/2025/05/23/grafana-security-release-medium-and-high-severity-security-fixes-for-cve-2025-4123-and-cve-2025-3580/"
+    },
+    {
+      "title": "CVE record, conflicting affected ranges",
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2025-4123"
+    },
+    {
+      "title": "GitHub advisory, references for CVE-2025-4123",
+      "url": "https://api.github.com/advisories?cve_id=CVE-2025-4123"
+    },
+    {
+      "title": "CIRCL, reports by type for CVE-2025-4123",
+      "url": "https://vulnerability.circl.lu/api/sighting/?vuln_id=cve-2025-4123&date_from=1970-01-01"
+    },
+    {
+      "title": "Grafana, command to check the installed version",
+      "url": "https://grafana.com/docs/grafana/latest/administration/cli/"
+    },
+    {
+      "title": "Debian, Grafana package status",
+      "url": "https://security-tracker.debian.org/tracker/CVE-2025-4123"
+    },
+    {
+      "title": "Grafana, backup instructions",
+      "url": "https://grafana.com/docs/grafana/latest/administration/back-up-grafana/"
+    },
+    {
+      "title": "Grafana, upgrade guides",
+      "url": "https://grafana.com/docs/grafana/latest/upgrade-guide/"
+    },
+    {
+      "title": "Grafana, support policy",
+      "url": "https://grafana.com/docs/grafana/latest/upgrade-guide/when-to-upgrade/"
+    },
+    {
+      "title": "Grafana, stable releases on GitHub",
+      "url": "https://github.com/grafana/grafana/releases"
+    },
+    {
+      "title": "endoflife.date, Grafana support dates",
+      "url": "https://endoflife.date/grafana"
+    },
+    {
+      "title": "Grafana, security policy guidance",
+      "url": "https://grafana.com/docs/grafana/latest/setup-grafana/configure-security/configure-security-hardening/"
+    },
+    {
+      "title": "Grafana 12.0.0, default settings",
+      "url": "https://raw.githubusercontent.com/grafana/grafana/v12.0.0/conf/defaults.ini"
+    },
+    {
+      "title": "Grafana, changes in the 12.0.0 security build",
+      "url": "https://api.github.com/repos/grafana/grafana/compare/v12.0.0...v12.0.0%2Bsecurity-01"
+    },
+    {
+      "title": "Grafana, Health API and example response",
+      "url": "https://grafana.com/docs/grafana/latest/developer-resources/api-reference/http-api/api-legacy/other/"
+    },
+    {
+      "title": "Grafana, stable release history",
+      "url": "https://grafana.com/api/grafana/versions"
+    },
+    {
+      "title": "Grafana, separate signup flaw CVE-2026-88965",
+      "url": "https://grafana.com/security/security-advisories/cve-2026-88965/"
+    },
+    {
+      "title": "Grafana 13.4.0, redirect handling in the release source",
+      "url": "https://raw.githubusercontent.com/grafana/grafana/v13.4.0/pkg/api/static/static.go"
+    },
+    {
+      "title": "Grafana 13.3.0, redirect handling in the release source",
+      "url": "https://raw.githubusercontent.com/grafana/grafana/v13.3.0/pkg/api/static/static.go"
+    },
+    {
+      "title": "Grafana 13.2.0, redirect handling in the release source",
+      "url": "https://raw.githubusercontent.com/grafana/grafana/v13.2.0/pkg/api/static/static.go"
+    },
+    {
+      "title": "Grafana 13.1.0, redirect handling in the release source",
+      "url": "https://raw.githubusercontent.com/grafana/grafana/v13.1.0/pkg/api/static/static.go"
+    },
+    {
+      "title": "Grafana 13.0.1, redirect handling in the release source",
+      "url": "https://raw.githubusercontent.com/grafana/grafana/v13.0.1/pkg/api/static/static.go"
+    },
+    {
+      "title": "Grafana 12.4.0, redirect handling in the release source",
+      "url": "https://raw.githubusercontent.com/grafana/grafana/v12.4.0/pkg/api/static/static.go"
+    }
+  ],
+  "fixed_in": {
+    "grafana": {
+      "13.4": "13.4.0",
+      "13.3": "13.3.0",
+      "13.2": "13.2.0",
+      "13.1": "13.1.0",
+      "13.0": "13.0.1",
+      "12.4": "12.4.0"
+    }
+  }
+}
