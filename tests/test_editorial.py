@@ -66,6 +66,15 @@ class Urgency(unittest.TestCase):
 
 
 class Versions(unittest.TestCase):
+    def test_grafana_card_shows_six_supported_lines(self):
+        lines = [dict(key=k, line=k, latest=k + ".1") for k in ("13.4", "13.3", "13.2", "13.1", "13.0", "12.4")]
+        product = dict(id="grafana", name="Grafana", lines=lines)
+        card = cards.product_card(product, 1)
+        for line in lines:
+            self.assertIn(line["latest"], card)
+        self.assertNotIn("+1 more", card)
+        self.assertIn("+1 more", cards.product_card(dict(product, id="sample"), 1))
+
     def test_scheduled_release_keeps_all_builds_visible_until_verified(self):
         lines = [dict(key=k, line=k, latest=k + ".12") for k in ("8.6", "8.5", "8.4", "8.3", "8.2")]
         pending = {"line": "8.2 to 8.6", "keys": [l["key"] for l in lines], "pages": ["notice"],
@@ -210,6 +219,39 @@ class EvidenceLabels(unittest.TestCase):
                 page["status"].update(attacks="none", suspected_attempts=True)
                 warnings = build.editor_checks([page])
                 self.assertTrue(any("suspected_attempts" in w for w in warnings))
+
+    def test_demonstration_with_unknown_code_availability(self):
+        self.page["status"].update(exploit="demonstrated", attacks="none")
+        self.assertIn("Shown working, code not public", build.checklist(self.page))
+        self.page["status"]["code_availability_unknown"] = True
+        label = "Shown working, code availability unknown"
+        self.assertIn(label, build.checklist(self.page))
+        self.assertNotIn("code not public", build.checklist(self.page))
+        self.assertIn(("exploit", label), build.feed_entries([self.page], weeks=False)[0]["tags"])
+        self.assertTrue(build.index_row(self.page)["code_availability_unknown"])
+
+    def test_campaign_exploits_are_scoped_to_incident_feeds(self):
+        self.page["kind"] = "incident"
+        self.assertIn(("exploit", "No public exploit"), build.feed_entries([self.page], weeks=False)[0]["tags"])
+        self.page["status"]["campaign_used_public_exploits"] = True
+        tags = build.feed_entries([self.page], weeks=False)[0]["tags"]
+        self.assertIn(("exploit", "Campaign used public exploits"), tags)
+        self.assertNotIn(("exploit", "No public exploit"), tags)
+        self.assertTrue(build.index_row(self.page)["campaign_used_public_exploits"])
+
+    def test_exploit_qualifiers_reject_conflicting_status(self):
+        for slug, key, changes in (
+            ("onepassword-autofill", "code_availability_unknown", {"exploit": "public"}),
+            ("onepassword-autofill", "campaign_used_public_exploits", {"exploit": "none", "attacks": "seen"}),
+            ("ghostbroker", "code_availability_unknown", {"exploit": "demonstrated"}),
+            ("ghostbroker", "campaign_used_public_exploits", {"attacks": "none"}),
+            ("ghostbroker", "campaign_used_public_exploits", {"exploit_unverified": True}),
+        ):
+            with self.subTest(slug=slug, key=key, changes=changes):
+                page = json.loads((build.ROOT / "content" / f"{slug}.json").read_text())
+                page["status"] = dict(self.page["status"], **changes)
+                page["status"][key] = True
+                self.assertTrue(any(key in w for w in build.editor_checks([page])))
 
     def test_unverified_public_code_keeps_attack_status(self):
         self.page["status"]["exploit_unverified"] = True

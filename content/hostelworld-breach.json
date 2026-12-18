@@ -1,0 +1,195 @@
+{
+  "slug": "hostelworld-breach",
+  "name": "Hostelworld breach",
+  "product": "Hostelworld",
+  "aliases": [
+    "hostelworld",
+    "hostels",
+    "booking data",
+    "whatsapp",
+    "travel scam",
+    "phishing",
+    "reservations",
+    "payment scam"
+  ],
+  "cves": [],
+  "disclosed": "2026-12-16",
+  "updated": "2026-12-18",
+  "recheck": "2026-12-19",
+  "verdict": "if",
+  "status": {
+    "exploit": "none",
+    "attacks": "seen",
+    "kev": null,
+    "scare": 2.8
+  },
+  "changes": [
+    {
+      "date": "2026-12-18",
+      "text": "Published."
+    }
+  ],
+  "kind": "incident",
+  "orgs": [
+    {
+      "name": "Hostelworld",
+      "url": "https://www.hostelworld.com/"
+    }
+  ],
+  "status_cite": {
+    "exploit": [
+      1
+    ],
+    "attacks": [
+      1,
+      2
+    ],
+    "kev": [
+      3
+    ]
+  },
+  "incident": {
+    "checks": {
+      "confirmed": {
+        "state": "yes",
+        "cite": [
+          1,
+          2
+        ]
+      },
+      "taken": {
+        "state": "yes",
+        "cite": [
+          1,
+          2
+        ]
+      },
+      "reach": {
+        "state": "yes",
+        "cite": [
+          1,
+          2
+        ]
+      },
+      "entry": {
+        "state": "part",
+        "cite": [
+          1,
+          2
+        ]
+      },
+      "contained": {
+        "state": "unknown",
+        "cite": [
+          1,
+          2
+        ]
+      }
+    }
+  },
+  "root_cause": {
+    "tags": [
+      "vendor-flaw"
+    ],
+    "text": "Hostelworld told guests and properties that someone exploited a weakness in its own booking systems. The notices do not describe the flaw. They say Hostelworld fixed it within hours of identifying it, without saying when it found it or confirming that all access had ended.",
+    "cite": [
+      1
+    ]
+  },
+  "tile_line": "Scammers used real bookings to ask for card details.",
+  "tldr": "A Hostelworld breach exposed guest contact and booking details. Scammers are using real stay dates in WhatsApp payment requests. Ignore urgent payment links and check your booking directly with Hostelworld or the hostel.",
+  "summary": "Hostelworld’s notices list names, email addresses, phone numbers, booking dates and properties. Researcher Joshua Rogers also saw exact arrival and departure dates in scam messages. Hostelworld says the breach exposed no passwords, payment details or banking information.",
+  "timeline": [
+    {
+      "date": "2026-12-10",
+      "who": "record",
+      "text": "According to the notices published by Rogers, someone exploited a weakness in Hostelworld’s systems to access booking information.",
+      "cite": [
+        1,
+        2
+      ]
+    },
+    {
+      "date": "2026-12-12",
+      "who": "record",
+      "text": "Rogers reports that guests began receiving WhatsApp messages with their names, hostels and stay dates. He saw matching contact details on a fake payment page. Scammers had obtained real booking data. How many records they copied and how much money guests lost, if any, remain unclear.",
+      "cite": [
+        1,
+        2
+      ]
+    },
+    {
+      "date": "2026-12-15",
+      "who": "record",
+      "text": "Hostelworld support told Rogers that morning it had found no evidence pointing to its systems. By evening he had seen a notice to properties confirming a flaw at Hostelworld.",
+      "cite": [
+        1
+      ]
+    },
+    {
+      "date": "2026-12-16",
+      "who": "record",
+      "text": "Guests had begun receiving notices. Hostelworld said it had notified Ireland’s data protection authority and stepped up monitoring. BleepingComputer reported no public count of affected guests or date range for the bookings.",
+      "cite": [
+        1,
+        2
+      ]
+    }
+  ],
+  "affected": [
+    {
+      "label": "Check for a notice about your booking",
+      "text": "Look for a Hostelworld notice about the 10 Dec incident. If you are unsure, open Hostelworld yourself and contact its Help Centre. A message with the right property and dates does not prove who sent it.",
+      "cite": [
+        1,
+        2,
+        4
+      ]
+    }
+  ],
+  "do": [
+    {
+      "label": "If you entered payment details, call your bank now",
+      "text": "BleepingComputer advises contacting your bank immediately and cancelling the payment card. If you only clicked the link, check bank and card statements and report unfamiliar transactions to your bank immediately.",
+      "cite": [
+        1,
+        2
+      ]
+    },
+    {
+      "label": "Verify payment requests independently",
+      "text": "Hostelworld says neither it nor its partner properties ask for urgent payment details by WhatsApp or email. Avoid links and attachments. Use contact details you look up yourself. Report and block the WhatsApp sender.",
+      "cite": [
+        1,
+        2,
+        4
+      ]
+    },
+    {
+      "label": "If you work at a hostel",
+      "text": "Direct guests to the Hostelworld Help Centre. If someone asks you to verify an account or change bank details, leave the message unanswered and contact your account manager through your usual channel.",
+      "cite": [
+        1
+      ]
+    }
+  ],
+  "versions_skip": "Hostelworld addressed the issue on its service. Guests and properties need to check messages and transactions.",
+  "sources": [
+    {
+      "title": "Joshua Rogers, Hostelworld guest and property notices and timeline",
+      "url": "https://joshua.hu/hostelworld-confirms-hacked-data-breach"
+    },
+    {
+      "title": "BleepingComputer, public report on 16 Dec and payment advice",
+      "url": "https://www.bleepingcomputer.com/news/security/hostelworld-data-breach-exposes-guest-bookings-contact-details/"
+    },
+    {
+      "title": "CISA, Known Exploited Vulnerabilities catalog",
+      "url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json"
+    },
+    {
+      "title": "CISA, how to recognize and report phishing",
+      "url": "https://www.cisa.gov/secure-our-world/recognize-and-report-phishing"
+    }
+  ]
+}

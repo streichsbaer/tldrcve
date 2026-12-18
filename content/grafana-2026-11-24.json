@@ -21,7 +21,7 @@
   ],
   "product": "Grafana",
   "disclosed": "2026-11-24",
-  "updated": "2026-12-12",
+  "updated": "2026-12-18",
   "verdict": "if",
   "tile_line": "Login page decrypts leaked secrets; needs a stolen copy.",
   "tldr": "Three Grafana bugs can expose credentials or let an Editor delete other people's snapshots. We found no reported attacks. Update self-managed Grafana and check who could test contact points or access backups.",
@@ -50,7 +50,7 @@
   "affected": [
     {
       "label": "Self-managed Grafana with the login bug",
-      "text": "Grafana lists affected releases starting with 6.1.6 for CVE-2026-88960. Update OSS or Enterprise to at least 12.4.16, 13.0.14, 13.1.11, 13.2.7 or 13.3.2 on the corresponding line. This checklist covers the login bug. The other two have different conditions below.",
+      "text": "Grafana lists affected releases starting with 6.1.6 for CVE-2026-88960. Update OSS or Enterprise to at least 12.4.16, 13.0.14, 13.1.11, 13.2.7, 13.3.2 or 13.4.0 on the corresponding line. This checklist covers the login bug. The other two have different conditions below.",
       "cite": [
         1,
         5,
@@ -79,7 +79,7 @@
   "do": [
     {
       "label": "Update Grafana",
-      "text": "Use 13.3.2, 13.2.7, 13.1.11, 13.0.14 or 12.4.16 or later on the corresponding line. The 13.3 line already had the snapshot fix. On 12.3 or older, move to a supported line.",
+      "text": "Use 13.4.0, 13.3.2, 13.2.7, 13.1.11, 13.0.14 or 12.4.16 or later on the corresponding line. Grafana 13.4.0 includes all three fixes. The 13.3 line already had the snapshot fix. On 12.3 or older, move to a supported line.",
       "cite": [
         1,
         5,
@@ -134,6 +134,7 @@
   ],
   "fixed_in": {
     "grafana": {
+      "13.4": "13.4.0",
       "13.3": "13.3.2",
       "13.2": "13.2.7",
       "13.1": "13.1.11",
@@ -221,6 +222,11 @@
     }
   ],
   "changes": [
+    {
+      "date": "2026-12-18",
+      "text": "Added Grafana 13.4.0 to the versions that include all three November fixes.",
+      "minor": true
+    },
     {
       "date": "2026-12-12",
       "text": "Grafana identified all three bugs. The contact point issue requires permission to test a contact point, which Editors have by default. Added affected ranges and the link to an earlier snapshot fix.",

@@ -9,52 +9,66 @@
     "https://grafana.com/docs/grafana/latest/upgrade-guide/when-to-upgrade/"
   ],
   "filter": "grafana",
-  "checked": "2026-12-03",
+  "checked": "2026-12-18",
   "lines": [
+    {
+      "line": "13.4",
+      "key": "13.4",
+      "latest": "13.4.0",
+      "released": "2026-12-08"
+    },
     {
       "line": "13.3",
       "key": "13.3",
-      "latest": "13.3.2",
-      "released": "2026-11-24"
+      "latest": "13.3.3",
+      "released": "2026-12-08"
     },
     {
       "line": "13.2",
       "key": "13.2",
-      "latest": "13.2.7",
-      "released": "2026-11-24"
+      "latest": "13.2.8",
+      "released": "2026-12-08"
     },
     {
       "line": "13.1",
       "key": "13.1",
-      "latest": "13.1.11",
-      "released": "2026-11-24"
+      "latest": "13.1.12",
+      "released": "2026-12-08"
     },
     {
       "line": "13.0",
       "key": "13.0",
-      "latest": "13.0.14",
-      "released": "2026-11-24"
+      "latest": "13.0.15",
+      "released": "2026-12-08"
     },
     {
       "line": "12.4",
       "key": "12.4",
-      "latest": "12.4.16",
-      "released": "2026-11-24"
+      "latest": "12.4.17",
+      "released": "2026-12-08"
     }
   ],
-  "older": "Grafana supports each minor release for 9 months, and the last minor release of a major version (12.4) for 15 months. Older lines, such as 12.3, get no more patches: upgrade to a supported line.",
+  "older": "Grafana supports each minor release for 9 months and the final minor release of a major version for 15 months. This longer period applies to 12.4. Move from 12.3 and earlier to a supported line.",
   "sources": [
     {
-      "title": "GitHub: Grafana releases, 24 Nov 2026 security releases 13.3.2, 13.2.7, 13.1.11, 13.0.14 and 12.4.16",
+      "title": "Grafana releases on GitHub, 8 Dec 2026",
       "url": "https://github.com/grafana/grafana/releases"
     },
     {
-      "title": "Grafana docs: support policy, 9 months per minor release, 15 months for the last minor of a major",
+      "title": "Grafana, release dates and stable builds",
+      "url": "https://grafana.com/api/grafana/versions"
+    },
+    {
+      "title": "Grafana, support periods for minor releases",
       "url": "https://grafana.com/docs/grafana/latest/upgrade-guide/when-to-upgrade/"
     },
     {
-      "title": "endoflife.date: Grafana release cycles and end-of-life dates",
+      "title": "endoflife.date, Grafana release cycles and support dates",
       "url": "https://endoflife.date/grafana"
+    },
+    {
+      "title": "Grafana, 8 Dec fixes for the separate signup flaw CVE-2026-88965",
+      "url": "https://grafana.com/security/security-advisories/cve-2026-88965/"
     }
   ]
 }
