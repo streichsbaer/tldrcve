@@ -14,7 +14,9 @@
     "david jones",
     "liverpool fc",
     "sportscraft",
-    "saba"
+    "saba",
+    "indigo",
+    "lumene"
   ],
   "cves": [],
   "product": "Yotpo",
@@ -24,7 +26,7 @@
       "url": "https://www.yotpo.com/"
     }
   ],
-  "disclosed": "2026-12-17",
+  "disclosed": "2026-12-14",
   "updated": "2026-12-18",
   "verdict": "if",
   "status": {
@@ -36,13 +38,13 @@
   "changes": [
     {
       "date": "2026-12-18",
-      "text": "Published."
+      "text": "Published and updated with Indigo’s warning. Corrected the disclosure date to 14 Dec. Lumene says an intruder downloaded customer data and Yotpo blocked the route the intruder used."
     }
   ],
   "recheck": "2026-12-19",
-  "tile_line": "A breach exposed shoppers’ contact details.",
-  "tldr": "A breach at Yotpo exposed shoppers’ contact details and may also have exposed what they bought. Scammers could use real orders to fake delivery or rewards messages. Open the store’s site yourself to check before paying or sharing information.",
-  "summary": "Stores use Yotpo to collect product reviews and run loyalty programs. A store can pass order details to Yotpo even if you have never heard of it. According to ABC News, Yotpo said no credit card details, bank details or passwords were stolen.",
+  "tile_line": "An intruder copied shoppers’ contact details.",
+  "tldr": "An intruder downloaded shoppers’ contact details from Yotpo. Scammers may also know what you bought, depending on the store. Open the store’s site yourself to check unexpected delivery or rewards messages before paying or sharing information.",
+  "summary": "Stores use Yotpo for product reviews and loyalty programs and may share order details with it. In an email quoted by Global News, Indigo said the intruder did not access customers’ payment information or purchase history. According to ABC News, Yotpo said no credit card details, bank details or passwords were stolen.",
   "sources": [
     {
       "title": "ABC News Australia, Yotpo statements, retailer notices and advice for shoppers",
@@ -63,6 +65,18 @@
     {
       "title": "Yotpo, authentication options and the Shopify Admin exception",
       "url": "https://support.yotpo.com/docs/signing-into-your-yotpo-account-using-multi-factor-authentication-mfa"
+    },
+    {
+      "title": "Global News, Indigo’s customer email and warning about suspicious messages",
+      "url": "https://globalnews.ca/news/12194112/indigo-cyberattack/"
+    },
+    {
+      "title": "Lumene, customer data downloaded from Yotpo and how the company responded",
+      "url": "https://lumene.com/pages/security-incident-at-our-service-provider-yotpo"
+    },
+    {
+      "title": "Indigo, signing in with a one-time code",
+      "url": "https://help.indigo.ca/app/answers/detail/a_id/2298"
     }
   ],
   "incident": {
@@ -74,9 +88,9 @@
         ]
       },
       "taken": {
-        "state": "part",
+        "state": "yes",
         "cite": [
-          1
+          7
         ]
       },
       "reach": {
@@ -92,9 +106,10 @@
         ]
       },
       "contained": {
-        "state": "unknown",
+        "state": "yes",
         "cite": [
-          1
+          7,
+          6
         ]
       }
     }
@@ -103,9 +118,10 @@
     "tags": [
       "unknown"
     ],
-    "text": "Retailers shared shopper data with Yotpo for reviews and loyalty programs. LSKD confirmed unauthorized access to some customer data. The statements ABC News reported do not identify the way in or establish what anyone copied.",
+    "text": "Retailers shared shopper data with Yotpo for reviews and loyalty programs. LSKD confirmed unauthorized access to customer data. Lumene says an intruder downloaded data from one of Yotpo’s internal systems. Neither retailer explains how the intruder got in.",
     "cite": [
-      1
+      1,
+      7
     ]
   },
   "timeline": [
@@ -118,11 +134,35 @@
       ]
     },
     {
+      "date": "2026-12-13",
+      "who": "record",
+      "text": "Lumene says Yotpo confirmed that an intruder had downloaded data about some Lumene online shoppers. The notice does not date the download.",
+      "cite": [
+        7
+      ]
+    },
+    {
+      "date": "2026-12-14",
+      "who": "record",
+      "text": "Lumene published its notice. It said Yotpo had blocked the route the intruder used and added safeguards. Lumene changed all access keys linking its systems to Yotpo.",
+      "cite": [
+        7
+      ]
+    },
+    {
       "date": "2026-12-14",
       "who": "press",
-      "text": "ABC News reports that Yotpo said it had contained the breach. The report does not say whether Yotpo closed the entry point or how it verified containment.",
+      "text": "According to ABC News, Yotpo said it had contained the breach.",
       "cite": [
         1
+      ]
+    },
+    {
+      "date": "2026-12-15",
+      "who": "press",
+      "text": "Global News reported that Yotpo told Indigo about the breach on 12 Dec. Indigo said Yotpo had confirmed the unauthorized access had stopped.",
+      "cite": [
+        6
       ]
     },
     {
@@ -170,6 +210,22 @@
       "text": "Yotpo’s chief executive said the data could include names, email addresses, phone numbers, orders and products. Bonds listed names, email addresses and phone numbers. LSKD said the intruder did not access its customers’ billing or shipping addresses. Yotpo said no credit card details, bank details or passwords were stolen.",
       "cite": [
         1
+      ]
+    },
+    {
+      "label": "If you shop at Indigo",
+      "text": "Global News reports that Indigo warned of unauthorized access to some account holders’ names, email addresses and phone numbers. Indigo said the intruder did not compromise its systems or access Indigo.ca accounts, payment information or purchase history. To sign in, type Indigo.ca into your browser and enter the one-time email code there.",
+      "cite": [
+        6,
+        8,
+        3
+      ]
+    },
+    {
+      "label": "If you shop at Lumene",
+      "text": "Lumene lists names, email addresses and, for some shoppers, phone numbers. It says Yotpo ruled out payment card details, passwords and purchase history for those shoppers. If you gave payment details to a scammer, contact your bank immediately.",
+      "cite": [
+        7
       ]
     },
     {
