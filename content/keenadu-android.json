@@ -1,0 +1,187 @@
+{
+  "slug": "keenadu-android",
+  "kind": "incident",
+  "name": "Keenadu",
+  "aliases": [
+    "keenadu firmware",
+    "android malware",
+    "bsi",
+    "tablet backdoor",
+    "preinstalled malware"
+  ],
+  "cves": [],
+  "product": "Android tablets",
+  "orgs": [
+    {
+      "name": "German Federal Office for Information Security (BSI), issuing the warning",
+      "url": "https://www.bsi.bund.de/"
+    }
+  ],
+  "disclosed": "2026-02-17",
+  "updated": "2026-12-18",
+  "verdict": "now",
+  "status": {
+    "exploit": "none",
+    "attacks": "seen",
+    "kev": null,
+    "scare": 3.2
+  },
+  "changes": [
+    {
+      "date": "2026-12-18",
+      "text": "Published."
+    }
+  ],
+  "recheck": "2026-12-19",
+  "news": "2026-12-16",
+  "tile_line": "Some Android tablets shipped with a backdoor.",
+  "tldr": "Some Android tablets came with Keenadu malware that survives a factory reset. If Germany’s BSI warns you about your tablet, take it offline and change passwords on a clean device. Get clean firmware from the maker or replace the tablet.",
+  "summary": "The firmware backdoor can give attackers full control of a tablet, including access to messages and banking credentials. Germany’s Federal Office for Information Security (BSI) says German internet providers currently block the malware’s harmful activity by redirecting its traffic. The infection remains on the device.",
+  "sources": [
+    {
+      "title": "BSI, official warning, device checks and cleanup steps in German",
+      "url": "https://www.bsi.bund.de/DE/Themen/Verbraucherinnen-und-Verbraucher/Cyber-Sicherheitslage/Methoden-der-Cyber-Kriminalitaet/Botnetze/Steckbriefe-aktueller-Botnetze/Steckbriefe/Keenadu/keenadu_node.html"
+    },
+    {
+      "title": "BSI, 16 Dec announcement, traffic redirection and sample warning in German",
+      "url": "https://www.bsi.bund.de/DE/Service-Navi/Presse/Pressemitteilungen/Presse2026/260316_BSI_informiert_Betroffene_Keenadu.html"
+    },
+    {
+      "title": "Kaspersky, 17 Feb discovery and different ways Keenadu spreads",
+      "url": "https://www.kaspersky.com/about/press-releases/kaspersky-discovers-keenadu-a-multifaceted-android-malware-that-can-come-preinstalled-on-new-devices"
+    },
+    {
+      "title": "CISA, Known Exploited Vulnerabilities catalog",
+      "url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json"
+    }
+  ],
+  "incident": {
+    "checks": {
+      "confirmed": {
+        "state": "yes",
+        "cite": [
+          1,
+          2,
+          3
+        ]
+      },
+      "taken": {
+        "state": "part",
+        "cite": [
+          1,
+          2
+        ]
+      },
+      "reach": {
+        "state": "yes",
+        "cite": [
+          1,
+          2,
+          3
+        ]
+      },
+      "entry": {
+        "state": "part",
+        "cite": [
+          1,
+          3
+        ]
+      },
+      "contained": {
+        "state": "part",
+        "cite": [
+          1,
+          2
+        ]
+      }
+    }
+  },
+  "root_cause": {
+    "tags": [
+      "supply-chain"
+    ],
+    "text": "BSI believes the affected tablets already carried the backdoor when buyers received them. It suspects a compromise during manufacturing. Exactly where the malware entered the supply chain remains unclear.",
+    "cite": [
+      1,
+      3
+    ]
+  },
+  "timeline": [
+    {
+      "date": "2026-02-17",
+      "who": "record",
+      "text": "Kaspersky reported Keenadu in Android firmware, system apps and apps from official stores. The German warning covers the firmware infections on tablets.",
+      "cite": [
+        3,
+        1
+      ]
+    },
+    {
+      "date": "2026-12-16",
+      "who": "record",
+      "text": "BSI began displaying warnings on infected devices in Germany without reading users’ files. In May 2026 it had ordered German internet providers to redirect the malware’s traffic to BSI servers, cutting off the attackers’ control through those connections.",
+      "cite": [
+        1,
+        2
+      ]
+    }
+  ],
+  "status_cite": {
+    "exploit": [
+      1,
+      3
+    ],
+    "attacks": [
+      1,
+      2,
+      3
+    ],
+    "kev": [
+      4
+    ]
+  },
+  "affected": [
+    {
+      "label": "Check the warning on your Android tablet",
+      "text": "BSI says its pop-up identifies an infected tablet. It never asks you to click a link or enter a password or bank details. On a trusted device, type `www.bsi.bund.de/dok/keenadu` yourself and compare the warning with BSI’s example. A warning from your internet provider alone may not identify the device. Check which device is involved. Ask the manufacturer about your model if you are unsure.",
+      "cite": [
+        1,
+        2
+      ]
+    }
+  ],
+  "do": [
+    {
+      "label": "Disconnect the tablet",
+      "text": "Turn off Wi-Fi and mobile data. Stop using the tablet for banking, messages and sign-ins. The firmware backdoor can give attackers full control. BSI reports mainly ad fraud and says an infection alone cannot tell you whether anyone stole personal data.",
+      "cite": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "label": "Change passwords from a trusted device",
+      "text": "Change passwords saved on the tablet or used there. Start with your email, Google and banking accounts. Keep the new passwords off the tablet until you have cleaned it.",
+      "cite": [
+        1
+      ]
+    },
+    {
+      "label": "Ask the manufacturer for clean firmware",
+      "text": "A virus scan or factory reset cannot remove this version of Keenadu. Ask the manufacturer for a clean firmware update for your exact model and follow its instructions. If none is available or cleanup fails, retire the tablet and replace it.",
+      "cite": [
+        1,
+        2
+      ]
+    },
+    {
+      "label": "Check again before signing in",
+      "text": "This check only works on German networks that redirect Keenadu traffic to BSI. After installing clean firmware, reconnect without entering sensitive information. BSI says the next warning can appear no sooner than eight hours after the last one. If it comes back, the tablet is still infected. Disconnect again. Wait for at least two days online without another warning before using sensitive accounts.",
+      "cite": [
+        1
+      ]
+    }
+  ],
+  "versions_skip": "The manufacturer must supply clean firmware for the affected tablet model. BSI gives no universal build number."
+}

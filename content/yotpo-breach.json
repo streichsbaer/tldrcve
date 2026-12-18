@@ -1,0 +1,208 @@
+{
+  "slug": "yotpo-breach",
+  "kind": "incident",
+  "name": "Yotpo breach",
+  "aliases": [
+    "yotpo reviews",
+    "loyalty program",
+    "retail",
+    "retailer",
+    "kathmandu",
+    "rip curl",
+    "bonds",
+    "lskd",
+    "david jones",
+    "liverpool fc",
+    "sportscraft",
+    "saba"
+  ],
+  "cves": [],
+  "product": "Yotpo",
+  "orgs": [
+    {
+      "name": "Yotpo",
+      "url": "https://www.yotpo.com/"
+    }
+  ],
+  "disclosed": "2026-12-17",
+  "updated": "2026-12-18",
+  "verdict": "if",
+  "status": {
+    "exploit": "none",
+    "attacks": "seen",
+    "kev": null,
+    "scare": 2.7
+  },
+  "changes": [
+    {
+      "date": "2026-12-18",
+      "text": "Published."
+    }
+  ],
+  "recheck": "2026-12-19",
+  "tile_line": "A breach exposed shoppers’ contact details.",
+  "tldr": "A breach at Yotpo exposed shoppers’ contact details and may also have exposed what they bought. Scammers could use real orders to fake delivery or rewards messages. Open the store’s site yourself to check before paying or sharing information.",
+  "summary": "Stores use Yotpo to collect product reviews and run loyalty programs. A store can pass order details to Yotpo even if you have never heard of it. According to ABC News, Yotpo said no credit card details, bank details or passwords were stolen.",
+  "sources": [
+    {
+      "title": "ABC News Australia, Yotpo statements, retailer notices and advice for shoppers",
+      "url": "https://www.abc.net.au/news/2026-12-17/yotpo-data-breach-hits-major-retailers-kathmandu-ripcurl/107511614"
+    },
+    {
+      "title": "Yotpo, sign-in changes for merchant teams on 17 Dec",
+      "url": "https://status.yotpo.com/incidents/qw1sg9n5hjby"
+    },
+    {
+      "title": "CISA, how to verify unexpected messages about online orders",
+      "url": "https://www.cisa.gov/secure-our-world/recognize-and-report-phishing"
+    },
+    {
+      "title": "CISA, Known Exploited Vulnerabilities catalog",
+      "url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json"
+    },
+    {
+      "title": "Yotpo, authentication options and the Shopify Admin exception",
+      "url": "https://support.yotpo.com/docs/signing-into-your-yotpo-account-using-multi-factor-authentication-mfa"
+    }
+  ],
+  "incident": {
+    "checks": {
+      "confirmed": {
+        "state": "yes",
+        "cite": [
+          1
+        ]
+      },
+      "taken": {
+        "state": "part",
+        "cite": [
+          1
+        ]
+      },
+      "reach": {
+        "state": "yes",
+        "cite": [
+          1
+        ]
+      },
+      "entry": {
+        "state": "no",
+        "cite": [
+          1
+        ]
+      },
+      "contained": {
+        "state": "unknown",
+        "cite": [
+          1
+        ]
+      }
+    }
+  },
+  "root_cause": {
+    "tags": [
+      "unknown"
+    ],
+    "text": "Retailers shared shopper data with Yotpo for reviews and loyalty programs. LSKD confirmed unauthorized access to some customer data. The statements ABC News reported do not identify the way in or establish what anyone copied.",
+    "cite": [
+      1
+    ]
+  },
+  "timeline": [
+    {
+      "date": "2026-12-10",
+      "who": "press",
+      "text": "According to ABC News, Yotpo learned that someone claimed to have accessed its data. The report does not establish when access began.",
+      "cite": [
+        1
+      ]
+    },
+    {
+      "date": "2026-12-14",
+      "who": "press",
+      "text": "ABC News reports that Yotpo said it had contained the breach. The report does not say whether Yotpo closed the entry point or how it verified containment.",
+      "cite": [
+        1
+      ]
+    },
+    {
+      "date": "2026-12-17",
+      "who": "press",
+      "text": "ABC News reported that the breach affected retailers across Australia, New Zealand and the UK. Its list included Kathmandu, Rip Curl, Bonds, LSKD, David Jones and Liverpool FC.",
+      "cite": [
+        1
+      ]
+    },
+    {
+      "date": "2026-12-17",
+      "who": "record",
+      "text": "Yotpo announced mandatory multi-factor authentication for individual Yotpo logins. Its guide explains an exception for access through Shopify Admin.",
+      "cite": [
+        2,
+        5
+      ]
+    }
+  ],
+  "status_cite": {
+    "exploit": [
+      1
+    ],
+    "attacks": [
+      1
+    ],
+    "kev": [
+      4
+    ]
+  },
+  "affected": [
+    {
+      "label": "Check which store contacted you",
+      "text": "Look for a notice about Yotpo from a retailer you used. The data varies by store. A purchase alone cannot tell you whether your records were involved. If in doubt, contact the store directly using its official site.",
+      "cite": [
+        1,
+        3
+      ]
+    }
+  ],
+  "do": [
+    {
+      "label": "Check what your store shared",
+      "text": "Yotpo’s chief executive said the data could include names, email addresses, phone numbers, orders and products. Bonds listed names, email addresses and phone numbers. LSKD said the intruder did not access its customers’ billing or shipping addresses. Yotpo said no credit card details, bank details or passwords were stolen.",
+      "cite": [
+        1
+      ]
+    },
+    {
+      "label": "Verify messages about real orders",
+      "text": "Even a scammer may know what you bought. Ignore links in unexpected messages about deliveries, failed payments or loyalty rewards. Open the retailer’s site yourself and contact the store using the details there.",
+      "cite": [
+        1,
+        3
+      ]
+    },
+    {
+      "label": "If you shared a password",
+      "text": "Change it through the real site. Change it anywhere else you reused it. Never send a password or payment details in response to an unexpected message.",
+      "cite": [
+        1,
+        3
+      ]
+    },
+    {
+      "label": "If you sign in directly to Yotpo",
+      "text": "Use your usual sign-in page. Yotpo requires a second check for individual logins. Its guide lists an authenticator app, a biometric check such as a fingerprint, or an emailed code. Yotpo says it will never ask for your password or codes by email, chat or phone.",
+      "cite": [
+        2,
+        5
+      ]
+    },
+    {
+      "label": "If your team opens Yotpo through Shopify Admin",
+      "text": "By default, shared store access skips Yotpo’s login, second check and role restrictions. For Shopify stores with multiple teammates, first make sure each person has an active Yotpo account and the right role. Then choose Require Individual Yotpo Login in the Shopify access settings to enforce those checks.",
+      "cite": [
+        5
+      ]
+    }
+  ],
+  "versions_skip": "This is a breach at a hosted retail service. The shopper notices identify no software update."
+}
