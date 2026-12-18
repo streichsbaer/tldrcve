@@ -1,0 +1,181 @@
+{
+  "slug": "pingam-registration",
+  "name": "PingAM signup",
+  "aliases": [
+    "ping identity",
+    "forgerock",
+    "forgerock am",
+    "pingidm",
+    "forgeops",
+    "secadv202609",
+    "self-service registration",
+    "top level realm"
+  ],
+  "cves": [
+    "CVE-2026-133146"
+  ],
+  "product": "PingAM",
+  "disclosed": "2026-12-17",
+  "updated": "2026-12-18",
+  "verdict": "if",
+  "tile_line": "Exploited. Signup can grant extra privileges.",
+  "tldr": "Attackers can gain temporary privileges by signing up on an unhardened self-hosted PingAM server. CISA confirms attacks, but we found no public exploit in the reports checked. Restrict top-level signup now and follow Ping’s security advisory.",
+  "summary": "A new username can match a reserved identity. Ping’s severity score indicates that the attacker needs no existing privileges. The risk extends to some installations with PingIDM and to ForgeOps deployments.",
+  "status": {
+    "exploit": "none",
+    "attacks": "seen",
+    "kev": {
+      "added": "2026-12-17",
+      "due": "2026-12-20"
+    },
+    "no_login": true,
+    "scare": 2.9
+  },
+  "changes": [
+    {
+      "date": "2026-12-18",
+      "text": "Published."
+    }
+  ],
+  "status_cite": {
+    "no_login": [
+      1
+    ],
+    "attacks": [
+      1,
+      2
+    ],
+    "kev": [
+      2
+    ],
+    "exploit": [
+      1,
+      9,
+      10
+    ]
+  },
+  "affected": [
+    {
+      "label": "You run an affected self-hosted version",
+      "text": "Check the installed PingAM version on every server. Ping lists 8.1.0 through 8.1.1, 8.0.0 through 8.0.2, 7.5.0 through 7.5.3, 7.4.0 through 7.4.2, 7.3.0 through 7.3.3, 7.2.0 through 7.2.2, 7.1.0 through 7.1.4 and 7.0.0 through 7.0.2. Its notice covers self-hosted systems.",
+      "cite": [
+        1
+      ]
+    },
+    {
+      "label": "People can register in the top-level realm",
+      "text": "A realm is a separate area for accounts and sign-in settings. Check whether untrusted users can reach a self-service registration flow in the Top Level Realm, shown as `/`. A registration flow confined to a child realm falls outside the condition Ping describes.",
+      "cite": [
+        1,
+        4
+      ]
+    },
+    {
+      "label": "The registration flow lacks protection",
+      "text": "Ping identifies default, unhardened deployments. Check your controls against security advisory SECADV202609. If you cannot confirm that reserved identities are protected, we recommend treating the server as exposed.",
+      "cite": [
+        1,
+        3,
+        4
+      ]
+    }
+  ],
+  "do": [
+    {
+      "label": "Restrict signup and apply Ping’s guidance",
+      "text": "We recommend immediately restricting access to top-level self-registration. Preserve logs before making changes where possible. Follow SECADV202609 for your deployment and verify the controls on every server. Ping requires a support login for the detailed advisory.",
+      "cite": [
+        1,
+        3,
+        4,
+        5,
+        8
+      ]
+    },
+    {
+      "label": "Check your release",
+      "text": "Ping released 8.1.2 on 10 Dec 2026 and 8.0.3 on 17 Dec 2026. Both fall outside the affected ranges. The public timeline does not identify the specific fix. If you run 7.x, confirm the upgrade path with Ping. Even 7.5.3, 7.4.2, 7.3.3 and 7.2.2, the latest releases listed for those branches, are in the affected ranges.",
+      "cite": [
+        1,
+        3,
+        6
+      ]
+    },
+    {
+      "label": "Look for unexpected privileges",
+      "text": "We recommend comparing new registrations with privileged sessions and configuration changes. With PingAM’s default JSON audit logging, preserve `activity.audit.json`, `authentication.audit.json`, `access.audit.json` and `config.audit.json`. Use the transaction ID to trace a configuration change back to an access event.",
+      "cite": [
+        1,
+        7,
+        8
+      ]
+    },
+    {
+      "label": "US federal deadlines",
+      "text": "CISA added this flaw on 17 Dec 2026. Its catalog lists 20 Dec for publicly exposed systems. US federal civilian agencies have three calendar days to fix or mitigate those systems and must check them for compromise. Internal systems have a 14-day window. The clock starts when CISA lists the flaw or when the agency identifies it on the system and updates the Continuous Diagnostics and Mitigation (CDM) agency and federal dashboards, whichever comes first.",
+      "cite": [
+        1,
+        2,
+        8,
+        11
+      ]
+    },
+    {
+      "label": "What the reports establish",
+      "text": "Ping and CISA confirm exploitation. We found no public exploit in Ping’s CVE record. CIRCL classified none of the 21 reports we checked on 18 Dec 2026 as a published proof of concept.",
+      "cite": [
+        1,
+        2,
+        9,
+        10
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "CVE-2026-133146, vendor description and CISA assessment",
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-133146"
+    },
+    {
+      "title": "CISA, Known Exploited Vulnerabilities catalog",
+      "url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json"
+    },
+    {
+      "title": "Ping Identity, SECADV202609 (sign-in required)",
+      "url": "https://support.pingidentity.com/s/article/SECADV202609-Privilege-Escalation-through-Self-Service-Registration-in-PingAM-and-ForgeOps-Platform-deployments"
+    },
+    {
+      "title": "PingAM, protecting the Top Level Realm",
+      "url": "https://docs.pingidentity.com/pingam/8.1/security/securing-realms.html"
+    },
+    {
+      "title": "Ping Identity, access to security advisories",
+      "url": "https://docs.pingidentity.com/pingam/release-notes/security-advisories.html"
+    },
+    {
+      "title": "PingAM release timeline",
+      "url": "https://docs.pingidentity.com/pingam/release-notes/timeline.html"
+    },
+    {
+      "title": "PingAM, default audit log files and transaction IDs",
+      "url": "https://docs.pingidentity.com/pingam/8.1/monitoring/audit-logging.html"
+    },
+    {
+      "title": "CISA, forensic triage steps and how to determine the deadline for each system",
+      "url": "https://www.cisa.gov/news-events/directives/bod-26-04-implementation-guidance-prioritizing-security-updates-based-risk"
+    },
+    {
+      "title": "CIRCL, sighting categories for PingAM",
+      "url": "https://vulnerability.circl.lu/vuln/cve-2026-133146"
+    },
+    {
+      "title": "CIRCL, reports for CVE-2026-133146",
+      "url": "https://vulnerability.circl.lu/api/sighting/?vuln_id=cve-2026-133146&date_from=1970-01-01"
+    },
+    {
+      "title": "CISA, Binding Operational Directive 26-04, Table 1 and Appendix A",
+      "url": "https://www.cisa.gov/news-events/directives/bod-26-04-prioritizing-security-updates-based-risk"
+    }
+  ],
+  "versions_skip": "Ping’s public record lists affected ranges. The detailed remediation instructions require a support login, so we have not verified a fixed build for each branch."
+}

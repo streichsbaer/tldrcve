@@ -1,0 +1,38 @@
+{
+  "id": "barracuda-esg",
+  "name": "Barracuda ESG",
+  "about": "Barracuda Email Security Gateway. Check both the firmware and the security patch. Investigate any past exposure even after updating.",
+  "feed": null,
+  "latest_from": [
+    "https://trust.barracuda.com/security/cve-2026-151754",
+    "https://documentation.campus.barracuda.com/wiki/spaces/BSFv51/pages/6684682/Release+Notes"
+  ],
+  "filter": "barracuda",
+  "checked": "2026-12-18",
+  "lines": [
+    {
+      "line": "9.4",
+      "key": "9.4",
+      "latest": "9.4.0.033 + BNSF-40690"
+    }
+  ],
+  "older": "Barracuda also offers BNSF-40690 for 9.2.x and 9.3.x. Apply it now and move to the latest firmware. On 9.1.x and earlier, upgrade to 9.4.0.033 and verify the patch.",
+  "sources": [
+    {
+      "title": "Barracuda, confirmed attacks, patch BNSF-40690 and signs of compromise",
+      "url": "https://trust.barracuda.com/security/cve-2026-151754"
+    },
+    {
+      "title": "Mandiant MNDT-2026-0059, access requirements, impact and fixed firmware",
+      "url": "https://github.com/mandiant/Vulnerability-Disclosures/blob/master/2026/MNDT-2026-0059.md"
+    },
+    {
+      "title": "Barracuda, how to check and apply firmware patches",
+      "url": "https://documentation.campus.barracuda.com/wiki/spaces/BSFv51/pages/6695156/How+to+Apply+the+Latest+Firmware+Patches"
+    },
+    {
+      "title": "Barracuda ESG release notes, 9.4.0.033 and upgrade precautions",
+      "url": "https://documentation.campus.barracuda.com/wiki/spaces/BSFv51/pages/6684682/Release+Notes"
+    }
+  ]
+}

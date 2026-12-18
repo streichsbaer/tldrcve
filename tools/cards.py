@@ -32,6 +32,7 @@ METER = ["#8fd19e", "#ffd84d", "#ff9f43", "#ff5e57"]
 
 # Editorial labels for incident previews. Describe what happened without inferring a cause.
 INCIDENT_TYPES = {
+    "abbott-cancer-breach": "Patient data breach",
     "agent-framework-pypi": "Supply chain attack",
     "ai-hulud": "Supply chain attack",
     "apexx-breach": "Third-party data breach",

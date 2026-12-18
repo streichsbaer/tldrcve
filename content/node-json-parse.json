@@ -1,0 +1,213 @@
+{
+  "slug": "node-json-parse",
+  "name": "Node.js JSON",
+  "aliases": [
+    "node",
+    "nodejs",
+    "node.js 26",
+    "v8",
+    "json.parse",
+    "json.parse()",
+    "express.json",
+    "body-parser",
+    "rce",
+    "memory corruption",
+    "use after free",
+    "node.js 27 alpha"
+  ],
+  "cves": [
+    "CVE-2026-143945"
+  ],
+  "product": "Node.js",
+  "disclosed": "2026-12-17",
+  "updated": "2026-12-18",
+  "verdict": "now",
+  "tile_line": "Public crash demo for v26. Lab tests also ran code.",
+  "tldr": "Public code shows how a JSON request can crash Node.js 26 without a login. The Node.js team also reproduced code execution in a test app, but we found no confirmed attacks in the sources checked. Upgrade to 26.15.1 or later and restart.",
+  "summary": "V8, the JavaScript engine in Node.js, can corrupt memory while rejecting invalid JSON. Catching the error leaves the process at risk. Node.js 22 and 24 use older versions of V8 without this bug.",
+  "status": {
+    "exploit": "public",
+    "attacks": "none",
+    "kev": null,
+    "no_login": true,
+    "scare": 3.2
+  },
+  "status_cite": {
+    "no_login": [
+      1,
+      2
+    ],
+    "exploit": [
+      1,
+      2,
+      7,
+      8,
+      9
+    ],
+    "attacks": [
+      1,
+      2,
+      6,
+      7,
+      8
+    ],
+    "kev": [
+      6
+    ]
+  },
+  "affected": [
+    {
+      "label": "The service runs a vulnerable version",
+      "text": "Run this in the same environment as the service. Node.js 26.0.0 through 26.15.0 are affected. The CVE record lists only 26.x, but the Node.js advisory also names Node.js 27 alpha builds through `27.0.0-alpha.0.3.0`. Check each deployed container separately.",
+      "cite": [
+        1,
+        2,
+        3,
+        5
+      ],
+      "cmd": "node --version"
+    },
+    {
+      "label": "Untrusted JSON reaches the parser",
+      "text": "Check which routes pass request data to `JSON.parse()`. Include framework code such as `express.json()`, which reads JSON request bodies for the application. A service that only parses trusted data is outside this remote attack path.",
+      "cite": [
+        1,
+        2,
+        10,
+        11
+      ]
+    }
+  ],
+  "do": [
+    {
+      "label": "Upgrade and restart every process",
+      "text": "Move Node.js 26 to 26.15.1 or later. If you test Node.js 27 alphas, use `27.0.0-alpha.0.4.0` or later. Rebuild containers with the updated runtime, redeploy them and restart all long-running services. Versions 22 and 24 need no update for this flaw.",
+      "cite": [
+        1,
+        3,
+        4,
+        5
+      ],
+      "versions": [
+        "nodejs"
+      ]
+    },
+    {
+      "label": "Why it's Patch now",
+      "text": "The built-in parser can crash even when a framework handles JSON for you. Node.js warns that servers behind nginx can still crash. We recommend updating every affected runtime now, starting with internet-facing services.",
+      "cite": [
+        1,
+        2,
+        10,
+        11
+      ]
+    },
+    {
+      "label": "What the security team reproduced",
+      "text": "The security team reproduced code execution on an official Node.js 26.15.0 build. The test app sent parsed JSON back in its response. The demonstration required that exact build and a direct connection. Putting nginx in front stopped it.",
+      "cite": [
+        1
+      ]
+    },
+    {
+      "label": "What the public code shows",
+      "text": "The CVE record links to a public demonstration. Its author reports reproducing memory corruption and a crash on 26.15.0. We found no public code for the separate code execution demonstration in the sources checked. The earlier parser bug report linked from the fix does not establish an attack.",
+      "cite": [
+        1,
+        2,
+        9
+      ]
+    },
+    {
+      "label": "What we know about attacks",
+      "text": "CISA recorded no exploitation in its assessment and its 17 Dec 2026 catalog omitted this CVE. All 27 CIRCL reports we checked on 18 Dec 2026 were marked “seen”. None was classified as exploitation or a published proof of concept, even though the crash demonstration is public.",
+      "cite": [
+        2,
+        6,
+        7,
+        8
+      ]
+    },
+    {
+      "label": "Which release has the fix",
+      "text": "The security notice says 26.15.1 shipped on 12 Dec 2026. The release notes, download index and GitHub release all date it to 17 Dec 2026. The release includes the V8 fix. Check the version number even if you installed an earlier December update.",
+      "cite": [
+        1,
+        3,
+        4,
+        12,
+        13,
+        14
+      ]
+    }
+  ],
+  "fixed_in": {
+    "nodejs": {
+      "26": "26.15.1"
+    }
+  },
+  "sources": [
+    {
+      "title": "Node.js, affected releases, test results and upgrade advice",
+      "url": "https://nodejs.org/en/blog/vulnerability/december-2026-json-parse-vulnerability"
+    },
+    {
+      "title": "CVE record, OpenJS assessment, CISA analysis and the linked public crash demonstration",
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-143945"
+    },
+    {
+      "title": "Node.js, release index",
+      "url": "https://nodejs.org/dist/index.json"
+    },
+    {
+      "title": "Node.js, 26.15.1 release notes and V8 backport",
+      "url": "https://nodejs.org/en/blog/release/v26.15.1"
+    },
+    {
+      "title": "Node.js, 27.0.0-alpha.0.4.0 release notes",
+      "url": "https://nodejs.org/en/blog/release/v27.0.0-alpha.0.4.0"
+    },
+    {
+      "title": "CISA, Known Exploited Vulnerabilities catalog",
+      "url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json"
+    },
+    {
+      "title": "CIRCL, sighting categories",
+      "url": "https://vulnerability.circl.lu/vuln/cve-2026-143945"
+    },
+    {
+      "title": "CIRCL, reports for CVE-2026-143945",
+      "url": "https://vulnerability.circl.lu/api/sighting/?vuln_id=cve-2026-143945&date_from=1970-01-01"
+    },
+    {
+      "title": "Node.js, backport and earlier parser report",
+      "url": "https://github.com/nodejs/node/pull/68338"
+    },
+    {
+      "title": "Express, JSON request handling",
+      "url": "https://github.com/expressjs/express/blob/master/lib/express.js"
+    },
+    {
+      "title": "Express, how the JSON body parser works",
+      "url": "https://github.com/expressjs/body-parser#bodyparserjsonoptions"
+    },
+    {
+      "title": "Node.js, publication date for 26.15.1",
+      "url": "https://github.com/nodejs/node/releases/tag/v26.15.1"
+    },
+    {
+      "title": "Node.js, V8 parser fix in the 26.x release",
+      "url": "https://github.com/nodejs/node/commit/d89041a063254726ac641866df20bafaa1972f92"
+    },
+    {
+      "title": "Node.js, 9 Dec security notice for 26, 24 and 22",
+      "url": "https://nodejs.org/en/blog/vulnerability/december-2026-security-releases"
+    }
+  ],
+  "changes": [
+    {
+      "date": "2026-12-18",
+      "text": "Published."
+    }
+  ]
+}
