@@ -1,7 +1,7 @@
 {
   "id": "php",
   "name": "PHP",
-  "about": "PHP has announced security fixes for all five supported branches. The 19 Nov releases cover the earlier advisories. We're waiting for the December version numbers.",
+  "about": "The 17 Dec 2026 security releases fix 15 vulnerabilities on all five supported branches. If you serve a separate copy of the PHP-FPM sample status page, replace it too.",
   "feed": "php",
   "latest_from": [
     "https://www.php.net/releases/active.php"
@@ -12,76 +12,74 @@
     {
       "line": "8.6",
       "key": "8.6",
-      "latest": "8.6.0",
-      "released": "2026-11-19"
+      "latest": "8.6.1",
+      "released": "2026-12-17"
     },
     {
       "line": "8.5",
       "key": "8.5",
-      "latest": "8.5.13",
-      "released": "2026-11-19"
+      "latest": "8.5.14",
+      "released": "2026-12-17"
     },
     {
       "line": "8.4",
       "key": "8.4",
-      "latest": "8.4.28",
-      "released": "2026-11-19"
+      "latest": "8.4.29",
+      "released": "2026-12-17"
     },
     {
       "line": "8.3",
       "key": "8.3",
-      "latest": "8.3.37",
-      "released": "2026-11-19"
+      "latest": "8.3.38",
+      "released": "2026-12-17"
     },
     {
       "line": "8.2",
       "key": "8.2",
-      "latest": "8.2.36",
-      "released": "2026-11-19",
+      "latest": "8.2.37",
+      "released": "2026-12-17",
       "note": "Security fixes end 31 Dec 2026"
     }
   ],
-  "older": "The 19 Nov builds predate the planned 17 Dec 2026 fixes. PHP 8.1 and older get no upstream fixes. Your distributor may backport patches without changing the PHP version number.",
+  "older": "PHP 8.2 gets security fixes through 31 Dec 2026. PHP 8.1 and older have no upstream support. Check your distributor’s package changelog for backported fixes.",
   "unfixed": [
     {
-      "line": "8.2 to 8.6",
-      "keys": [
-        "8.6",
-        "8.5",
-        "8.4",
-        "8.3",
-        "8.2"
-      ],
-      "pages": [
-        "php-2026-12-17"
-      ],
-      "expected": "2026-12-17",
-      "note": "PHP expects to publish fixed versions between 14:00 and 14:30 UTC on 17 Dec 2026. The critical flaws require non-default settings or uncommon setups."
-    },
-    {
-      "line": "8.1 and older",
-      "note": "End of life: PHP ships no fixes.",
+      "line": "8.1 and older (upstream)",
+      "note": "PHP no longer ships fixes for these branches. Check for vendor backports.",
       "pages": [
         "php2shell",
         "php-sessions",
         "php-fpm-smuggling",
         "phpaftershell",
-        "php-2026-11-19"
+        "php-2026-11-19",
+        "php-2026-12-17"
       ]
     }
   ],
   "sources": [
     {
-      "title": "php.net: active releases (feed)",
+      "title": "PHP announces the five security releases on 17 Dec 2026",
+      "url": "https://www.php.net/archive/2026.php#2026-12-17-1"
+    },
+    {
+      "title": "PHP changelog for all five branches",
+      "url": "https://www.php.net/ChangeLog-8.php"
+    },
+    {
+      "title": "PHP release dates and source packages",
       "url": "https://www.php.net/releases/active.php"
     },
     {
-      "title": "php.net: supported versions",
+      "title": "PHP support dates",
       "url": "https://www.php.net/supported-versions.php"
     },
     {
-      "title": "PHP security team announcement of 16 Dec 2026",
-      "url": "https://www.php.net/archive/2026.php#2026-12-16-1"
+      "title": "PHP, CVE-2026-150387 (PHP-FPM), The sample status page can run scripts in an operator’s browser",
+      "url": "https://github.com/php/php-src/security/advisories/GHSA-q8fm-p8fx-h6r6"
+    },
+    {
+      "title": "Debian on checking security backports",
+      "url": "https://www.debian.org/security/faq"
     }
   ]
 }
