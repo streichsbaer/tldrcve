@@ -230,6 +230,17 @@ class EvidenceLabels(unittest.TestCase):
         self.assertIn(("exploit", label), build.feed_entries([self.page], weeks=False)[0]["tags"])
         self.assertTrue(build.index_row(self.page)["code_availability_unknown"])
 
+    def test_limited_exploit_search_is_opt_in_and_preserves_attacks(self):
+        self.assertEqual(build.exploit_label(self.page), ("no", "No public exploit"))
+        self.page["status"]["exploit_search_limited"] = True
+        label = "No public exploit found in sources checked"
+        self.assertIn(label, build.checklist(self.page))
+        tags = build.feed_entries([self.page], weeks=False)[0]["tags"]
+        self.assertIn(("exploit", label), tags)
+        self.assertNotIn(("exploit", "No public exploit"), tags)
+        self.assertIn(("attacks", "Attacks seen in the wild"), tags)
+        self.assertTrue(build.index_row(self.page)["exploit_search_limited"])
+
     def test_campaign_exploits_are_scoped_to_incident_feeds(self):
         self.page["kind"] = "incident"
         self.assertIn(("exploit", "No public exploit"), build.feed_entries([self.page], weeks=False)[0]["tags"])
@@ -241,6 +252,9 @@ class EvidenceLabels(unittest.TestCase):
 
     def test_exploit_qualifiers_reject_conflicting_status(self):
         for slug, key, changes in (
+            ("servicenow-138442", "exploit_search_limited", {"exploit": "public"}),
+            ("servicenow-138442", "exploit_search_limited", {"exploit_unverified": True}),
+            ("ghostbroker", "exploit_search_limited", {}),
             ("onepassword-autofill", "code_availability_unknown", {"exploit": "public"}),
             ("onepassword-autofill", "campaign_used_public_exploits", {"exploit": "none", "attacks": "seen"}),
             ("ghostbroker", "code_availability_unknown", {"exploit": "demonstrated"}),

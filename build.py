@@ -310,6 +310,8 @@ def exploit_label(c: dict) -> tuple:
         return "yes", "Campaign used public exploits"
     if status == "none" and c["status"].get("exploit_unverified"):
         return "part", "Public code reported, working exploit unverified"
+    if status == "none" and c["status"].get("exploit_search_limited"):
+        return "no", "No public exploit found in sources checked"
     if status == "none" and c.get("advisory_id") and not c["cves"]:
         return "no", "No public exploit described in the advisory"
     return EXPLOIT_LABELS[status]
@@ -2352,6 +2354,10 @@ def editor_checks(all_c: list) -> list:
                 warnings.append(f'{c["slug"]}: kev.cves must list distinct CVEs from this page')
         if c["status"].get("exploit_unverified") and c["status"].get("exploit") != "none":
             warnings.append(f'{c["slug"]}: exploit_unverified requires exploit none')
+        if c["status"].get("exploit_search_limited") and (
+                c["status"].get("exploit") != "none" or c["status"].get("exploit_unverified")
+                or is_incident(c) or is_topic(c)):
+            warnings.append(f'{c["slug"]}: exploit_search_limited requires a vulnerability with exploit none and no exploit_unverified')
         if c["status"].get("code_availability_unknown") and (
                 c["status"].get("exploit") != "demonstrated" or is_incident(c) or is_topic(c)):
             warnings.append(f'{c["slug"]}: code_availability_unknown requires a demonstrated vulnerability')
@@ -2674,7 +2680,7 @@ def page_data(c: dict) -> dict:
 
 def status_qualifiers(s: dict) -> dict:
     keys = ("attempts_only", "suspected_attempts", "mitigation_only", "exploit_unverified",
-            "code_availability_unknown", "campaign_used_public_exploits")
+            "exploit_search_limited", "code_availability_unknown", "campaign_used_public_exploits")
     return {key: s[key] for key in keys if s.get(key)}
 
 

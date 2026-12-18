@@ -1,0 +1,81 @@
+{
+  "id": "macos",
+  "name": "macOS",
+  "about": "Nicolas Seriot reports that macOS Golden Gate 27.3 fixes the System Keychain bug. Choose About This Mac from the Apple menu to check your version.",
+  "feed": null,
+  "latest_from": [
+    "https://support.apple.com/en-us/109033",
+    "https://support.apple.com/en-us/100100"
+  ],
+  "filter": "macos",
+  "checked": "2026-12-18",
+  "lines": [
+    {
+      "line": "Golden Gate 27",
+      "key": "27",
+      "latest": "27.3",
+      "released": "2026-12-14"
+    },
+    {
+      "line": "Tahoe 26",
+      "key": "26",
+      "latest": "26.7.4",
+      "released": "2026-12-14"
+    },
+    {
+      "line": "Sequoia 15",
+      "key": "15",
+      "latest": "15.8.4",
+      "released": "2026-12-14"
+    }
+  ],
+  "unfixed": [
+    {
+      "line": "Tahoe 26 and Sequoia 15",
+      "keys": [
+        "26",
+        "15"
+      ],
+      "unconfirmed": true,
+      "note": "Apple’s release notes leave this fix unconfirmed on both versions.",
+      "pages": [
+        "macos-system-keychain"
+      ]
+    }
+  ],
+  "older": "We could not confirm this fix in Tahoe 26.7.4 or Sequoia 15.8.4. Software Update only offers releases compatible with your Mac.",
+  "sources": [
+    {
+      "title": "Apple, About This Mac and latest macOS versions",
+      "url": "https://support.apple.com/en-us/109033"
+    },
+    {
+      "title": "Apple, security releases and dates",
+      "url": "https://support.apple.com/en-us/100100"
+    },
+    {
+      "title": "Nicolas Seriot, System Keychain findings, affected versions and fix",
+      "url": "https://seriot.ch/security/macos_securityd_system.html"
+    },
+    {
+      "title": "Apple, macOS Golden Gate 27.3 security notes and credits",
+      "url": "https://support.apple.com/en-us/150143"
+    },
+    {
+      "title": "Apple, macOS Tahoe 26.7.4 security notes",
+      "url": "https://support.apple.com/en-us/150144"
+    },
+    {
+      "title": "Apple, macOS Sequoia 15.8.4 security notes",
+      "url": "https://support.apple.com/en-us/150145"
+    },
+    {
+      "title": "Apple, how to use Software Update",
+      "url": "https://support.apple.com/en-us/108382"
+    },
+    {
+      "title": "Apple, security coverage on older systems",
+      "url": "https://support.apple.com/guide/deployment/about-software-updates-depc4c80847a/web"
+    }
+  ]
+}

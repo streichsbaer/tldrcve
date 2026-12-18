@@ -1,0 +1,182 @@
+{
+  "slug": "macos-system-keychain",
+  "name": "macOS Keychain",
+  "product": "macOS System Keychain",
+  "aliases": [
+    "mac",
+    "apple",
+    "securityd",
+    "system keychain",
+    "master key",
+    "nicolas seriot",
+    "golden gate",
+    "tahoe",
+    "sequoia",
+    "wi-fi",
+    "vpn"
+  ],
+  "cves": [],
+  "disclosed": "2026-12-17",
+  "updated": "2026-12-18",
+  "recheck": "2026-12-19",
+  "verdict": "if",
+  "status": {
+    "exploit": "demonstrated",
+    "attacks": "none",
+    "kev": null,
+    "scare": 2.8,
+    "no_login": false,
+    "needs": "code running as a local Mac user",
+    "code_availability_unknown": true
+  },
+  "changes": [
+    {
+      "date": "2026-12-18",
+      "text": "Published."
+    }
+  ],
+  "tile_line": "An app could read Wi-Fi and VPN passwords.",
+  "tldr": "An app running on your Mac could get the System Keychain’s master key without a prompt. We found no reports of attacks. Update to macOS 27.3 if your Mac supports it.",
+  "summary": "Even an app running in a sandbox under a standard account could recover secrets stored there, including Wi-Fi and VPN passwords. The finding concerns the Mac’s System Keychain. We found no evidence that this bug also exposed personal iCloud Keychain passwords.",
+  "status_cite": {
+    "no_login": [
+      1
+    ],
+    "exploit": [
+      1
+    ],
+    "attacks": [
+      1,
+      2,
+      3
+    ],
+    "kev": [
+      4
+    ]
+  },
+  "affected": [
+    {
+      "label": "Your Mac runs an affected version",
+      "text": "Choose About This Mac from the Apple menu. Nicolas Seriot reports an affected range from macOS 15.7.4 to 27.3 beta 2 and a fix in the final 27.3 release. We could not confirm the fix in Tahoe 26.7.4 or Sequoia 15.8.4. The risk before 15.7.4 is also unclear.",
+      "cite": [
+        1,
+        2,
+        5,
+        8,
+        9
+      ]
+    },
+    {
+      "label": "An attacker can run code on your Mac",
+      "text": "The attack Seriot describes requires code running as a local user. A malicious app can get the key without administrator rights or your approval. If the attacker cannot run code on your Mac, this method cannot give them the key.",
+      "cite": [
+        1
+      ]
+    }
+  ],
+  "do": [
+    {
+      "label": "Install macOS Golden Gate 27.3",
+      "text": "Back up your Mac. Open the Apple menu, choose System Settings, then General, then Software Update. Install the update or upgrade to 27.3. When it finishes, check About This Mac again.",
+      "cite": [
+        1,
+        5,
+        6,
+        7
+      ],
+      "versions": [
+        "macos"
+      ]
+    },
+    {
+      "label": "If your Mac stays on an older version",
+      "text": "Install the latest update your Mac offers. Apple says older systems can miss security fixes because some fixes depend on newer system features. Our advice is to stick to trusted apps and ask your administrator about upgrade options.",
+      "cite": [
+        5,
+        6,
+        10,
+        11
+      ]
+    },
+    {
+      "label": "If you suspect a malicious app ran",
+      "text": "Our advice is to have your security team investigate and replace any credentials the app may have read. Along with network passwords, the System Keychain can hold Bluetooth pairing secrets, Active Directory binding credentials, device management tokens and private keys for certificates.",
+      "cite": [
+        1
+      ]
+    },
+    {
+      "label": "Which Keychain issue this covers",
+      "text": "Seriot lists the System Keychain and user keychain findings separately. Apple credits him under Security in the 27.3 notes. Apple’s MediaRemote and Keychain Access entries credit other researchers. We could not match a CVE to this master key finding.",
+      "cite": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "label": "What the dates mean",
+      "text": "Seriot reported the bug on 6 Aug 2026. Apple released 27.3 on 14 Dec, and Seriot identifies it as the fix. A public link to his report appeared on Hacker News on 17 Dec. We use that date because we could not verify when the report first went online.",
+      "cite": [
+        1,
+        7,
+        12
+      ]
+    }
+  ],
+  "fixed_in": {
+    "macos": {
+      "27": "27.3"
+    }
+  },
+  "sources": [
+    {
+      "title": "Nicolas Seriot, System Keychain findings, affected versions and fix",
+      "url": "https://seriot.ch/security/macos_securityd_system.html"
+    },
+    {
+      "title": "Apple, macOS Golden Gate 27.3 security notes and credits",
+      "url": "https://support.apple.com/en-us/150143"
+    },
+    {
+      "title": "Nicolas Seriot, separate System and user keychain findings",
+      "url": "https://seriot.ch/security/"
+    },
+    {
+      "title": "CISA, Known Exploited Vulnerabilities catalog",
+      "url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json"
+    },
+    {
+      "title": "Apple, About This Mac and latest macOS versions",
+      "url": "https://support.apple.com/en-us/109033"
+    },
+    {
+      "title": "Apple, how to use Software Update",
+      "url": "https://support.apple.com/en-us/108382"
+    },
+    {
+      "title": "Apple, security releases and dates",
+      "url": "https://support.apple.com/en-us/100100"
+    },
+    {
+      "title": "Apple, macOS Tahoe 26.7.4 security notes",
+      "url": "https://support.apple.com/en-us/150144"
+    },
+    {
+      "title": "Apple, macOS Sequoia 15.8.4 security notes",
+      "url": "https://support.apple.com/en-us/150145"
+    },
+    {
+      "title": "Apple, security coverage on older systems",
+      "url": "https://support.apple.com/guide/deployment/about-software-updates-depc4c80847a/web"
+    },
+    {
+      "title": "Apple, how to open apps safely",
+      "url": "https://support.apple.com/en-us/102445"
+    },
+    {
+      "title": "Hacker News, dated link to Seriot’s report",
+      "url": "https://hacker-news.firebaseio.com/v0/item/50943225.json"
+    }
+  ]
+}

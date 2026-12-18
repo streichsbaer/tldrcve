@@ -1,0 +1,213 @@
+{
+  "slug": "servicenow-138442",
+  "name": "ServiceNow",
+  "product": "ServiceNow AI Platform",
+  "aliases": [
+    "servicenow ai platform",
+    "sandbox escape",
+    "remote code execution",
+    "rce",
+    "prb2090664",
+    "kb3241765",
+    "zurich",
+    "australia",
+    "brazil",
+    "yokohama"
+  ],
+  "cves": [
+    "CVE-2026-138442"
+  ],
+  "disclosed": "2026-12-16",
+  "updated": "2026-12-18",
+  "recheck": "2026-12-19",
+  "verdict": "if",
+  "status": {
+    "exploit": "none",
+    "exploit_search_limited": true,
+    "attacks": "seen",
+    "kev": null,
+    "scare": 2.9,
+    "no_login": true
+  },
+  "changes": [
+    {
+      "date": "2026-12-18",
+      "text": "Published."
+    }
+  ],
+  "ghsa": [
+    "GHSA-26g2-vxj6-5fh6"
+  ],
+  "news": "2026-12-17",
+  "tile_line": "No login needed. ServiceNow saw attacks.",
+  "tldr": "Attackers could run code on ServiceNow AI Platform without logging in. ServiceNow saw limited attacks before the fix and has patched the instances it hosts. Check for a notice and apply any missing fix to self-hosted instances now.",
+  "summary": "The bug let an attacker bypass the limits ServiceNow puts on scripts. ServiceNow’s combined bulletin says it found no evidence of malicious use, but its record for this specific bug reports attacks.",
+  "status_cite": {
+    "no_login": [
+      1,
+      2
+    ],
+    "exploit": [
+      3,
+      4,
+      7,
+      8
+    ],
+    "attacks": [
+      1
+    ],
+    "kev": [
+      5
+    ]
+  },
+  "affected": [
+    {
+      "label": "You run ServiceNow AI Platform",
+      "text": "Ask your administrator who hosts each instance and which release, patch and weekly build it runs. ServiceNow says it updated the instances it hosts and supplied the update to partners and self-hosted customers.",
+      "cite": [
+        1,
+        2
+      ]
+    },
+    {
+      "label": "Your instance lacks the fix",
+      "text": "Match the full build against the lists below. ServiceNow says listed builds need no further patch for these bugs. If your build is missing, ask your provider to confirm the fix for CVE-2026-138442. An update cannot rule out an earlier attack.",
+      "cite": [
+        1,
+        2
+      ]
+    }
+  ],
+  "do": [
+    {
+      "label": "Patch self-hosted instances now",
+      "text": "Apply the update from ServiceNow or upgrade to a patched release. If a partner runs your instance, ask them to confirm installation. The November patching program delivered Zurich Patch 12a W48 and Australia Patch 5b W48.",
+      "cite": [
+        1,
+        2
+      ]
+    },
+    {
+      "label": "Check Zurich builds",
+      "text": "ServiceNow says Zurich Patch 12, 12m, 12a and 13 each include all three December fixes from W46 onward. Match the letter and week as well as the patch number.",
+      "cite": [
+        2
+      ]
+    },
+    {
+      "label": "Check Australia builds",
+      "text": "The bulletin lists Patch 5a, 5b, 6, 6m, 7 and 8, each from W46 onward. It also lists Patch 5c and Patch 9 without specifying a week.",
+      "cite": [
+        2
+      ]
+    },
+    {
+      "label": "Check Brazil builds",
+      "text": "The bulletin lists Patch 2 from W46 onward. It gives no week for Patch 2m.",
+      "cite": [
+        2
+      ]
+    },
+    {
+      "label": "Check other builds with Support",
+      "text": "The record for this bug alone lists version cutoffs including Yokohama Patch 13 Hot Fix 5a, Zurich Patch 10 Hot Fix 4b, Australia Patch 5 and Brazil Patch 1. Those builds are absent from the list covering all three bugs. For an uncertain build, open a Support case with the subject “December 2026 Batched CVE Release”.",
+      "cite": [
+        1,
+        2
+      ]
+    },
+    {
+      "label": "Check for a direct notification",
+      "text": "ServiceNow says it contacted customers it identified as affected. Our advice is to check with your security team even if you have already patched. If ServiceNow contacted you, investigate what happened before the update and follow its instructions.",
+      "cite": [
+        1
+      ]
+    },
+    {
+      "label": "Why your setup matters",
+      "text": "ServiceNow says an attacker can run code over the network without a login or any action from a user. Its security score assumes the settings needed for an attack. ServiceNow does not say whether the default settings expose the flaw. If your instance lacks the fix, patch it now.",
+      "cite": [
+        1,
+        2,
+        6
+      ]
+    },
+    {
+      "label": "Why the patch lists differ",
+      "text": "ServiceNow says it fixed the three bugs independently. The other two records also list cutoffs such as Zurich Patch 12b and Brazil Patch 3. The record for CVE-2026-133518 also lists Zurich Patch 14. Use the bulletin to check which builds ServiceNow confirms cover all three bugs. A single patch number can be misleading.",
+      "cite": [
+        2,
+        10,
+        11
+      ]
+    },
+    {
+      "label": "Why we count attacks",
+      "text": "ServiceNow’s bulletin, first published on 16 Dec 2026, says it found no evidence of malicious use of the three bugs. Its 17 Dec record for CVE-2026-138442 specifically says it detected limited exploitation before the fix.",
+      "cite": [
+        1,
+        2
+      ]
+    },
+    {
+      "label": "What we checked for public code",
+      "text": "On 18 Dec 2026 we found no public exploit in ServiceNow’s disclosures, the GitHub advisory or the US National Vulnerability Database. GitHub’s public repository search for the CVE returned no matches. CIRCL classified all 11 sightings as mentions or observations. None was marked as a public proof of concept.",
+      "cite": [
+        1,
+        2,
+        3,
+        4,
+        7,
+        8,
+        9
+      ]
+    }
+  ],
+  "versions_skip": "ServiceNow lists overlapping patch tracks and weekly builds. Its December bulletin identifies patched builds without establishing the latest release on each track.",
+  "sources": [
+    {
+      "title": "ServiceNow, CVE-2026-138442, impact, limited exploitation and notifications",
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-138442"
+    },
+    {
+      "title": "ServiceNow, KB3241765, December advisory and full patch list",
+      "url": "https://support.servicenow.com/kb?id=kb_article_view&sysparm_article=KB3241765"
+    },
+    {
+      "title": "GitHub Advisory Database, GHSA-26g2-vxj6-5fh6 and references",
+      "url": "https://github.com/advisories/GHSA-26g2-vxj6-5fh6"
+    },
+    {
+      "title": "CIRCL, reports for CVE-2026-138442",
+      "url": "https://vulnerability.circl.lu/api/sighting/?vuln_id=cve-2026-138442&date_from=1970-01-01"
+    },
+    {
+      "title": "CISA, Known Exploited Vulnerabilities catalog",
+      "url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json"
+    },
+    {
+      "title": "FIRST, CVSS 4.0 scoring assumptions for system settings and attack requirements",
+      "url": "https://www.first.org/cvss/v4.0/specification-document"
+    },
+    {
+      "title": "GitHub, public repository search for CVE-2026-138442",
+      "url": "https://api.github.com/search/repositories?q=%22CVE-2026-138442%22&per_page=1"
+    },
+    {
+      "title": "NIST, National Vulnerability Database record and references",
+      "url": "https://services.nvd.nist.gov/rest/json/cves/2.0?cveId=CVE-2026-138442"
+    },
+    {
+      "title": "CIRCL, definitions of sightings and public proofs of concept",
+      "url": "https://vulnerability.circl.lu/documentation/sightings.html"
+    },
+    {
+      "title": "ServiceNow, CVE-2026-133518 and its separate version list",
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-133518"
+    },
+    {
+      "title": "ServiceNow, CVE-2026-129922 and its separate version list",
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-129922"
+    }
+  ]
+}
