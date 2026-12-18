@@ -1,0 +1,260 @@
+{
+  "slug": "abbott-cancer-breach",
+  "name": "Abbott breach",
+  "aliases": [
+    "abbott cancer diagnostics",
+    "exact sciences",
+    "cologuard",
+    "kroll",
+    "shinyhunters",
+    "vishing"
+  ],
+  "cves": [],
+  "kind": "incident",
+  "product": "Abbott Cancer Diagnostics",
+  "orgs": [
+    {
+      "name": "Abbott Cancer Diagnostics (formerly Exact Sciences)",
+      "url": "https://www.exactsciences.com/"
+    }
+  ],
+  "disclosed": "2026-07-16",
+  "news": "2026-12-11",
+  "updated": "2026-12-18",
+  "verdict": "now",
+  "tile_line": "Patients’ health records leaked at Exact Sciences.",
+  "tldr": "A breach at Abbott Cancer Diagnostics, formerly Exact Sciences, exposed patients’ health records. Some people’s Social Security numbers were also involved. Check your notice, review insurance claims and consider a credit freeze.",
+  "summary": "Exact Sciences makes the Cologuard screening test. The breach also involved contact details for customers and healthcare providers. Abbott is mailing letters but lacks current contact details for some people.",
+  "incident": {
+    "checks": {
+      "confirmed": {
+        "state": "yes",
+        "cite": [
+          1,
+          2
+        ]
+      },
+      "taken": {
+        "state": "yes",
+        "cite": [
+          4
+        ]
+      },
+      "reach": {
+        "state": "yes",
+        "cite": [
+          2,
+          4
+        ]
+      },
+      "entry": {
+        "state": "part",
+        "cite": [
+          1
+        ]
+      },
+      "contained": {
+        "state": "unknown",
+        "cite": [
+          1,
+          2,
+          3
+        ]
+      }
+    }
+  },
+  "root_cause": {
+    "tags": [
+      "unknown"
+    ],
+    "text": "Abbott says someone used a deceptive phone call, a tactic known as vishing. Its statement does not explain how the call led to access. Abbott says the affected systems were separate from its other businesses.",
+    "cite": [
+      1
+    ]
+  },
+  "status": {
+    "exploit": "none",
+    "attacks": "seen",
+    "kev": null,
+    "scare": 3.4
+  },
+  "status_cite": {
+    "exploit": [
+      1,
+      2
+    ],
+    "attacks": [
+      1,
+      2,
+      4
+    ],
+    "kev": [
+      8
+    ]
+  },
+  "timeline": [
+    {
+      "date": "2026-06-19",
+      "who": "record",
+      "text": "Abbott says unauthorized access to some Exact Sciences systems began around this date.",
+      "cite": [
+        2,
+        3
+      ]
+    },
+    {
+      "date": "2026-07-08",
+      "who": "record",
+      "text": "The business discovered the intrusion, took steps to contain it and notified law enforcement.",
+      "cite": [
+        2,
+        3
+      ]
+    },
+    {
+      "date": "2026-07-16",
+      "who": "record",
+      "text": "Abbott disclosed the incident and said it had no impact on lab operations or products.",
+      "cite": [
+        1
+      ]
+    },
+    {
+      "date": "2026-08-05",
+      "who": "record",
+      "text": "Abbott said the attack involved phone phishing and confirmed that some files contained personal or health information.",
+      "cite": [
+        1
+      ]
+    },
+    {
+      "date": "2026-08-07",
+      "who": "record",
+      "text": "Have I Been Pwned added the breach to its database. It says ShinyHunters published the data, including health records and 10.9 million distinct email addresses. The number of people affected remains unclear.",
+      "cite": [
+        4,
+        9
+      ]
+    },
+    {
+      "date": "2026-11-23",
+      "who": "record",
+      "text": "Abbott completed its review of whose information was involved.",
+      "cite": [
+        2,
+        3
+      ]
+    },
+    {
+      "date": "2026-12-11",
+      "who": "record",
+      "text": "Abbott announced individual notifications. The letters identify the kinds of information involved for each person. Abbott says it added safeguards and continues to monitor the systems. Its notices leave open whether the attackers still have access.",
+      "cite": [
+        1,
+        2,
+        3
+      ]
+    }
+  ],
+  "affected": [
+    {
+      "label": "Exact Sciences held information about you",
+      "text": "Have I Been Pwned lists patients, customers and healthcare providers. If you used Cologuard or another Exact Sciences service, we recommend checking even if no letter arrived. Using a different Abbott product alone does not establish exposure.",
+      "cite": [
+        1,
+        2,
+        4
+      ]
+    }
+  ],
+  "do": [
+    {
+      "label": "Check your letter or call the notice line",
+      "text": "If you’re missing a letter, Abbott’s public notice lists 844-971-8696, Monday through Friday, 8 am to 5:30 pm Central time, excluding major US holidays. Letters can list a different number. The California sample gives recipients 844-971-8683. We recommend checking contact details through the notice linked from the Exact Sciences website.",
+      "cite": [
+        1,
+        2,
+        3,
+        5
+      ]
+    },
+    {
+      "label": "Find out which details were involved",
+      "text": "Depending on the person, the data may include names, contact details, birth dates, Social Security or other identification numbers, financial information, insurance claims, diagnoses and treatment records. The sample letter filed in California specifically identifies a name and Social Security number. Your letter may differ.",
+      "cite": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "label": "Check for care you didn’t receive",
+      "text": "We recommend comparing insurance statements with your appointments. Report unfamiliar services or charges to your insurer. Medicare advises checking claims and comparing dates and services with your own records.",
+      "cite": [
+        2,
+        6
+      ]
+    },
+    {
+      "label": "Protect your credit",
+      "text": "Review bank statements and credit reports for unfamiliar activity. If your identity details were involved, consider freezing your US credit reports for free at each of Equifax, Experian and TransUnion. A freeze limits new credit accounts. You’ll need to lift it when applying for credit.",
+      "cite": [
+        2,
+        7
+      ]
+    },
+    {
+      "label": "Check your monitoring offer",
+      "text": "The California sample letter offers 24 months of free identity monitoring through Kroll. If your letter offers it, follow the activation instructions by the deadline in your own letter. We recommend keeping both codes private.",
+      "cite": [
+        2,
+        3
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "Abbott, statements on 16 July, 5 August and 11 December 2026",
+      "url": "https://www.abbott.com/en-us/corpnewsroom/cancer/abbott-statement-on-cyber-incident-in-cancer-diagnostics-business"
+    },
+    {
+      "title": "Abbott, public substitute notice and help line hosted by Kroll",
+      "url": "https://exactsciences.kroll.com/"
+    },
+    {
+      "title": "California Attorney General, Abbott’s sample letter",
+      "url": "https://oag.ca.gov/system/files/Exact%20Sciences%20-%20Template%20Notification%20Letter.pdf"
+    },
+    {
+      "title": "Have I Been Pwned, Exact Sciences data and affected groups",
+      "url": "https://haveibeenpwned.com/Breach/ExactSciences"
+    },
+    {
+      "title": "Exact Sciences, link to the incident notice",
+      "url": "https://www.exactsciences.com/"
+    },
+    {
+      "title": "Medicare, checking claims and reporting fraud",
+      "url": "https://www.medicare.gov/basics/reporting-medicare-fraud-and-abuse"
+    },
+    {
+      "title": "USA.gov, how credit freezes work",
+      "url": "https://www.usa.gov/credit-freeze"
+    },
+    {
+      "title": "CISA, Known Exploited Vulnerabilities catalog",
+      "url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json"
+    },
+    {
+      "title": "Have I Been Pwned, database entry date and email count",
+      "url": "https://haveibeenpwned.com/api/v3/breach/ExactSciences"
+    }
+  ],
+  "versions_skip": "Abbott describes a breach of internal systems through phone phishing. It identifies no software update for patients.",
+  "changes": [
+    {
+      "date": "2026-12-18",
+      "text": "Published."
+    }
+  ]
+}

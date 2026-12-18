@@ -7,25 +7,25 @@
     "https://nodejs.org/dist/index.json"
   ],
   "filter": "node",
-  "checked": "2026-12-03",
+  "checked": "2026-12-18",
   "lines": [
     {
       "line": "26",
       "key": "26",
-      "latest": "26.14.0"
+      "latest": "26.15.1"
     },
     {
       "line": "24",
       "key": "24",
-      "latest": "24.23.0"
+      "latest": "24.24.0"
     },
     {
       "line": "22",
       "key": "22",
-      "latest": "22.23.5"
+      "latest": "22.24.0"
     }
   ],
-  "older": "Node.js 20, 23 and 25 get no fix: move to a supported line.",
+  "older": "Node.js 20, 23 and 25 are out of support and get no fix for the Brotli flaw.",
   "unfixed": [
     {
       "line": "20, 23 and 25",
@@ -47,6 +47,18 @@
     {
       "title": "Node.js: November 2026 security releases",
       "url": "https://nodejs.org/en/blog/vulnerability/november-2026-security-releases"
+    },
+    {
+      "title": "Node.js, 9 Dec security notice for 26, 24 and 22",
+      "url": "https://nodejs.org/en/blog/vulnerability/december-2026-security-releases"
+    },
+    {
+      "title": "Node.js, affected releases, test results and upgrade advice",
+      "url": "https://nodejs.org/en/blog/vulnerability/december-2026-json-parse-vulnerability"
+    },
+    {
+      "title": "Node.js, support dates by release line",
+      "url": "https://github.com/nodejs/Release/blob/main/schedule.json"
     }
   ]
 }

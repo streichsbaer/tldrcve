@@ -35,13 +35,14 @@ ATTACK_LABELS = {"seen": ("yes", "Attacks seen in the wild"), "none": ("no", "No
 # clean up?" for something that already happened to someone (a vendor-side compromise, a breach); a topic page asks
 # "what's true, and how much should I do?" about a big, ongoing story that isn't one CVE or one incident.
 KINDS = ("vulnerability", "incident", "topic")
-# What sets an incident's place on the meter. Each page gives a state (yes, part, no) and a cite for every check.
+# What sets an incident's place on the meter. Each check defines its allowed states and needs a citation.
 INCIDENT_CHECKS = [
     ("confirmed", {"yes": "Confirmed on the record", "part": "Confirmed only by unnamed sources", "no": "Not confirmed"}),
     ("taken", {"yes": "Data, money or secrets taken", "part": "Data exposed; what was taken is unclear", "no": "Nothing reported taken"}),
     ("reach", {"yes": "Reached other organisations or the public", "part": "May have reached others", "no": "Limited to one organisation"}),
     ("entry", {"yes": "How they got in is known", "part": "Entry point named, details missing", "no": "How they got in is unknown"}),
-    ("contained", {"yes": "Attackers shut out", "part": "Partly contained", "no": "Not contained"}),
+    ("contained", {"yes": "Attackers shut out", "part": "Partly contained", "no": "Not contained",
+                   "unknown": "Containment unconfirmed"}),
 ]
 ENTRY_TAGS = {"yes": "Entry point known", "part": "Entry point named", "no": "Entry point unknown"}
 INCIDENT_CHECK_HELP = {
@@ -49,7 +50,8 @@ INCIDENT_CHECK_HELP = {
     "taken": "A source says data, money or secrets were taken, not just exposed. Partly: exposed, but what was taken is unclear.",
     "reach": "It reached other organisations, their customers or the public. Partly: sources say others may be hit.",
     "entry": "How the attackers got in is known. Partly: a flaw or route is named, but not explained.",
-    "contained": "The way in is closed and the attackers are out. Partly: closed, but stolen secrets still work or sources disagree.",
+    "contained": "The way in is closed and the attackers are out. Partly: closed, but stolen secrets still work or sources disagree. "
+                 "Containment unconfirmed means the sources do not say whether the attackers still have access.",
 }
 WHO_HELP = {
     "record": "A named person or organisation said it publicly.",
@@ -322,7 +324,7 @@ def kev_label(kev: dict) -> str:
 
 def checklist(c: dict) -> str:
     s = c["status"]
-    rows = []  # (key, state, text); state: yes | part | no
+    rows = []  # (key, state, text)
     if c.get("kind") == "incident":
         checks = c["incident"]["checks"]
         cites = {k: v.get("cite", []) for k, v in checks.items()}
@@ -343,7 +345,8 @@ def checklist(c: dict) -> str:
     kev = s.get("kev")
     if kev:
         due = date.fromisoformat(kev["due"])
-        when = f"fix by {nice_date(kev['due'])}" if due >= date.today() else f"since {nice_date(kev['added'])}"
+        when = (f"CISA lists {nice_date(kev['due'])} as the due date" if due >= date.today()
+                else f"since {nice_date(kev['added'])}")
         rows.append(("kev", "yes", f"{kev_label(kev)} ({when})"))
     elif s.get("cisa_alert"):
         rows.append(("kev", "part", "CISA says patch now (not on its exploited list)"))
@@ -354,8 +357,8 @@ def checklist(c: dict) -> str:
 
 
 def checklist_html(rows: list, cites: dict) -> str:
-    marks = {"yes": "✓", "part": "~", "no": ""}
-    words = {"yes": "Yes", "part": "Partly", "no": "No"}
+    marks = {"yes": "✓", "part": "~", "no": "", "unknown": "?"}
+    words = {"yes": "Yes", "part": "Partly", "no": "No", "unknown": "Unknown"}
     items = "\n".join(
         f'          <li class="check check--{st}"><span class="check__box" aria-hidden="true">{marks[st]}</span>'
         f'<span class="visually-hidden">{words[st]}: </span><span>{html.escape(t)}{cite_marks({"cite": cites.get(k, [])})}</span></li>'
@@ -1070,8 +1073,8 @@ def upcoming(all_c: list, start: date, end: date) -> list:
         kev = c["status"].get("kev")
         if kev and within(kev.get("due")):
             target = ", ".join(kev.get("cves", [])) or c["name"]
-            out.append({"date": kev["due"], "kind": "deadline", "title": f'CISA deadline: {target}', "product": c["product"],
-                        "note": "CISA's fix-by date for US federal civilian agencies.", "expected": False, "url": f'/{c["slug"]}/', "source": "",
+            out.append({"date": kev["due"], "kind": "deadline", "title": f'{target} (CISA catalog due date)', "product": c["product"],
+                        "note": "US federal civilian agencies determine the deadline for each system.", "expected": False, "url": f'/{c["slug"]}/', "source": "",
                         "match": page_search(c)})
     return sorted(out, key=lambda e: (e["date"], e["kind"], e["title"]))
 
@@ -1977,7 +1980,7 @@ def how_page() -> str:
         <dt>Shown working</dt><dd>A researcher demonstrated it, but hasn't published the code.</dd>
         <dt>Attacks seen in the wild</dt><dd>A credible report from the vendor, CISA or a named security team.</dd>
         <dt>Probes seen, exploitation unconfirmed</dt><dd>Researchers saw traffic that could be scanning. They could not confirm successful exploitation.</dd>
-        <dt>On CISA's exploited list</dt><dd>Listed in CISA's <a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog">Known Exploited Vulnerabilities</a> catalog. The fix-by date is CISA's deadline for US federal civilian agencies, which is a good default for everyone else.</dd>
+        <dt>On CISA's exploited list</dt><dd>We show the due date from CISA's <a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog">Known Exploited Vulnerabilities</a> catalog. US federal civilian agencies use <a href="https://www.cisa.gov/news-events/directives/bod-26-04-prioritizing-security-updates-based-risk#table1">CISA's timeline</a> to determine each system's deadline. It depends on public exposure, whether attackers can automate the attack and how much control they could gain. After the catalog due date, we show when CISA added the flaw.</dd>
       </dl>
     </section>
     </div>
@@ -2002,7 +2005,7 @@ def how_page() -> str:
 
     <section class="pane">
       <div class="pane__head"><h2>The checklist</h2></div>
-      <div class="pane__body"><p>Each line is a yes, a partly or a no, with a source.</p></div>
+      <div class="pane__body"><p>Each answer has a source. We mark containment as unconfirmed when the evidence is unclear.</p></div>
       <dl class="defs">
 {checks}
       </dl>
@@ -2290,10 +2293,10 @@ def editor_checks(all_c: list) -> list:
             warnings.append(f'{c["slug"]}: kind must be one of {", ".join(KINDS)}')
         if is_incident(c):
             checks = c.get("incident", {}).get("checks", {})
-            for key, _ in INCIDENT_CHECKS:
+            for key, states in INCIDENT_CHECKS:
                 ch = checks.get(key, {})
-                if ch.get("state") not in ("yes", "part", "no") or not ch.get("cite"):
-                    warnings.append(f'{c["slug"]}: incident.checks.{key} needs a state (yes, part, no) and a cite')
+                if ch.get("state") not in states or not ch.get("cite"):
+                    warnings.append(f'{c["slug"]}: incident.checks.{key} needs a state ({", ".join(states)}) and a cite')
             tags = c.get("root_cause", {}).get("tags", [])
             if not tags or any(t not in ROOT_CAUSES for t in tags):
                 warnings.append(f'{c["slug"]}: incidents need root_cause.tags from {", ".join(ROOT_CAUSES)}')

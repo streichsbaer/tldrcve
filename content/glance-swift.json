@@ -1,0 +1,240 @@
+{
+  "slug": "glance-swift",
+  "name": "OpenStack Glance",
+  "aliases": [
+    "glance_store",
+    "glance-store",
+    "swift",
+    "openstack swift",
+    "ossa-2026-060",
+    "keystone",
+    "application credential",
+    "ssrf",
+    "2168796"
+  ],
+  "cves": [
+    "CVE-2026-144710"
+  ],
+  "product": "Glance Swift storage",
+  "disclosed": "2026-12-17",
+  "updated": "2026-12-18",
+  "verdict": "if",
+  "tile_line": "A cloud user could steal Glance’s Swift credential.",
+  "tldr": "A signed-in user could steal the credential OpenStack Glance uses for Swift storage. We found no attacks or public exploit in the reports checked. If you use single-tenant Swift, check who can add image locations, patch and rotate exposed credentials.",
+  "summary": "The leaked credential lets someone act as Glance in Swift and any other service it authorizes. Patching does not revoke a stolen credential. It can still work until it expires or you revoke it.",
+  "status": {
+    "exploit": "none",
+    "attacks": "none",
+    "kev": null,
+    "no_login": false,
+    "scare": 2.6,
+    "needs": "a signed-in user who can add an image location"
+  },
+  "changes": [
+    {
+      "date": "2026-12-18",
+      "text": "Published."
+    }
+  ],
+  "status_cite": {
+    "no_login": [
+      1,
+      4,
+      5,
+      6
+    ],
+    "attacks": [
+      1,
+      12,
+      13,
+      14
+    ],
+    "kev": [
+      12
+    ],
+    "exploit": [
+      1,
+      13,
+      14
+    ]
+  },
+  "affected": [
+    {
+      "label": "Your Glance storage library is affected",
+      "text": "Check the installed `glance_store` package in the environment running Glance. OpenStack lists versions from 5.4.0 up to but excluding 5.7.1, plus 5.8.0. Earlier series lack this feature. Check whether your distributor has already applied the fix to an older package.",
+      "cite": [
+        1,
+        2,
+        15
+      ]
+    },
+    {
+      "label": "Glance uses single-tenant Swift",
+      "text": "Check each Swift storage backend for `swift_store_multi_tenant = False`. This default puts images in Glance’s account. A backend that stores images in each tenant’s own Swift account is outside this advisory.",
+      "cite": [
+        1,
+        3
+      ]
+    },
+    {
+      "label": "Glance uses an application credential",
+      "text": "Check each Swift backend and any inherited `[backend_defaults]` settings for `swift_store_application_credential_id` and `swift_store_application_credential_secret`. If you use `swift_store_config_file`, we also recommend checking the account selected by `default_swift_reference` for `application_credential_id` and `application_credential_secret`. Check whether the values are set without displaying or copying secrets. Password-only deployments are outside this flaw.",
+      "cite": [
+        1,
+        3,
+        7,
+        16,
+        17,
+        18,
+        19
+      ]
+    },
+    {
+      "label": "Untrusted users can add image locations",
+      "text": "Review the effective `add_image_location` and `set_image_location` rules. Default policies can let members add locations to their own project’s images. The dedicated Add Location operation requires a queued image. Update Image can add a location to a queued or active image if your settings and permissions allow it. Check both routes.",
+      "cite": [
+        1,
+        4,
+        5,
+        6,
+        16
+      ]
+    }
+  ],
+  "do": [
+    {
+      "label": "Apply the fix for your branch",
+      "text": "Use a vendor update or backport containing OpenStack change 1021212 for 2026.1 (Gazpacho), 1021211 for 2026.2 (Hibiscus) or 1021210 for the 2027.1 development branch (Indri). With the fix, Glance sends its own credential only to authentication addresses the operator configured.",
+      "cite": [
+        1,
+        7,
+        8,
+        9,
+        16,
+        17,
+        18
+      ]
+    },
+    {
+      "label": "Restrict who can change locations",
+      "text": "Until the fix is in place, we recommend limiting image location changes to trusted operators and services. Check both rules and test the workflows that depend on them. OpenStack’s advisory requires an attacker who can add an image location.",
+      "cite": [
+        1,
+        4,
+        5,
+        6
+      ]
+    },
+    {
+      "label": "Replace any credential that may have leaked",
+      "text": "Once the exposure is closed, follow Keystone’s rotation procedure. Create a replacement with a new name, switch every Glance instance to it, verify access and delete the old credential. We recommend reviewing image location changes and activity under the service account across all APIs it could access.",
+      "cite": [
+        1,
+        10
+      ]
+    },
+    {
+      "label": "Check package dates carefully",
+      "text": "On 18 Dec 2026 the latest PyPI release was still 5.8.0, which is affected. The branch notes describe fixes in builds labelled 5.4.1-3, 5.7.0-3 and 5.8.0-4. We found no corresponding fixed release in OpenStack’s release list or on PyPI. We’ll check again on 19 Dec 2026.",
+      "cite": [
+        1,
+        2,
+        7,
+        8,
+        9,
+        11
+      ]
+    },
+    {
+      "label": "What’s known about attacks",
+      "text": "OpenStack’s advisory and mailing list announcement describe a risk. We found no report of attacks or public exploit code there. Both CIRCL reports we checked on 18 Dec 2026 were marked “seen”, meaning someone mentioned, discussed or observed the issue. CISA’s 17 Dec catalog did not list this CVE.",
+      "cite": [
+        1,
+        12,
+        13,
+        14,
+        15
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "OpenStack, OSSA-2026-060 and branch fixes",
+      "url": "https://security.openstack.org/ossa/OSSA-2026-060.html"
+    },
+    {
+      "title": "OpenStack, Glance releases by series",
+      "url": "https://releases.openstack.org/teams/glance.html"
+    },
+    {
+      "title": "Glance, Swift settings and application credentials",
+      "url": "https://docs.openstack.org/glance/2026.2/configuration/glance_api.html"
+    },
+    {
+      "title": "Glance 2026.1, default policy rules",
+      "url": "https://docs.openstack.org/glance/2026.1/configuration/glance_policy.html"
+    },
+    {
+      "title": "Glance 2026.2, default policy rules",
+      "url": "https://docs.openstack.org/glance/2026.2/configuration/glance_policy.html"
+    },
+    {
+      "title": "Image API, Add Location requirements",
+      "url": "https://docs.openstack.org/api-ref/image/v2/index.html"
+    },
+    {
+      "title": "Glance Store 2026.1 security fixes",
+      "url": "https://docs.openstack.org/releasenotes/glance_store/2026.1.html"
+    },
+    {
+      "title": "Glance Store 2026.2 security fixes",
+      "url": "https://docs.openstack.org/releasenotes/glance_store/2026.2.html"
+    },
+    {
+      "title": "Glance Store development security fixes",
+      "url": "https://docs.openstack.org/releasenotes/glance_store/unreleased.html"
+    },
+    {
+      "title": "Keystone, rotating application credentials",
+      "url": "https://docs.openstack.org/keystone/latest/user/application_credentials.html#rotating-application-credentials"
+    },
+    {
+      "title": "PyPI, glance_store release history",
+      "url": "https://pypi.org/project/glance-store/#history"
+    },
+    {
+      "title": "CISA, Known Exploited Vulnerabilities catalog",
+      "url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json"
+    },
+    {
+      "title": "CIRCL, sighting categories",
+      "url": "https://vulnerability.circl.lu/vuln/cve-2026-144710"
+    },
+    {
+      "title": "CIRCL, reports for CVE-2026-144710",
+      "url": "https://vulnerability.circl.lu/api/sighting/?vuln_id=cve-2026-144710&date_from=1970-01-01"
+    },
+    {
+      "title": "OpenStack security team, announcement on oss-security",
+      "url": "https://seclists.org/oss-sec/2026/q4/1236"
+    },
+    {
+      "title": "OpenStack, Swift credential fix for 2026.1",
+      "url": "https://review.opendev.org/1021212"
+    },
+    {
+      "title": "OpenStack, Swift credential fix for 2026.2",
+      "url": "https://review.opendev.org/1021211"
+    },
+    {
+      "title": "OpenStack, Swift credential fix for development",
+      "url": "https://review.opendev.org/1021210"
+    },
+    {
+      "title": "OpenStack, shared defaults in multi-store Glance deployments",
+      "url": "https://docs.openstack.org/glance/2026.2/admin/multistores.html"
+    }
+  ],
+  "recheck": "2026-12-19",
+  "versions_skip": "OpenStack has merged the branch fixes. We could not verify a fixed package release for any branch on 18 Dec 2026."
+}

@@ -1,0 +1,317 @@
+{
+  "slug": "barracuda-esg",
+  "name": "Barracuda ESG",
+  "aliases": [
+    "barracuda",
+    "email security gateway",
+    "barracuda email security gateway",
+    "esg",
+    "bnsf-40690",
+    "mndt-2026-0059",
+    "command injection",
+    "rce",
+    "9.4.0.033",
+    "mail logs"
+  ],
+  "cves": [
+    "CVE-2026-151754"
+  ],
+  "product": "Email Security Gateway",
+  "disclosed": "2026-12-16",
+  "updated": "2026-12-18",
+  "verdict": "now",
+  "tile_line": "Attackers took over gateways and erased log entries.",
+  "tldr": "Attackers took over Barracuda email gateways and deleted log entries. The flaw requires web interface access but no login, and we found no public exploit code in the reports we checked. Verify patch BNSF-40690 now and check for a break-in.",
+  "summary": "Barracuda confirmed attacks on a limited number of appliances and saw attackers install persistent files. The patch stops new attacks through this flaw but leaves earlier changes in place. The November fixes cover two different flaws.",
+  "status": {
+    "exploit": "none",
+    "attacks": "seen",
+    "kev": {
+      "added": "2026-12-17",
+      "due": "2026-12-20"
+    },
+    "no_login": true,
+    "scare": 3.7
+  },
+  "status_cite": {
+    "no_login": [
+      1,
+      2,
+      3
+    ],
+    "exploit": [
+      1,
+      2,
+      11,
+      12
+    ],
+    "attacks": [
+      1,
+      3,
+      10
+    ],
+    "kev": [
+      10
+    ]
+  },
+  "affected": [
+    {
+      "label": "Your Email Security Gateway lacks the December fix",
+      "text": "On each appliance, open `Advanced > Firmware Update`. Check the installed version and confirm that BNSF-40690 has been applied. An entry under Firmware Patches can mean the patch is only available. If you can’t confirm installation, contact Barracuda Support. No other product is known to be affected.",
+      "cite": [
+        1,
+        4,
+        8,
+        13
+      ]
+    },
+    {
+      "label": "An attacker can reach the web interface",
+      "text": "Check your firewall rules and the `Administrator/IP Range` setting under `Basic > Administration`. Restrict access at the network level. An internal interface is still reachable by anyone with a network path to it. A login prompt won’t stop this attack.",
+      "cite": [
+        1,
+        2,
+        6,
+        16
+      ]
+    },
+    {
+      "label": "The gateway processes mail data from a log",
+      "text": "Mandiant says the gateway must record and process mail data supplied by the attacker. The attacker also needs access to the web interface. We recommend treating a reachable, unpatched appliance as exposed even if its local logs look clean.",
+      "cite": [
+        1,
+        2,
+        3
+      ]
+    }
+  ],
+  "do": [
+    {
+      "label": "Restrict web access and preserve evidence",
+      "text": "Limit web access to trusted networks now. Before patching or rebooting, preserve volatile evidence and logs where possible. We recommend asking Barracuda Support for help collecting evidence from the appliance. Attackers have deleted log entries.",
+      "cite": [
+        1,
+        7,
+        8,
+        21
+      ]
+    },
+    {
+      "label": "Apply the December fix now",
+      "text": "On 9.2.x, 9.3.x and 9.4.x, apply BNSF-40690 manually now if it’s missing. For 9.1.x and earlier there’s no patch. Follow the upgrade precautions below and move to 9.4.0.033, in stages if necessary. Barracuda recommends the latest firmware and confirmation that the patch is installed.",
+      "cite": [
+        1,
+        2,
+        4,
+        5
+      ],
+      "versions": [
+        "barracuda-esg"
+      ]
+    },
+    {
+      "label": "US federal deadline",
+      "text": "CISA added this flaw to its exploited list on 17 Dec 2026 and lists 20 Dec as the due date. US federal civilian agencies must fix or mitigate it within three calendar days and check for compromise on both publicly exposed and internal systems. The clock starts when CISA lists the flaw or when the agency identifies it on the system and updates the Continuous Diagnostics and Mitigation (CDM) agency and federal dashboards, whichever comes first.",
+      "cite": [
+        3,
+        10,
+        20,
+        21
+      ]
+    },
+    {
+      "label": "Check how your appliance applies patches",
+      "text": "Barracuda pushed the patch to appliances with automatic patching enabled and recommends turning that feature on. Its patch guide lists `Disable` as the default. In that mode the appliance shows available patches without installing them. If the patch requires a reboot, follow the prompt to finish installation.",
+      "cite": [
+        1,
+        4
+      ]
+    },
+    {
+      "label": "Preserve logs stored outside the gateway",
+      "text": "We recommend saving any logs already sent to a separate server before they expire. Check the syslog destination under `Advanced > Advanced Networking`. Web Syslog records logins and configuration changes. Mail Syslog includes sender and recipient addresses and may help reconstruct mail activity. Compare those records with the appliance logs, where attackers removed entries.",
+      "cite": [
+        1,
+        7
+      ]
+    },
+    {
+      "label": "Check for compromise even after patching",
+      "text": "Contact Barracuda Support immediately if you suspect a break-in. Ask for help checking for unexpected files, unfamiliar scheduled tasks and unexplained gaps in logs. Barracuda is contacting customers whose appliances show signs of compromise. We recommend checking even if you haven’t heard from them.",
+      "cite": [
+        1,
+        8
+      ]
+    },
+    {
+      "label": "If someone else manages your gateway",
+      "text": "We recommend asking the operator to confirm installation of BNSF-40690 and check for compromise. Barracuda described automatic updates for its cloud-hosted gateways in a separate September notice. Its December advisory gives no separate assurance for hosted gateways.",
+      "cite": [
+        1,
+        8,
+        19
+      ]
+    },
+    {
+      "label": "Plan for a firmware upgrade",
+      "text": "Read the release notes, back up the configuration and take the gateway offline to drain the inbound mail queue before upgrading. Don’t manually reboot during the upgrade unless Barracuda Support instructs you to. Moving from an earlier branch to 9.4 requires retraining the Bayesian spam filter. If the gateway may have been compromised, we recommend reviewing backups with Support before restoring them.",
+      "cite": [
+        1,
+        5,
+        8
+      ]
+    },
+    {
+      "label": "Why check both the build and the patch?",
+      "text": "Mandiant identifies 9.4.0.033 as the fixed release. Barracuda’s release notes list that build without naming this fix. Its security advisory lists all of 9.4.x in the patch table and asks customers to confirm BNSF-40690. We recommend following that check even on 9.4.0.033.",
+      "cite": [
+        1,
+        2,
+        3,
+        5
+      ]
+    },
+    {
+      "label": "How much control did attackers get?",
+      "text": "Mandiant says commands run with the web service’s permissions and may lead to full control. Barracuda saw attackers gain that control, known as root access, and install files that persist on the appliance. It hasn’t given a count of affected gateways in the advisory.",
+      "cite": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "label": "Why patch now",
+      "text": "The web interface is part of normal setup and activation. A firewall can keep it off the internet, but the flaw also matters on internal networks. The patch guide lists automatic installation as off by default. With confirmed takeovers and missing log entries, we recommend checking every gateway now, including those behind a firewall.",
+      "cite": [
+        1,
+        2,
+        4,
+        6,
+        14,
+        15
+      ]
+    },
+    {
+      "label": "What the attack reports show",
+      "text": "CISA now confirms active exploitation, in line with Barracuda’s observations. We found no public exploit code in the Barracuda or Mandiant advisories. CIRCL classified none of the 59 reports we checked on 18 Dec 2026 as a published proof of concept.",
+      "cite": [
+        1,
+        2,
+        3,
+        10,
+        11,
+        12
+      ]
+    },
+    {
+      "label": "Check the November fixes separately",
+      "text": "CISA added CVE-2026-116606 and CVE-2026-111560 to its exploited list on 10 Nov 2026. Barracuda says 9.4.0.029 includes both fixes. Mandiant lists builds before 9.4.0.030 as affected by CVE-2026-116606. Don’t rely on 9.4.0.029 alone. Verify all security patches with Barracuda. Neither November fix covers the December flaw.",
+      "cite": [
+        1,
+        9,
+        10,
+        13,
+        17,
+        18
+      ]
+    }
+  ],
+  "fixed_in": {
+    "barracuda-esg": {
+      "9.4": "9.4.0.033 + BNSF-40690"
+    }
+  },
+  "sources": [
+    {
+      "title": "Barracuda, confirmed attacks, patch BNSF-40690 and signs of compromise",
+      "url": "https://trust.barracuda.com/security/cve-2026-151754"
+    },
+    {
+      "title": "Mandiant MNDT-2026-0059, access requirements, impact and fixed firmware",
+      "url": "https://github.com/mandiant/Vulnerability-Disclosures/blob/master/2026/MNDT-2026-0059.md"
+    },
+    {
+      "title": "CVE-2026-151754, affected builds and CISA’s exploitation assessment",
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-151754"
+    },
+    {
+      "title": "Barracuda, how to check and apply firmware patches",
+      "url": "https://documentation.campus.barracuda.com/wiki/spaces/BSFv51/pages/6695156/How+to+Apply+the+Latest+Firmware+Patches"
+    },
+    {
+      "title": "Barracuda ESG release notes, 9.4.0.033 and upgrade precautions",
+      "url": "https://documentation.campus.barracuda.com/wiki/spaces/BSFv51/pages/6684682/Release+Notes"
+    },
+    {
+      "title": "Barracuda, restricting access to the web interface",
+      "url": "https://documentation.campus.barracuda.com/wiki/spaces/BSFv51/pages/6685018/Securing+the+Barracuda+Email+Security+Gateway"
+    },
+    {
+      "title": "Barracuda, sending web and mail logs to a separate server",
+      "url": "https://documentation.campus.barracuda.com/wiki/spaces/BSFv51/pages/6685089/Using+a+Syslog+Server+to+Centrally+Monitor+System+Logs"
+    },
+    {
+      "title": "Contact Barracuda Support",
+      "url": "https://www.barracuda.com/support/contact"
+    },
+    {
+      "title": "Barracuda, separate November vulnerabilities and patches",
+      "url": "https://trust.barracuda.com/security/pre-authentication-authorization-bypass-command-injection"
+    },
+    {
+      "title": "CISA, Known Exploited Vulnerabilities catalog",
+      "url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json"
+    },
+    {
+      "title": "CIRCL Vulnerability-Lookup, CVE-2026-151754 and sighting definitions",
+      "url": "https://vulnerability.circl.lu/vuln/cve-2026-151754"
+    },
+    {
+      "title": "CIRCL reports for CVE-2026-151754 and their classifications",
+      "url": "https://vulnerability.circl.lu/api/sighting/?vuln_id=cve-2026-151754&date_from=1970-01-01"
+    },
+    {
+      "title": "Barracuda, where to check the installed ESG firmware version",
+      "url": "https://documentation.campus.barracuda.com/wiki/spaces/BSFv51/pages/963739728/Pre-Authentication+Authorization+Bypass+and+Command+Injection+Vulnerabilities+in+Certain+Barracuda+Networks+Products"
+    },
+    {
+      "title": "Barracuda, initial configuration and firewall requirements",
+      "url": "https://documentation.campus.barracuda.com/wiki/spaces/BSFv51/pages/6684912/Step+3+-+Initial+Configuration"
+    },
+    {
+      "title": "Barracuda, activating the appliance through its web interface",
+      "url": "https://documentation.campus.barracuda.com/wiki/spaces/BSFv51/pages/6684686/Step+4+-+Product+Activation+and+Firmware+Update"
+    },
+    {
+      "title": "Barracuda, restricting web interface access by address",
+      "url": "https://documentation.campus.barracuda.com/wiki/spaces/BSFv51/pages/6684919/Step+5+-+Configure+the+Web+Interface"
+    },
+    {
+      "title": "Mandiant MNDT-2026-0042, November authentication bypass",
+      "url": "https://github.com/mandiant/Vulnerability-Disclosures/blob/master/2026/MNDT-2026-0042.md"
+    },
+    {
+      "title": "CVE-2026-116606, affected versions for the November bypass",
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-116606"
+    },
+    {
+      "title": "Barracuda, September guidance for hosted and self-managed gateways",
+      "url": "https://documentation.campus.barracuda.com/wiki/spaces/BSFv51/pages/863961168/Remote+Code+Execution+Vulnerability+in+Barracuda+Email+Security+Gateway+ESG+Appliances"
+    },
+    {
+      "title": "CISA, Binding Operational Directive 26-04, Table 1 and Appendix A",
+      "url": "https://www.cisa.gov/news-events/directives/bod-26-04-prioritizing-security-updates-based-risk"
+    },
+    {
+      "title": "CISA, forensic triage steps and how to determine the deadline for each system",
+      "url": "https://www.cisa.gov/news-events/directives/bod-26-04-implementation-guidance-prioritizing-security-updates-based-risk"
+    }
+  ],
+  "changes": [
+    {
+      "date": "2026-12-18",
+      "text": "Published."
+    }
+  ]
+}

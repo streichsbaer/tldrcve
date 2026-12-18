@@ -26,16 +26,18 @@
   ],
   "product": "Drupal core",
   "disclosed": "2026-12-16",
-  "updated": "2026-12-17",
-  "recheck": "2026-12-18",
+  "updated": "2026-12-18",
   "verdict": "now",
   "tile_line": "Exploited. No login needed to read restricted data.",
-  "tldr": "Drupal’s JSON:API module can expose restricted data without a login. Drupal confirms attacks, but we found no public exploit code in its advisory or CIRCL’s reports. If the module is installed, update core now or temporarily uninstall it.",
-  "summary": "Drupal rates this Critical and credits Anthropic’s OSS Scanner with finding three issues under one CVE. Drupal Steward blocks only some attack paths. Drupal confirms exploitation, but we found no working public exploit in Drupal’s advisory or CIRCL’s reports as of 17 Dec 2026.",
+  "tldr": "Drupal’s JSON:API module can expose restricted data without a login. Drupal and CISA confirm attacks, but we found no public exploit code in Drupal’s advisory or CIRCL’s reports. If the module is installed, update core now or temporarily uninstall it.",
+  "summary": "Drupal rates this Critical and credits Anthropic’s OSS Scanner with finding three issues under one CVE. Drupal Steward blocks only some attack paths. CISA added the core flaw to its exploited list on 17 Dec 2026.",
   "status": {
     "exploit": "none",
     "attacks": "seen",
-    "kev": null,
+    "kev": {
+      "added": "2026-12-17",
+      "due": "2026-12-20"
+    },
     "no_login": true,
     "scare": 3.3
   },
@@ -51,7 +53,9 @@
       28
     ],
     "attacks": [
-      1
+      1,
+      12,
+      29
     ],
     "kev": [
       12
@@ -196,13 +200,22 @@
     },
     {
       "label": "Why patch now",
-      "text": "Drupal rates the core flaw exploitable without a login and confirms attacks. Its exploit rating covers code used in attacks even if nobody has published it. As of 17 Dec 2026, Drupal’s advisory contained no exploit code and CIRCL classified none of its nine reports as a published proof of concept. CISA’s 16 Dec catalog didn’t list this CVE.",
+      "text": "Drupal rates the core flaw exploitable without a login and confirms attacks. Its exploit rating covers code used in attacks even if nobody has published it. As of 18 Dec 2026, Drupal’s advisory contained no exploit code and CIRCL classified none of the 51 reports we checked as a published proof of concept.",
       "cite": [
         1,
         2,
-        12,
         27,
         28
+      ]
+    },
+    {
+      "label": "US federal deadlines",
+      "text": "CISA’s catalog lists 20 Dec 2026. US federal civilian agencies have three calendar days to fix or mitigate this flaw on publicly exposed systems and 14 days on internal systems. Under Table 1 of CISA’s directive, neither case requires forensic triage. The clock starts when CISA lists the flaw or when the agency identifies it on the system and updates the Continuous Diagnostics and Mitigation (CDM) agency and federal dashboards, whichever comes first.",
+      "cite": [
+        12,
+        29,
+        30,
+        31
       ]
     },
     {
@@ -275,8 +288,8 @@
       "url": "https://www.drupal.org/docs/administering-a-drupal-site/security-in-drupal/checking-whether-your-site-was-compromised-through-the-installer"
     },
     {
-      "title": "CISA Known Exploited Vulnerabilities catalog",
-      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"
+      "title": "CISA, Known Exploited Vulnerabilities catalog",
+      "url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json"
     },
     {
       "title": "Drupal SA-CONTRIB-2026-0417, JSON:API Resources depends on the core fix (CVE-2026-154272)",
@@ -341,9 +354,25 @@
     {
       "title": "CIRCL sightings for CVE-2026-154269, including each report’s classification",
       "url": "https://vulnerability.circl.lu/api/sighting/?vuln_id=cve-2026-154269&date_from=1970-01-01"
+    },
+    {
+      "title": "CVE-2026-154269, vendor description and CISA assessment",
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-154269"
+    },
+    {
+      "title": "CISA, Binding Operational Directive 26-04, Table 1 and Appendix A",
+      "url": "https://www.cisa.gov/news-events/directives/bod-26-04-prioritizing-security-updates-based-risk"
+    },
+    {
+      "title": "CISA, forensic triage steps and how to determine the deadline for each system",
+      "url": "https://www.cisa.gov/news-events/directives/bod-26-04-implementation-guidance-prioritizing-security-updates-based-risk"
     }
   ],
   "changes": [
+    {
+      "date": "2026-12-18",
+      "text": "CISA added the core JSON:API flaw to its exploited list on 17 Dec. Added US federal deadlines for public and internal systems."
+    },
     {
       "date": "2026-12-17",
       "text": "Published."

@@ -32,6 +32,31 @@ class Rechecks(unittest.TestCase):
         self.assertEqual(build.recheck_notes(page, today), ([], []))
 
 
+class IncidentContainment(unittest.TestCase):
+    def test_unconfirmed_is_distinct_from_partial_or_failed_containment(self):
+        page = json.loads((build.ROOT / "content/abbott-cancer-breach.json").read_text())
+        checks = page["incident"]["checks"]
+        for state, label in (("unknown", "Containment unconfirmed"), ("part", "Partly contained"),
+                             ("no", "Not contained"), ("yes", "Attackers shut out")):
+            with self.subTest(state=state):
+                checks["contained"]["state"] = state
+                rendered = build.checklist(page)
+                self.assertIn(label, rendered)
+                self.assertFalse(any("incident.checks" in w for w in build.editor_checks([page])))
+                if state == "unknown":
+                    self.assertIn("Unknown: ", rendered)
+                    self.assertNotIn("Partly contained", rendered)
+
+    def test_only_containment_accepts_unknown_and_still_requires_evidence(self):
+        page = json.loads((build.ROOT / "content/abbott-cancer-breach.json").read_text())
+        checks = page["incident"]["checks"]
+        checks["entry"]["state"] = "unknown"
+        checks["contained"] = {"state": "unknown", "cite": []}
+        warnings = build.editor_checks([page])
+        for key in ("entry", "contained"):
+            self.assertTrue(any(f"incident.checks.{key}" in w for w in warnings))
+
+
 class Urgency(unittest.TestCase):
     def test_public_exploit_does_not_imply_attacks(self):
         c = {"status": {"scare": 3.2, "attacks": "none", "exploit": "public"}}
@@ -166,6 +191,16 @@ class EvidenceLabels(unittest.TestCase):
         self.assertTrue(row["exploit_unverified"])
         self.assertEqual(row["attacks"], "seen")
 
+    def test_catalog_due_date_and_listing_date_are_distinct(self):
+        self.page["status"]["kev"] = {"added": "2026-12-17", "due": "2026-12-20"}
+        with patch.object(build, "date", wraps=date) as clock:
+            for day in (18, 20):
+                clock.today.return_value = date(2026, 12, day)
+                self.assertIn("CISA lists 20 Dec as the due date", build.checklist(self.page))
+            clock.today.return_value = date(2026, 12, 21)
+            self.assertIn("since 17 Dec", build.checklist(self.page))
+            self.assertNotIn("20 Dec", build.checklist(self.page))
+
     def test_kev_scope_on_a_roundup(self):
         listed, other = "CVE-2026-123903", "CVE-2026-123910"
         self.page.update(cves=[listed, other], do=[])
@@ -175,7 +210,9 @@ class EvidenceLabels(unittest.TestCase):
         self.assertIn(("kev", label), build.feed_entries([self.page], weeks=False)[0]["tags"])
         self.assertEqual(build.index_row(self.page)["kev"]["cves"], [listed])
         events = build.upcoming([self.page], date(2026, 12, 18), date(2026, 12, 18))
-        self.assertIn(f"CISA deadline: {listed}", [e["title"] for e in events])
+        event = next(e for e in events if e["title"] == f"{listed} (CISA catalog due date)")
+        self.assertIn("deadline for each system", event["note"])
+        self.assertEqual(event["date"], "2026-12-18")
         self.assertNotIn(other, build.checklist(self.page))
         del self.page["status"]["kev"]["cves"]
         self.assertIn("On CISA's exploited list", html.unescape(build.checklist(self.page)))
