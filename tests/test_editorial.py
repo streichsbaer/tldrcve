@@ -181,6 +181,36 @@ class EvidenceLabels(unittest.TestCase):
         self.assertIn(("attacks", label), build.feed_entries([self.page], weeks=False)[0]["tags"])
         self.assertTrue(build.index_row(self.page)["attempts_only"])
 
+    def test_suspected_attempts_are_distinct_from_observed_probes(self):
+        self.page["status"].update(attacks="none", suspected_attempts=True)
+        label = "Suspected attempts, no confirmed compromise"
+        checklist = build.checklist(self.page)
+        self.assertIn(label, checklist)
+        self.assertNotIn("Probes seen", checklist)
+        self.assertNotIn("No attacks seen", checklist)
+        self.assertIn(("attacks", label), build.feed_entries([self.page], weeks=False)[0]["tags"])
+        row = build.index_row(self.page)
+        self.assertEqual(row["attacks"], "none")
+        self.assertTrue(row["suspected_attempts"])
+        self.assertNotIn("attempts_only", row)
+
+    def test_suspected_attempts_exclude_confirmed_attacks_and_probes(self):
+        self.page.update(updated="2026-12-15", sources=[{"title": "Vendor", "url": "https://example.org/"}],
+                         status_cite={"attacks": [1], "exploit": [1], "kev": [1]}, affected=[], do=[])
+        for attacks, probes in (("seen", False), ("none", True), ("none", False)):
+            with self.subTest(attacks=attacks, probes=probes):
+                self.page["status"].update(attacks=attacks, attempts_only=probes, suspected_attempts=True)
+                warnings = build.editor_checks([self.page])
+                self.assertEqual(any("suspected_attempts" in w for w in warnings), attacks == "seen" or probes)
+
+    def test_suspected_attempts_exclude_incidents_and_topics(self):
+        for slug in ("abbott-cancer-breach", "post-quantum"):
+            with self.subTest(slug=slug):
+                page = json.loads((build.ROOT / "content" / f"{slug}.json").read_text())
+                page["status"].update(attacks="none", suspected_attempts=True)
+                warnings = build.editor_checks([page])
+                self.assertTrue(any("suspected_attempts" in w for w in warnings))
+
     def test_unverified_public_code_keeps_attack_status(self):
         self.page["status"]["exploit_unverified"] = True
         label = "Public code reported, working exploit unverified"

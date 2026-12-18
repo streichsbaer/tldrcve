@@ -1,0 +1,177 @@
+{
+  "slug": "joomla-regular-labs",
+  "name": "Joomla 3 library",
+  "aliases": [
+    "joomla",
+    "regular labs",
+    "system - regular labs library",
+    "com_ajax",
+    "webshell",
+    "web shell",
+    "cybersalt rl guard"
+  ],
+  "cves": [
+    "CVE-2026-149344"
+  ],
+  "product": "Regular Labs Library",
+  "disclosed": "2026-12-17",
+  "updated": "2026-12-18",
+  "verdict": "now",
+  "tile_line": "Attackers exploited Regular Labs to plant backdoors.",
+  "tldr": "Attackers have planted backdoors on Joomla 3 sites with the Regular Labs Library plugin. No login is needed and the vendor has no patch for Joomla 3. Protect the site now, check for a break-in and move to a supported version.",
+  "summary": "The plugin can load a local file chosen by a visitor. With a suitable PHP file already on the server, that can let the visitor run code. Attackers have used it to leave web shells, files that let them run commands later.",
+  "status": {
+    "exploit": "none",
+    "attacks": "seen",
+    "kev": null,
+    "no_login": true,
+    "scare": 3.3,
+    "mitigation_only": true
+  },
+  "status_cite": {
+    "exploit": [
+      1,
+      2,
+      6,
+      7
+    ],
+    "attacks": [
+      1,
+      2
+    ],
+    "kev": [
+      5
+    ],
+    "no_login": [
+      1,
+      2
+    ]
+  },
+  "affected": [
+    {
+      "label": "The site runs Joomla 3",
+      "text": "Check the Joomla version first. Joomla 3 and 4 builds of the library shared some version numbers. The researchers at mySites.guru found that the Joomla 4, 5 and 6 builds use a different handler. A matching number on those builds does not establish exposure.",
+      "cite": [
+        1,
+        2
+      ]
+    },
+    {
+      "label": "The vulnerable library plugin is active",
+      "text": "Check the site’s plugins for `System - Regular Labs Library`. Joomla lists 1.0.0 through 23.9.3039, which was the last release for Joomla 3. Without that plugin this route does not apply. If you removed it recently, still check for earlier access.",
+      "cite": [
+        1,
+        2,
+        4
+      ]
+    }
+  ],
+  "do": [
+    {
+      "label": "Move off the unsupported build",
+      "text": "Move to a supported Joomla 5 or 6 release with the current Regular Labs Library. Joomla 3 has no vendor fix. The July 2026 update for CVE-2026-63265 addressed different permission checks on newer Joomla branches.",
+      "cite": [
+        1,
+        2,
+        3,
+        4,
+        8
+      ]
+    },
+    {
+      "label": "Protect the site during migration",
+      "text": "If you cannot move immediately, we recommend restricting public access until you have a tested safeguard. The mySites.guru report describes a temporary code patch and the community plugin `System - Cybersalt RL Guard`. Its tests found a gap in guard 1.0.0 and found that 1.0.1 blocked the requests it tested. Reinstalling the library can overwrite the code patch.",
+      "cite": [
+        2
+      ]
+    },
+    {
+      "label": "What the safeguards leave open",
+      "text": "The temporary protections leave a separate permission gap open on Joomla 3. In a test by mySites.guru, a visitor without a login could see the site administrator’s username and numeric ID.",
+      "cite": [
+        2
+      ]
+    },
+    {
+      "label": "Check access logs for two signs of attack",
+      "text": "Look for requests with `option=com_ajax&plugin=regularlabs` or requests to `/component/ajax/`. For either route, flag query strings that contain both `rlatt_` parameters and the sequence `&+`. Separately, check all query strings for `pearcmd` or `config-`, regardless of the route.",
+      "cite": [
+        2
+      ]
+    },
+    {
+      "label": "Check for files attackers left behind",
+      "text": "Check the site’s top directory for unfamiliar PHP files, especially from 5 Dec 2026 onward. The report describes attacks on 5 to 8 Dec and again on 16 Dec. A new safeguard cannot remove an existing backdoor.",
+      "cite": [
+        2
+      ]
+    },
+    {
+      "label": "If you find a backdoor",
+      "text": "Treat the site as compromised. We recommend taking it out of public service and preserving logs and a copy for investigation. Remove malicious files, check for unexpected administrator accounts and change passwords after cleanup.",
+      "cite": [
+        2
+      ]
+    },
+    {
+      "label": "Why we treat the attacks as real",
+      "text": "Joomla says the flaw has been exploited. CISA’s assessment in the same record says “none” for exploitation. We give more weight to Joomla and the account of web shells from mySites.guru. CISA’s 17 Dec exploited list omitted this CVE.",
+      "cite": [
+        1,
+        2,
+        5
+      ]
+    },
+    {
+      "label": "What is public",
+      "text": "We found no verified public exploit in the report or the Joomla advisory. All seven CIRCL sightings checked on 18 Dec were tagged “seen”, which can mean a mention alone.",
+      "cite": [
+        1,
+        2,
+        6,
+        7
+      ]
+    }
+  ],
+  "changes": [
+    {
+      "date": "2026-12-18",
+      "text": "Published."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Joomla CVE record, affected library range, attacks, support status and CISA assessment",
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-149344"
+    },
+    {
+      "title": "mySites.guru, affected builds, attack reports, cleanup and temporary protections",
+      "url": "https://mysites.guru/blog/regular-labs-library-joomla-3-file-include-cve-2026-149344"
+    },
+    {
+      "title": "Joomla, supported release branches",
+      "url": "https://developer.joomla.org/roadmap.html"
+    },
+    {
+      "title": "Joomla 3 Security, Regular Labs support history",
+      "url": "https://joomla3security.com/vendors/regular-labs/"
+    },
+    {
+      "title": "CISA Known Exploited Vulnerabilities catalog, checked 18 Dec 2026",
+      "url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json"
+    },
+    {
+      "title": "CIRCL Vulnerability-Lookup, references and sighting categories",
+      "url": "https://vulnerability.circl.lu/vuln/cve-2026-149344"
+    },
+    {
+      "title": "CIRCL sightings checked on 18 Dec 2026",
+      "url": "https://vulnerability.circl.lu/api/sighting/?vuln_id=cve-2026-149344&date_from=1970-01-01"
+    },
+    {
+      "title": "Joomla, earlier Regular Labs permission checks in CVE-2026-63265",
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-63265"
+    }
+  ],
+  "versions_skip": "No vendor fix exists for the Joomla 3 library. The community protections are temporary. Migration requires a different Joomla branch and library build."
+}

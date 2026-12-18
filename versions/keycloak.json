@@ -1,0 +1,67 @@
+{
+  "id": "keycloak",
+  "name": "Keycloak",
+  "about": "Community Keycloak. Version 26.8.3 fixes account takeover through external sign-in and WebAuthn passwordless login.",
+  "feed": "github:keycloak/keycloak:major",
+  "latest_from": [
+    "https://www.keycloak.org/downloads",
+    "https://www.keycloak.org/2026/12/keycloak-2683-released"
+  ],
+  "filter": "keycloak",
+  "checked": "2026-12-18",
+  "lines": [
+    {
+      "line": "26.x",
+      "key": "26",
+      "latest": "26.8.3",
+      "released": "2026-12-15"
+    }
+  ],
+  "older": "Red Hat ships separate builds. Its fixes for both flaws include Keycloak 26.4.19 and 26.6.10 and Red Hat Single Sign-On 7.6.15. Check the matching package or image advisory.",
+  "sources": [
+    {
+      "title": "Keycloak downloads, current community release",
+      "url": "https://www.keycloak.org/downloads"
+    },
+    {
+      "title": "Keycloak 26.8.3, issues 56244 and 56248",
+      "url": "https://www.keycloak.org/2026/12/keycloak-2683-released"
+    },
+    {
+      "title": "Red Hat build of Keycloak 26.4.19, package update",
+      "url": "https://access.redhat.com/errata/RHSA-2026:115617"
+    },
+    {
+      "title": "Red Hat build of Keycloak 26.6.10, package update",
+      "url": "https://access.redhat.com/errata/RHSA-2026:115628"
+    },
+    {
+      "title": "Red Hat build of Keycloak 26.4.19, OpenShift images",
+      "url": "https://access.redhat.com/errata/RHSA-2026:115616"
+    },
+    {
+      "title": "Red Hat build of Keycloak 26.6.10, OpenShift images",
+      "url": "https://access.redhat.com/errata/RHSA-2026:115627"
+    },
+    {
+      "title": "Red Hat Single Sign-On 7.6.15, security update",
+      "url": "https://access.redhat.com/errata/RHSA-2026:115640"
+    },
+    {
+      "title": "Red Hat Single Sign-On 7.6.15, OpenShift image",
+      "url": "https://access.redhat.com/errata/RHSA-2026:115641"
+    },
+    {
+      "title": "Red Hat Single Sign-On 7.6.15 for Enterprise Linux 7",
+      "url": "https://access.redhat.com/errata/RHSA-2026:115635"
+    },
+    {
+      "title": "Red Hat Single Sign-On 7.6.15 for Enterprise Linux 8",
+      "url": "https://access.redhat.com/errata/RHSA-2026:115636"
+    },
+    {
+      "title": "Red Hat Single Sign-On 7.6.15 for Enterprise Linux 9",
+      "url": "https://access.redhat.com/errata/RHSA-2026:115637"
+    }
+  ]
+}

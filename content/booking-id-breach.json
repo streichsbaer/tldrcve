@@ -1,0 +1,159 @@
+{
+  "slug": "booking-id-breach",
+  "name": "Booking.com checks",
+  "aliases": [
+    "booking",
+    "booking.com",
+    "identity verification",
+    "id verification",
+    "identity documents",
+    "travel"
+  ],
+  "cves": [],
+  "product": "Booking.com",
+  "disclosed": "2026-12-17",
+  "updated": "2026-12-18",
+  "verdict": "if",
+  "tile_line": "Vendor breach may have exposed ID images.",
+  "tldr": "A breach at a Booking.com supplier may have exposed ID details and images submitted for identity checks. Watch for messages asking for money or more documents. Contact Booking.com directly and check your accounts for fraud.",
+  "summary": "BleepingComputer reviewed Booking.com’s notices and reports that verification results were also exposed. It remains unclear which documents were involved, how many people were affected and whether they were travelers, accommodation partners or both.",
+  "status": {
+    "exploit": "none",
+    "attacks": "seen",
+    "kev": null,
+    "scare": 2.7
+  },
+  "status_cite": {
+    "exploit": [
+      1
+    ],
+    "attacks": [
+      1
+    ],
+    "kev": [
+      4
+    ]
+  },
+  "affected": [
+    {
+      "label": "Did you submit ID for a Booking.com check?",
+      "text": "The warning concerns information submitted for identity verification. A reservation alone does not tell you whether your data was involved. If you submitted documents, look for a notice. We recommend contacting Booking.com through its website if you are unsure.",
+      "cite": [
+        1,
+        2
+      ]
+    }
+  ],
+  "do": [
+    {
+      "label": "Verify requests independently",
+      "text": "If someone asks for a new ID image, account details or a bank transfer, stop. Open Booking.com yourself and use the contact details there. We recommend ignoring links and phone numbers in the message, even if the sender knows personal details about you.",
+      "cite": [
+        1,
+        2
+      ]
+    },
+    {
+      "label": "Check for misuse",
+      "text": "Booking.com recommends unique passwords and checking bank and card statements, rewards accounts, email and tax records for unexpected activity. We recommend contacting your bank through a known number if you spot an unfamiliar charge.",
+      "cite": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "label": "If someone uses your identity",
+      "text": "In the US, look for unfamiliar accounts on your credit report or collection calls about debts you do not recognize. Report identity theft at IdentityTheft.gov, contact your bank’s fraud department and ask the credit bureaus about a fraud alert and credit freeze.",
+      "cite": [
+        3
+      ]
+    }
+  ],
+  "changes": [
+    {
+      "date": "2026-12-18",
+      "text": "Published."
+    }
+  ],
+  "sources": [
+    {
+      "title": "BleepingComputer, 17 Dec, reporting from Booking.com’s breach notices",
+      "url": "https://www.bleepingcomputer.com/news/security/bookingcom-warns-of-third-party-breach-exposing-id-verification-data/"
+    },
+    {
+      "title": "CISA, how to verify suspicious messages and contact the company directly",
+      "url": "https://www.cisa.gov/secure-our-world/recognize-and-report-phishing"
+    },
+    {
+      "title": "USA.gov, signs of identity theft and where to report it in the US",
+      "url": "https://www.usa.gov/identity-theft"
+    },
+    {
+      "title": "CISA Known Exploited Vulnerabilities catalog, checked 18 Dec 2026",
+      "url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json"
+    }
+  ],
+  "kind": "incident",
+  "orgs": [
+    {
+      "name": "Booking.com",
+      "url": "https://www.booking.com/"
+    }
+  ],
+  "incident": {
+    "checks": {
+      "confirmed": {
+        "state": "yes",
+        "cite": [
+          1
+        ]
+      },
+      "taken": {
+        "state": "part",
+        "cite": [
+          1
+        ]
+      },
+      "reach": {
+        "state": "part",
+        "cite": [
+          1
+        ]
+      },
+      "entry": {
+        "state": "no",
+        "cite": [
+          1
+        ]
+      },
+      "contained": {
+        "state": "unknown",
+        "cite": [
+          1
+        ]
+      }
+    }
+  },
+  "root_cause": {
+    "tags": [
+      "unknown"
+    ],
+    "text": "Booking.com says the breach occurred at an outside identity verification provider and its own systems were unaffected. BleepingComputer reports that the breach exposed personal information. The notice warns of possible access. What anyone copied, the provider’s name and how the attackers got in remain unclear.",
+    "cite": [
+      1
+    ]
+  },
+  "timeline": [
+    {
+      "date": "2026-12-17",
+      "who": "press",
+      "text": "BleepingComputer reported that Booking.com had warned people of possible access to their verification data. Booking.com said the provider had contained the breach and added safeguards. The report does not explain how the provider blocked further access or when the intrusion occurred.",
+      "cite": [
+        1
+      ]
+    }
+  ],
+  "versions_skip": "This is a breach at an identity verification provider. The notice identifies no software update for people who received it.",
+  "recheck": "2026-12-19"
+}

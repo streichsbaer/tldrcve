@@ -100,8 +100,9 @@ Copy the shape of an existing file (`content/nginx2root.json` is a good model).
 | `status.exploit` | `public` (working code anyone can download), `demonstrated` (shown, code not public) or `none` |
 | `status.exploit_unverified` | Optional `true` with `exploit: "none"` when public code is reported but no source verifies that the download works. Explain the reports and uncertainty on the page. Cite both under `status_cite.exploit` |
 | `status.attacks` | `seen` (a credible, named report) or `none` |
+| `status.suspected_attempts` | Optional `true` with `attacks: "none"` when a vendor or security team reports suspected attempts without confirming compromise. Cite the report under `status_cite.attacks`. Use `attempts_only` instead for observed probes |
 | `status.attempts_only` | Optional `true` with `attacks: "none"` when sensors recorded probes but successful exploitation remains unconfirmed. Cite the observations under `status_cite.attacks` |
-| `status.mitigation_only` | Optional `true` for an urgent vulnerability with vendor hardening guidance and no fix yet. The verdict stays `now` and reads "Harden now". Remove the flag when a patch ships |
+| `status.mitigation_only` | Optional `true` for an urgent vulnerability with documented protective steps and no available vendor patch. If support has ended, explain how to migrate to a supported version. The verdict stays `now` and reads "Harden now". Remove the flag when a patch ships |
 | `status.kev` | `{"added": "...", "due": "..."}` from CISA's KEV catalog, or `null`. On a roundup, use `status.kev.cves` to identify the CVEs the listing covers when only some are listed |
 | `status.cisa_alert` | Optional `true`: CISA alert, but not on KEV |
 | `status.no_login` | Optional `true`/`false`; leave out when it depends |

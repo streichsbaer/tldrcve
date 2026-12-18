@@ -37,6 +37,7 @@ INCIDENT_TYPES = {
     "ai-hulud": "Supply chain attack",
     "apexx-breach": "Third-party data breach",
     "azure-apim-secrets": "Secret exposure",
+    "booking-id-breach": "Third-party data breach",
     "cia-odni-breach": "Reported intelligence system breach",
     "entra-device-code-phishing": "Device code phishing",
     "hashicorp-ci-hack": "Unauthorised access",
