@@ -1,0 +1,235 @@
+{
+  "slug": "hmrc-breach",
+  "kind": "incident",
+  "name": "HMRC breach",
+  "aliases": [
+    "hmrc",
+    "hm revenue and customs",
+    "uk tax",
+    "call centre",
+    "oracle weblogic",
+    "tax refund",
+    "information commission"
+  ],
+  "cves": [
+    "CVE-2017-10271"
+  ],
+  "product": "HM Revenue and Customs",
+  "orgs": [
+    {
+      "name": "HM Revenue and Customs (HMRC)",
+      "url": "https://www.gov.uk/government/organisations/hm-revenue-customs"
+    }
+  ],
+  "disclosed": "2026-12-18",
+  "updated": "2026-12-19",
+  "recheck": "2026-12-20",
+  "verdict": "now",
+  "tile_line": "Attackers accessed 8.5 million contact records.",
+  "tldr": "Attackers accessed 8.5 million records showing names, addresses and when people contacted the UK tax agency, HMRC. They didn’t access tax accounts. If someone uses those details to offer a refund, check the offer on GOV.UK.",
+  "summary": "News reports describe 8.5 million people, but HMRC counts contact records and doesn’t say how many distinct customers they cover. HMRC says the regulator rated the information as low risk. HMRC found no evidence of related fraud or financial loss.",
+  "incident": {
+    "checks": {
+      "confirmed": {
+        "state": "yes",
+        "cite": [
+          1
+        ]
+      },
+      "taken": {
+        "state": "yes",
+        "cite": [
+          3,
+          4
+        ]
+      },
+      "reach": {
+        "state": "yes",
+        "cite": [
+          1,
+          3
+        ]
+      },
+      "entry": {
+        "state": "part",
+        "cite": [
+          1,
+          3
+        ]
+      },
+      "contained": {
+        "state": "yes",
+        "cite": [
+          1,
+          3
+        ]
+      }
+    }
+  },
+  "root_cause": {
+    "tags": [
+      "known-bug"
+    ],
+    "text": "HMRC’s public statement doesn’t say how the attackers got in. The Record identifies an Oracle WebLogic Server flaw, CVE-2017-10271. Oracle issued a patch in October 2017. The Record says HMRC learned of the flaw in March 2023 and put off patching ahead of a data centre move that was later delayed. It also reports that the attackers tried to gain further access through a second unpatched flaw, CVE-2020-2555, and failed.",
+    "cite": [
+      1,
+      3,
+      5
+    ]
+  },
+  "status": {
+    "exploit": "none",
+    "attacks": "seen",
+    "kev": {
+      "added": "2022-02-10",
+      "due": "2022-08-10"
+    },
+    "scare": 3.0,
+    "exploit_unverified": true
+  },
+  "status_cite": {
+    "exploit": [
+      8,
+      11
+    ],
+    "attacks": [
+      1,
+      3,
+      4
+    ],
+    "kev": [
+      11
+    ]
+  },
+  "timeline": [
+    {
+      "date": "2022-02-10",
+      "who": "record",
+      "text": "The US Cybersecurity and Infrastructure Security Agency added the WebLogic flaw to its list of known exploited vulnerabilities. Its catalog deadline was 10 Aug 2022. The US National Vulnerability Database links to reported exploits. We haven’t verified that code or linked it to this attack.",
+      "cite": [
+        8,
+        11
+      ]
+    },
+    {
+      "date": "2023-09-01",
+      "who": "press",
+      "text": "City AM reports that attackers broke in and took 8.5 million contact records. The Record says they took data on multiple occasions and remained active until at least 25 Oct 2023.",
+      "cite": [
+        3,
+        4
+      ]
+    },
+    {
+      "date": "2026-12-18",
+      "who": "record",
+      "text": "HMRC accepted the Information Commission’s findings. It said the National Cyber Security Centre alerted it in January 2024, it notified the regulator in February 2024 and it removed the specific risk that year.",
+      "cite": [
+        1,
+        2
+      ]
+    },
+    {
+      "date": "2026-12-18",
+      "who": "press",
+      "text": "The Record reports that the regulator reprimanded HMRC over the unpatched flaw. It says the regulator accepted HMRC’s decision to skip individual notices. HMRC told The Record it still had no plans to notify customers.",
+      "cite": [
+        3,
+        4
+      ]
+    }
+  ],
+  "affected": [
+    {
+      "label": "Did you call HMRC before or during the 2023 breach?",
+      "text": "HMRC says the records contained only names, addresses and details of when customers contacted it. City AM reports that one person’s date of birth, sex, phone numbers and National Insurance number were also exposed. HMRC says customers don’t need to contact it about the breach. Its public statement gives no way to check an individual record.",
+      "cite": [
+        1,
+        2,
+        4
+      ]
+    }
+  ],
+  "do": [
+    {
+      "label": "Check unexpected calls and refund offers",
+      "text": "We’d treat a caller who knows your address or the date you spoke to HMRC with the same caution as any other caller. Hang up if unsure. Check HMRC’s list of genuine contacts on GOV.UK. Don’t follow a link in a refund text that asks for bank details.",
+      "cite": [
+        1,
+        3,
+        6,
+        7,
+        9,
+        10
+      ]
+    },
+    {
+      "label": "Report suspected impersonation",
+      "text": "Forward suspicious emails to phishing@hmrc.gov.uk and then delete them. Forward suspicious texts to 60599 at your usual network rate. Use HMRC’s online service to report a suspicious call.",
+      "cite": [
+        6,
+        7
+      ]
+    },
+    {
+      "label": "If you’ve already shared details",
+      "text": "Report the disclosure to HMRC’s security team. If you lost money, HMRC directs you to Report Fraud or, in Scotland, Police Scotland on 101.",
+      "cite": [
+        7
+      ]
+    }
+  ],
+  "versions_skip": "The unpatched server belonged to HMRC. Customers have no software update to install.",
+  "sources": [
+    {
+      "title": "HMRC, data involved, account exclusions, reporting and remediation",
+      "url": "https://www.gov.uk/government/publications/hmrcs-response-to-the-information-commission-report/hmrcs-response-to-the-information-commission-report-on-a-2023-data-incident"
+    },
+    {
+      "title": "HMRC, publication date and advice for customers",
+      "url": "https://www.gov.uk/government/publications/hmrcs-response-to-the-information-commission-report"
+    },
+    {
+      "title": "The Record, the reprimand, WebLogic flaw, data theft and HMRC’s decision on notification",
+      "url": "https://therecord.media/british-tax-agency-hacked-and-never-told-victims"
+    },
+    {
+      "title": "City AM, timeline of the attack and regulator’s findings",
+      "url": "https://www.cityam.com/hmrc-reprimanded-by-data-watchdog-over-cyberattack-affecting-8-5m-people/"
+    },
+    {
+      "title": "Oracle, October 2017 Critical Patch Update, WebLogic Server",
+      "url": "https://www.oracle.com/security-alerts/cpuoct2017.html"
+    },
+    {
+      "title": "HMRC, how to check contacts and report suspected impersonation",
+      "url": "https://www.gov.uk/find-hmrc-contacts/report-suspicious-hmrc-emails-texts-social-media-accounts-and-phone-calls"
+    },
+    {
+      "title": "HMRC, refund scams and what to do if you shared details",
+      "url": "https://www.gov.uk/guidance/identify-hmrc-related-scam-phone-calls-emails-and-text-messages"
+    },
+    {
+      "title": "NIST National Vulnerability Database, WebLogic flaw and references tagged as exploits",
+      "url": "https://services.nvd.nist.gov/rest/json/cves/2.0?cveId=CVE-2017-10271"
+    },
+    {
+      "title": "National Cyber Security Centre, checking suspicious messages and calls",
+      "url": "https://www.ncsc.gov.uk/collection/phishing-scams/spot-scams"
+    },
+    {
+      "title": "HMRC, list of genuine contacts",
+      "url": "https://www.gov.uk/government/collections/check-a-list-of-genuine-hmrc-contacts"
+    },
+    {
+      "title": "CISA, Known Exploited Vulnerabilities catalog",
+      "url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json"
+    }
+  ],
+  "changes": [
+    {
+      "date": "2026-12-19",
+      "text": "Published."
+    }
+  ]
+}

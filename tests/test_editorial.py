@@ -33,6 +33,19 @@ class Rechecks(unittest.TestCase):
         self.assertEqual(build.recheck_notes(page, today), ([], []))
 
 
+class IncidentDates(unittest.TestCase):
+    def test_timeline_and_kev_show_year_for_older_dates(self):
+        page = json.loads((build.ROOT / "content/hmrc-breach.json").read_text())
+        with patch.object(build, "date", wraps=date) as clock:
+            clock.today.return_value = date(2026, 12, 19)
+            self.assertIn("since 10 Feb 2022)", build.checklist(page))
+            timeline = build.timeline_pane(page)
+            self.assertIn('datetime="2023-09-01">1 Sep 2023</time>', timeline)
+            self.assertIn('datetime="2026-12-18">18 Dec</time>', timeline)
+            clock.today.return_value = date(2027, 1, 1)
+            self.assertIn('datetime="2026-12-18">18 Dec 2026</time>', build.timeline_pane(page))
+
+
 class IncidentContainment(unittest.TestCase):
     def test_unconfirmed_is_distinct_from_partial_or_failed_containment(self):
         page = json.loads((build.ROOT / "content/abbott-cancer-breach.json").read_text())

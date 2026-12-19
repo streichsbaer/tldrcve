@@ -1,0 +1,261 @@
+{
+  "slug": "deloitte-breach",
+  "kind": "incident",
+  "name": "Deloitte breach",
+  "aliases": [
+    "deloitte llp",
+    "deloitte us",
+    "payroll",
+    "social security number",
+    "ssn",
+    "experian identityworks",
+    "credit freeze"
+  ],
+  "cves": [],
+  "product": "Deloitte US",
+  "orgs": [
+    {
+      "name": "Deloitte LLP",
+      "url": "https://www.deloitte.com/us/en.html"
+    }
+  ],
+  "disclosed": "2026-12-11",
+  "news": "2026-12-18",
+  "updated": "2026-12-19",
+  "recheck": "2026-12-20",
+  "verdict": "if",
+  "tile_line": "An intruder accessed US employees’ payroll records.",
+  "tldr": "An intruder accessed Deloitte’s US payroll records. Employees’ Social Security numbers and bank details may be at risk. If you received a notice, check your statements, consider a credit freeze and look for the free monitoring offer.",
+  "summary": "Deloitte’s filing in Oregon lists 389,450 people affected. Deloitte says the incident affected no clients or client systems. Its employee letter lists pay and dates of birth among the details that may have been exposed.",
+  "incident": {
+    "checks": {
+      "confirmed": {
+        "state": "yes",
+        "cite": [
+          1,
+          2
+        ]
+      },
+      "taken": {
+        "state": "part",
+        "cite": [
+          1,
+          4
+        ]
+      },
+      "reach": {
+        "state": "no",
+        "cite": [
+          4
+        ]
+      },
+      "entry": {
+        "state": "no",
+        "cite": [
+          6
+        ]
+      },
+      "contained": {
+        "state": "yes",
+        "cite": [
+          1
+        ]
+      }
+    }
+  },
+  "root_cause": {
+    "tags": [
+      "unknown"
+    ],
+    "text": "Deloitte says it blocked further access and contained the incident. It has not explained how the intruder got in.",
+    "cite": [
+      1,
+      6
+    ]
+  },
+  "status": {
+    "exploit": "none",
+    "attacks": "seen",
+    "kev": null,
+    "scare": 2.9
+  },
+  "status_cite": {
+    "exploit": [
+      1,
+      6
+    ],
+    "attacks": [
+      1,
+      2
+    ],
+    "kev": [
+      10
+    ]
+  },
+  "timeline": [
+    {
+      "date": "2026-09-21",
+      "who": "record",
+      "text": "Deloitte says it detected the intrusion on the day it happened, took steps to block access and began investigating. It also notified law enforcement.",
+      "cite": [
+        1,
+        2
+      ]
+    },
+    {
+      "date": "2026-11-12",
+      "who": "record",
+      "text": "Deloitte determined that the incident may have exposed personal information. Its letter lists names, dates of birth and pay among the details at risk.",
+      "cite": [
+        1
+      ]
+    },
+    {
+      "date": "2026-12-10",
+      "who": "press",
+      "text": "SecurityWeek, citing Bloomberg, reports that Deloitte emailed employees about the breach.",
+      "cite": [
+        12
+      ]
+    },
+    {
+      "date": "2026-12-11",
+      "who": "record",
+      "text": "California recorded Deloitte’s breach notice. Oregon’s initial report lists 389,450 people affected, gives 21 to 22 Sep 2026 as the breach window and dates discovery to 21 Sep. Deloitte’s letter says it found no evidence of publication or misuse.",
+      "cite": [
+        1,
+        2,
+        3,
+        11
+      ]
+    },
+    {
+      "date": "2026-12-15",
+      "who": "press",
+      "text": "BreachTally reports 389,450 people in total, including 37,296 Texans, from Deloitte’s Texas filing. It gives 22 Sep 2026 for the breach and 12 Nov for discovery. We use Deloitte’s letter for the 21 Sep detection date. Deloitte says that on 12 Nov it determined personal information may have been affected.",
+      "cite": [
+        1,
+        2,
+        5,
+        11
+      ]
+    },
+    {
+      "date": "2026-12-18",
+      "who": "press",
+      "text": "BleepingComputer reported the same total and described the data as stolen. Deloitte’s letter confirms access but does not confirm that the intruder copied anything. Deloitte told BleepingComputer the breach was limited to US payroll records and affected no clients or client systems.",
+      "cite": [
+        1,
+        4
+      ]
+    }
+  ],
+  "affected": [
+    {
+      "label": "Was your information in Deloitte’s US payroll files?",
+      "text": "Check for a notice from Deloitte LLP or its affiliates. Being a client alone does not put you in this group. The sample letter does not say whether former employees are included. If you are unsure, we recommend checking with Deloitte through a contact you already trust.",
+      "cite": [
+        1,
+        4,
+        9
+      ]
+    }
+  ],
+  "do": [
+    {
+      "label": "Check bank and card statements",
+      "text": "Report unauthorized transactions to your bank or card issuer right away. The files may have included your Social Security number, bank account and routing numbers or corporate card number. Deloitte says the exposed details did not include corporate card expiration dates or security codes.",
+      "cite": [
+        1,
+        8
+      ]
+    },
+    {
+      "label": "Consider a free credit freeze",
+      "text": "If your Social Security number may have been exposed, consider freezing your credit separately at Equifax, Experian and TransUnion. This helps stop someone from opening a new credit account in your name. You can lift the freeze for free when you apply for credit.",
+      "cite": [
+        1,
+        7
+      ]
+    },
+    {
+      "label": "Check your deadline for free monitoring",
+      "text": "The sample letter filed in California offers 24 months of free monitoring of your Experian credit file. To enroll in Experian IdentityWorks, use your own code by the deadline in your letter. The sample gives 31 Mar 2027. You do not need a credit card. Help with identity theft is available for 24 months from the letter date even if you haven’t enrolled.",
+      "cite": [
+        1
+      ]
+    },
+    {
+      "label": "Verify unexpected messages",
+      "text": "If a message about payroll or enrollment looks suspicious, skip its links and phone numbers. Find contact details on the company’s official website and check with it directly.",
+      "cite": [
+        9
+      ]
+    },
+    {
+      "label": "Look for accounts you never opened",
+      "text": "Get your free credit reports at AnnualCreditReport.com. Report errors to the credit bureau. If someone used your identity, report it at IdentityTheft.gov and follow the recovery steps there.",
+      "cite": [
+        1,
+        8
+      ]
+    }
+  ],
+  "versions_skip": "The incident concerns internal payroll records. Deloitte’s notice identifies no software update for employees.",
+  "sources": [
+    {
+      "title": "Deloitte, sample payroll breach letter and Experian offer filed in California (PDF)",
+      "url": "https://oag.ca.gov/system/files/Sample%20Consumer%20Notice%201_Redacted.pdf"
+    },
+    {
+      "title": "California Attorney General, Deloitte LLP breach date and notice",
+      "url": "https://oag.ca.gov/ecrime/databreach/reports/sb24-634281"
+    },
+    {
+      "title": "California Attorney General, breach reports and filing dates",
+      "url": "https://oag.ca.gov/privacy/databreach/list"
+    },
+    {
+      "title": "BleepingComputer, total affected and Deloitte’s statement on US payroll and clients",
+      "url": "https://www.bleepingcomputer.com/news/security/deloitte-breach-exposed-payroll-data-of-nearly-390-000-employees/"
+    },
+    {
+      "title": "BreachTally, Texas filing BR-0005615 and affected counts",
+      "url": "https://breachtally.com/notice/tx-ag/BR-0005615"
+    },
+    {
+      "title": "BleepingComputer, Deloitte’s response and the unknown entry point",
+      "url": "https://www.bleepingcomputer.com/news/security/deloitte-discloses-data-breach-affecting-employee-payroll-info/"
+    },
+    {
+      "title": "USA.gov, how to freeze and unfreeze your credit for free",
+      "url": "https://www.usa.gov/credit-freeze"
+    },
+    {
+      "title": "USA.gov, how to spot and report identity theft",
+      "url": "https://www.usa.gov/identity-theft"
+    },
+    {
+      "title": "US Cybersecurity and Infrastructure Security Agency, checking suspicious messages",
+      "url": "https://www.cisa.gov/secure-our-world/recognize-and-report-phishing"
+    },
+    {
+      "title": "US Cybersecurity and Infrastructure Security Agency, Known Exploited Vulnerabilities catalog",
+      "url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json"
+    },
+    {
+      "title": "Oregon Department of Justice, Deloitte LLP initial filing, dates and number affected",
+      "url": "https://justice.oregon.gov/consumer/databreach"
+    },
+    {
+      "title": "SecurityWeek, employee email and California filing dates",
+      "url": "https://www.securityweek.com/deloitte-notifies-us-employees-of-payroll-data-breach/"
+    }
+  ],
+  "changes": [
+    {
+      "date": "2026-12-19",
+      "text": "Published."
+    }
+  ]
+}

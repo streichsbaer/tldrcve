@@ -155,6 +155,10 @@ def nice_date(iso: str) -> str:
     return f"{d.day} {d.strftime('%b')}"
 
 
+def incident_date(iso: str) -> str:
+    return nice_date(iso) if iso.startswith(f"{date.today().year}-") else long_date(iso)
+
+
 def zone(scare: float, zones: list = None):
     zones = zones or ZONES
     for limit, label, hint in zones:
@@ -351,7 +355,7 @@ def checklist(c: dict) -> str:
             rows.append((key, st, words[st]))
         kev = s.get("kev")
         if kev:
-            rows.append(("kev", "yes", f"Its bug is on CISA's exploited list (since {nice_date(kev['added'])})"))
+            rows.append(("kev", "yes", f"Its bug is on CISA's exploited list (since {incident_date(kev['added'])})"))
             cites["kev"] = c.get("status_cite", {}).get("kev", [])
         return checklist_html(rows, cites)
 
@@ -460,7 +464,7 @@ def timeline_pane(c: dict) -> str:
     if not items:
         return ""
     rows = "\n".join(
-        f'        <li><time datetime="{e["date"]}">{nice_date(e["date"])}</time><span>'
+        f'        <li><time datetime="{e["date"]}">{incident_date(e["date"])}</time><span>'
         f'<span class="who who--{e["who"]}">{WHO_LABELS[e["who"]]}</span> {text(e["text"])}{cite_marks(e)}</span></li>'
         for e in items)
     return f"""    <section class="pane" aria-labelledby="h-timeline">

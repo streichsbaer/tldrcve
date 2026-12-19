@@ -1,0 +1,229 @@
+{
+  "slug": "quest-diagnostics-breach",
+  "kind": "incident",
+  "name": "Quest Diagnostics",
+  "aliases": [
+    "quest diagnostics",
+    "quanum",
+    "lab services manager",
+    "lsm",
+    "kroll",
+    "lab results",
+    "patient data",
+    "health insurance"
+  ],
+  "cves": [],
+  "product": "Quest Diagnostics",
+  "orgs": [
+    {
+      "name": "Quest Diagnostics Incorporated",
+      "url": "https://www.questdiagnostics.com/"
+    }
+  ],
+  "disclosed": "2026-10-22",
+  "news": "2026-12-18",
+  "updated": "2026-12-19",
+  "recheck": "2026-12-20",
+  "verdict": "now",
+  "tile_line": "An intruder accessed patient data in a lab system.",
+  "tldr": "An intruder accessed Quest Diagnostics patient records. Test results, insurance details and Social Security numbers may be among the data exposed. Check your letter, review insurance statements and look for the free monitoring offer.",
+  "summary": "Quest says it’s notifying about 2.45 million people. The information varies by patient. Quest says the breach excluded banking details, card information and driver’s license numbers.",
+  "incident": {
+    "checks": {
+      "confirmed": {
+        "state": "yes",
+        "cite": [
+          1,
+          2
+        ]
+      },
+      "taken": {
+        "state": "part",
+        "cite": [
+          1,
+          2,
+          3
+        ]
+      },
+      "reach": {
+        "state": "yes",
+        "cite": [
+          1,
+          2,
+          4
+        ]
+      },
+      "entry": {
+        "state": "no",
+        "cite": [
+          1,
+          2,
+          5
+        ]
+      },
+      "contained": {
+        "state": "yes",
+        "cite": [
+          1,
+          3
+        ]
+      }
+    }
+  },
+  "root_cause": {
+    "tags": [
+      "unknown"
+    ],
+    "text": "The intruder got into Quanum Lab Services Manager, which healthcare providers use to order tests and look up results. Quest ruled out a problem with the PHP programming language but hasn’t explained how the intruder got in. It says it found no evidence that anyone misused, sold or published the information.",
+    "cite": [
+      1,
+      2,
+      5
+    ]
+  },
+  "status": {
+    "exploit": "none",
+    "attacks": "seen",
+    "kev": null,
+    "scare": 3.1
+  },
+  "status_cite": {
+    "exploit": [
+      1,
+      5
+    ],
+    "attacks": [
+      1,
+      2
+    ],
+    "kev": [
+      8
+    ]
+  },
+  "timeline": [
+    {
+      "date": "2026-10-12",
+      "who": "record",
+      "text": "The intruder’s access to patient information began. Depending on the patient, it could include contact details, birth date, Social Security number, tests ordered, results, diagnosis codes and health plan or member numbers.",
+      "cite": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "date": "2026-10-21",
+      "who": "record",
+      "text": "Quest detected the intrusion. It says the intruder had access to patient information from 12 to 21 Oct. Quest brought in outside investigators and notified federal law enforcement.",
+      "cite": [
+        1,
+        3
+      ]
+    },
+    {
+      "date": "2026-10-22",
+      "who": "record",
+      "text": "Quest disclosed the breach in a US securities filing. It said it was still investigating the extent of the access.",
+      "cite": [
+        5
+      ]
+    },
+    {
+      "date": "2026-10-23",
+      "who": "record",
+      "text": "By 23 Oct, Quest had ended the unauthorized access and restored the system. It also reset user passwords.",
+      "cite": [
+        1
+      ]
+    },
+    {
+      "date": "2026-12-18",
+      "who": "record",
+      "text": "Quest began mailing letters to affected people with a valid address on file. It said it was notifying about 2.45 million people and also posted a public notice.",
+      "cite": [
+        1,
+        2,
+        6
+      ]
+    }
+  ],
+  "affected": [
+    {
+      "label": "Check whether Quest handled tests for you or your child",
+      "text": "Even if your doctor uses another records system, Quest says the same patient data could be available through Quanum. A letter from Quest lists the information involved for that person. If your address has changed or you’re unsure, call Quest’s incident line at 844-971-8703.",
+      "cite": [
+        1,
+        3,
+        4
+      ]
+    }
+  ],
+  "do": [
+    {
+      "label": "Check your health insurance statements",
+      "text": "Look for tests and charges you don’t recognize. Contact your insurer right away about anything unfamiliar. Check your bank and card statements too and flag suspicious activity to your bank.",
+      "cite": [
+        1
+      ]
+    },
+    {
+      "label": "Check the deadline in your letter",
+      "text": "Quest offers free identity monitoring through Kroll. Use the membership number and activation deadline in your own letter. The sample for parents and guardians describes a separate service for children.",
+      "cite": [
+        1,
+        3,
+        4
+      ]
+    },
+    {
+      "label": "If your Social Security number was exposed",
+      "text": "Consider a free credit freeze with each of Equifax, Experian and TransUnion. It helps prevent someone opening a new credit account in your name. Check your credit reports for accounts you didn’t open.",
+      "cite": [
+        1,
+        3,
+        7
+      ]
+    }
+  ],
+  "versions_skip": "Quest restored its own lab system. Patients have no software update to install.",
+  "sources": [
+    {
+      "title": "Quest Diagnostics, incident notice and answers for patients and providers",
+      "url": "https://www.questdiagnostics.com/links/quanum-notice"
+    },
+    {
+      "title": "Quest Diagnostics, 18 Dec 2026 Form 8-K, affected people and data (PDF)",
+      "url": "https://d18rn0p25nwr6d.cloudfront.net/CIK-0001022079/3937b345-4cdc-4ff6-8a72-ca05cbb88081.pdf"
+    },
+    {
+      "title": "Quest Diagnostics, adult sample letter filed in California (PDF)",
+      "url": "https://oag.ca.gov/system/files/ELN-29260%20Quest%203%20Ad%20CM%20General%20r2prf.pdf"
+    },
+    {
+      "title": "Quest Diagnostics, sample letter to parents and guardians filed in California (PDF)",
+      "url": "https://oag.ca.gov/system/files/ELN-29262%20Quest%203%20Mi%20MM%20General%20r3prf.pdf"
+    },
+    {
+      "title": "Quest Diagnostics, 22 Oct 2026 Form 8-K, initial disclosure (PDF)",
+      "url": "https://d18rn0p25nwr6d.cloudfront.net/CIK-0001022079/8a171b0a-e676-48dd-b38b-e8c01b2dc6f0.pdf"
+    },
+    {
+      "title": "California Attorney General, Quest Diagnostics filing date",
+      "url": "https://oag.ca.gov/privacy/databreach/list"
+    },
+    {
+      "title": "USA.gov, how credit freezes work and where to place one",
+      "url": "https://www.usa.gov/credit-freeze"
+    },
+    {
+      "title": "CISA, Known Exploited Vulnerabilities catalog",
+      "url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json"
+    }
+  ],
+  "changes": [
+    {
+      "date": "2026-12-19",
+      "text": "Published."
+    }
+  ]
+}
