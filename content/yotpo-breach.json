@@ -16,7 +16,9 @@
     "sportscraft",
     "saba",
     "indigo",
-    "lumene"
+    "lumene",
+    "fenwick",
+    "myfenwick"
   ],
   "cves": [],
   "product": "Yotpo",
@@ -27,7 +29,7 @@
     }
   ],
   "disclosed": "2026-12-14",
-  "updated": "2026-12-18",
+  "updated": "2026-12-19",
   "verdict": "if",
   "status": {
     "exploit": "none",
@@ -37,14 +39,18 @@
   },
   "changes": [
     {
+      "date": "2026-12-19",
+      "text": "Added Fenwick’s warning. ChronicleLive and The Sun report that the breach exposed names, contact details including email addresses and, in some cases, order information. Check unexpected emails, texts and calls directly with Fenwick."
+    },
+    {
       "date": "2026-12-18",
       "text": "Published and updated with Indigo’s warning. Corrected the disclosure date to 14 Dec. Lumene says an intruder downloaded customer data and Yotpo blocked the route the intruder used."
     }
   ],
-  "recheck": "2026-12-19",
+  "recheck": "2026-12-20",
   "tile_line": "An intruder copied shoppers’ contact details.",
   "tldr": "An intruder downloaded shoppers’ contact details from Yotpo. Scammers may also know what you bought, depending on the store. Open the store’s site yourself to check unexpected delivery or rewards messages before paying or sharing information.",
-  "summary": "Stores use Yotpo for product reviews and loyalty programs and may share order details with it. In an email quoted by Global News, Indigo said the intruder did not access customers’ payment information or purchase history. According to ABC News, Yotpo said no credit card details, bank details or passwords were stolen.",
+  "summary": "Stores use Yotpo for product reviews and loyalty programs and may share order details with it. ChronicleLive reports that the intruder downloaded some Fenwick order information. According to ABC News, Yotpo said no credit card details, bank details or passwords were stolen.",
   "sources": [
     {
       "title": "ABC News Australia, Yotpo statements, retailer notices and advice for shoppers",
@@ -77,6 +83,22 @@
     {
       "title": "Indigo, signing in with a one-time code",
       "url": "https://help.indigo.ca/app/answers/detail/a_id/2298"
+    },
+    {
+      "title": "ChronicleLive, Fenwick’s customer email, data involved and precautions",
+      "url": "https://www.chroniclelive.co.uk/news/north-east-news/fenwick-warns-security-incident-customer-35075598"
+    },
+    {
+      "title": "Fenwick, how Yotpo runs the MyFenwick loyalty program",
+      "url": "https://fenwick.co.uk/pages/privacy-policy"
+    },
+    {
+      "title": "Fenwick, contact customer service",
+      "url": "https://fenwick.co.uk/pages/contact-form"
+    },
+    {
+      "title": "The Sun, Fenwick’s customer email and the data exposed in some cases",
+      "url": "https://www.thesun.co.uk/money/41437012/fenwick-department-store-christmas-customer-data/"
     }
   ],
   "incident": {
@@ -90,7 +112,9 @@
       "taken": {
         "state": "yes",
         "cite": [
-          7
+          7,
+          9,
+          12
         ]
       },
       "reach": {
@@ -109,7 +133,8 @@
         "state": "yes",
         "cite": [
           7,
-          6
+          6,
+          9
         ]
       }
     }
@@ -181,6 +206,15 @@
         2,
         5
       ]
+    },
+    {
+      "date": "2026-12-18",
+      "who": "press",
+      "text": "ChronicleLive and The Sun reported that Fenwick had emailed customers about the breach. They said Yotpo told Fenwick on 13 Dec that someone had downloaded customer data from an internal system. Neither report dates the download. ChronicleLive quoted Fenwick saying Yotpo had contained the breach.",
+      "cite": [
+        9,
+        12
+      ]
     }
   ],
   "status_cite": {
@@ -210,6 +244,17 @@
       "text": "Yotpo’s chief executive said the data could include names, email addresses, phone numbers, orders and products. Bonds listed names, email addresses and phone numbers. LSKD said the intruder did not access its customers’ billing or shipping addresses. Yotpo said no credit card details, bank details or passwords were stolen.",
       "cite": [
         1
+      ]
+    },
+    {
+      "label": "If you shop at Fenwick",
+      "text": "Yotpo runs the MyFenwick loyalty program. ChronicleLive and The Sun report that the breach exposed names, contact details including email addresses and, in some cases, order information. Neither specifies which other contact or order details. According to ChronicleLive, Fenwick said Yotpo ruled out payment card details, passwords and dates of birth. To check an unexpected email, text or call, open Fenwick’s site yourself and choose Contact us. Never share a security code with someone who contacts you out of the blue.",
+      "cite": [
+        9,
+        10,
+        11,
+        12,
+        3
       ]
     },
     {
