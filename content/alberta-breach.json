@@ -1,0 +1,203 @@
+{
+  "slug": "alberta-breach",
+  "kind": "incident",
+  "name": "Alberta breach",
+  "aliases": [
+    "government of alberta",
+    "canada",
+    "alberta health care number",
+    "social insurance number",
+    "sin",
+    "identity fraud"
+  ],
+  "cves": [],
+  "product": "Government of Alberta",
+  "orgs": [
+    {
+      "name": "Government of Alberta",
+      "url": "https://www.alberta.ca/"
+    }
+  ],
+  "disclosed": "2026-12-16",
+  "updated": "2026-12-19",
+  "recheck": "2026-12-20",
+  "verdict": "now",
+  "tile_line": "An intruder posted Albertans’ personal data online.",
+  "tldr": "An intruder published personal data from Alberta government systems. The records include social insurance and health care numbers for some people. Watch your accounts and refuse requests for payment or personal details about the breach.",
+  "summary": "A provincial official said the test system held real, fictional and duplicate records. Alberta was still checking who was affected. The official said the province believed detailed medical records were outside the breach.",
+  "incident": {
+    "checks": {
+      "confirmed": {
+        "state": "yes",
+        "cite": [
+          1,
+          2
+        ]
+      },
+      "taken": {
+        "state": "yes",
+        "cite": [
+          1,
+          2,
+          3
+        ]
+      },
+      "reach": {
+        "state": "yes",
+        "cite": [
+          1,
+          3
+        ]
+      },
+      "entry": {
+        "state": "no",
+        "cite": [
+          1,
+          2,
+          3
+        ]
+      },
+      "contained": {
+        "state": "unknown",
+        "cite": [
+          1,
+          2,
+          3
+        ]
+      }
+    }
+  },
+  "root_cause": {
+    "tags": [
+      "unknown"
+    ],
+    "text": "Alberta confirmed unauthorized access to government systems. Its public guidance doesn’t identify the way in or confirm that access has ended.",
+    "cite": [
+      1,
+      2,
+      3
+    ]
+  },
+  "status": {
+    "exploit": "none",
+    "attacks": "seen",
+    "kev": null,
+    "scare": 3.5
+  },
+  "status_cite": {
+    "exploit": [
+      1,
+      2
+    ],
+    "attacks": [
+      1,
+      2,
+      3
+    ],
+    "kev": [
+      5
+    ]
+  },
+  "timeline": [
+    {
+      "date": "2026-12-12",
+      "who": "press",
+      "text": "The Canadian Press reports that deputy minister Ron Anderson dated the breach of a government test system to 12 Dec.",
+      "cite": [
+        3
+      ]
+    },
+    {
+      "date": "2026-12-16",
+      "who": "press",
+      "text": "The Canadian Press reports that Alberta’s technology minister confirmed the breach after the province initially said it had found no evidence of an attack.",
+      "cite": [
+        3
+      ]
+    },
+    {
+      "date": "2026-12-17",
+      "who": "record",
+      "text": "Alberta confirmed that someone had published personal information online. It listed names, birth dates, addresses, health care numbers and social insurance numbers as possible contents.",
+      "cite": [
+        1,
+        2
+      ]
+    },
+    {
+      "date": "2026-12-17",
+      "who": "press",
+      "text": "Deputy minister Ron Anderson told reporters that investigators had confirmed real examples of those details among the test data. He said teams were still working to contain the breach and counting the people affected would take time.",
+      "cite": [
+        3
+      ]
+    }
+  ],
+  "affected": [
+    {
+      "label": "Could the province hold your information?",
+      "text": "Alberta says it will notify affected people as required by law. If you get a notice, read it for the details that apply to you and keep a copy. The province hasn’t published a way to check individual records on its incident page.",
+      "cite": [
+        1,
+        2,
+        4
+      ]
+    }
+  ],
+  "do": [
+    {
+      "label": "Don’t give details to someone who contacts you",
+      "text": "Alberta says it won’t call, text or email for your social insurance number, bank details, password or payment over this incident. Skip suspicious links and attachments.",
+      "cite": [
+        1,
+        2
+      ]
+    },
+    {
+      "label": "Watch your bank and credit card accounts",
+      "text": "Report unfamiliar transactions to your bank. If you suspect someone is trying to use your information, contact your bank and ask Equifax Canada and TransUnion Canada about fraud alerts. Keep checking even after the first few weeks.",
+      "cite": [
+        1,
+        2,
+        4
+      ]
+    },
+    {
+      "label": "If you suspect misuse",
+      "text": "Contact Service Canada if you think someone has used your social insurance number. Report scams or fraud to local police and the Canadian Anti-Fraud Centre at 1-888-495-8501.",
+      "cite": [
+        1,
+        2
+      ]
+    }
+  ],
+  "versions_skip": "The province is securing its systems. Its advice for residents concerns fraud and identity theft.",
+  "sources": [
+    {
+      "title": "Government of Alberta, cybersecurity incident and fraud reporting",
+      "url": "https://www.alberta.ca/cybersecurity-incident"
+    },
+    {
+      "title": "Government of Alberta, 17 Dec 2026 update on the data release",
+      "url": "https://www.alberta.ca/announcements.cfm?xID=9830738BA0264-D60A-7862-A2294DEC3C0F58B6"
+    },
+    {
+      "title": "The Canadian Press via Calgary Journal, Ron Anderson on real and test records, notification and containment",
+      "url": "https://calgaryjournal.ca/2026/12/17/%e2%96%b6%ef%b8%8f-watch-social-insurance-health-care-numbers-breached-in-alberta-government-cyberattack/"
+    },
+    {
+      "title": "Alberta Information and Privacy Commissioner, how to respond to a breach notice",
+      "url": "https://oipc.ab.ca/statement-from-the-alberta-information-and-privacy-commissioner-regarding-cybersecurity/"
+    },
+    {
+      "title": "CISA, Known Exploited Vulnerabilities catalog",
+      "url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json"
+    }
+  ],
+  "changes": [
+    {
+      "date": "2026-12-19",
+      "text": "Published."
+    }
+  ]
+}
