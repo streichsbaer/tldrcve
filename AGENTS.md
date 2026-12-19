@@ -103,7 +103,7 @@ Copy the shape of an existing file (`content/nginx2root.json` is a good model).
 | `status.suspected_attempts` | Optional `true` with `attacks: "none"` when a vendor or security team reports suspected attempts without confirming compromise. Cite the report under `status_cite.attacks`. Use `attempts_only` instead for observed probes |
 | `status.attempts_only` | Optional `true` with `attacks: "none"` when sensors recorded probes but successful exploitation remains unconfirmed. Cite the observations under `status_cite.attacks` |
 | `status.mitigation_only` | Optional `true` for an urgent vulnerability with documented protective steps and no available vendor patch. If support has ended, explain how to migrate to a supported version. The verdict stays `now` and reads "Harden now". Remove the flag when a patch ships |
-| `status.kev` | `{"added": "...", "due": "..."}` from CISA's KEV catalog, or `null`. On a roundup, use `status.kev.cves` to identify the CVEs the listing covers when only some are listed |
+| `status.kev` | `{"added": "...", "due": "..."}` from CISA's KEV catalog, or `null`. On a roundup, use `status.kev.cves` to identify the CVEs the listing covers when only some are listed. If catalog deadlines differ, set `due_by_cve` to a map from every listed CVE to its own date. Keep `due` as the earliest date for older readers |
 | `status.cisa_alert` | Optional `true`: CISA alert, but not on KEV |
 | `status.no_login` | Optional `true`/`false`; leave out when it depends |
 | `status.needs` | Required when `no_login` is `false`: exactly what access the attacker needs |

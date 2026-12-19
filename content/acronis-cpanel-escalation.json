@@ -1,0 +1,237 @@
+{
+  "slug": "acronis-cpanel-escalation",
+  "name": "Acronis privileges",
+  "aliases": [
+    "acronis backup",
+    "cpanel",
+    "whm",
+    "local privilege escalation",
+    "sec-12765",
+    "sec-12778",
+    "hf5",
+    "hf6",
+    "1.9.3.1039",
+    "1.9.3.1040",
+    "1.9.4",
+    "cve-2026-152070",
+    "cve-2026-152079"
+  ],
+  "cves": [
+    "CVE-2026-152070",
+    "CVE-2026-152079"
+  ],
+  "product": "Acronis Backup for cPanel",
+  "disclosed": "2026-12-17",
+  "news": "2026-12-18",
+  "updated": "2026-12-19",
+  "recheck": "2026-12-20",
+  "verdict": "if",
+  "tile_line": "Exploited on cPanel. Attackers need local access.",
+  "tldr": "Two Acronis Backup flaws let local users gain privileges on cPanel & WHM servers. Acronis saw targeted attacks. If untrusted users have local access, update to 1.9.3 HF6 now or follow Acronis’s downgrade steps for 1.9.4.",
+  "summary": "One flaw involves faulty permission checks when collecting system logs. The other lets a local user inject operating system commands. Acronis reports limited, targeted attacks and doesn’t say which hosting accounts have enough access.",
+  "status": {
+    "exploit": "none",
+    "exploit_search_limited": true,
+    "attacks": "seen",
+    "kev": {
+      "added": "2026-12-18",
+      "due": "2027-01-01"
+    },
+    "no_login": false,
+    "needs": "low-privilege local access to the server",
+    "scare": 2.9
+  },
+  "status_cite": {
+    "exploit": [
+      1,
+      2,
+      3
+    ],
+    "attacks": [
+      1,
+      4
+    ],
+    "kev": [
+      4
+    ],
+    "no_login": [
+      2,
+      3
+    ]
+  },
+  "affected": [
+    {
+      "label": "Check the Acronis Backup plugin for cPanel & WHM on Linux",
+      "text": "The CVE records list builds before 1.9.3.1039. That includes 1.9.3.1031, the [earlier leak fix](/acronis-backup-plugin/). The records mark other versions unaffected by default, but Acronis tells 1.9.4 users to downgrade. On RPM systems, check the package below. In Acronis’s RPM filename, `1.9.3-1039` means build 1.9.3.1039. On Ubuntu, check your package inventory.",
+      "cite": [
+        1,
+        5,
+        6,
+        7,
+        9,
+        10,
+        11
+      ],
+      "cmd": "rpm -q acronis-backup-cpanel"
+    },
+    {
+      "label": "An attacker has local access",
+      "text": "Both flaws require only low privileges on the server and no action by another user. Check who has local access, including customers on shared servers. Acronis doesn’t specify which hosting accounts qualify. A network connection alone is insufficient.",
+      "cite": [
+        2,
+        3,
+        5,
+        6
+      ]
+    }
+  ],
+  "do": [
+    {
+      "label": "On 1.9.3, update to HF6",
+      "text": "Where possible, preserve evidence before changes if you suspect a break-in. Update Acronis Cyber Cloud and the protection agent to C26.11 first. Install 1.9.3.1040 (HF6). Build 1.9.3.1039 (HF5) fixed six flaws, including two exploited in targeted attacks. HF6 fixes three more. Acronis reports no signs of attacks on those three.",
+      "cite": [
+        1,
+        7,
+        8,
+        14
+      ]
+    },
+    {
+      "label": "On 1.9.4, downgrade to the patched line",
+      "text": "Acronis says to downgrade while it prepares a 1.9.4 fix. It gives no date. Update Acronis Cyber Cloud and the protection agent to C26.11 first. Follow the HF5 bulletin’s RPM instructions for 1.9.3.1039, then move to HF6. Avoid the older command for 1.9.3.1031. On Ubuntu, ask Acronis for instructions because the bulletin only gives an RPM command.",
+      "cite": [
+        1,
+        7,
+        8,
+        9,
+        10
+      ]
+    },
+    {
+      "label": "Check for changes after updating",
+      "text": "Check for unexpected protection plan changes and unfamiliar commands set to run before or after backups in Backup Options. If you suspect a break-in on cPanel, follow the HF5 bulletin to delete the local API client and register a replacement with a new client ID and secret.",
+      "cite": [
+        1
+      ]
+    },
+    {
+      "label": "Check the US federal deadline per server",
+      "text": "CISA added both flaws on 18 Dec 2026. Its catalog lists 1 Jan 2027 and flags neither for forensic triage. Agencies covered by BOD 26-04 must use Table 1 per asset. CISA rates both flaws as non-automatable with total impact. That means 14 calendar days for internal servers. Publicly exposed servers require remediation or mitigation within three calendar days plus forensic triage. The clock starts at KEV listing or earlier agency identification and update of the agency and federal dashboards for Continuous Diagnostics and Mitigation.",
+      "cite": [
+        4,
+        5,
+        6,
+        13,
+        14
+      ]
+    },
+    {
+      "label": "Why local access matters",
+      "text": "Acronis confirms attacks on both the system log flaw (CVE-2026-152070) and command injection (CVE-2026-152079). Both require local access. Even if you restrict that access, Acronis recommends HF6 for everyone. The HF5 bulletin is dated 15 Dec 2026 and was updated on 17 Dec, when Acronis published the two CVE records.",
+      "cite": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        8
+      ]
+    },
+    {
+      "label": "If you also run Plesk",
+      "text": "The two exploited flaws above affect only cPanel & WHM. A different command injection flaw, CVE-2026-152080, affects both products. The [shared version list](/versions/acronis-backup/) shows its fixes below. Acronis reports no signs of attacks on that flaw.",
+      "cite": [
+        2,
+        3,
+        8,
+        12,
+        15
+      ],
+      "versions": [
+        "acronis-backup"
+      ]
+    }
+  ],
+  "fixed_in": {
+    "acronis-backup": {
+      "cpanel-1.9.3": "1.9.3.1039"
+    }
+  },
+  "related": [
+    "acronis-backup-plugin"
+  ],
+  "sources": [
+    {
+      "title": "Acronis: HF5, targeted attacks, 1.9.4 downgrade and API client replacement",
+      "url": "https://security-advisory.acronis.com/updates/UPD-2612-a721-d5bc",
+      "date": "2026-12-17"
+    },
+    {
+      "title": "Acronis SEC-12765: system log collection, local access and fixed build",
+      "url": "https://security-advisory.acronis.com/advisories/SEC-12765"
+    },
+    {
+      "title": "Acronis SEC-12778: command injection, local access and fixed build",
+      "url": "https://security-advisory.acronis.com/advisories/SEC-12778"
+    },
+    {
+      "title": "CISA: Known Exploited Vulnerabilities catalog, due dates and forensic triage flags",
+      "url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
+      "date": "2026-12-18"
+    },
+    {
+      "title": "CVE-2026-152070: affected builds and CISA impact assessment",
+      "url": "https://www.cve.org/CVERecord?id=CVE-2026-152070"
+    },
+    {
+      "title": "CVE-2026-152079: affected builds and CISA impact assessment",
+      "url": "https://www.cve.org/CVERecord?id=CVE-2026-152079"
+    },
+    {
+      "title": "Acronis: cPanel & WHM builds, dates and C26.11 prerequisites",
+      "url": "https://www.acronis.com/en-gb/support/updates/changes.html?p=41411"
+    },
+    {
+      "title": "Acronis: HF6 recommendation and three additional security fixes",
+      "url": "https://security-advisory.acronis.com/updates/UPD-2612-c862-3fbe",
+      "date": "2026-12-18"
+    },
+    {
+      "title": "Acronis SEC-12645: original affected products, first fixes and targeted attacks",
+      "url": "https://security-advisory.acronis.com/advisories/SEC-12645",
+      "date": "2026-12-03"
+    },
+    {
+      "title": "Acronis: supported cPanel & WHM systems, including Ubuntu",
+      "url": "https://www.acronis.com/en/support/documentation/WHMCPanel/system-requirements.html"
+    },
+    {
+      "title": "RPM manual: query an installed package by name",
+      "url": "https://rpm.org/docs/6.0.x/man/rpm.8"
+    },
+    {
+      "title": "Acronis: Plesk 1.8.13.666 and four separate fixes",
+      "url": "https://security-advisory.acronis.com/updates/UPD-2612-2b75-effa",
+      "date": "2026-12-17"
+    },
+    {
+      "title": "CISA: Binding Operational Directive 26-04, Appendix A and Table 1",
+      "url": "https://www.cisa.gov/news-events/directives/bod-26-04-prioritizing-security-updates-based-risk"
+    },
+    {
+      "title": "CISA: evidence collection, compromise checks and which deadline applies",
+      "url": "https://www.cisa.gov/news-events/directives/bod-26-04-implementation-guidance-prioritizing-security-updates-based-risk"
+    },
+    {
+      "title": "Acronis SEC-12777: separate command injection fix in HF6 and Plesk 1.8.13.666",
+      "url": "https://security-advisory.acronis.com/advisories/SEC-12777"
+    }
+  ],
+  "changes": [
+    {
+      "date": "2026-12-19",
+      "text": "Published."
+    }
+  ]
+}
