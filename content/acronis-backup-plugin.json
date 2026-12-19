@@ -27,10 +27,10 @@
   "product": "Acronis Backup plugin",
   "disclosed": "2026-12-03",
   "updated": "2026-12-19",
-  "verdict": "if",
-  "tile_line": "Exploited on cPanel. No login if reachable.",
-  "tldr": "Attackers can read sensitive data without a login if they can reach Acronis Backup for cPanel & WHM or Plesk. Acronis saw attacks on cPanel. Update to 1.9.3 HF6 or the latest Plesk extension, or follow the downgrade steps for 1.9.4.",
-  "summary": "Acronis reports limited, targeted attacks on cPanel and no signs of attacks on the Plesk extension for this flaw. It hasn’t specified what data leaked. The original cPanel downgrade to 1.9.3.1031 leaves [two more exploited flaws](/acronis-cpanel-escalation/) open.",
+  "verdict": "now",
+  "tile_line": "Exploited, no login. In CISA KEV.",
+  "tldr": "Acronis Backup for cPanel & WHM and Plesk can leak sensitive data without a login. Acronis saw attacks on cPanel, and CISA lists the flaw. Update now to cPanel plugin 1.9.3 HF6 or the latest Plesk extension, or follow the downgrade steps for 1.9.4.",
+  "summary": "Acronis reports limited, targeted attacks on cPanel and no signs of attacks on the Plesk extension for this flaw. It hasn’t said what information, if any, attackers obtained. The original cPanel downgrade to 1.9.3.1031 leaves [two more exploited flaws](/acronis-cpanel-escalation/) open.",
   "status": {
     "exploit": "none",
     "attacks": "seen",
@@ -39,7 +39,7 @@
       "due": "2026-12-17"
     },
     "no_login": true,
-    "scare": 2.9,
+    "scare": 3.0,
     "exploit_search_limited": true
   },
   "status_cite": {
@@ -74,14 +74,6 @@
         4
       ],
       "cmd": "rpm -q acronis-backup-cpanel"
-    },
-    {
-      "label": "Attackers can reach it",
-      "text": "An attacker needs network access to the vulnerable plugin or extension. No login or user action is required. Acronis doesn’t name the vulnerable interface or say whether it’s reachable by default. Check your network restrictions with your host. If you can’t rule out access, we recommend updating now.",
-      "cite": [
-        1,
-        3
-      ]
     }
   ],
   "do": [
@@ -132,8 +124,8 @@
       ]
     },
     {
-      "label": "Why network access matters",
-      "text": "Acronis saw targeted attacks on cPanel and urged all affected cPanel users to update immediately. It also recommends updating Plesk, where it saw no signs of attacks on this flaw. A login requirement alone won’t protect a reachable installation. CISA listed the flaw on 3 Dec 2026 with a 17 Dec catalog deadline. Covered US agencies should check each asset under BOD 26-04.",
+      "label": "Why it’s Patch now",
+      "text": "An attacker can read sensitive data over the network without a login or user action. Acronis doesn’t identify the vulnerable interface, so we can’t tell you which configurations rule out exposure. Acronis saw targeted attacks on cPanel and urged all affected cPanel users to update immediately. It also recommends updating Plesk, where it saw no signs of attacks on this flaw. CISA listed the flaw on 3 Dec 2026 with a 17 Dec catalog deadline. Covered US agencies should check each asset under BOD 26-04.",
       "cite": [
         1,
         2,
@@ -253,7 +245,7 @@
   "changes": [
     {
       "date": "2026-12-19",
-      "text": "We now rate the leak based on network access because Acronis doesn’t say which setups expose it by default. Replaced the old 1.9.3.1031 downgrade advice. It leaves two more exploited cPanel bugs open. Added HF6, the separate Plesk update and when to replace API credentials."
+      "text": "Replaced the old 1.9.3.1031 downgrade advice. It leaves two more exploited cPanel bugs open. Added HF6, the separate Plesk update and when to replace API credentials."
     },
     {
       "date": "2026-12-05",
