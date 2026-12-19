@@ -1,6 +1,7 @@
 """Regression checks for the editorial workflow. Run python3 -m unittest discover -s tests."""
 import html
 import json
+import re
 import subprocess
 import tempfile
 import unittest
@@ -287,6 +288,43 @@ class EvidenceLabels(unittest.TestCase):
             self.assertIn("since 17 Dec", build.checklist(self.page))
             self.assertNotIn("20 Dec", build.checklist(self.page))
 
+    def test_separate_catalog_deadlines(self):
+        page = json.loads((build.ROOT / "content/mitel-micollab.json").read_text())
+        later = "CVE-2026-133311"
+        earlier = [c for c in page["cves"] if c != later]
+        self.assertEqual(len(earlier), 4)
+        expected = {c: "2026-11-28" for c in earlier}
+        expected[later] = "2026-12-09"
+        self.assertEqual(build.index_row(page)["kev"]["due_by_cve"], expected)
+        events = build.upcoming([page], date(2026, 11, 28), date(2026, 12, 9))
+        self.assertEqual([(e["date"], e["title"]) for e in events if e["kind"] == "deadline"],
+                         [("2026-11-28", f"{', '.join(earlier)} (CISA catalog due date)"),
+                          ("2026-12-09", f"{later} (CISA catalog due date)")])
+        with patch.object(build, "date", wraps=date) as clock:
+            clock.today.return_value = date(2026, 12, 1)
+            html_text = html.unescape(build.checklist(page))
+            self.assertIn(f"{later} on CISA's exploited list (CISA lists 9 Dec as the due date)", html_text)
+            self.assertIn(f"{', '.join(earlier)} on CISA's exploited list (since 25 Nov)", html_text)
+            clock.today.return_value = date(2026, 12, 10)
+            self.assertEqual(build.checklist(page).count("since 25 Nov"), 1)
+        for invalid in ({later: "2026-12-09"}, {**expected, later: "2026-11-24"},
+                        {**expected, later: "bad"}, dict.fromkeys(expected, "2026-12-09")):
+            page["status"]["kev"]["due_by_cve"] = invalid
+            self.assertTrue(any("due_by_cve" in warning for warning in build.editor_checks([page])))
+
+    def test_deadline_search_only_matches_the_cves_due_on_that_date(self):
+        page = json.loads((build.ROOT / "content/mitel-micollab.json").read_text())
+        events = build.upcoming([page], date(2026, 11, 28), date(2026, 12, 9))
+        rows = build.ahead_items([event for event in events if event["kind"] == "deadline"])
+        fields = re.findall(r'data-date="([^"]+)" data-search="([^"]+)"', rows)
+        self.assertEqual(len(fields), 2)
+        for cve, due in page["status"]["kev"]["due_by_cve"].items():
+            self.assertEqual([day for day, search in fields if cve.lower() in search], [due])
+        for _, search in fields:
+            self.assertIn("mitel micollab", search)
+            self.assertIn("misa-2026-0012", search)
+        self.assertIn("cve-2026-133311", build.page_search(page))
+
     def test_kev_scope_on_a_roundup(self):
         listed, other = "CVE-2026-123903", "CVE-2026-123910"
         self.page.update(cves=[listed, other], do=[])
@@ -300,6 +338,7 @@ class EvidenceLabels(unittest.TestCase):
         self.assertIn("deadline for each system", event["note"])
         self.assertEqual(event["date"], "2026-12-18")
         self.assertNotIn(other, build.checklist(self.page))
+        self.assertNotIn(other.lower(), build.ahead_items([event]).lower())
         del self.page["status"]["kev"]["cves"]
         self.assertIn("On CISA's exploited list", html.unescape(build.checklist(self.page)))
 

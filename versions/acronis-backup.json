@@ -1,60 +1,87 @@
 {
   "id": "acronis-backup",
-  "name": "Acronis Backup for cPanel & WHM and Plesk",
-  "about": "The newest builds of Acronis's backup plugin for cPanel & WHM and extension for Plesk. They fix every Acronis bug we cover.",
+  "name": "Acronis Backup",
+  "about": "For cPanel & WHM, install 1.9.3 HF6. HF5 fixed six flaws, including two under attack. HF6 fixes three more. One of those, CVE-2026-152080, also affects Plesk.",
   "feed": null,
   "latest_from": [
     "https://www.acronis.com/en-gb/support/updates/changes.html?p=41411",
     "https://www.acronis.com/en-us/support/updates/changes.html?p=40884",
-    "https://security-advisory.acronis.com/advisories/SEC-12645"
+    "https://security-advisory.acronis.com/advisories/SEC-12645",
+    "https://security-advisory.acronis.com/updates/UPD-2612-a721-d5bc",
+    "https://security-advisory.acronis.com/updates/UPD-2612-c862-3fbe",
+    "https://security-advisory.acronis.com/updates/UPD-2612-2b75-effa"
   ],
   "filter": "acronis",
-  "checked": "2026-12-05",
+  "checked": "2026-12-19",
   "lines": [
     {
       "line": "cPanel & WHM 1.9.3",
       "key": "cpanel-1.9.3",
-      "latest": "1.9.3.1031",
-      "released": "2026-11-30",
-      "note": "1.9.3 HF4."
+      "latest": "1.9.3.1040",
+      "released": "2026-12-17",
+      "note": "HF6. Update Acronis Cyber Cloud and the protection agent to C26.11 first."
+    },
+    {
+      "line": "cPanel & WHM 1.9.4",
+      "key": "cpanel-1.9.4",
+      "latest": "1.9.4.1022",
+      "released": "2026-09-11",
+      "note": "Acronis advises downgrading to the patched 1.9.3 line."
     },
     {
       "line": "Plesk 1.8",
       "key": "plesk-1.8",
-      "latest": "1.8.12-659",
-      "released": "2026-12-02"
+      "latest": "1.8.13.666",
+      "released": "2026-12-17",
+      "note": "Requires Plesk 18.0.51 or newer per Acronis. The two exploited cPanel privilege flaws covered here apply only to cPanel & WHM."
     }
   ],
-  "older": "cPanel & WHM builds before 1.9.3.1031 and Plesk builds before 1.8.12-659 lack the CVE-2026-87887 fix.",
+  "older": "The old cPanel downgrade to 1.9.3.1031 fixes the information leak but leaves two exploited privilege flaws open. Plesk 1.8.12 build 659 fixed the leak on that product.",
   "unfixed": [
     {
       "line": "cPanel & WHM 1.9.4",
-      "note": "No fixed build yet; Acronis says to downgrade to 1.9.3.",
+      "keys": [
+        "cpanel-1.9.4"
+      ],
+      "note": "Build 1.9.4.1022 still has no fix on this line. Use Acronis’s HF5 downgrade instructions and then update to HF6.",
       "pages": [
-        "acronis-backup-plugin"
+        "acronis-backup-plugin",
+        "acronis-cpanel-escalation"
       ]
     }
   ],
   "sources": [
     {
-      "title": "Acronis SEC-12645: fixed builds 1.9.3.1031 and 1.8.12-659, 1.9.4 fix in preparation",
-      "url": "https://security-advisory.acronis.com/advisories/SEC-12645"
+      "title": "Acronis SEC-12645: original affected products, first fixes and targeted attacks",
+      "url": "https://security-advisory.acronis.com/advisories/SEC-12645",
+      "date": "2026-12-03"
     },
     {
-      "title": "Acronis UPD-2611-c372-1368: cPanel & WHM 1.9.3 HF4, 3 Dec 2026",
-      "url": "https://security-advisory.acronis.com/updates/UPD-2611-c372-1368"
+      "title": "Acronis: HF5, targeted attacks, 1.9.4 downgrade and API client replacement",
+      "url": "https://security-advisory.acronis.com/updates/UPD-2612-a721-d5bc",
+      "date": "2026-12-17"
     },
     {
-      "title": "Acronis UPD-2612-32e5-ab54: Plesk 1.8.12, 3 Dec 2026",
-      "url": "https://security-advisory.acronis.com/updates/UPD-2612-32e5-ab54"
+      "title": "Acronis: HF6 recommendation and three additional security fixes",
+      "url": "https://security-advisory.acronis.com/updates/UPD-2612-c862-3fbe",
+      "date": "2026-12-18"
     },
     {
-      "title": "Acronis release notes, cPanel & WHM plugin: 1.9.3 HF4 build 1031, 30 Nov 2026",
+      "title": "Acronis: cPanel & WHM builds, dates and C26.11 prerequisites",
       "url": "https://www.acronis.com/en-gb/support/updates/changes.html?p=41411"
     },
     {
-      "title": "Acronis release notes, Plesk extension: 1.8.12 build 659, 2 Dec 2026",
+      "title": "Acronis: Plesk 1.8.13.666 and four separate fixes",
+      "url": "https://security-advisory.acronis.com/updates/UPD-2612-2b75-effa",
+      "date": "2026-12-17"
+    },
+    {
+      "title": "Acronis: Plesk builds, release dates and compatibility",
       "url": "https://www.acronis.com/en-us/support/updates/changes.html?p=40884"
+    },
+    {
+      "title": "Acronis SEC-12777: separate command injection fix in HF6 and Plesk 1.8.13.666",
+      "url": "https://security-advisory.acronis.com/advisories/SEC-12777"
     }
   ]
 }

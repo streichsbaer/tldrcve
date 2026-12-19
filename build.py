@@ -330,6 +330,16 @@ def kev_label(kev: dict) -> str:
     return f"{', '.join(ids)} on CISA's exploited list" if ids else "On CISA's exploited list"
 
 
+def kev_deadlines(kev: dict) -> list:
+    """Group CVEs by catalog date. Without a split, keep the page's original scope."""
+    if "due_by_cve" not in kev:
+        return [(kev["due"], kev.get("cves", []))]
+    groups = {}
+    for cve, due in kev["due_by_cve"].items():
+        groups.setdefault(due, []).append(cve)
+    return sorted(groups.items())
+
+
 def checklist(c: dict) -> str:
     s = c["status"]
     rows = []  # (key, state, text)
@@ -352,10 +362,14 @@ def checklist(c: dict) -> str:
     rows.append(("attacks",) + attack_label(s))
     kev = s.get("kev")
     if kev:
-        due = date.fromisoformat(kev["due"])
-        when = (f"CISA lists {nice_date(kev['due'])} as the due date" if due >= date.today()
-                else f"since {nice_date(kev['added'])}")
-        rows.append(("kev", "yes", f"{kev_label(kev)} ({when})"))
+        deadlines = kev_deadlines(kev)
+        if all(date.fromisoformat(due) < date.today() for due, _ in deadlines):
+            rows.append(("kev", "yes", f"{kev_label(kev)} (since {nice_date(kev['added'])})"))
+        else:
+            for due, ids in deadlines:
+                when = (f"CISA lists {nice_date(due)} as the due date" if date.fromisoformat(due) >= date.today()
+                        else f"since {nice_date(kev['added'])}")
+                rows.append(("kev", "yes", f"{kev_label({'cves': ids})} ({when})"))
     elif s.get("cisa_alert"):
         rows.append(("kev", "part", "CISA says patch now (not on its exploited list)"))
     else:
@@ -1079,11 +1093,19 @@ def upcoming(all_c: list, start: date, end: date) -> list:
                             "note": "We'll check again by this date.", "expected": True, "url": f'/{c["slug"]}/', "source": "",
                             "match": page_search(c)})
         kev = c["status"].get("kev")
-        if kev and within(kev.get("due")):
-            target = ", ".join(kev.get("cves", [])) or c["name"]
-            out.append({"date": kev["due"], "kind": "deadline", "title": f'{target} (CISA catalog due date)', "product": c["product"],
+        if not kev:
+            continue
+        for due, ids in kev_deadlines(kev):
+            if not within(due):
+                continue
+            target = ", ".join(ids) or c["name"]
+            match = page_search(c)
+            if ids:
+                # The title supplies this row's IDs. Drop page-wide CVEs, including aliases.
+                match = re.sub(r"\bcve-\d{4}-\d{4,}\b", "", match)
+            out.append({"date": due, "kind": "deadline", "title": f'{target} (CISA catalog due date)', "product": c["product"],
                         "note": "US federal civilian agencies determine the deadline for each system.", "expected": False, "url": f'/{c["slug"]}/', "source": "",
-                        "match": page_search(c)})
+                        "match": match})
     return sorted(out, key=lambda e: (e["date"], e["kind"], e["title"]))
 
 
@@ -2352,6 +2374,17 @@ def editor_checks(all_c: list) -> list:
             if (not isinstance(ids, list) or not ids or any(i not in c["cves"] for i in ids)
                     or len(set(ids)) != len(ids)):
                 warnings.append(f'{c["slug"]}: kev.cves must list distinct CVEs from this page')
+        if "due_by_cve" in kev:
+            dates = kev["due_by_cve"]
+            try:
+                valid = (isinstance(dates, dict) and dates
+                         and set(dates) == set(kev.get("cves", c["cves"]))
+                         and all(date.fromisoformat(d).isoformat() == d and d >= kev["added"] for d in dates.values())
+                         and min(dates.values()) == kev["due"])
+            except (KeyError, TypeError, ValueError):
+                valid = False
+            if not valid:
+                warnings.append(f'{c["slug"]}: kev.due_by_cve needs a date for each listed CVE and the earliest in kev.due')
         if c["status"].get("exploit_unverified") and c["status"].get("exploit") != "none":
             warnings.append(f'{c["slug"]}: exploit_unverified requires exploit none')
         if c["status"].get("exploit_search_limited") and (
