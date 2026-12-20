@@ -61,6 +61,7 @@ INCIDENT_TYPES = {
     "redis-cloud-breach": "Customer data breach",
     "sap-github-incident": "Suspicious activity",
     "todoist-breach": "Customer data breach",
+    "turntag": "Controller tampering",
     "userway-widget": "Supply chain attack",
     "yotpo-breach": "Third-party data breach",
 }

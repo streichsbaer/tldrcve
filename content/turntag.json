@@ -1,0 +1,367 @@
+{
+  "slug": "turntag",
+  "name": "US water attacks",
+  "kind": "incident",
+  "product": "Rockwell controllers",
+  "aliases": [
+    "turntag",
+    "struvite",
+    "water utilities",
+    "wastewater",
+    "rockwell automation",
+    "allen-bradley",
+    "micrologix 1100",
+    "micrologix 1400",
+    "compactlogix",
+    "plc",
+    "industrial control systems",
+    "operational technology",
+    "controllogix",
+    "cyberav3ngers",
+    "ethersploit",
+    "oil and gas",
+    "manufacturing"
+  ],
+  "cves": [],
+  "disclosed": "2026-07-27",
+  "news": "2026-12-19",
+  "updated": "2026-12-20",
+  "recheck": "2026-12-21",
+  "verdict": "if",
+  "tile_line": "July lockouts, then a second wave changed settings.",
+  "tldr": "July attacks hit internet-facing controllers in several countries. After US water crews lost access, TURNTAG malware changed settings on other controllers that could keep running. Work with plant staff to block direct internet access and verify settings.",
+  "summary": "The attacks also hit manufacturers and oil and gas operators. Dragos says TURNTAG needed neither a password nor a software flaw, so patching alone won’t protect an exposed controller. Attackers could read and change controller settings, including alarms, with potentially serious risks to health and the environment.",
+  "changes": [
+    {
+      "date": "2026-12-20",
+      "text": "Published."
+    }
+  ],
+  "orgs": [
+    {
+      "name": "Dragos",
+      "url": "https://www.dragos.com/blog/turntag-ics-malware-struvite"
+    },
+    {
+      "name": "US Cybersecurity and Infrastructure Security Agency (CISA)",
+      "url": "https://www.cisa.gov/news-events/alerts/2026/07/30/cisa-urges-water-and-wastewater-systems-sector-protect-ot-against-activity-targeting-plcs"
+    }
+  ],
+  "incident": {
+    "checks": {
+      "confirmed": {
+        "state": "yes",
+        "cite": [
+          1,
+          2,
+          3
+        ]
+      },
+      "taken": {
+        "state": "part",
+        "cite": [
+          1,
+          5,
+          6
+        ]
+      },
+      "reach": {
+        "state": "yes",
+        "cite": [
+          1,
+          2,
+          4
+        ]
+      },
+      "entry": {
+        "state": "yes",
+        "cite": [
+          1,
+          2,
+          3
+        ]
+      },
+      "contained": {
+        "state": "unknown",
+        "cite": [
+          1,
+          4,
+          8
+        ]
+      }
+    }
+  },
+  "root_cause": {
+    "tags": [
+      "misconfig"
+    ],
+    "text": "Attackers reached controllers directly over the internet where security controls were missing. TURNTAG could read and overwrite controller settings without a login. The reports don’t establish theft of controller or customer data in these two waves, or say whether every site has closed off access.",
+    "cite": [
+      1,
+      2,
+      3,
+      5,
+      6,
+      8
+    ]
+  },
+  "timeline": [
+    {
+      "date": "2026-07-26",
+      "who": "record",
+      "text": "On 26 and 27 July, attackers changed passwords and network addresses on Rockwell Automation MicroLogix 1100 and 1400 controllers. US water and wastewater crews lost the ability to monitor equipment remotely. Some also lost control of it. Dragos says attackers locked operators out of nearly 2,000 MicroLogix controllers.",
+      "cite": [
+        1,
+        2
+      ]
+    },
+    {
+      "date": "2026-07-27",
+      "who": "press",
+      "text": "Plymouth and South St. Paul in Minnesota publicly reported problems with their water systems. Tenable says Minnesota officials reported no impact on drinking water quality there.",
+      "cite": [
+        10,
+        12
+      ]
+    },
+    {
+      "date": "2026-07-28",
+      "who": "record",
+      "text": "From 28 to 31 July, the group Dragos calls STRUVITE used TURNTAG against about 300 CompactLogix controllers. Dragos found at least one changed value on roughly 97% of those targeted. The malware could disable alarms.",
+      "cite": [
+        1,
+        5
+      ]
+    },
+    {
+      "date": "2026-07-30",
+      "who": "record",
+      "text": "The FBI and the US Environmental Protection Agency (EPA) reported pressure loss and flooding in the MicroLogix attacks. CISA reported boil water notices and prolonged manual operation after lockouts. These reports don’t establish that TURNTAG caused those disruptions.",
+      "cite": [
+        2,
+        3
+      ]
+    },
+    {
+      "date": "2026-08-21",
+      "who": "record",
+      "text": "CISA’s revised guidance says attackers targeted more than 100 US water and wastewater organisations in July. Dragos later reported lockouts at more than 100 US water utilities. Its researcher Jay Deen told The Register that his team saw an impact at up to 100. The accounts don’t give a consistent total for affected utilities.",
+      "cite": [
+        4,
+        1,
+        8
+      ]
+    },
+    {
+      "date": "2026-12-09",
+      "who": "record",
+      "text": "Dragos published its analysis after identifying TURNTAG in November. It linked both July waves to STRUVITE. The group targeted controllers in several countries. The campaign also affected oil and gas operators and manufacturers.",
+      "cite": [
+        1,
+        6
+      ]
+    },
+    {
+      "date": "2026-12-19",
+      "who": "record",
+      "text": "Dragos researcher Jay Deen told The Register that STRUVITE was looking for targets again in late November. He said another attempt was likely, though uncertain.",
+      "cite": [
+        8
+      ]
+    }
+  ],
+  "affected": [
+    {
+      "label": "Could anyone reach the controller online?",
+      "text": "Ask the network team and installer which programmable logic controllers (PLCs) were reachable directly from the internet. Include remote sites and vendor-installed cellular modems missing from network maps. Check records for 26 to 31 July 2026 even if you’ve since closed access.",
+      "cite": [
+        1,
+        3,
+        4,
+        8
+      ]
+    },
+    {
+      "label": "Which controllers were exposed?",
+      "text": "Reports on the two July waves name these Rockwell models without specifying firmware versions. For 26 and 27 July, check MicroLogix 1100 and 1400 passwords, network addresses and project files. The FBI and EPA say at least one organisation reported altered project files after spotting differences in the program across several sites. For 28 to 31 July, check CompactLogix settings even if nobody lost access. Missing records can leave a change undetected.",
+      "cite": [
+        1,
+        2,
+        5
+      ]
+    }
+  ],
+  "do": [
+    {
+      "label": "Close direct internet access safely",
+      "text": "Work with plant staff and installers to assess the impact and remove direct access as soon as possible. Include every model. Dragos specifically advises checking ControlLogix as well as CompactLogix for exposure. Route essential remote work through a monitored gateway with phishing-resistant multifactor authentication. Allow only approved connections and replace default passwords.",
+      "cite": [
+        1,
+        2,
+        3,
+        4,
+        7
+      ]
+    },
+    {
+      "label": "Check alarm settings and operating limits",
+      "text": "We’d have operators do a read-only comparison of configured settings and July change records against verified settings for that site and operating mode. Check alarm settings and limits even if the plant kept running. Dragos warns that altered settings can pose serious health or environmental risks. We wouldn’t rely on the operator screen alone. Dragos says STRUVITE can change what it shows.",
+      "cite": [
+        1,
+        5,
+        6,
+        7
+      ]
+    },
+    {
+      "label": "Check the program before using Run mode",
+      "text": "Compare the running program with a trusted copy. For controllers with a physical mode switch, US agencies recommend Run outside authorised updates. Have plant engineers verify the project first because Run locks in that program. Follow the manufacturer’s guidance for software controls. The agencies don’t say Run prevents changes to settings like those TURNTAG made.",
+      "cite": [
+        2,
+        7,
+        5
+      ]
+    },
+    {
+      "label": "Investigate unexplained changes",
+      "text": "We’d follow the plant’s incident plan and involve the equipment maker immediately. Review modem, operator station and workstation logs for unexpected connections. We’d start with 26 to 31 July and check available records from March 2026 onward, including late November, because Dragos tracked wider activity over that period.",
+      "cite": [
+        1,
+        2,
+        6,
+        7,
+        8
+      ]
+    },
+    {
+      "label": "Prepare for a lockout",
+      "text": "Verify backups before restoring them. Test whether crews can operate safely by hand. For MicroLogix 1400 lockouts, CISA links to Rockwell’s recovery guidance in its 30 July alert. US operators can report incidents to CISA. For similar outages, the FBI asks operators to contact their local field office and file a report at IC3.gov.",
+      "cite": [
+        2,
+        3,
+        7
+      ]
+    },
+    {
+      "label": "What’s known about the code?",
+      "text": "The Register says Dragos linked scripts released in November to TURNTAG. Dragos couldn’t examine the tool used in the earlier lockouts but thinks it likely drew on the public EtherSploit/IP project. We haven’t verified that a public download works.",
+      "cite": [
+        1,
+        5,
+        8
+      ]
+    },
+    {
+      "label": "Who was behind the attacks?",
+      "text": "Some researchers blamed CyberAv3ngers, a group linked to Iran, for the water attacks. The Register reported on 26 August that US officials hadn’t attributed the July campaign. Dragos says government and industry reports link some overlapping activity to Iran-linked actors. Dragos hasn’t confirmed the link to CyberAv3ngers or attributed STRUVITE to a government.",
+      "cite": [
+        1,
+        6,
+        8,
+        11,
+        12
+      ]
+    },
+    {
+      "label": "Which earlier warnings also cover CompactLogix?",
+      "text": "US agencies first issued their advisory on 7 April and updated it on 22 July. They list CompactLogix, Micro850, Siemens and Schneider Electric controllers among the targets. They also report stolen project files and disabled alarms in that earlier activity. A separate flaw, CVE-2021-22681, affects some CompactLogix and ControlLogix models. CISA lists it as exploited and says to keep controllers off the public internet. We found no evidence tying that flaw to either July wave.",
+      "cite": [
+        1,
+        2,
+        7,
+        9,
+        12,
+        13
+      ]
+    }
+  ],
+  "status": {
+    "exploit": "none",
+    "attacks": "seen",
+    "kev": null,
+    "scare": 3.4,
+    "exploit_unverified": true
+  },
+  "status_cite": {
+    "exploit": [
+      1,
+      5,
+      8
+    ],
+    "attacks": [
+      1,
+      2,
+      3
+    ],
+    "kev": [
+      9
+    ]
+  },
+  "versions_skip": "These attacks used direct access to industrial controllers. No specific software fix is identified.",
+  "sources": [
+    {
+      "title": "Dragos on the two July attacks, the controllers involved and what to check",
+      "url": "https://www.dragos.com/blog/turntag-ics-malware-struvite",
+      "date": "2026-12-09"
+    },
+    {
+      "title": "FBI and US Environmental Protection Agency on the MicroLogix incidents and recovery checks (PDF)",
+      "url": "https://www.ic3.gov/PSA/2026/PSA260730.pdf",
+      "date": "2026-07-30"
+    },
+    {
+      "title": "US Cybersecurity and Infrastructure Security Agency (CISA) on water system lockouts and hidden connections",
+      "url": "https://www.cisa.gov/news-events/alerts/2026/07/30/cisa-urges-water-and-wastewater-systems-sector-protect-ot-against-activity-targeting-plcs",
+      "date": "2026-07-30"
+    },
+    {
+      "title": "CISA on the July targets and how to keep necessary remote access secure",
+      "url": "https://www.cisa.gov/resources-tools/resources/exposure-reduction",
+      "date": "2026-08-21"
+    },
+    {
+      "title": "Dragos on the proportion of targeted controllers with changed values",
+      "url": "https://hub.dragos.com/report/turntag-malware-targets-internet-exposed-plcs"
+    },
+    {
+      "title": "Dragos on STRUVITE, affected industries and limits on attribution",
+      "url": "https://www.dragos.com/threat/struvite",
+      "date": "2026-12-09"
+    },
+    {
+      "title": "Joint US advisory AA26-097A on earlier attacks and guidance for checking programs, logs and backups",
+      "url": "https://www.cisa.gov/news-events/cybersecurity-advisories/aa26-097a",
+      "date": "2026-07-22"
+    },
+    {
+      "title": "The Register on the released scripts, attribution and its interview with Dragos researcher Jay Deen",
+      "url": "https://www.theregister.com/security/2026/12/19/never-before-seen-cyberweapon-used-in-us-water-system-attacks/5317848",
+      "date": "2026-12-19"
+    },
+    {
+      "title": "CISA’s catalog of known exploited vulnerabilities",
+      "url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
+      "date": "2026-12-18"
+    },
+    {
+      "title": "The Register on Minnesota cities reporting water system attacks on 27 July",
+      "url": "https://www.theregister.com/security/2026/07/29/iran-linked-cyberav3ngers-suspected-in-attacks-on-minnesota-water-systems/5280357",
+      "date": "2026-07-29"
+    },
+    {
+      "title": "The Register on the US government’s position on attribution in August",
+      "url": "https://www.theregister.com/cyber-crime/2026/08/26/more-than-100-water-systems-were-hit-in-july-cyberattacks/5292685",
+      "date": "2026-08-26"
+    },
+    {
+      "title": "Tenable on the Minnesota disclosures and the separate Logix vulnerability, updated 10 August",
+      "url": "https://www.tenable.com/blog/coordinated-cyberattack-on-minnesota-water-utilities-what-you-need-to-know",
+      "date": "2026-07-28"
+    },
+    {
+      "title": "CISA advisory ICSA-21-056-03 on affected Rockwell Logix controllers and network protections",
+      "url": "https://www.cisa.gov/news-events/ics-advisories/icsa-21-056-03",
+      "date": "2021-03-18"
+    }
+  ]
+}
