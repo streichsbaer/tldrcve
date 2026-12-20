@@ -40,8 +40,8 @@
     }
   ],
   "disclosed": "2026-12-11",
-  "updated": "2026-12-13",
-  "recheck": "2026-12-15",
+  "updated": "2026-12-20",
+  "recheck": "2026-12-27",
   "verdict": "if",
   "tile_line": "Passenger data exposed in Apexx breach.",
   "tldr": "Ryanair says the Apexx breach exposed about 500,000 passengers’ details but no payment data. Jet2 contacted all 23 customers whose payment details were accessed. Verify unexpected booking requests directly with your airline.",
@@ -119,7 +119,7 @@
   "affected": [
     {
       "label": "Apexx handled your data for one of the affected airlines",
-      "text": "A booking alone can’t tell you whether your data was exposed. Ryanair said it was notifying affected passengers. Jet2 contacted all 23 customers whose payment details were accessed. If you’re unsure, ask the airline through its official website. We’ll check again by 15 Dec 2026 for further notices.",
+      "text": "A booking alone can’t tell you whether your data was exposed. Ryanair said it was notifying affected passengers. Jet2 contacted all 23 customers whose payment details were accessed. If you’re unsure, ask the airline through its official website.",
       "cite": [
         1,
         2
@@ -166,6 +166,11 @@
     }
   ],
   "changes": [
+    {
+      "date": "2026-12-20",
+      "text": "We rechecked the airline statements reported by the BBC. The advice on booking messages and payment details stands.",
+      "minor": true
+    },
     {
       "date": "2026-12-13",
       "text": "Published."

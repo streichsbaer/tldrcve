@@ -25,12 +25,12 @@
     }
   ],
   "disclosed": "2026-12-11",
-  "updated": "2026-12-12",
-  "recheck": "2026-12-15",
+  "updated": "2026-12-20",
+  "recheck": "2026-12-27",
   "verdict": "if",
   "tile_line": "329 AI provider keys stolen from plain text.",
   "tldr": "An attacker stole 329 AI provider keys sent to PostHog in plain text. Even if you got no email, replace any secret you sent in a prompt, event or trace. As a precaution, also replace keys saved in PostHog's AI Observability settings.",
-  "summary": "PostHog says the attacker viewed names and email addresses for 321 customers and that fewer than 0.5% of organisations using PostHog were affected. Its logs are incomplete, but it found no evidence of downloads of customer analytics events, session recordings or other product data. We'll check again by 15 Dec 2026 for changes to the scope or customer guidance.",
+  "summary": "PostHog says the attacker viewed names and email addresses for 321 customers and that fewer than 0.5% of organisations using PostHog were affected. Its logs are incomplete, but it found no evidence of downloads of customer analytics events, session recordings or other product data.",
   "incident": {
     "checks": {
       "confirmed": {
@@ -188,6 +188,11 @@
     }
   ],
   "changes": [
+    {
+      "date": "2026-12-20",
+      "text": "We rechecked PostHog’s notice. The scope and advice on replacing secrets remain the same.",
+      "minor": true
+    },
     {
       "date": "2026-12-12",
       "text": "Published."

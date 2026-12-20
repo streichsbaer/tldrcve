@@ -25,10 +25,10 @@
     }
   ],
   "disclosed": "2026-12-07",
-  "updated": "2026-12-12",
+  "updated": "2026-12-20",
   "verdict": "if",
   "tile_line": "Five customer servers confirmed compromised.",
-  "tldr": "Megaport says five Latitude.sh customer servers were compromised and a database with some customer information appears to have been accessed. Latitude.sh asks all customers to change root passwords, review SSH keys and rotate secrets on their servers.",
+  "tldr": "Latitude.sh confirmed five compromised servers and possible access to a back-office database with limited customer information. Change root passwords, review SSH keys and rotate secrets. Check backups and recovery options for virtual machines.",
   "summary": "Megaport’s preliminary review covered about 13,000 of more than 16,000 servers. It found access to 20 physical servers, including the five confirmed compromises. Megaport hasn't confirmed customers' reports of cryptocurrency theft.",
   "incident": {
     "checks": {
@@ -41,7 +41,7 @@
         ]
       },
       "taken": {
-        "state": "part",
+        "state": "possible",
         "cite": [
           1,
           4,
@@ -148,6 +148,22 @@
       "cite": [
         1
       ]
+    },
+    {
+      "date": "2026-12-14",
+      "who": "record",
+      "text": "Latitude.sh says it has isolated the infrastructure of customers known to be affected. Running bare-metal servers remain online, but existing virtual machine disk images will not come back online in their current form.",
+      "cite": [
+        1
+      ]
+    },
+    {
+      "date": "2026-12-18",
+      "who": "record",
+      "text": "The status page, last updated on 18 Dec, listed major outages for virtual machines, remote access, server management (IPMI), private networks and automated deployments. The API and dashboard were partly available.",
+      "cite": [
+        1
+      ]
     }
   ],
   "status": {
@@ -202,15 +218,22 @@
       ]
     },
     {
-      "label": "Watch for suspicious activity",
-      "text": "Monitor your account and servers. When we checked on 12 Dec 2026, Latitude.sh still listed a major outage for virtual machines, remote access, IPMI, private networks and automated deployments. The API and dashboard were partly available.",
+      "label": "Plan for virtual machine recovery",
+      "text": "If you relied on a virtual machine, do not count on it restarting as it was. Latitude.sh says existing disk images will not return in their current form. We’d check independent backups and ask support what you can recover before deleting anything.",
       "cite": [
         1
       ]
     },
     {
-      "label": "What would change this",
-      "text": "We'll check again by 15 Dec 2026 for a final server count, what customer data was accessed and how the intruders got in.",
+      "label": "Restrict management access and monitor activity",
+      "text": "Latitude.sh recommends firewall protection, limiting access to management interfaces and applying security updates. It says the rise in attempts against internet-facing systems is separate from this incident.",
+      "cite": [
+        1
+      ]
+    },
+    {
+      "label": "What remains unknown",
+      "text": "The figures come from a preliminary review. The status updates we checked give no final count, list of customer data accessed or explanation of how the intruders got in.",
       "cite": [
         1,
         6,
@@ -254,6 +277,10 @@
   ],
   "changes": [
     {
+      "date": "2026-12-20",
+      "text": "Latitude.sh says existing virtual machine disk images will not return in their current form. Check backups before deleting anything. Access to the back-office database remains unconfirmed."
+    },
+    {
       "date": "2026-12-12",
       "text": "Megaport confirmed five compromised servers in its preliminary review and possible access to a customer database. The API and dashboard are partly back. Keep following Latitude.sh's precautions.",
       "minor": true
@@ -263,5 +290,5 @@
       "text": "Published."
     }
   ],
-  "recheck": "2026-12-15"
+  "recheck": "2026-12-22"
 }

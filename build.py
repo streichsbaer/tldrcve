@@ -38,16 +38,20 @@ KINDS = ("vulnerability", "incident", "topic")
 # What sets an incident's place on the meter. Each check defines its allowed states and needs a citation.
 INCIDENT_CHECKS = [
     ("confirmed", {"yes": "Confirmed on the record", "part": "Confirmed only by unnamed sources", "no": "Not confirmed"}),
-    ("taken", {"yes": "Data, money or secrets taken", "part": "Data exposed; what was taken is unclear", "no": "Nothing reported taken"}),
+    ("taken", {"yes": "Data, money or secrets taken", "part": "Data exposed; what was taken is unclear", "no": "Nothing reported taken",
+               "possible": "Data exposure possible, theft unconfirmed"}),
     ("reach", {"yes": "Reached other organisations or the public", "part": "May have reached others", "no": "Limited to one organisation"}),
-    ("entry", {"yes": "How they got in is known", "part": "Entry point named, details missing", "no": "How they got in is unknown"}),
+    ("entry", {"yes": "How they got in is known", "part": "Entry point named, details missing", "no": "How they got in is unknown",
+               "reported": "Reported entry point remains unconfirmed"}),
     ("contained", {"yes": "Attackers shut out", "part": "Partly contained", "no": "Not contained",
                    "unknown": "Containment unconfirmed"}),
 ]
-ENTRY_TAGS = {"yes": "Entry point known", "part": "Entry point named", "no": "Entry point unknown"}
+ENTRY_TAGS = {"yes": "Entry point known", "part": "Entry point named", "no": "Entry point unknown",
+              "reported": "Entry point reported"}
 INCIDENT_CHECK_HELP = {
     "confirmed": "A named person, the victim, the vendor or an official body says it happened. Partly: only unnamed sources.",
-    "taken": "A source says data, money or secrets were taken, not just exposed. Partly: exposed, but what was taken is unclear.",
+    "taken": "A source says data, money or secrets were taken, not just exposed. Partly: exposed, but what was taken is unclear. "
+             "Possible exposure means the evidence does not establish whether anyone accessed the data.",
     "reach": "It reached other organisations, their customers or the public. Partly: sources say others may be hit.",
     "entry": "How the attackers got in is known. Partly: a flaw or route is named, but not explained.",
     "contained": "The way in is closed and the attackers are out. Partly: closed, but stolen secrets still work or sources disagree. "
@@ -352,7 +356,7 @@ def checklist(c: dict) -> str:
         cites = {k: v.get("cite", []) for k, v in checks.items()}
         for key, words in INCIDENT_CHECKS:
             st = checks[key]["state"]
-            rows.append((key, st, words[st]))
+            rows.append((key, "unknown" if st in ("possible", "reported") else st, words[st]))
         kev = s.get("kev")
         if kev:
             rows.append(("kev", "yes", f"Its bug is on CISA's exploited list (since {incident_date(kev['added'])})"))
@@ -583,6 +587,8 @@ def show_current_builds(v: dict) -> bool:
 def fix_label(u: dict) -> str:
     if u.get("expected"):
         return "Due " + nice_date(u["expected"])
+    if u.get("download_unverified"):
+        return "Download unverified"
     return "Unconfirmed" if u.get("unconfirmed") else "No fix"
 
 
@@ -1957,7 +1963,8 @@ def insight_page(a: dict) -> str:
 # ---------- How we rate ----------
 
 def entry_tag(state: str) -> str:
-    return f'<span class="tag tag--entry tag--entry-{state}">{ENTRY_TAGS[state]}</span>'
+    style = "part" if state == "reported" else state
+    return f'<span class="tag tag--entry tag--entry-{style}">{ENTRY_TAGS[state]}</span>'
 
 
 def how_page() -> str:
@@ -2053,6 +2060,7 @@ def how_page() -> str:
       <dl class="defs">
         <dt>{entry_tag("yes")}</dt><dd>The victim, vendor or investigators have said how the attackers got in.</dd>
         <dt>{entry_tag("part")}</dt><dd>A flaw or route is named, but not explained.</dd>
+        <dt>{entry_tag("reported")}</dt><dd>A source describes a possible route. Investigators have yet to confirm it.</dd>
         <dt>{entry_tag("no")}</dt><dd>Nobody has said how they got in. Treat any theory as a guess.</dd>
       </dl>
     </section>

@@ -22,10 +22,10 @@
   "product": "Linux kernel",
   "disclosed": "2026-11-10",
   "news": "2026-11-18",
-  "updated": "2026-12-12",
+  "updated": "2026-12-20",
   "verdict": "if",
   "tile_line": "Local user to root. Fixes for five kernel lines.",
-  "tldr": "A Linux SCTP bug let researchers take over a host from a container. No known attacks. If untrusted code runs on a machine that can load SCTP, update the kernel and reboot. If no fix is available and you don't use SCTP, block the module.",
+  "tldr": "Researchers took over a Linux host from a container using SCTP, with no known attacks in the wild. Update and reboot if untrusted code can use SCTP. Blocking an unused module can help until then, but it cannot protect kernels with SCTP built in.",
   "summary": "Xint chained this bug with [nginx2root](/nginx2root/) to escape a Docker container. The kernel can free the same memory twice or use it after freeing it. The Linux CVE record ties the fix to CVE-2026-143534.",
   "affected": [
     {
@@ -60,22 +60,23 @@
       ]
     },
     {
-      "label": "SCTP can load",
-      "text": "The kernel loads the sctp module the first time any program opens an SCTP socket, unless it's blocked. Many distros ship it. Red Hat says it isn't loaded by default on RHEL: it's in kernel-modules-extra, which blacklists it on install. If `lsmod` prints nothing, it can still load on demand; `modprobe -c | grep sctp` shows any block.",
+      "label": "SCTP is built in, loaded or available on demand",
+      "text": "Check the running kernel’s configuration for `CONFIG_IP_SCTP`. With `y`, SCTP is built in. With `m`, opening an SCTP socket can load the module if it is installed and allowed to load. If the command below prints nothing, SCTP can still be built in or available on demand. Red Hat documents a default block on automatic loading for RHEL 8 and later. Check your system’s settings.",
       "cmd": "lsmod | grep sctp",
       "cite": [
         1,
         9,
         10,
         11,
-        15
+        15,
+        39
       ]
     }
   ],
   "do": [
     {
       "label": "Update the kernel and reboot",
-      "text": "The upstream fixes are in 6.1.194, 6.6.164, 6.12.121, 6.18.67 and 7.3.8. The CVE record lists no fix on 5.10 or 5.15, which kernel.org marks end of life. Debian 12 fixed it in 6.1.194-1 and Debian 13 in 6.12.121-1. Install your distribution's fixed kernel and reboot. On 12 Dec 2026 Ubuntu still listed its standard kernels from 16.04 through 26.10 as vulnerable and Red Hat listed RHEL 6 through 10 as affected. We'll check again by 16 Dec 2026.",
+      "text": "The upstream fixes are in 6.1.194, 6.6.164, 6.12.121, 6.18.67 and 7.3.8. The CVE record lists no fix on 5.10 or 5.15, which kernel.org marks end of life. Debian 12 fixed it in 6.1.194-1 and Debian 13 in 6.12.121-1. For Debian 12’s optional linux-6.12 package, the first fix is 6.12.121-1~deb12u1. Install your distribution's fixed kernel and reboot. On 20 Dec 2026 Ubuntu still listed its standard kernels from 16.04 through 26.10 as vulnerable, with some fixes in progress. Red Hat listed RHEL 6 through 10 as affected.",
       "cite": [
         35,
         36,
@@ -280,9 +281,17 @@
     {
       "title": "Red Hat status of CVE-2026-143534 in RHEL kernels",
       "url": "https://security.access.redhat.com/data/csaf/v2/vex/2026/cve-2026-143534.json"
+    },
+    {
+      "title": "Linux kernel configuration for built-in, modular or disabled SCTP support",
+      "url": "https://raw.githubusercontent.com/torvalds/linux/master/net/sctp/Kconfig"
     }
   ],
   "changes": [
+    {
+      "date": "2026-12-20",
+      "text": "Check for built-in SCTP even if no module is loaded. Blocking the module cannot protect those kernels. Debian 12’s optional linux-6.12 package has a fix from 6.12.121-1~deb12u1."
+    },
     {
       "date": "2026-12-12",
       "text": "The kernel fix now has an ID, CVE-2026-143534. Stable Linux releases and Debian 12 and 13 have fixes. Update and reboot where a fixed package is available."
@@ -339,5 +348,5 @@
       "Debian 13": "6.12.121-1"
     }
   },
-  "recheck": "2026-12-16"
+  "recheck": "2026-12-27"
 }

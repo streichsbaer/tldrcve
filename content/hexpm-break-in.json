@@ -35,7 +35,7 @@
   ],
   "product": "hex.pm",
   "disclosed": "2026-11-24",
-  "updated": "2026-12-12",
+  "updated": "2026-12-20",
   "verdict": "now",
   "tile_line": "Researcher's AI agent hit the live site. No bulk read.",
   "tldr": "A researcher's AI agent ran commands on the live hex.pm site by mistake. Hex ruled out a bulk read of account data but can't exclude individual records. Change your hex.pm password, reset 2FA and update Hex or rebar3.",
@@ -206,7 +206,7 @@
     },
     {
       "label": "Update Hex or rebar3",
-      "text": "The agent printed only the first line of the registry key file, identical for keys of that type. Update to Hex 2.8.0 or rebar3 3.28.1 for the new signing system. The command below updates Hex. Existing mirrors may need changes. We found no compatible Gleam release by 12 Dec 2026. Hex says the old key will also sign the registry until one month after a compatible Gleam release. We'll check again by 16 Dec 2026.",
+      "text": "The agent printed only the first line of the registry key file, identical for keys of that type. Update to Hex 2.8.0 or rebar3 3.28.1 for the new signing system. The command below updates Hex. Existing mirrors may need changes. We found no compatible Gleam release by 20 Dec 2026. Hex says the old key will also sign the registry until one month after a compatible Gleam release.",
       "cmd": "mix local.hex --force",
       "cite": [
         1,
@@ -315,6 +315,11 @@
   ],
   "changes": [
     {
+      "date": "2026-12-20",
+      "text": "Hex still says it is waiting for a compatible Gleam release. We found none in the published Gleam releases.",
+      "minor": true
+    },
+    {
       "date": "2026-12-12",
       "text": "Hex traced the requests to an accidental test on the live site and ruled out a bulk read. We've lowered the incident rating and no longer count this as a reported attack. Change your password, reset 2FA and update Hex or rebar3."
     },
@@ -329,5 +334,5 @@
       "url": "https://hex.pm/"
     }
   ],
-  "recheck": "2026-12-16"
+  "recheck": "2026-12-23"
 }

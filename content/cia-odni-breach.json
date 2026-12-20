@@ -25,7 +25,7 @@
   "cves": [],
   "product": "CIA and ODNI",
   "disclosed": "2026-11-24",
-  "updated": "2026-12-06",
+  "updated": "2026-12-20",
   "verdict": "watch",
   "tile_line": "China suspected, per unnamed officials. Entry unknown.",
   "tldr": "Attackers breached an unclassified CIA and ODNI intelligence system, reported 24 Nov 2026. Unnamed officials told the NYT China-affiliated hackers with the AI tool ARTEX were most likely behind it and FBI and USDA breaches. Entry unknown; nothing to patch.",
@@ -46,7 +46,7 @@
         ]
       },
       "reach": {
-        "state": "yes",
+        "state": "part",
         "cite": [
           2,
           5
@@ -187,12 +187,13 @@
       ]
     },
     {
-      "label": "What would change this",
-      "text": "We'll update this page, and link the right vulnerability page, if officials or researchers name how the attackers got in or a product or CVE, or confirm on the record who did it. We'll check again by 13 Dec 2026.",
+      "label": "What remains unknown",
+      "text": "The reporting we checked does not identify a specific product flaw or include an on-the-record attribution by the agencies. It gives other organisations no patch to apply for this incident.",
       "cite": [
         1,
-        2,
-        9
+        5,
+        7,
+        8
       ]
     }
   ],
@@ -245,6 +246,11 @@
   ],
   "changes": [
     {
+      "date": "2026-12-20",
+      "text": "We clarified that exposure at other agencies remains uncertain. We found no named software fix or on-the-record attribution by the agencies in the reports we rechecked.",
+      "minor": true
+    },
+    {
       "date": "2026-12-06",
       "text": "Unnamed officials told the NYT they are now more confident China-affiliated hackers using the AI tool ARTEX were most likely behind this breach, and tied FBI and USDA compromises to China-linked hackers too; China's embassy pushes back. Added to the TL;DR, root cause and timeline, with Nextgov's earlier ARTEX report and the FBI's comment."
     },
@@ -263,5 +269,5 @@
       "url": "https://www.dni.gov/"
     }
   ],
-  "recheck": "2026-12-13"
+  "recheck": "2026-12-30"
 }

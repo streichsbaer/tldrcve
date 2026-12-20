@@ -17,7 +17,7 @@
   "product": "Fortinet FortiWeb",
   "disclosed": "2026-12-09",
   "news": "2026-12-16",
-  "updated": "2026-12-17",
+  "updated": "2026-12-20",
   "verdict": "now",
   "tile_line": "Attackers can add admin accounts that survive a patch.",
   "tldr": "Attackers can add administrators without logging in to FortiWeb. Researchers saw this on a decoy, and CISA lists the flaw as exploited. Preserve evidence, restrict management access, upgrade and check for accounts you didn’t create.",
@@ -41,7 +41,8 @@
     ],
     "attacks": [
       2,
-      3
+      3,
+      18
     ],
     "kev": [
       2
@@ -75,29 +76,32 @@
   "do": [
     {
       "label": "Preserve evidence first",
-      "text": "CISA advises collecting initial evidence before restricting access. Save relevant logs and account records promptly. Containment and patching can destroy evidence.",
+      "text": "CISA advises collecting initial evidence before restricting access. Save relevant logs and account records promptly. Containment and patching can destroy evidence. Compare saved logs with the five IP addresses in Fortinet’s 18 Dec advisory update. We’d investigate matches and check for unfamiliar administrator accounts even if none of those addresses appear.",
       "cite": [
-        5
+        5,
+        18
       ]
     },
     {
       "label": "Restrict the management interface",
-      "text": "Take the management page off the internet. Set trusted hosts for every administrator. Lava saw an intruder sign in over SSH with a new account. We’d also restrict SSH to trusted management networks.",
+      "text": "Fortinet recommends disabling HTTP or HTTPS management on internet-facing interfaces until you can upgrade. Restrict every administrator to trusted hosts. Lava saw an intruder sign in over SSH with a new account. We’d limit SSH to trusted management networks too.",
       "cite": [
         3,
-        4
+        4,
+        18
       ]
     },
     {
       "label": "Upgrade FortiWeb",
-      "text": "Fortinet’s CVE record lists the first fixed releases as 8.0.6, 7.6.10, 7.4.14 and 7.2.13. On 7.2.12, ask Fortinet for the fix or a supported upgrade path. Its public 7.2 release notes still stop at 7.2.12 as of 17 Dec 2026. We’ll check again by 18 Dec 2026.",
+      "text": "Fortinet’s CVE record lists the first fixed releases as 8.0.6, 7.6.10, 7.4.14 and 7.2.13. On 7.2.12, ask Fortinet for the fix or a supported upgrade path. Its public 7.2 release notes still stop at 7.2.12 as of 20 Dec 2026.",
       "cite": [
         1,
         3,
         7,
         9,
         10,
-        11
+        11,
+        18
       ],
       "versions": [
         "fortiweb"
@@ -189,7 +193,7 @@
       "url": "https://www.cisa.gov/news-events/directives/bod-26-04-prioritizing-security-updates-based-risk"
     },
     {
-      "title": "Fortinet 7.2 documentation index, checked 17 Dec 2026",
+      "title": "Fortinet 7.2 documentation index, checked 20 Dec 2026",
       "url": "https://docs.fortinet.com/product/fortiweb/7.2"
     },
     {
@@ -232,13 +236,21 @@
     {
       "title": "Fortinet administrator settings in FortiWeb 7.2.12",
       "url": "https://docs.fortinet.com/document/fortiweb/7.2.12/administration-guide/286471/administrators"
+    },
+    {
+      "title": "Fortinet advisory FG-IR-26-280, 18 Dec update confirming exploitation and listing upgrades",
+      "url": "https://www.fortiguard.com/psirt/FG-IR-26-280"
     }
   ],
   "changes": [
+    {
+      "date": "2026-12-20",
+      "text": "Fortinet confirms active exploitation and lists five IP addresses to check against your logs. We still could not verify availability of the 7.2.13 download."
+    },
     {
       "date": "2026-12-17",
       "text": "Published."
     }
   ],
-  "recheck": "2026-12-18"
+  "recheck": "2026-12-22"
 }

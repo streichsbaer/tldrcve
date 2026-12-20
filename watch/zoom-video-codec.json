@@ -1,0 +1,62 @@
+{
+  "id": "zoom-video-codec",
+  "title": "Zoom video codec overflow shown locally",
+  "cves": [],
+  "product": "Zoom Workplace",
+  "disclosed": "2026-12-07",
+  "evaluated": "2026-12-20",
+  "decision": "watch",
+  "why": "The researcher demonstrated code execution locally and disputes Zoom’s explanation of the safeguards. They did not reproduce the attack in a meeting. Zoom says the code is unreachable in meetings. The evidence does not establish that another participant can take over a device.",
+  "page_if": [
+    "Zoom identifies affected meeting clients or publishes a security fix with specific user action",
+    "A credible source demonstrates remote exposure or reports attacks"
+  ],
+  "recheck": "2026-12-21",
+  "facts": [
+    {
+      "text": "The researcher reported the issue on 18 Aug 2026. The publication feed gives 7 Dec in the author’s time zone (6 Dec UTC). The disclosure timeline gives only the month.",
+      "cite": [
+        1,
+        2
+      ]
+    },
+    {
+      "text": "In a statement reproduced by the researcher, Zoom says it added server protections and plans additional client hardening in December. It recommends keeping Zoom up to date. The statement does not identify a fixed build.",
+      "cite": [
+        1
+      ]
+    },
+    {
+      "text": "The researcher says they found no check on the receiving device that would stop a malformed frame. Zoom’s servers control Scalable Video Coding, which the researcher could not enable for the path they tested in a meeting. They say macOS can reach the parser without that setting but did not test on a Mac.",
+      "cite": [
+        1
+      ]
+    },
+    {
+      "text": "Zoom’s release notes list an upcoming 21 Dec rollout. We found no confirmation that it includes this hardening.",
+      "cite": [
+        3
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "Researcher’s report, disclosure timeline and response attributed to Zoom",
+      "url": "https://mrbruh.com/zoom/"
+    },
+    {
+      "title": "Author’s publication feed",
+      "url": "https://mrbruh.com/index.xml"
+    },
+    {
+      "title": "Zoom Workplace release notes, upcoming release on 21 Dec 2026",
+      "url": "https://support.zoom.com/hc/en/article?id=zm_kb&sysparm_article=KB0061222"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-20",
+      "text": "Reviewed the local demonstration and Zoom’s response. Remote exposure remains unverified."
+    }
+  ]
+}

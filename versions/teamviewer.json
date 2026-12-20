@@ -1,40 +1,24 @@
 {
   "id": "teamviewer",
   "name": "TeamViewer",
-  "about": "The fixed TeamViewer client on each line. Each one fixes every TeamViewer bug we cover.",
+  "about": "15.84.7 fixed CVE-2026-125690. Move to 15.85.3 for the separate Windows and macOS fixes in TV-2026-1019. For 15.64, 14.7 and 13.2, see [TeamViewer legacy](/versions/teamviewer-legacy/).",
   "feed": null,
   "latest_from": [
     "https://community.teamviewer.com/English/categories/change-logs-en",
     "https://www.teamviewer.com/en/resources/trust-center/security-bulletins/"
   ],
   "filter": "teamviewer",
-  "checked": "2026-12-08",
+  "checked": "2026-12-20",
   "lines": [
     {
-      "line": "15.84",
-      "key": "15.84",
-      "latest": "15.84.7",
-      "released": "2026-12-07",
-      "note": "Full Client, Host and QuickSupport on Windows, Linux and macOS; Portable and the ARM client on Windows"
-    },
-    {
-      "line": "15.64 (Windows 7 and 8)",
-      "key": "15.64",
-      "latest": "15.64.12"
-    },
-    {
-      "line": "14.7",
-      "key": "14.7",
-      "latest": "14.7.48883"
-    },
-    {
-      "line": "13.2",
-      "key": "13.2",
-      "latest": "13.2.36233",
-      "note": "Windows; 13.2.154025 on Linux, 13.2.154024 on macOS"
+      "line": "15.85",
+      "key": "15",
+      "latest": "15.85.3",
+      "released": "2026-12-15",
+      "note": "Current desktop release for Windows, Linux and macOS. Upgrade from 15.84."
     }
   ],
-  "older": "Phone and AR apps: QuickSupport 15.84.325 (Android) and 15.84.419 (iOS), Host 15.84.326 (Android), Assist AR (Pilot) 15.84.322 (Android) and 15.84.425 (iOS), Assist AR Smartglasses 15.84.317, Android TeamViewerSDK 15.84.316, or later.",
+  "older": "First mobile and AR fixes for CVE-2026-125690 include QuickSupport 15.84.325 (Android) and 15.84.2 (iOS), Host 15.84.326 (Android), Assist AR (Pilot) 15.84.322 (Android) and 15.84.2 (iOS), Assist AR Smartglasses 15.84.317, Android TeamViewerSDK 15.84.316. Install the latest version for your device.",
   "sources": [
     {
       "title": "TeamViewer: security bulletin TV-2026-1017, fixed versions per client and platform",
@@ -51,6 +35,26 @@
     {
       "title": "TeamViewer Community: Linux hotfix 15.84.7",
       "url": "https://community.teamviewer.com/English/discussion/152385/linux-hotfix-v15-84-7"
+    },
+    {
+      "title": "TeamViewer changelogs for Windows, Linux and macOS, 15 Dec 2026",
+      "url": "https://community.teamviewer.com/English/categories/change-logs-en"
+    },
+    {
+      "title": "TeamViewer TV-2026-1019, separate Windows and macOS fixes in 15.85 and macOS legacy builds",
+      "url": "https://www.teamviewer.com/en/resources/trust-center/security-bulletins/tv-2026-1019/"
+    },
+    {
+      "title": "TeamViewer TV-2026-1015, earlier desktop fixes",
+      "url": "https://www.teamviewer.com/en/resources/trust-center/security-bulletins/tv-2026-1015/"
+    },
+    {
+      "title": "TeamViewer macOS 15.85.3 changelog, different description of TV-2026-1019",
+      "url": "https://community.teamviewer.com/English/discussion/152517/macos-v15-85-3"
+    },
+    {
+      "title": "TeamViewer Windows 15.85.3 changelog and confirmation of the earlier fixes",
+      "url": "https://community.teamviewer.com/English/discussion/152519/windows-v15-85-3"
     }
   ]
 }
