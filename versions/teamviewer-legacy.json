@@ -1,0 +1,76 @@
+{
+  "id": "teamviewer-legacy",
+  "name": "TeamViewer legacy",
+  "about": "Use the 15 Dec 2026 security builds for your platform. The first fixes for CVE-2026-125690 are listed below the table. For newer systems see [TeamViewer](/versions/teamviewer/).",
+  "feed": null,
+  "latest_from": [
+    "https://community.teamviewer.com/English/categories/change-logs-en",
+    "https://www.teamviewer.com/en/resources/trust-center/security-bulletins/"
+  ],
+  "filter": "teamviewer",
+  "checked": "2026-12-20",
+  "lines": [
+    {
+      "line": "15.64 (Windows 7 and 8)",
+      "key": "15.64",
+      "latest": "15.64.13",
+      "released": "2026-12-15"
+    },
+    {
+      "line": "14.7",
+      "key": "14.7",
+      "latest": "14.7.48894",
+      "released": "2026-12-15",
+      "note": "Windows, Linux and macOS"
+    },
+    {
+      "line": "13.2 (Windows)",
+      "key": "13.2-windows",
+      "latest": "13.2.36234",
+      "released": "2026-12-15"
+    },
+    {
+      "line": "13.2 (Linux)",
+      "key": "13.2-linux",
+      "latest": "13.2.154034",
+      "released": "2026-12-15"
+    },
+    {
+      "line": "13.2 (macOS)",
+      "key": "13.2-macos",
+      "latest": "13.2.154033",
+      "released": "2026-12-15"
+    }
+  ],
+  "sources": [
+    {
+      "title": "TeamViewer: security bulletin TV-2026-1017, fixed versions per client and platform",
+      "url": "https://www.teamviewer.com/en/resources/trust-center/security-bulletins/tv-2026-1017/"
+    },
+    {
+      "title": "TeamViewer changelogs for Windows, Linux and macOS, 15 Dec 2026",
+      "url": "https://community.teamviewer.com/English/categories/change-logs-en"
+    },
+    {
+      "title": "TeamViewer TV-2026-1019, separate Windows and macOS fixes in 15.85 and macOS legacy builds",
+      "url": "https://www.teamviewer.com/en/resources/trust-center/security-bulletins/tv-2026-1019/"
+    },
+    {
+      "title": "TeamViewer TV-2026-1015, earlier desktop fixes",
+      "url": "https://www.teamviewer.com/en/resources/trust-center/security-bulletins/tv-2026-1015/"
+    },
+    {
+      "title": "Linux 13.2 and 14.7 security releases",
+      "url": "https://community.teamviewer.com/English/discussion/152513/linux-v13-2-154034-v14-7-48894"
+    },
+    {
+      "title": "macOS 13.2 and 14.7 security releases",
+      "url": "https://community.teamviewer.com/English/discussion/152511/macos-v13-2-154033-v14-7-48894"
+    },
+    {
+      "title": "Windows 13.2, 14.7 and 15.64 security releases",
+      "url": "https://community.teamviewer.com/English/discussion/152509/windows-v13-2-36234-v14-7-48894-v15-64-13"
+    }
+  ],
+  "older": "The macOS changelog and bulletin TV-2026-1019 describe different flaws. Both point to 14.7.48894 and 13.2.154033 for macOS."
+}

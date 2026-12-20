@@ -19,11 +19,11 @@
   "cves": [],
   "product": "SAP GitHub environment",
   "disclosed": "2026-11-26",
-  "updated": "2026-12-12",
+  "updated": "2026-12-20",
   "verdict": "watch",
   "tile_line": "SAP confirms an incident; code tampering unconfirmed.",
-  "tldr": "SAP confirmed \"suspicious activity\", which an internal memo places on GitHub, and says it found no sign of access to customer business data. Claims of stolen tokens and changed code are from an anonymous insider. No product is named; nothing to patch.",
-  "summary": "Der Spiegel broke the story on 26 Nov and says SAP calls it \"Project Granite\"; its insider says the attackers may have had help from AI. Handelsblatt, citing people inside SAP, says SAP took several immediate steps to protect its development infrastructure that affect numerous teams; heise and All About Security, citing Handelsblatt, say they included restricted GitHub access, stopped automated software development processes and replaced signing keys. SAP hasn't said what the activity was, when it was detected (Handelsblatt's insiders say the week before its 27 Nov report), which repositories it touched or whether it's contained.",
+  "tldr": "SAP confirms suspicious activity and says it found no sign of access to customers’ business data. An unnamed source reported stolen GitHub tokens and changes to code. We found no affected release or customer patch in the reports we checked.",
+  "summary": "An internal memo seen by dpa places the incident on GitHub. Der Spiegel reported on 26 Nov that SAP calls it “Project Granite” and that an insider suspected AI assistance. Reports describe restricted GitHub access, a pause in automated development and replacement signing keys, but SAP has not confirmed containment.",
   "orgs": [
     {
       "name": "SAP SE",
@@ -40,7 +40,7 @@
         ]
       },
       "taken": {
-        "state": "yes",
+        "state": "possible",
         "cite": [
           5,
           6,
@@ -56,7 +56,7 @@
         ]
       },
       "entry": {
-        "state": "part",
+        "state": "reported",
         "cite": [
           1,
           5,
@@ -64,7 +64,7 @@
         ]
       },
       "contained": {
-        "state": "part",
+        "state": "unknown",
         "cite": [
           3,
           5,
@@ -168,9 +168,11 @@
       ]
     },
     {
-      "label": "Treat the code claims as unconfirmed",
-      "text": "Our advice: don't act on posts that say as fact that attackers changed SAP's code. That comes from Der Spiegel's anonymous insider, and SAP hasn't confirmed it.",
+      "label": "Treat reports of stolen tokens and changed code as unconfirmed",
+      "text": "An unnamed source told Der Spiegel that attackers stole employee credentials. SAP asked staff to check whether they needed to change their credentials. It has not confirmed what was taken or how the attackers got in.",
       "cite": [
+        1,
+        3,
         5,
         6
       ]
@@ -184,10 +186,12 @@
       ]
     },
     {
-      "label": "What would change this",
-      "text": "If SAP or researchers name a product, a package or tampered code that reached customers, we'll turn this into a page on what to check. We'll check again by 18 Dec 2026.",
+      "label": "What remains unknown",
+      "text": "We found no affected package or release in SAP’s News Center or in the reporting we checked. A named release would let customers check their installations.",
       "cite": [
-        6,
+        1,
+        2,
+        3,
         7,
         9
       ]
@@ -240,6 +244,11 @@
   ],
   "changes": [
     {
+      "date": "2026-12-20",
+      "text": "We clarified that the reported use of stolen tokens is unconfirmed. Containment remains uncertain. We found no affected customer release in SAP’s News Center or the cited coverage.",
+      "minor": true
+    },
+    {
       "date": "2026-12-12",
       "text": "We checked SAP's News Center and the cited reporting again. We found no affected release or package name there.",
       "minor": true
@@ -254,5 +263,5 @@
       "text": "Published."
     }
   ],
-  "recheck": "2026-12-18"
+  "recheck": "2026-12-27"
 }

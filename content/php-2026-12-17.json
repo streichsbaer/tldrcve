@@ -44,9 +44,9 @@
   ],
   "product": "PHP",
   "disclosed": "2026-12-17",
-  "updated": "2026-12-17",
+  "updated": "2026-12-20",
   "verdict": "if",
-  "recheck": "2026-12-18",
+  "recheck": "2026-12-23",
   "tile_line": "Apache with mod_php can let attackers run commands.",
   "tldr": "Tests showed attackers could run commands on some Apache servers using mod_php. We found no public code for those demonstrations and no confirmed attacks in the sources we checked. Patch affected PHP 8.2 to 8.6 systems now.",
   "summary": "PHP issued 15 advisories, five Critical, three High and seven Medium. The two Apache flaws involve internal redirects and interrupted scripts running inside other scripts. PHP-FPM and PHP-CGI avoid both, but separate bugs can fill the disk, run shell commands or let an attacker change database queries.",
@@ -228,7 +228,7 @@
     },
     {
       "label": "What the tests showed",
-      "text": "The exploit label refers to the two Apache command execution tests. We found no public code for those demonstrations in the sources checked. We found no reports of attacks in PHP’s 15 advisories. On 17 Dec, none of the 15 CIRCL timelines recorded exploitation or exploit publication. We’ll check again for attacks and public code on 18 Dec 2026.",
+      "text": "The exploit label refers to the two Apache command execution tests. We found no public code for those demonstrations in the sources checked. We found no reports of attacks in PHP’s 15 advisories. On 20 Dec 2026, none of the 15 CIRCL timelines recorded exploitation or exploit publication.",
       "cite": [
         13,
         14,
@@ -274,7 +274,7 @@
     },
     {
       "label": "What CISA had listed",
-      "text": "CISA’s 16 Dec catalog predates PHP’s 17 Dec advisories and lists none of these 15 CVEs. The two [PHP2Shell](/php2shell/) entries cover earlier flaws.",
+      "text": "CISA’s 18 Dec 2026 catalog lists none of these 15 CVEs. The two [PHP2Shell](/php2shell/) entries cover earlier flaws.",
       "cite": [
         10,
         1
@@ -511,7 +511,7 @@
       "url": "https://www.debian.org/security/faq"
     },
     {
-      "title": "CISA Known Exploited Vulnerabilities catalog, 16 Dec 2026 edition",
+      "title": "CISA Known Exploited Vulnerabilities catalog, 18 Dec 2026 edition",
       "url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json"
     },
     {
@@ -680,6 +680,11 @@
     }
   ],
   "changes": [
+    {
+      "date": "2026-12-20",
+      "text": "We rechecked PHP’s 15 advisories and the CIRCL timelines. We found no reported attacks or public code for the two Apache demonstrations there.",
+      "minor": true
+    },
     {
       "date": "2026-12-17",
       "text": "Published an advance notice, then updated it with the 15 CVEs and all five fixed builds. Raised the verdict from “Watching” to “Patch now if…”. Added checks for affected setups and steps to take after upgrading."

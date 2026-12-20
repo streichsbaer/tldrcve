@@ -18,7 +18,7 @@
   ],
   "product": "Secure Mobile Access 1000",
   "disclosed": "2026-12-17",
-  "updated": "2026-12-18",
+  "updated": "2026-12-20",
   "verdict": "if",
   "tile_line": "No login needed to change gateway settings.",
   "tldr": "Anyone who can reach an affected SonicWall SMA 1000 management interface can change settings without a login. SonicWall reports suspected attempts and no confirmed compromise. Restrict access now and apply the hotfix as soon as it’s available.",
@@ -38,7 +38,10 @@
       8
     ],
     "attacks": [
-      1
+      1,
+      7,
+      8,
+      9
     ],
     "kev": [
       6
@@ -86,7 +89,7 @@
     },
     {
       "label": "Check whether the hotfix is available",
-      "text": "SonicWall lists 12.4.3-04052 or later on the 12.4 line as fixed. The same advisory calls for an immediate upgrade and says to install the fix “once it is released”. Check MySonicWall for the file now. We could not verify availability behind the login. We’ll check again on 19 Dec 2026.",
+      "text": "SonicWall lists 12.4.3-04052 or later on the 12.4 line as fixed. The same advisory calls for an immediate upgrade and says to install the fix “once it is released”. Check MySonicWall for the file now. We could not verify availability behind the login.",
       "cite": [
         1,
         5
@@ -110,16 +113,22 @@
     },
     {
       "label": "What SonicWall reported",
-      "text": "SonicWall says it was told of suspected attempts. It has not confirmed successful exploitation on customer systems. We found no public exploit code in the advisory. As of 18 Dec, both CIRCL sightings were tagged “seen”, which includes ordinary mentions. Neither was tagged as a published proof of concept. CISA’s 17 Dec exploited list omitted this CVE.",
+      "text": "SonicWall reports suspected attempts and no confirmed compromise of customer systems. CIRCL has a sighting tagged “exploited”, but the evidence from Previdian describes reported attempts. We found no public exploit in the advisory. CISA’s 18 Dec catalog omits this CVE.",
       "cite": [
         1,
         6,
         7,
-        8
+        8,
+        9
       ]
     }
   ],
   "changes": [
+    {
+      "date": "2026-12-20",
+      "text": "We still could not verify hotfix availability behind the MySonicWall login. The new CIRCL entry cites reported attempts. It does not establish a successful break-in.",
+      "minor": true
+    },
     {
       "date": "2026-12-18",
       "text": "Published."
@@ -147,7 +156,7 @@
       "url": "https://www.sonicwall.com/support/technical-documentation/docs/sma_1000-12-4-admin_guide/Content/Administration/System-Administration/installing-system-updates.htm"
     },
     {
-      "title": "CISA Known Exploited Vulnerabilities catalog, checked 18 Dec 2026",
+      "title": "CISA Known Exploited Vulnerabilities catalog, 18 Dec 2026 edition",
       "url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json"
     },
     {
@@ -155,11 +164,15 @@
       "url": "https://vulnerability.circl.lu/vuln/cve-2026-152654"
     },
     {
-      "title": "CIRCL sightings checked on 18 Dec 2026",
+      "title": "CIRCL sightings checked on 20 Dec 2026",
       "url": "https://vulnerability.circl.lu/api/sighting/?vuln_id=cve-2026-152654&date_from=1970-01-01"
+    },
+    {
+      "title": "Previdian’s evidence for the reported attempts",
+      "url": "https://previdian.com/CVE-2026-152654"
     }
   ],
   "advisory_id": "SNWLID-2026-0024",
-  "recheck": "2026-12-19",
-  "versions_skip": "SonicWall names a fixed build but also describes release as pending. We could not verify download availability and will check again on 19 Dec 2026."
+  "recheck": "2026-12-21",
+  "versions_skip": "SonicWall names a fixed build. We could not verify whether customers can download it yet."
 }

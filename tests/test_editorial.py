@@ -46,7 +46,29 @@ class IncidentDates(unittest.TestCase):
             self.assertIn('datetime="2026-12-18">18 Dec 2026</time>', build.timeline_pane(page))
 
 
-class IncidentContainment(unittest.TestCase):
+class IncidentEvidence(unittest.TestCase):
+    def test_possible_exposure_and_reported_entry_are_explicit_and_scoped(self):
+        page = json.loads((build.ROOT / "content/abbott-cancer-breach.json").read_text())
+        checks = page["incident"]["checks"]
+        checks["taken"]["state"] = "possible"
+        checks["entry"]["state"] = "reported"
+        rendered = build.checklist(page)
+        self.assertIn("Data exposure possible, theft unconfirmed", rendered)
+        self.assertNotIn("Data exposed;", rendered)
+        self.assertIn("Reported entry point remains unconfirmed", rendered)
+        self.assertIn("Entry point reported", build.badge(page, lg=True))
+        self.assertFalse(any("incident.checks" in w for w in build.editor_checks([page])))
+        checks["taken"]["state"] = "part"
+        checks["entry"]["state"] = "part"
+        self.assertIn("Data exposed;", build.checklist(page))
+        self.assertIn("Entry point named", build.badge(page, lg=True))
+        checks["taken"]["state"] = "reported"
+        checks["entry"]["state"] = "possible"
+        checks["reach"] = {"state": "possible", "cite": [1]}
+        warnings = build.editor_checks([page])
+        for key in ("entry", "taken", "reach"):
+            self.assertTrue(any(f"incident.checks.{key}" in w for w in warnings))
+
     def test_unconfirmed_is_distinct_from_partial_or_failed_containment(self):
         page = json.loads((build.ROOT / "content/abbott-cancer-breach.json").read_text())
         checks = page["incident"]["checks"]
@@ -144,6 +166,19 @@ class Versions(unittest.TestCase):
         self.assertIn("9</span><b>1 open", card)
         self.assertNotIn("more", card)
         self.assertEqual(card.count('class="chip fixed"'), 1)
+
+    def test_unverified_download_is_withheld_from_safe_releases(self):
+        v = {"id": "sample", "name": "Sample", "checked": "2026-12-20",
+             "lines": [{"key": "7.2", "line": "7.2", "latest": "7.2.12"}],
+             "unfixed": [{"line": "7.2", "keys": ["7.2"], "pages": ["notice"],
+                          "download_unverified": True, "note": "Ask the vendor for 7.2.13."}]}
+        with patch.object(build, "VERSIONS", {"sample": v}):
+            data = build.version_data("sample", [])
+            self.assertEqual(data["lines"], [])
+            self.assertTrue(data["unfixed"][0]["download_unverified"])
+            self.assertIn("Download unverified", build.version_rows(v, False))
+            self.assertNotIn("7.2.12", build.versions_embed(["sample"], "notice"))
+            self.assertIn('class="chip pending"><span>7.2</span><b>7.2.12</b>', cards.product_card(v, 1))
 
     def test_partial_fixes_are_scoped_to_the_brief_and_product(self):
         v = {"id": "sample", "name": "Sample", "filter": "sample", "checked": "2026-12-17",

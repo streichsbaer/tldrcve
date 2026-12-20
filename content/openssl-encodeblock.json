@@ -20,7 +20,7 @@
   "product": "OpenSSL",
   "disclosed": "2026-11-18",
   "news": "2026-11-19",
-  "updated": "2026-12-12",
+  "updated": "2026-12-20",
   "verdict": "cycle",
   "tile_line": "OpenSSL rates it Low. No attacker path known.",
   "tldr": "OpenSSL 4.x (Debian says 3.x too) can write past a buffer when encoding about 1.6 GB in one call. OpenSSL rates it Low because it knows of no practical attack, and CISA cut its score from 9.8 to 5.9. Limit input size before calling EVP_EncodeBlock.",
@@ -50,7 +50,7 @@
     },
     {
       "label": "Something encodes ~1.6 GB at once",
-      "text": "A program has to pass more than (INT_MAX / 4) * 3 bytes, about 1.6 GB, to `EVP_EncodeBlock()` in one call. The original pull request named the proxy login of `openssl s_client -proxy_pass` as a path, but OpenSSL's CVE record now says the command-line tools can't practically be made to do it, and that TLS, QUIC and CMS never encode buffers that size. That proposal changes only the base64 code and the HTTP proxy login code.",
+      "text": "A program has to pass more than (INT_MAX / 4) * 3 bytes, about 1.6 GB, to `EVP_EncodeBlock()` in one call. The original pull request named the proxy login of `openssl s_client -proxy_pass` as a path, but OpenSSL's CVE record now says the command-line tools can't practically be made to do it, and that TLS, QUIC and CMS never encode buffers that size.",
       "cite": [
         1,
         2
@@ -67,17 +67,19 @@
   ],
   "do": [
     {
-      "label": "4.1.1 and 4.0.4 don't fix it",
-      "text": "OpenSSL's CVE record still names 4.1.1 and 4.0.4 as the first fixed versions, and both shipped on 1 Dec 2026, but their release notes don't list this CVE and `crypto/evp/encode.c` is unchanged in both (from 4.1.0 and 4.0.3). One proposal changes the existing function, with a separate change for callers. An alternative has approvals but is on hold. It adds two new functions and leaves `EVP_EncodeBlock()` unchanged. None has merged. Updating to 4.1.1 or 4.0.4 is still worth it for the other bugs they fix, but not for this one. We'll check again by 16 Dec 2026.",
+      "label": "4.1.1 and 4.0.4 lack the fix",
+      "text": "The CVE record names those releases as fixed, but both shipped on 1 Dec 2026 with the previous encoding code. OpenSSL applied the fix to its 4.1 and 4.0 branches on 18 Dec. We found no newer release on either branch. Keep your packages up to date for other fixes. The maintainer’s list of patched branches does not include 3.x. Debian still marks its 3.x packages vulnerable.",
       "cite": [
         1,
         2,
+        9,
         10,
         11,
         12,
         13,
-        14,
-        15
+        16,
+        17,
+        8
       ]
     },
     {
@@ -89,10 +91,12 @@
     },
     {
       "label": "Cap input in your own code",
-      "text": "If your code calls `EVP_EncodeBlock()` on data from others, reject inputs over (INT_MAX / 4) * 3 bytes. That's the limit in the original proposal. Don't assume a future upgrade will add that check to the existing function.",
+      "text": "If your code calls `EVP_EncodeBlock()` on data from others, reject inputs over (INT_MAX / 4) * 3 bytes. Keep that check even after updating. The patched function returns zero for oversized input. A caller that ignores the return value can mistake failure for an empty result.",
       "cite": [
         2,
-        14
+        15,
+        16,
+        17
       ]
     }
   ],
@@ -103,9 +107,9 @@
       "date": "20 Nov"
     },
     {
-      "title": "OpenSSL PR #33652: the fix and the s_client -proxy_pass path, unmerged with changes requested on 23 Nov",
+      "title": "OpenSSL pull request 33652 and the maintainer’s confirmation of the branch fixes",
       "url": "https://github.com/openssl/openssl/pull/33652",
-      "date": "23 Nov"
+      "date": "18 Dec"
     },
     {
       "title": "OpenSSL: vulnerabilities list, no entry or rating for this CVE on 20 Nov",
@@ -163,9 +167,22 @@
     {
       "title": "OpenSSL pull request 33710 proposes checking the return value in callers",
       "url": "https://github.com/openssl/openssl/pull/33710"
+    },
+    {
+      "title": "OpenSSL 4.1 branch fix for CVE-2026-121481, 18 Dec 2026",
+      "url": "https://github.com/openssl/openssl/commit/8fd92fd0e4a3c35ba9f7de57e25de08c155c82f1"
+    },
+    {
+      "title": "OpenSSL 4.0 branch fix for CVE-2026-121481, 18 Dec 2026",
+      "url": "https://github.com/openssl/openssl/commit/14ee9c797209474697061f0dc3018660ebac0ce2"
     }
   ],
   "changes": [
+    {
+      "date": "2026-12-20",
+      "text": "OpenSSL applied the fix to the 4.0 and 4.1 branches on 18 Dec. We found no release containing it on either line. Keep checking input sizes.",
+      "minor": true
+    },
     {
       "date": "2026-12-12",
       "text": "An alternative proposal would leave the existing function unchanged. We now stress checking input size in your own code. Neither 4.1.1 nor 4.0.4 fixes this bug.",
@@ -202,5 +219,5 @@
       6
     ]
   },
-  "recheck": "2026-12-16"
+  "recheck": "2026-12-23"
 }

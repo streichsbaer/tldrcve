@@ -94,7 +94,7 @@
     },
     {
       "line": "SCTP on Ubuntu LTS and RHEL 8, 9 and 10",
-      "note": "SCTP (CVE-2026-143534) has fixes for five upstream lines and in Debian. Kernel.org marks 5.10 and 5.15 as end of life. The CVE record lists no upstream fix for either branch. Ubuntu and Red Hat still list the standard kernels on these lines as affected. If you don't use SCTP, block the module while you wait for a fix.",
+      "note": "SCTP (CVE-2026-143534) has fixes for five upstream lines and in Debian. Kernel.org marks 5.10 and 5.15 as end of life. The CVE record lists no upstream fix for either branch. Ubuntu and Red Hat still list the standard kernels on these lines as affected. If SCTP is a module and you don’t use it, block it until you can update. Blocking the module cannot protect kernels with SCTP built in.",
       "pages": [
         "linux-sctp-root"
       ],
@@ -276,6 +276,10 @@
     {
       "title": "Red Hat NoisyTCP fixes by release",
       "url": "https://security.access.redhat.com/data/csaf/v2/vex/2026/cve-2026-99288.json"
+    },
+    {
+      "title": "Linux kernel configuration for built-in, modular or disabled SCTP support",
+      "url": "https://raw.githubusercontent.com/torvalds/linux/master/net/sctp/Kconfig"
     }
   ]
 }

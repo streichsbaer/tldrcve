@@ -1,0 +1,238 @@
+{
+  "slug": "liferay-blogs",
+  "name": "Liferay Blogs",
+  "aliases": [
+    "Liferay Portal",
+    "Liferay DXP",
+    "blogs-web",
+    "cover image caption",
+    "reflected XSS",
+    "cross-site scripting",
+    "GA132",
+    "LPE-18194"
+  ],
+  "cves": [
+    "CVE-2025-4576"
+  ],
+  "ghsa": [
+    "GHSA-6qcg-28jh-hm7r"
+  ],
+  "product": "Liferay Portal and DXP",
+  "disclosed": "2025-04-04",
+  "news": "2026-12-16",
+  "updated": "2026-12-20",
+  "recheck": "2026-12-23",
+  "verdict": "now",
+  "tile_line": "Exploited flaw can run scripts in visitors’ browsers.",
+  "tldr": "Attackers need no login to run scripts in a visitor’s browser through the Liferay Blogs cover image template. CISA lists the flaw as exploited. Update affected DXP sites now, and on Portal verify the fix or block access to the vulnerable component.",
+  "summary": "The bug is in the template that displays a blog entry’s cover image. A visitor’s browser can treat the attacker’s script as part of the trusted site and let it read information on the page. Liferay credits Shubham Shah and Adam Kues of Assetnote.",
+  "status": {
+    "exploit": "none",
+    "exploit_unverified": true,
+    "attacks": "seen",
+    "kev": {
+      "added": "2026-12-16",
+      "due": "2026-12-19"
+    },
+    "no_login": true,
+    "scare": 3.1
+  },
+  "status_cite": {
+    "exploit": [
+      5
+    ],
+    "attacks": [
+      3
+    ],
+    "kev": [
+      3
+    ],
+    "no_login": [
+      1,
+      2,
+      3
+    ]
+  },
+  "affected": [
+    {
+      "label": "You run an affected Portal or DXP build",
+      "text": "For Portal, check 7.4.0 through 7.4.3.132 (GA132). If you see 7.4.3.133, verify the fix with your maintainer. For DXP, Liferay lists 7.4 GA through update 92, 2024.Q1.1 through Q1.15, 2024.Q2.0 through Q2.13, 2024.Q3.1 through Q3.13, 2024.Q4.0 through Q4.7 and 2025.Q1.0 through Q1.4.",
+      "cite": [
+        1,
+        2,
+        6
+      ]
+    },
+    {
+      "label": "The vulnerable template can reach a visitor’s browser",
+      "text": "A visitor’s browser must receive a page that reflects the attacker’s input. Check whether the affected Blogs module can serve that response. Leaving captions blank does not rule this out. The patch changes how the template writes the cover image address into the page.",
+      "cite": [
+        1,
+        3,
+        7,
+        8
+      ]
+    }
+  ],
+  "do": [
+    {
+      "label": "Upgrade DXP",
+      "text": "Liferay lists fixes in 2024.Q1.16, 2025.Q1.5 and 2025.Q2.0. Use a current release on a supported upgrade path. Back up the database and installation, test the upgrade on copies and check your plugins and configuration before switching over.",
+      "cite": [
+        1,
+        9,
+        10,
+        11
+      ]
+    },
+    {
+      "label": "Verify the fix on Portal",
+      "text": "Liferay lists a fix on its development branch without naming a fixed Portal release. Its bulletin and the CVE version table stop at 7.4.3.132, but the CVE description includes 7.4.3.133. We found GA132 in the Portal release directory and no GA133. GitHub lists GA132 as the latest release.",
+      "cite": [
+        1,
+        2,
+        12,
+        13
+      ]
+    },
+    {
+      "label": "Confirm a backport or plan a move to DXP",
+      "text": "GitHub lists 6.0.139 as the first fixed Blogs web module. Maven Central lists that version and later builds through 6.0.144. We could not verify compatibility with GA132. Ask your maintainer for a supported build containing the fix. Liferay also documents how to migrate from Portal to an equivalent or newer DXP release. Choose one with the fix.",
+      "cite": [
+        1,
+        4,
+        9,
+        11,
+        17
+      ]
+    },
+    {
+      "label": "Reduce exposure while you verify",
+      "text": "If you don’t use Blogs, we’d disable the module and verify that the vulnerable template is unreachable. Otherwise, restrict access while arranging the fix. Even trusted visitors can be targeted if their browsers can still reach the template. Review site logs and investigate unexpected account activity.",
+      "cite": [
+        1,
+        3,
+        7,
+        8
+      ]
+    },
+    {
+      "label": "Why it’s Patch now",
+      "text": "CISA added this flaw to its exploited list on 16 Dec 2026. That evidence of attacks drives our verdict. Previdian lists a public Nuclei scanning template from June 2026. We did not test it or verify a working exploit. CISA describes the caption as the issue. The linked patch escapes the cover image address in the caption template.",
+      "cite": [
+        1,
+        3,
+        5,
+        8
+      ]
+    },
+    {
+      "label": "Check the federal deadline for each site",
+      "text": "CISA rates the attack as automatable with partial impact. For US federal civilian agencies, the deadline is three calendar days for publicly exposed systems and 14 for internal ones. The catalog’s 19 Dec 2026 date reflects three days from listing. The clock starts earlier if the agency already identified the flaw on the asset and updated the federal dashboard.",
+      "cite": [
+        2,
+        3,
+        14
+      ]
+    },
+    {
+      "label": "Check two other Liferay alerts separately",
+      "text": "CISA also listed a script injection flaw in Marketplace App Manager (CVE-2025-4388) and an open redirect that can send visitors to another site (CVE-2024-25608) on 16 Dec. Portal GA132 fixes the Marketplace flaw but still has the Blogs flaw. The redirect fix arrived in Portal 7.4.3.19. Check each advisory against your build.",
+      "cite": [
+        3,
+        15,
+        16
+      ]
+    },
+    {
+      "label": "Why the dates differ",
+      "text": "We use the publication date printed on Liferay’s bulletin, 4 Apr 2025. The issue tracker gives May dates for the DXP 2025.Q1 and Q2 release groups. Liferay reserved the CVE in May and published the record on 8 Aug 2025. We could not verify when the bulletin first included those fixes.",
+      "cite": [
+        1,
+        2,
+        18
+      ]
+    }
+  ],
+  "versions_skip": "Liferay names fixed DXP releases but only a development branch fix for Portal. A single list would obscure the difference between Portal builds and the separately versioned Blogs module.",
+  "sources": [
+    {
+      "title": "Liferay security bulletin for Blogs, affected builds and DXP fixes, 4 Apr 2025",
+      "url": "https://liferay.dev/portal/security/known-vulnerabilities/-/asset_publisher/jekt/content/CVE-2025-4576"
+    },
+    {
+      "title": "Liferay CVE record, conflicting Portal endpoints and CISA assessment",
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2025-4576"
+    },
+    {
+      "title": "CISA Known Exploited Vulnerabilities catalog, 18 Dec 2026",
+      "url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json"
+    },
+    {
+      "title": "GitHub advisory for com.liferay.blogs.web",
+      "url": "https://github.com/advisories/GHSA-6qcg-28jh-hm7r"
+    },
+    {
+      "title": "Previdian on reported public code and its verification limits",
+      "url": "https://previdian.com/CVE-2025-4576"
+    },
+    {
+      "title": "Liferay version numbering for Portal and DXP",
+      "url": "https://learn.liferay.com/w/dxp/self-hosted-installation-and-upgrades/reference/liferay-software-versions"
+    },
+    {
+      "title": "OWASP on reflected cross-site scripting and risks to visitors",
+      "url": "https://owasp.org/www-community/attacks/xss/"
+    },
+    {
+      "title": "Liferay’s change to the cover image address in the caption template, LPD-50960",
+      "url": "https://github.com/liferay/liferay-portal/commit/afd9e7751fff6f573699ef1169da279957f72428"
+    },
+    {
+      "title": "Liferay on backups, testing and upgrade paths",
+      "url": "https://learn.liferay.com/w/dxp/self-hosted-installation-and-upgrades/upgrading-liferay/preparing-for-an-upgrade"
+    },
+    {
+      "title": "Liferay upgrade steps for plugins, configuration and databases",
+      "url": "https://learn.liferay.com/w/dxp/self-hosted-installation-and-upgrades/upgrading-liferay"
+    },
+    {
+      "title": "Liferay DXP downloads",
+      "url": "https://www.liferay.com/downloads-community"
+    },
+    {
+      "title": "Liferay Portal release directory",
+      "url": "https://releases.liferay.com/portal/"
+    },
+    {
+      "title": "Latest Liferay Portal release on GitHub",
+      "url": "https://api.github.com/repos/liferay/liferay-portal/releases/latest"
+    },
+    {
+      "title": "CISA directive BOD 26-04, federal remediation timelines by exposure",
+      "url": "https://www.cisa.gov/news-events/directives/bod-26-04-prioritizing-security-updates-based-risk"
+    },
+    {
+      "title": "Liferay Marketplace App Manager advisory for CVE-2025-4388",
+      "url": "https://liferay.dev/portal/security/known-vulnerabilities/-/asset_publisher/jekt/content/CVE-2025-4388"
+    },
+    {
+      "title": "Liferay redirect advisory for CVE-2024-25608",
+      "url": "https://liferay.dev/portal/security/known-vulnerabilities/-/asset_publisher/jekt/content/cve-2024-25608"
+    },
+    {
+      "title": "Maven Central release list for com.liferay.blogs.web",
+      "url": "https://repo.maven.apache.org/maven2/com/liferay/com.liferay.blogs.web/maven-metadata.xml"
+    },
+    {
+      "title": "Liferay issue LPE-18194 and DXP version dates",
+      "url": "https://liferay.atlassian.net/rest/api/3/issue/LPE-18194"
+    }
+  ],
+  "changes": [
+    {
+      "date": "2026-12-20",
+      "text": "Published."
+    }
+  ]
+}

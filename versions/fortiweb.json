@@ -9,7 +9,7 @@
     "https://docs.fortinet.com/product/fortiweb/7.2"
   ],
   "filter": "fortiweb",
-  "checked": "2026-12-17",
+  "checked": "2026-12-20",
   "lines": [
     {
       "line": "8.0",
@@ -25,6 +25,11 @@
       "line": "7.4",
       "key": "7.4",
       "latest": "7.4.14"
+    },
+    {
+      "line": "7.2",
+      "key": "7.2",
+      "latest": "7.2.12"
     }
   ],
   "sources": [
@@ -46,8 +51,25 @@
       "url": "https://docs.fortinet.com/document/fortiweb/7.4.14/release-notes"
     },
     {
-      "title": "Fortinet 7.2 documentation index, checked 17 Dec 2026",
+      "title": "Fortinet 7.2 documentation index, checked 20 Dec 2026",
       "url": "https://docs.fortinet.com/product/fortiweb/7.2"
+    },
+    {
+      "title": "Fortinet advisory FG-IR-26-280, 18 Dec update confirming exploitation and listing upgrades",
+      "url": "https://www.fortiguard.com/psirt/FG-IR-26-280"
+    }
+  ],
+  "unfixed": [
+    {
+      "line": "7.2",
+      "keys": [
+        "7.2"
+      ],
+      "pages": [
+        "fortiweb-admin"
+      ],
+      "download_unverified": true,
+      "note": "7.2.12 is affected. Fortinet names 7.2.13 as the fix, but its public release notes stop at 7.2.12. Ask Fortinet for the fix or a supported upgrade path."
     }
   ]
 }
