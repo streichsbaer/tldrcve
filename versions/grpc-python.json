@@ -1,0 +1,70 @@
+{
+  "id": "grpc-python",
+  "name": "gRPC Python (CVE-2026-149818)",
+  "about": "These grpcio releases fix CVE-2026-149818 on Python AsyncIO servers. Check the package in the environment that runs your service.",
+  "feed": "pypi:grpcio",
+  "latest_from": [
+    "https://pypi.org/pypi/grpcio/json",
+    "https://github.com/grpc/grpc/security/advisories/GHSA-7cp4-9h55-9589"
+  ],
+  "filter": "grpc",
+  "checked": "2026-12-20",
+  "lines": [
+    {
+      "line": "1.86",
+      "key": "1.86",
+      "latest": "1.86.1",
+      "released": "2026-12-14"
+    },
+    {
+      "line": "1.85",
+      "key": "1.85",
+      "latest": "1.85.5",
+      "released": "2026-12-14"
+    },
+    {
+      "line": "1.84",
+      "key": "1.84",
+      "latest": "1.84.5",
+      "released": "2026-12-15",
+      "note": "For the AsyncIO flaw. See the separate xDS guidance below."
+    }
+  ],
+  "older": "The AsyncIO flaw starts at 1.84.0. Even on older lines, check the separate xDS advisories on access rules and server identities. Their affected ranges include 1.85.5 despite listing it as fixed. The patches linked from the release notes confirm both xDS fixes in 1.85.5 and 1.86.1. Neither advisory lists a fix for 1.84 or earlier.",
+  "sources": [
+    {
+      "title": "gRPC security advisory on the Python AsyncIO server, demonstration and workarounds",
+      "url": "https://github.com/grpc/grpc/security/advisories/GHSA-7cp4-9h55-9589",
+      "date": "2026-12-15"
+    },
+    {
+      "title": "Python Package Index release history for grpcio",
+      "url": "https://pypi.org/pypi/grpcio/json"
+    },
+    {
+      "title": "gRPC 1.86.1 release notes",
+      "url": "https://github.com/grpc/grpc/releases/tag/v1.86.1",
+      "date": "2026-12-14"
+    },
+    {
+      "title": "gRPC 1.85.5 release notes",
+      "url": "https://github.com/grpc/grpc/releases/tag/v1.85.5",
+      "date": "2026-12-14"
+    },
+    {
+      "title": "gRPC 1.84.5 release notes",
+      "url": "https://github.com/grpc/grpc/releases/tag/v1.84.5",
+      "date": "2026-12-15"
+    },
+    {
+      "title": "gRPC advisory on access rules with uppercase header names",
+      "url": "https://github.com/grpc/grpc/security/advisories/GHSA-35hf-jj6v-x87p",
+      "date": "2026-12-15"
+    },
+    {
+      "title": "gRPC advisory on client checks of server identities",
+      "url": "https://github.com/grpc/grpc/security/advisories/GHSA-789x-2j29-32jg",
+      "date": "2026-12-15"
+    }
+  ]
+}
