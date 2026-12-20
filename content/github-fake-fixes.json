@@ -1,0 +1,224 @@
+{
+  "slug": "github-fake-fixes",
+  "name": "GitHub fake fixes",
+  "product": "GitHub Issues",
+  "aliases": [
+    "github issues",
+    "openai",
+    "codex",
+    "anthropic",
+    "claude code",
+    "claude desktop",
+    "powershell",
+    "malware",
+    "bambu studio",
+    "audacity",
+    "v2rayn",
+    "social engineering",
+    "syslog.sbs"
+  ],
+  "cves": [],
+  "disclosed": "2026-12-19",
+  "updated": "2026-12-20",
+  "recheck": "2026-12-21",
+  "verdict": "if",
+  "tile_line": "Bug replies push malware through PowerShell.",
+  "tldr": "Attackers reply to GitHub bug reports with PowerShell commands that install malware. They’ve targeted Codex and Claude Code users. If you ran one, disconnect the computer and check your accounts from a clean device.",
+  "summary": "A reply can quote your exact error and version number within minutes. BleepingComputer found the same malicious destination in replies on four projects, including Bambu Studio and v2rayN. The command comes from a reply to a bug report. Reading the issue alone doesn’t run it.",
+  "changes": [
+    {
+      "date": "2026-12-20",
+      "text": "Published."
+    }
+  ],
+  "orgs": [
+    {
+      "name": "GitHub",
+      "url": "https://docs.github.com/en/communities/maintaining-your-safety-on-github/reporting-abuse-or-spam"
+    },
+    {
+      "name": "Audacity project",
+      "url": "https://github.com/audacity/audacity/issues/13144"
+    }
+  ],
+  "timeline": [
+    {
+      "date": "2026-12-19",
+      "who": "record",
+      "text": "An Audacity collaborator asks for a PowerShell reply to be removed. A contributor confirms deleting it less than an hour later.",
+      "cite": [
+        2
+      ]
+    },
+    {
+      "date": "2026-12-19",
+      "who": "press",
+      "text": "BleepingComputer reports that a researcher counted 50 malicious comments from 36 accounts across 45 repositories. Those are posts and accounts, not a count of infected machines.",
+      "cite": [
+        1
+      ]
+    }
+  ],
+  "do": [
+    {
+      "label": "If you ran the command, disconnect",
+      "text": "We’d disconnect the computer from the network. For a work device, call your security team from another device and give them the issue link and the time you ran the command. Keep the evidence for them before cleaning up.",
+      "cite": [
+        1,
+        3,
+        4
+      ]
+    },
+    {
+      "label": "Secure GitHub from a clean device",
+      "text": "If the computer had access to GitHub, we’d change your password and replace any tokens or keys it could use. Review your security log, authorised apps, collaborators and recent commits. Remove access you don’t recognise and check other accounts you used on that computer.",
+      "cite": [
+        1,
+        5,
+        6,
+        4
+      ]
+    },
+    {
+      "label": "Check the computer",
+      "text": "BleepingComputer links the command to `syslog[.]sbs` and reports a download that launches `runtime.exe`. We’d look for both in network and security logs. The filename alone doesn’t prove an infection. BleepingComputer couldn’t identify what the malware ultimately installed. We found no report of data theft in this campaign.",
+      "cite": [
+        1
+      ]
+    },
+    {
+      "label": "On a personal PC",
+      "text": "The UK National Cyber Security Centre recommends updating the system and running an antivirus scan. If the infection can’t be removed, reinstall from scratch and restore a backup you know predates the infection.",
+      "cite": [
+        7
+      ]
+    },
+    {
+      "label": "If you only read the reply",
+      "text": "Don’t paste the command. We’d check the project’s own documentation or ask a maintainer. One Claude Code user said the problem went away after running the command and restarting. That doesn’t make the command safe.",
+      "cite": [
+        1
+      ]
+    },
+    {
+      "label": "Report the comment",
+      "text": "If GitHub shows `Report content` in the comment menu, use it. GitHub also offers a contact form for abuse reports. Maintainers can hide the reply and warn readers who may already have seen it.",
+      "cite": [
+        8,
+        9,
+        2
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "BleepingComputer examined the comments and traced the malware download",
+      "url": "https://www.bleepingcomputer.com/news/security/fake-fixes-in-openai-codex-claude-code-github-issues-push-malware/",
+      "date": "2026-12-19"
+    },
+    {
+      "title": "Audacity contributors flag and remove the PowerShell comment on issue 13144",
+      "url": "https://api.github.com/repos/audacity/audacity/issues/13144/comments",
+      "date": "2026-12-19"
+    },
+    {
+      "title": "CISA’s incident response checklist on isolation, separate communications and preserving evidence",
+      "url": "https://www.cisa.gov/stopransomware/ransomware-guide"
+    },
+    {
+      "title": "CISA on reporting social engineering at work and changing exposed passwords",
+      "url": "https://www.cisa.gov/news-events/news/avoiding-social-engineering-and-phishing-attacks"
+    },
+    {
+      "title": "GitHub on reviewing account access, security logs and repository changes",
+      "url": "https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/preventing-unauthorized-access"
+    },
+    {
+      "title": "GitHub on revoking credentials and replacing tokens and keys",
+      "url": "https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/revoking-your-credentials"
+    },
+    {
+      "title": "UK National Cyber Security Centre on recovering an infected computer",
+      "url": "https://www.ncsc.gov.uk/guidance/hacked-device-action-to-take"
+    },
+    {
+      "title": "GitHub on reporting malicious comments and who can report them",
+      "url": "https://docs.github.com/en/communities/maintaining-your-safety-on-github/reporting-abuse-or-spam"
+    },
+    {
+      "title": "GitHub on hiding and removing disruptive comments",
+      "url": "https://docs.github.com/en/communities/moderating-comments-and-conversations/managing-disruptive-comments"
+    },
+    {
+      "title": "CISA’s catalog of known exploited vulnerabilities",
+      "url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
+      "date": "2026-12-18"
+    }
+  ],
+  "kind": "incident",
+  "status": {
+    "exploit": "none",
+    "attacks": "seen",
+    "kev": null,
+    "scare": 2.9
+  },
+  "status_cite": {
+    "exploit": [
+      1
+    ],
+    "attacks": [
+      1
+    ],
+    "kev": [
+      10
+    ]
+  },
+  "incident": {
+    "checks": {
+      "confirmed": {
+        "state": "yes",
+        "cite": [
+          1,
+          2
+        ]
+      },
+      "taken": {
+        "state": "no",
+        "cite": [
+          1
+        ]
+      },
+      "reach": {
+        "state": "yes",
+        "cite": [
+          1,
+          2
+        ]
+      },
+      "entry": {
+        "state": "yes",
+        "cite": [
+          1
+        ]
+      },
+      "contained": {
+        "state": "unknown",
+        "cite": [
+          1,
+          2
+        ]
+      }
+    }
+  },
+  "root_cause": {
+    "tags": [
+      "unknown"
+    ],
+    "text": "The attacker invents a cause for the bug and persuades the reader to run a command that downloads and runs code. How the attackers got the accounts they used to post those replies remains unknown.",
+    "cite": [
+      1,
+      2
+    ]
+  },
+  "versions_skip": "This campaign relies on readers running commands in comments. There’s no product update for that."
+}

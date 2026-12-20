@@ -1,0 +1,201 @@
+{
+  "slug": "userway-widget",
+  "name": "UserWay widget",
+  "product": "UserWay accessibility",
+  "aliases": [
+    "level access",
+    "levelaccess",
+    "source defense",
+    "accessibility widget",
+    "widget.js",
+    "card skimming",
+    "magecart",
+    "webrtc",
+    "quickfetch",
+    "checkout",
+    "supply chain"
+  ],
+  "cves": [],
+  "disclosed": "2026-12-17",
+  "updated": "2026-12-20",
+  "recheck": "2026-12-21",
+  "verdict": "if",
+  "tile_line": "59 sites contacted an attacker’s server in scans.",
+  "tldr": "Attackers changed UserWay’s accessibility widget to load their code on other sites. Scans showed 59 sites contacting an attacker’s server, with no confirmed card theft. Keep the widget off until UserWay confirms it’s clean.",
+  "summary": "The attack could reach visitors outside checkout pages. Source Defense linked it to a card-skimming campaign. Its researchers captured test card details on KÜHL and Spectrum checkout pages through other providers.",
+  "changes": [
+    {
+      "date": "2026-12-20",
+      "text": "Published."
+    }
+  ],
+  "orgs": [
+    {
+      "name": "UserWay by Level Access",
+      "url": "https://status.userway.org/incident/1158960"
+    },
+    {
+      "name": "Source Defense",
+      "url": "https://sourcedefense.com/resources/sd-research/one-attacker-toolkit-four-third-party-providers-inside-a-webrtc-magecart-campaign/"
+    }
+  ],
+  "timeline": [
+    {
+      "date": "2026-12-17",
+      "who": "record",
+      "text": "Source Defense dates the changed widget file to 03:37 UTC. The extra script sometimes returned an empty file. At 15:32 UTC, after the researchers alerted UserWay and Amazon Web Services, neither file was available.",
+      "cite": [
+        1
+      ]
+    },
+    {
+      "date": "2026-12-17",
+      "who": "record",
+      "text": "At 17:37 UTC UserWay says the widget is temporarily offline on all sites. Its notice doesn’t explain how the file changed or confirm that the attacker lost access.",
+      "cite": [
+        3
+      ]
+    }
+  ],
+  "do": [
+    {
+      "label": "Check every page that loads UserWay",
+      "text": "Source Defense recommends keeping the widget disabled until UserWay confirms `widget.js` is clean. Check templates and tag managers for `cdn.userway.org/widget.js`. We’d check cached copies too. A working widget alone can’t tell you whether the code is safe.",
+      "cite": [
+        1,
+        3
+      ]
+    },
+    {
+      "label": "Preserve logs and check for connections",
+      "text": "Save the affected settings and logs before cleanup. From 17 Dec 2026 onward, check browser and network records for `userway-static.s3.amazonaws[.]com` and subdomains of `bigbullmarketing[.]com`. Source Defense found `__uwExtMarker` in the altered file. A connection alone doesn’t establish theft.",
+      "cite": [
+        1
+      ]
+    },
+    {
+      "label": "Check earlier changes too",
+      "text": "Check provider settings and change history back to 5 Dec 2026. Source Defense found malicious code in UserWay menu files on five sites. One file changed on 5 Dec and four on 11 Dec. Look for unfamiliar scripts, domains and tag manager IDs. Reset provider passwords and API keys and require a second sign-in factor.",
+      "cite": [
+        1,
+        4
+      ]
+    },
+    {
+      "label": "If you entered card details",
+      "text": "We’d review your transactions and report any unfamiliar charges to your card issuer immediately. The list of 14 sites in one copy of the code shows the attacker’s settings. It can’t tell you whether your card was exposed.",
+      "cite": [
+        1,
+        5,
+        6
+      ]
+    },
+    {
+      "label": "What the researchers actually saw",
+      "text": "The Source Defense overview calls the attack a card skimmer. Its technical report says the team captured a loader that could receive more code, but didn’t see a skimmer delivered through UserWay. The tests at KÜHL and Spectrum involved other providers. Public scans recorded 59 sites contacting the server through UserWay. The estimate of more than 300,000 sites describes how widely the widget is used.",
+      "cite": [
+        1,
+        2
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "Source Defense on the changed files, 59 sites, evidence limits and cleanup",
+      "url": "https://sourcedefense.com/resources/sd-research/one-attacker-toolkit-four-third-party-providers-inside-a-webrtc-magecart-campaign/",
+      "date": "2026-12-17"
+    },
+    {
+      "title": "Source Defense overview of possible reach, card skimming and the Spectrum test",
+      "url": "https://sourcedefense.com/resources/300000-websites-trusted-one-widget-an-attacker-turned-it-into-a-card-skimmer/",
+      "date": "2026-12-17"
+    },
+    {
+      "title": "UserWay and Level Access on the widget outage",
+      "url": "https://status.userway.org/incident/1158960",
+      "date": "2026-12-17"
+    },
+    {
+      "title": "UserWay on requiring a second sign-in factor for team members",
+      "url": "https://help.userway.org/en/articles/6661204-how-to-enable-multi-factor-mfa-authentication-in-the-userway-dashboard"
+    },
+    {
+      "title": "CISA on watching for unexplained charges and contacting your bank",
+      "url": "https://www.cisa.gov/news-events/news/avoiding-social-engineering-and-phishing-attacks"
+    },
+    {
+      "title": "Visa on reporting unauthorised transactions immediately",
+      "url": "https://usa.visa.com/pay-with-visa/visa-chip-technology-consumers/zero-liability-policy.html"
+    },
+    {
+      "title": "CISA’s catalog of known exploited vulnerabilities",
+      "url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
+      "date": "2026-12-18"
+    }
+  ],
+  "kind": "incident",
+  "status": {
+    "exploit": "none",
+    "attacks": "seen",
+    "kev": null,
+    "scare": 3.0
+  },
+  "status_cite": {
+    "exploit": [
+      1
+    ],
+    "attacks": [
+      1
+    ],
+    "kev": [
+      7
+    ]
+  },
+  "incident": {
+    "checks": {
+      "confirmed": {
+        "state": "yes",
+        "cite": [
+          1,
+          3
+        ]
+      },
+      "taken": {
+        "state": "no",
+        "cite": [
+          1,
+          2
+        ]
+      },
+      "reach": {
+        "state": "yes",
+        "cite": [
+          1
+        ]
+      },
+      "entry": {
+        "state": "part",
+        "cite": [
+          1
+        ]
+      },
+      "contained": {
+        "state": "unknown",
+        "cite": [
+          1,
+          3
+        ]
+      }
+    }
+  },
+  "root_cause": {
+    "tags": [
+      "supply-chain"
+    ],
+    "text": "An attacker added code to UserWay’s main script. Visitors’ browsers then loaded a second script from Amazon storage. Source Defense doesn’t know how the attacker changed the original file.",
+    "cite": [
+      1
+    ]
+  },
+  "versions_skip": "UserWay hosts the script. Site owners need to check what visitors loaded and obtain confirmation from UserWay before restoring it."
+}

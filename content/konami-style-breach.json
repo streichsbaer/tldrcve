@@ -1,0 +1,170 @@
+{
+  "slug": "konami-style-breach",
+  "name": "Konami Style",
+  "product": "Konami Style Japan",
+  "aliases": [
+    "konami",
+    "konami digital entertainment",
+    "konamistyle",
+    "japan",
+    "コナミスタイル",
+    "game codes",
+    "shipping",
+    "dlc",
+    "online store"
+  ],
+  "cves": [],
+  "disclosed": "2026-12-17",
+  "updated": "2026-12-20",
+  "recheck": "2026-12-21",
+  "verdict": "if",
+  "tile_line": "Orders dating back to 2003 may have leaked.",
+  "tldr": "An intruder accessed Konami’s Japanese store. Up to 2.24 million registrations and 6 million shipping records may have leaked. If you shopped there or received a delivery, don’t trust a message just because it quotes a real order.",
+  "summary": "Konami says no credit card details leaked and the registration records exclude passwords. Some PC game and add-on codes, including codes already sold, may also have leaked. Konami hasn’t said how many distinct people were affected.",
+  "changes": [
+    {
+      "date": "2026-12-20",
+      "text": "Published."
+    }
+  ],
+  "orgs": [
+    {
+      "name": "Konami Digital Entertainment",
+      "url": "https://www.konami.com/games/corporate/ja/news/notice/20261217/"
+    }
+  ],
+  "timeline": [
+    {
+      "date": "2026-12-16",
+      "who": "record",
+      "text": "Konami detects unauthorised access, blocks outside access to the store, suspends service and starts investigating.",
+      "cite": [
+        1
+      ]
+    },
+    {
+      "date": "2026-12-17",
+      "who": "record",
+      "text": "Konami publishes its notice and says it reported the incident to Japan’s Personal Information Protection Commission. It plans to email affected customers individually as it determines the scope.",
+      "cite": [
+        1
+      ]
+    }
+  ],
+  "do": [
+    {
+      "label": "Check old registrations and deliveries",
+      "text": "Konami’s notice covers 24 July 2003 through 16 Dec 2026. Shipping records list names, phone numbers and addresses. They count transactions, so one person can appear several times and also have a registration. Don’t add the two figures together.",
+      "cite": [
+        1,
+        2
+      ]
+    },
+    {
+      "label": "What a message could get right",
+      "text": "Registration records include names, dates of birth, phone numbers, addresses, email addresses, login IDs and purchases with product IDs, amounts and dates. We’d treat an unexpected refund offer quoting the correct price and date as suspicious.",
+      "cite": [
+        1,
+        3
+      ]
+    },
+    {
+      "label": "Verify messages directly",
+      "text": "Konami warns about calls, emails and texts impersonating the store. Don’t reply, open their links or give out personal details. Open Konami’s 17 Dec notice yourself and use the support contact at the bottom.",
+      "cite": [
+        1,
+        3
+      ]
+    },
+    {
+      "label": "If a game code fails",
+      "text": "We’d keep your receipt and ask Konami through that contact. The notice gives no evidence that anyone redeemed your code and doesn’t say you need to replace it.",
+      "cite": [
+        1
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "Konami’s Japanese notice on the records, game codes, exclusions and customer support",
+      "url": "https://www.konami.com/games/corporate/ja/news/notice/20261217/",
+      "date": "2026-12-17"
+    },
+    {
+      "title": "BleepingComputer on the Japanese store, registration and delivery records",
+      "url": "https://www.bleepingcomputer.com/news/security/konami-breach-impacts-up-to-224-million-accounts-dating-back-to-2003/",
+      "date": "2026-12-19"
+    },
+    {
+      "title": "CISA on verifying order messages directly with the company",
+      "url": "https://www.cisa.gov/secure-our-world/recognize-and-report-phishing"
+    },
+    {
+      "title": "CISA’s catalog of known exploited vulnerabilities",
+      "url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
+      "date": "2026-12-18"
+    }
+  ],
+  "kind": "incident",
+  "status": {
+    "exploit": "none",
+    "attacks": "seen",
+    "kev": null,
+    "scare": 2.7
+  },
+  "status_cite": {
+    "exploit": [
+      1
+    ],
+    "attacks": [
+      1
+    ],
+    "kev": [
+      4
+    ]
+  },
+  "incident": {
+    "checks": {
+      "confirmed": {
+        "state": "yes",
+        "cite": [
+          1
+        ]
+      },
+      "taken": {
+        "state": "part",
+        "cite": [
+          1
+        ]
+      },
+      "reach": {
+        "state": "part",
+        "cite": [
+          1
+        ]
+      },
+      "entry": {
+        "state": "no",
+        "cite": [
+          1
+        ]
+      },
+      "contained": {
+        "state": "unknown",
+        "cite": [
+          1
+        ]
+      }
+    }
+  },
+  "root_cause": {
+    "tags": [
+      "unknown"
+    ],
+    "text": "Konami confirmed the break-in but hasn’t explained how it happened. Blocking outside access stopped people reaching the store. The notice doesn’t establish that Konami closed the original way in.",
+    "cite": [
+      1
+    ]
+  },
+  "versions_skip": "The incident concerns records held by the store. Konami identifies no customer software to patch."
+}

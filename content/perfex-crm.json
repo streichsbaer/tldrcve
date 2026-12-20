@@ -1,0 +1,220 @@
+{
+  "slug": "perfex-crm",
+  "name": "Perfex CRM",
+  "product": "Perfex CRM Classic",
+  "aliases": [
+    "perfex",
+    "perfex crm classic",
+    "autologin",
+    "remember me",
+    "php",
+    "unserialize",
+    "insecure deserialization",
+    "rce",
+    "euvd-2026-161118"
+  ],
+  "cves": [
+    "CVE-2026-132058"
+  ],
+  "disclosed": "2026-12-18",
+  "updated": "2026-12-20",
+  "recheck": "2026-12-21",
+  "verdict": "if",
+  "tile_line": "Attackers can run server code without logging in.",
+  "tldr": "Attackers who can reach the staff login on Perfex CRM Classic before 3.4.1 could run code without signing in. CERT Polska flags exploitation, but CISA records none and we found no public exploit in the sources checked. Update to 3.4.2 now.",
+  "summary": "The login page processes a “remember me” cookie before checking who sent it. Perfex traces the flaw to a library included with the software. Staff don’t need to select “remember me” or even open the page for an attacker to use it.",
+  "changes": [
+    {
+      "date": "2026-12-20",
+      "text": "Published."
+    }
+  ],
+  "affected": [
+    {
+      "label": "Check each Classic installation",
+      "text": "Look under `Setup > Settings > System Update` on versions above 1.2.9. On older installations, check `migration_version` in `application/config/migration.php`. Perfex says the flaw affects most earlier releases. CERT Polska lists every version before 3.4.1, so we’d use that wider range.",
+      "cite": [
+        1,
+        3,
+        5
+      ]
+    },
+    {
+      "label": "Can an attacker reach the staff login?",
+      "text": "Check which networks can reach `/admin/authentication/` on the server. Restricting it to a private network limits who can reach the flaw. Two-factor sign-in still leaves the cookie check before authentication.",
+      "cite": [
+        2,
+        3,
+        6
+      ]
+    }
+  ],
+  "do": [
+    {
+      "label": "Back up and update to 3.4.2",
+      "text": "Back up the files and database and review the changelog. In `Setup > Settings > System Updates`, save your purchase key and choose `Update Now` when available. Perfex says to check manually for updates. If you update by hand, follow its Envato instructions. Check the installed version again afterwards.",
+      "cite": [
+        4,
+        5,
+        7,
+        8
+      ],
+      "versions": [
+        "perfex-crm"
+      ]
+    },
+    {
+      "label": "If you already installed 3.4.1",
+      "text": "3.4.1 fixed CVE-2026-132058. Two other flaws, CVE-2026-7782 and CVE-2026-7783, still affect 3.4.1 and their records report public exploits. Perfex urges an update to 3.4.2 for file uploads, staff permissions and the customer area. Its notes don’t say whether those fixes cover the two other CVEs.",
+      "cite": [
+        1,
+        3,
+        4,
+        14,
+        15
+      ]
+    },
+    {
+      "label": "If you moved to Perfex CRM Next",
+      "text": "Next uses a different codebase. The migration copies data and leaves Classic running. We’d check and update that old installation or take it offline if you no longer need it. The version numbers here apply to Classic.",
+      "cite": [
+        9,
+        1
+      ]
+    },
+    {
+      "label": "Check for a break-in",
+      "text": "If the login page was reachable before the update, we’d preserve server logs and look for unexpected processes, changed files or unfamiliar administrator accounts. A visit to the login page alone doesn’t prove an attack. Updating can’t undo code that already ran.",
+      "cite": [
+        2,
+        3,
+        10
+      ]
+    },
+    {
+      "label": "What the attack reports tell us",
+      "text": "CERT Polska added the custom tag `x_known-exploited-vulnerability` to the CVE record. CISA assessed exploitation as “none” on 18 Dec 2026 and didn’t list this flaw in its catalog that day. We treat the tag as a warning of possible attempts. Neither the record nor CERT Polska’s bulletin describes a confirmed break-in. Perfex urges immediate updates.",
+      "cite": [
+        2,
+        3,
+        11,
+        1
+      ]
+    },
+    {
+      "label": "What’s public",
+      "text": "We found no working public exploit for CVE-2026-132058 in the vendor notes, CERT Polska’s advisory, the CVE record, the US National Vulnerability Database or GitHub’s advisory. GitHub lists the same flaw as `GHSA-vgxm-ghrv-f2rp`.",
+      "cite": [
+        1,
+        2,
+        3,
+        12,
+        13
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "Perfex CRM Classic 3.4.1, first fix and immediate update recommendation",
+      "url": "https://perfexcrm.com/docs/classic/3.x/changelog/version-3-4-1-security-maintenance-release"
+    },
+    {
+      "title": "CERT Polska’s CVE record, exploitation tag and CISA’s separate assessment",
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-132058",
+      "date": "2026-12-18"
+    },
+    {
+      "title": "CERT Polska on the login cookie, affected range and recommended release",
+      "url": "https://cert.pl/en/posts/2026/12/CVE-2026-132058/",
+      "date": "2026-12-18"
+    },
+    {
+      "title": "Perfex CRM Classic 3.4.2 and the additional security fixes",
+      "url": "https://perfexcrm.com/docs/classic/3.x/changelog/version-3-4-2-security-release"
+    },
+    {
+      "title": "Perfex on checking the installed version",
+      "url": "https://perfexcrm.com/docs/classic/3.x/faq/how-to-check-what-version-im-using"
+    },
+    {
+      "title": "Perfex on two-factor authentication after staff enter their credentials",
+      "url": "https://perfexcrm.com/docs/classic/3.x/general-informations/applying-security-measures"
+    },
+    {
+      "title": "Perfex on backups, update requirements and the built-in updater",
+      "url": "https://perfexcrm.com/docs/classic/3.x/update/auto-update"
+    },
+    {
+      "title": "Perfex manual update instructions for Envato downloads",
+      "url": "https://perfexcrm.com/docs/classic/3.x/update/manually-update"
+    },
+    {
+      "title": "Perfex on Classic and Next as separate installations",
+      "url": "https://perfexcrm.com/blog/move-from-perfex-crm-classic-to-next"
+    },
+    {
+      "title": "CISA incident response checklist on preserving evidence and reviewing systems",
+      "url": "https://www.cisa.gov/stopransomware/ransomware-guide"
+    },
+    {
+      "title": "CISA’s catalog of known exploited vulnerabilities",
+      "url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
+      "date": "2026-12-18"
+    },
+    {
+      "title": "US National Vulnerability Database record and references",
+      "url": "https://services.nvd.nist.gov/rest/json/cves/2.0?cveId=CVE-2026-132058",
+      "date": "2026-12-18"
+    },
+    {
+      "title": "GitHub’s unreviewed advisory for the same CVE",
+      "url": "https://github.com/advisories/GHSA-vgxm-ghrv-f2rp",
+      "date": "2026-12-18"
+    },
+    {
+      "title": "CVE-2026-7782, separate authorisation flaw affecting 3.4.1",
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-7782"
+    },
+    {
+      "title": "CVE-2026-7783, separate database flaw affecting 3.4.1",
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-7783"
+    }
+  ],
+  "ghsa": [
+    "GHSA-vgxm-ghrv-f2rp"
+  ],
+  "status": {
+    "exploit": "none",
+    "exploit_search_limited": true,
+    "attacks": "none",
+    "kev": null,
+    "no_login": true,
+    "scare": 2.9,
+    "suspected_attempts": true
+  },
+  "status_cite": {
+    "exploit": [
+      1,
+      2,
+      3,
+      12,
+      13
+    ],
+    "attacks": [
+      2
+    ],
+    "kev": [
+      11
+    ],
+    "no_login": [
+      1,
+      2,
+      3
+    ]
+  },
+  "fixed_in": {
+    "perfex-crm": {
+      "classic": "3.4.1"
+    }
+  }
+}

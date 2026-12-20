@@ -42,12 +42,14 @@ INCIDENT_TYPES = {
     "cia-odni-breach": "Reported intelligence system breach",
     "deloitte-breach": "Payroll data breach",
     "entra-device-code-phishing": "Device code phishing",
+    "github-fake-fixes": "Malware in issue replies",
     "hashicorp-ci-hack": "Unauthorised access",
     "hexpm-break-in": "Unauthorised access",
     "ghostbroker": "Mobile malware",
     "hmrc-breach": "Customer data breach",
     "hostelworld-breach": "Booking data breach",
     "keenadu-android": "Supply chain attack",
+    "konami-style-breach": "Online store breach",
     "latitude-sh-incident": "Infrastructure compromise",
     "mailbird-malware": "Supply chain attack",
     "onepassword-breach": "Customer data breach",
@@ -59,6 +61,7 @@ INCIDENT_TYPES = {
     "redis-cloud-breach": "Customer data breach",
     "sap-github-incident": "Suspicious activity",
     "todoist-breach": "Customer data breach",
+    "userway-widget": "Supply chain attack",
     "yotpo-breach": "Third-party data breach",
 }
 
