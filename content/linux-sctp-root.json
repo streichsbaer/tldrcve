@@ -290,7 +290,8 @@
   "changes": [
     {
       "date": "2026-12-20",
-      "text": "Check for built-in SCTP even if no module is loaded. Blocking the module cannot protect those kernels. Debian 12’s optional linux-6.12 package has a fix from 6.12.121-1~deb12u1."
+      "text": "Check for built-in SCTP even if no module is loaded. Blocking the module cannot protect those kernels. Debian 12’s optional linux-6.12 package has a fix from 6.12.121-1~deb12u1.",
+      "minor": true
     },
     {
       "date": "2026-12-12",

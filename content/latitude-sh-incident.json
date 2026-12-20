@@ -278,7 +278,8 @@
   "changes": [
     {
       "date": "2026-12-20",
-      "text": "Latitude.sh says existing virtual machine disk images will not return in their current form. Check backups before deleting anything. Access to the back-office database remains unconfirmed."
+      "text": "Latitude.sh says existing virtual machine disk images will not return in their current form. Check backups before deleting anything. Access to the back-office database remains unconfirmed.",
+      "minor": true
     },
     {
       "date": "2026-12-12",

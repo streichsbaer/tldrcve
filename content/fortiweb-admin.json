@@ -245,7 +245,8 @@
   "changes": [
     {
       "date": "2026-12-20",
-      "text": "Fortinet confirms active exploitation and lists five IP addresses to check against your logs. We still could not verify availability of the 7.2.13 download."
+      "text": "Fortinet confirms active exploitation and lists five IP addresses to check against your logs. We still could not verify availability of the 7.2.13 download.",
+      "minor": true
     },
     {
       "date": "2026-12-17",

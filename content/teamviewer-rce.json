@@ -207,7 +207,8 @@
   "changes": [
     {
       "date": "2026-12-20",
-      "text": "TeamViewer now lists 15.84.2 as the first fix for both iOS apps and says LAN-only clients can be at risk. Move desktop clients to 15.85.3 or the latest legacy build for later security fixes. Reports of public code remain unverified."
+      "text": "TeamViewer now lists 15.84.2 as the first fix for both iOS apps and says LAN-only clients can be at risk. Move desktop clients to 15.85.3 or the latest legacy build for later security fixes. Reports of public code remain unverified.",
+      "minor": true
     },
     {
       "date": "2026-12-12",
