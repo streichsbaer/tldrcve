@@ -1232,7 +1232,7 @@ def weekly_feature(wk: dict, d: dict, all_c: list, n_upd: int) -> str:
       <details>
         <summary>See all {len(rows)} entries and sources</summary>
         <p>We counted each CVE once, on the day CISA added it to the catalog. US federal civilian agencies determine deadlines for each system based on exposure and other factors.</p>
-        <table class="kev-table">
+        <table class="kev-table" id="kev-entries">
           <caption class="visually-hidden">CISA catalog additions for {week_label(wk["week"])} and due dates</caption>
           <thead><tr><th scope="col">Product</th><th scope="col">Added</th><th scope="col">Due</th></tr></thead>
           <tbody>{"".join(rows)}</tbody>
@@ -1313,15 +1313,22 @@ def week_page(wk: dict, all_c: list) -> str:
         '<a href="/week/">All weeks</a>',
         f'<a href="/week/{week_slug(next_w)}/">{week_title(next_w)} →</a>' if next_w else ""] if x)
     end = date.fromisoformat(d["end"])
+    search_label = "Search this week"
+    search_hint = "Search this week: product, CVE ID or name"
+    empty = 'Nothing this week matches. Try <a href="/cves/">all CVEs</a>.'
+    if wk.get("kev_review"):
+        search_label = search_hint = "Search site coverage"
+        empty = ('No matches in this week’s site coverage. '
+                 'Check the <a href="#kev-entries">full list of CISA additions</a> or <a href="/cves/">all CVEs</a>.')
     body = f"""  <main class="wrap prose-page">
 {week_toolbar(wk)}
 {intro}
     <div class="search search--week" role="search">
-      <label for="wq" class="visually-hidden">Search this week</label>
+      <label for="wq" class="visually-hidden">{search_label}</label>
       {SEARCH_ICON}
-      <input id="wq" type="search" placeholder="Search this week: product, CVE ID or name" autocomplete="off" data-week-filter>
+      <input id="wq" type="search" placeholder="{search_hint}" autocomplete="off" data-week-filter>
     </div>
-    <p class="list__empty" data-week-empty hidden>Nothing this week matches. Try <a href="/cves/">all CVEs</a>.</p>
+    <p class="list__empty" data-week-empty hidden>{empty}</p>
 
     <div data-week-section>
     <div class="section-head"><h2>New pages</h2></div>
