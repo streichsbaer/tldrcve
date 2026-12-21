@@ -49,6 +49,7 @@ INCIDENT_TYPES = {
     "hmrc-breach": "Customer data breach",
     "hostelworld-breach": "Booking data breach",
     "keenadu-android": "Supply chain attack",
+    "keychron-downloads": "Download risk reported",
     "konami-style-breach": "Online store breach",
     "latitude-sh-incident": "Infrastructure compromise",
     "mailbird-malware": "Supply chain attack",
@@ -340,9 +341,10 @@ def product_card(v, n_bugs):
                     for a, b, nf in shown)
     if len(lines) > len(shown):
         chips += f'<span class="more">+{len(lines) - len(shown)} more</span>'
+    note = f'<p class="line">{html.escape(v["older"])}</p>' if v["id"] == "headlessx" else ""
     return f"""{header("tldrcve.com/versions/" + v["id"])}
 <div class="main"><div class="kick">Latest safe versions</div><h1{h1_size(v["name"])}>{html.escape(v["name"])}</h1>
-<div class="chips">{chips}</div></div>"""
+<div class="chips">{chips}</div>{note}</div>"""
 
 
 def h1_size(name: str) -> str:

@@ -277,7 +277,7 @@ def _xy(r: float, deg: float):
     return 100 + r * math.cos(a), 100 - r * math.sin(a)
 
 
-def gauge(scare: float, zones: list = None, name: str = "Scare-o-meter") -> str:
+def gauge(scare: float, zones: list = None, name: str = "Scare-o-meter", *, hint_override: str = "") -> str:
     r = 78
     arcs = []
     for i, color in enumerate(METER_COLORS):
@@ -286,6 +286,7 @@ def gauge(scare: float, zones: list = None, name: str = "Scare-o-meter") -> str:
         arcs.append(f'<path d="M {x0:.2f} {y0:.2f} A {r} {r} 0 0 1 {x1:.2f} {y1:.2f}" stroke="{color}"/>')
     nx, ny = _xy(64, 180 - 45 * max(0.0, min(4.0, scare)))
     label, hint = zone(scare, zones)
+    hint = hint_override or hint
     return f"""<div class="meter">
           <svg class="meter__svg" viewBox="0 0 200 112" role="img" aria-label="{name}: {label}">
             <g fill="none" stroke-width="20">{"".join(arcs)}</g>
@@ -326,6 +327,8 @@ def exploit_label(c: dict) -> tuple:
 
 
 def attack_label(status: dict) -> tuple:
+    if status.get("attack_reported"):
+        return "part", "Attack reported, confirmation pending"
     if status.get("suspected_attempts"):
         return "part", "Suspected attempts, no confirmed compromise"
     if status.get("attempts_only"):
@@ -356,7 +359,10 @@ def checklist(c: dict) -> str:
         cites = {k: v.get("cite", []) for k, v in checks.items()}
         for key, words in INCIDENT_CHECKS:
             st = checks[key]["state"]
-            rows.append((key, "unknown" if st in ("possible", "reported") else st, words[st]))
+            label = words[st]
+            if key == "entry" and st == "no" and s.get("attack_reported"):
+                label = "No confirmed entry point"
+            rows.append((key, "unknown" if st in ("possible", "reported") else st, label))
         kev = s.get("kev")
         if kev:
             rows.append(("kev", "yes", f"Its bug is on CISA's exploited list (since {incident_date(kev['added'])})"))
@@ -805,11 +811,12 @@ def brief(c: dict) -> str:
     if is_topic(c):
         scare_pane = "\n\n".join(p for p in (topic_meter_pane(c), deadlines_pane(c), claims_pane(c)) if p)
     else:
+        hint = attack_label(s)[1] if s.get("attack_reported") else ""
         scare_pane = f"""    <section class="pane" aria-labelledby="h-scare">
       <div class="pane__head"><h2 id="h-scare">{"How bad is it?" if inc else "How scary is it?"}</h2><span class="pane__meta">updated {nice_date(c["updated"])}</span></div>
       <div class="scare">
         {checklist(c)}
-        {gauge(s["scare"], zones_of(c))}
+        {gauge(s["scare"], zones_of(c), hint_override=hint)}
       </div>
     </section>"""
     related = ""
@@ -2417,6 +2424,11 @@ def editor_checks(all_c: list) -> list:
                 not is_incident(c) or c["status"].get("attacks") != "seen" or
                 c["status"].get("exploit") != "none" or c["status"].get("exploit_unverified")):
             warnings.append(f'{c["slug"]}: campaign_used_public_exploits requires a confirmed incident with exploit none and no exploit_unverified')
+        if c["status"].get("attack_reported") and (
+                not is_incident(c) or c["status"].get("attacks") != "none"
+                or c["status"].get("attempts_only") or c["status"].get("suspected_attempts")
+                or c.get("incident", {}).get("checks", {}).get("confirmed", {}).get("state") != "no"):
+            warnings.append(f'{c["slug"]}: attack_reported requires an unconfirmed incident with attacks none and no attempt flags')
         if c["status"].get("suspected_attempts") and (
                 c["status"].get("attacks") != "none" or c["status"].get("attempts_only") or is_incident(c) or is_topic(c)):
             warnings.append(f'{c["slug"]}: suspected_attempts requires a vulnerability with attacks none and no attempts_only')
@@ -2722,6 +2734,8 @@ def page_data(c: dict) -> dict:
              "lines": [{k: l[k] for k in ("line", "latest", "released", "note") if k in l} for l in safe_lines(VERSIONS[pid], c["slug"])],
              **({"older": VERSIONS[pid]["older"]} if VERSIONS[pid].get("older") else {})} for pid in pids]
     extra = {}
+    if c["status"].get("attack_reported"):
+        extra["attacks_label"] = attack_label(c["status"])[1]
     if is_topic(c):  # spell out each audience's level and each claim's state for readers of the raw data
         extra = {"audiences": [{**a, "level_label": zone(a["level"], TOPIC_ZONES)[0]} for a in c.get("audiences", [])],
                  "claims": [{**cl, "state_label": CLAIM_STATES.get(cl["state"], cl["state"])} for cl in c.get("claims", [])]}
@@ -2733,7 +2747,10 @@ def page_data(c: dict) -> dict:
 def status_qualifiers(s: dict) -> dict:
     keys = ("attempts_only", "suspected_attempts", "mitigation_only", "exploit_unverified",
             "exploit_search_limited", "code_availability_unknown", "campaign_used_public_exploits")
-    return {key: s[key] for key in keys if s.get(key)}
+    qualifiers = {key: s[key] for key in keys if s.get(key)}
+    if s.get("attack_reported"):
+        qualifiers.update(attack_reported=True, attacks_label=attack_label(s)[1])
+    return qualifiers
 
 
 def index_row(c: dict) -> dict:

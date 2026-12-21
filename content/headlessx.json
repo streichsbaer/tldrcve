@@ -1,0 +1,342 @@
+{
+  "slug": "headlessx",
+  "name": "HeadlessX",
+  "product": "HeadlessX",
+  "aliases": [
+    "headlessx",
+    "saifyxpro",
+    "docker compose",
+    "postgresql",
+    "postgres",
+    "redis",
+    "job queue",
+    "default credentials",
+    "api keys",
+    "web scraping",
+    "dashboard",
+    "missing authentication"
+  ],
+  "cves": [
+    "CVE-2026-154738",
+    "CVE-2026-156301"
+  ],
+  "disclosed": "2026-12-15",
+  "updated": "2026-12-21",
+  "recheck": "2026-12-22",
+  "verdict": "if",
+  "tile_line": "An exposed dashboard or database puts API keys at risk.",
+  "tldr": "In HeadlessX before 2.2.0, anyone who can reach the dashboard can change settings without signing in. The bundled Docker setup can also expose API keys and jobs. Restrict access, upgrade to 2.2.0 and check database passwords and keys.",
+  "summary": "The dashboard flaw lets people create API keys and run jobs even when your databases are private. Upgrading can leave the old PostgreSQL password in place even if the new settings show a different one. We found no confirmed attacks in the sources we checked.",
+  "changes": [
+    {
+      "date": "2026-12-21",
+      "text": "Published."
+    }
+  ],
+  "news": "2026-12-20",
+  "status": {
+    "no_login": true,
+    "exploit": "none",
+    "exploit_search_limited": true,
+    "attacks": "none",
+    "kev": null,
+    "scare": 2.8
+  },
+  "status_cite": {
+    "no_login": [
+      1,
+      2,
+      18,
+      21
+    ],
+    "exploit": [
+      1,
+      2,
+      5,
+      12,
+      18,
+      21,
+      22
+    ],
+    "attacks": [
+      1,
+      12,
+      13,
+      21,
+      22
+    ],
+    "kev": [
+      13
+    ]
+  },
+  "affected": [
+    {
+      "label": "You ran HeadlessX before 2.2.0",
+      "text": "Check the release you deployed, including past versions on development machines. The dashboard flaw (CVE-2026-154738) applies even if you never used the bundled databases. The database defaults (CVE-2026-156301) affect the Docker Compose setup.",
+      "cite": [
+        1,
+        2,
+        3,
+        14,
+        18,
+        21
+      ]
+    },
+    {
+      "label": "Someone untrusted could reach an affected service",
+      "text": "Check each route separately. Dashboard access alone was enough to create keys or change settings. Check PostgreSQL for the default password and Redis for missing authentication. Either service alone could let someone read or change data. Check past access through domains, proxies and shared networks too.",
+      "cite": [
+        1,
+        3,
+        4,
+        9,
+        14,
+        18,
+        21
+      ]
+    }
+  ],
+  "do": [
+    {
+      "label": "Restrict access and upgrade to 2.2.0",
+      "text": "HeadlessX recommends the 15 Dec release for everyone. We’d restrict the dashboard, API and databases to trusted users and systems immediately. If you can’t isolate an exposed service, stop it while you update. Save logs where possible. Check the password steps below before restarting.",
+      "cite": [
+        1,
+        5,
+        6,
+        7,
+        15,
+        18,
+        21
+      ],
+      "versions": [
+        "headlessx"
+      ]
+    },
+    {
+      "label": "Check who could reach the dashboard",
+      "text": "VulnCheck reported the dashboard flaw on 17 Dec. Someone without a login could create API keys, change settings, manage proxies and run jobs. Check the dashboard domain and any direct access to the web container. The 2.1.2 Compose file published the dashboard on port 34872 by default. After upgrading, verify the dashboard requires a password.",
+      "cite": [
+        3,
+        5,
+        6,
+        14,
+        18,
+        21
+      ]
+    },
+    {
+      "label": "Check database access beyond published ports",
+      "text": "VulnCheck reported the Docker defaults on 20 Dec. In 2.1.2, Compose published PostgreSQL on port 35432 and Redis on 36379 by default. On each Docker host, check the PORTS column for running containers. Even without a published port, the host and other containers on the same bridge network can reach the database ports.",
+      "cite": [
+        1,
+        3,
+        4,
+        9,
+        10
+      ],
+      "cmd": "docker ps"
+    },
+    {
+      "label": "Check the network limits",
+      "text": "The 2.2.0 defaults publish both database ports on localhost (`127.0.0.1`). Check the running mappings and any `HEADLESSX_BIND_HOST` override. Check the dashboard and API separately. Docker warns that published traffic can bypass the ufw firewall. Before Docker Engine 28.0.0, machines on the same network segment could even reach ports published to localhost.",
+      "cite": [
+        6,
+        7,
+        9,
+        10,
+        11,
+        23
+      ]
+    },
+    {
+      "label": "If you use the HeadlessX command line",
+      "text": "Update the command-line tool. Version 0.2.0 added the new security checks. Run `headlessx init update`, set a dashboard password and run `headlessx doctor`. The release notes say the updater pulls 2.2.0, but the command-line guide says it pulls the main branch by default. Verify the release you deploy.",
+      "cite": [
+        5,
+        7,
+        8,
+        24
+      ]
+    },
+    {
+      "label": "If you manage Docker yourself",
+      "text": "Compare `infra/docker/.env` with the 2.2.0 example. Set strong database passwords, a dashboard password hash and a session secret. For apps running in Compose with bundled Redis, remove the old passwordless `REDIS_URL` override so Compose uses the new password. VNC remote access is on by default. Disable it if unused or set a strong password of at least 12 characters.",
+      "cite": [
+        4,
+        5,
+        6,
+        8,
+        11
+      ]
+    },
+    {
+      "label": "In developer mode, update both connections",
+      "text": "Developer mode needs Bun 1.3 or newer. The updater skips Docker secret setup and `headlessx doctor` skips database warnings in this mode. Secure the running PostgreSQL and Redis services separately. The apps run on the host. Set `DATABASE_URL` and `REDIS_URL` in the project’s root `.env` to match the host ports and credentials.",
+      "cite": [
+        5,
+        7,
+        8,
+        14,
+        24,
+        25
+      ]
+    },
+    {
+      "label": "Verify the actual database passwords",
+      "text": "If you kept your data, changing the configuration alone won’t reset the PostgreSQL password. Change any default or exposed password in PostgreSQL itself and update the app settings to match. Use the password prompt in psql to keep it out of command history. Verify the new password works and that Redis requires one too.",
+      "cite": [
+        5,
+        6,
+        7,
+        8,
+        16,
+        17
+      ]
+    },
+    {
+      "label": "Restart and check the app and queue",
+      "text": "For a command-line installation, run `headlessx restart`. For a manual installation, rebuild the stack as the release notes describe. Verify the running version, network access and database connections. We’d check that the app can read data and that a test job completes before reopening access.",
+      "cite": [
+        5,
+        6,
+        7,
+        14
+      ]
+    },
+    {
+      "label": "Replace exposed keys and review activity",
+      "text": "After securing and updating the system, revoke unfamiliar keys in API Keys and rotate `DASHBOARD_INTERNAL_API_KEY`. We’d check settings, proxies, jobs and results for unexpected changes and replace any credentials that might have leaked, even if the databases were private.",
+      "cite": [
+        1,
+        5,
+        15,
+        18,
+        19,
+        20
+      ]
+    },
+    {
+      "label": "Review access by API key holders",
+      "text": "Two other flaws fixed in 2.2.0 let API key holders reach internal services. One could also expose secrets in local files. The update blocks private network targets by default. Check whether anyone enabled the `HEADLESSX_ALLOW_PRIVATE_NETWORK` exception.",
+      "cite": [
+        5,
+        19,
+        20
+      ]
+    }
+  ],
+  "fixed_in": {
+    "headlessx": {
+      "2": "2.2.0"
+    }
+  },
+  "sources": [
+    {
+      "title": "VulnCheck on the Docker defaults, affected versions and impact",
+      "url": "https://www.vulncheck.com/advisories/headlessx-before-2.2.0-default-credentials-via-exposed-postgresql-and-redis",
+      "date": "2026-12-20"
+    },
+    {
+      "title": "CVE-2026-156301, affected range and public disclosure date",
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-156301",
+      "date": "2026-12-20"
+    },
+    {
+      "title": "HeadlessX 2.1.2 Compose services, profiles and published ports",
+      "url": "https://raw.githubusercontent.com/saifyxpro/HeadlessX/v2.1.2/infra/docker/docker-compose.yml"
+    },
+    {
+      "title": "HeadlessX 2.1.2 sample database and Redis settings",
+      "url": "https://raw.githubusercontent.com/saifyxpro/HeadlessX/v2.1.2/infra/docker/.env.example"
+    },
+    {
+      "title": "HeadlessX 2.2.0 security release and upgrade instructions",
+      "url": "https://github.com/saifyxpro/HeadlessX/releases/tag/v2.2.0",
+      "date": "2026-12-15"
+    },
+    {
+      "title": "HeadlessX 2.2.0 Compose file, database passwords, connections and host bindings",
+      "url": "https://raw.githubusercontent.com/saifyxpro/HeadlessX/v2.2.0/infra/docker/docker-compose.yml"
+    },
+    {
+      "title": "HeadlessX command-line guide, updating a workspace and keeping existing passwords",
+      "url": "https://raw.githubusercontent.com/saifyxpro/HeadlessX/v2.2.0/packages/cli/README.md"
+    },
+    {
+      "title": "HeadlessX 2.2.0 security checks, including the developer mode exception",
+      "url": "https://raw.githubusercontent.com/saifyxpro/HeadlessX/v2.2.0/packages/cli/src/utils/security.ts"
+    },
+    {
+      "title": "Docker on published ports, localhost and the exception before Engine 28.0.0",
+      "url": "https://docs.docker.com/engine/network/port-publishing/"
+    },
+    {
+      "title": "Docker on listing containers and checking published ports",
+      "url": "https://docs.docker.com/reference/cli/docker/container/ls/"
+    },
+    {
+      "title": "HeadlessX 2.2.0 example settings for manual installs",
+      "url": "https://raw.githubusercontent.com/saifyxpro/HeadlessX/v2.2.0/infra/docker/.env.example"
+    },
+    {
+      "title": "CIRCL’s sightings for CVE-2026-156301, including the report type",
+      "url": "https://vulnerability.circl.lu/api/sighting/?vuln_id=cve-2026-156301&date_from=1970-01-01"
+    },
+    {
+      "title": "US Cybersecurity and Infrastructure Security Agency (CISA), catalog of known exploited vulnerabilities",
+      "url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
+      "date": "2026-12-18"
+    },
+    {
+      "title": "HeadlessX guide to development and production installations",
+      "url": "https://raw.githubusercontent.com/saifyxpro/HeadlessX/v2.2.0/README.md"
+    },
+    {
+      "title": "CISA’s incident response checklist for isolating devices, preserving evidence and reviewing accounts",
+      "url": "https://www.cisa.gov/stopransomware/ransomware-guide"
+    },
+    {
+      "title": "Docker’s PostgreSQL image documentation on existing databases",
+      "url": "https://raw.githubusercontent.com/docker-library/docs/master/postgres/README.md"
+    },
+    {
+      "title": "PostgreSQL 15 on changing passwords safely",
+      "url": "https://www.postgresql.org/docs/15/sql-alterrole.html"
+    },
+    {
+      "title": "CVE-2026-154738, dashboard access without signing in",
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-154738",
+      "date": "2026-12-17"
+    },
+    {
+      "title": "CVE-2026-154736, access to local files and internal services",
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-154736"
+    },
+    {
+      "title": "CVE-2026-154737, internal access through sitemap processing",
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-154737"
+    },
+    {
+      "title": "VulnCheck on the dashboard flaw and its impact",
+      "url": "https://www.vulncheck.com/advisories/headlessx-before-2.2.0-missing-authentication-via-dashboard-api-proxy",
+      "date": "2026-12-17"
+    },
+    {
+      "title": "CIRCL’s sightings for CVE-2026-154738, including the report types",
+      "url": "https://vulnerability.circl.lu/api/sighting/?vuln_id=cve-2026-154738&date_from=1970-01-01"
+    },
+    {
+      "title": "Docker on published ports and the limits of the ufw firewall",
+      "url": "https://docs.docker.com/engine/network/packet-filtering-firewalls/"
+    },
+    {
+      "title": "HeadlessX 2.2.0 command-line code for developer updates and Docker secrets",
+      "url": "https://raw.githubusercontent.com/saifyxpro/HeadlessX/v2.2.0/packages/cli/src/commands/lifecycle.ts"
+    },
+    {
+      "title": "HeadlessX 2.2.0 example connection settings for apps running on the host",
+      "url": "https://raw.githubusercontent.com/saifyxpro/HeadlessX/v2.2.0/.env.example"
+    }
+  ]
+}

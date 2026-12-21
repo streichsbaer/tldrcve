@@ -230,6 +230,61 @@ class EvidenceLabels(unittest.TestCase):
                      "summary": "Example.", "changes": [{"date": "2026-12-15", "text": "Published."}],
                      "status": {"exploit": "none", "attacks": "seen", "scare": 3.5, "kev": None}}
 
+    def test_reported_incident_in_feeds_and_api(self):
+        page = json.loads((build.ROOT / "content/abbott-cancer-breach.json").read_text())
+        self.assertNotIn("attacks_label", build.index_row(page))
+        page["incident"]["checks"]["confirmed"]["state"] = "no"
+        page["status"].update(attacks="none", attack_reported=True)
+        self.assertFalse(any("attack_reported" in w for w in build.editor_checks([page])))
+        label = "Attack reported, confirmation pending"
+        with tempfile.TemporaryDirectory() as tmp, patch.object(build, "OUT", Path(tmp)):
+            build.write_feed([page], "/incidents", "Incidents", "Reports", weeks=False)
+            feed = Path(tmp) / "incidents"
+            rss = (feed / "feed.xml").read_text()
+            item = json.loads((feed / "feed.json").read_text())["items"][0]
+        self.assertIn(label, rss)
+        self.assertIn(label, item["tags"])
+        self.assertNotIn("Attacks seen in the wild", rss)
+        self.assertNotIn("No attacks seen yet", rss)
+        self.assertEqual(build.page_data(page)["attacks_label"], label)
+        for row in (item["_tldrcve"], build.index_row(page)):
+            self.assertEqual(row["attacks"], "none")
+            self.assertTrue(row["attack_reported"])
+            self.assertEqual(row["attacks_label"], label)
+
+    def test_reported_incident_qualifies_the_meter_and_unknown_entry(self):
+        page = json.loads((build.ROOT / "content/keychron-downloads.json").read_text())
+        rendered = build.brief(page)
+        self.assertIn("Attack reported, confirmation pending", rendered)
+        self.assertIn("No confirmed entry point", rendered)
+        self.assertNotIn("One organisation hit", rendered)
+        self.assertNotIn("How they got in is unknown", rendered)
+        del page["status"]["attack_reported"]
+        ordinary = build.brief(page)
+        self.assertIn("One organisation hit", ordinary)
+        self.assertIn("How they got in is unknown", ordinary)
+
+    def test_headlessx_password_warning_follows_the_safe_version(self):
+        page = json.loads((build.ROOT / "content/headlessx.json").read_text())
+        product = build.VERSIONS["headlessx"]
+        warning = product["older"]
+        self.assertIn("PostgreSQL", warning)
+        self.assertIn(warning, cards.product_card(product, 1))
+        self.assertIn(warning, build.versions_embed(["headlessx"]))
+        self.assertEqual(warning, build.page_data(page)["safe_versions"][0]["older"])
+
+    def test_reported_attack_is_only_for_unconfirmed_incidents(self):
+        for slug, changes in (("abbott-cancer-breach", {"attacks": "none"}),
+                              ("keychron-downloads", {"attacks": "seen"}),
+                              ("keychron-downloads", {"attempts_only": True}),
+                              ("keychron-downloads", {"suspected_attempts": True}),
+                              ("onepassword-autofill", {"attacks": "none"}),
+                              ("post-quantum", {"attacks": "none"})):
+            with self.subTest(slug=slug, changes=changes):
+                page = json.loads((build.ROOT / "content" / f"{slug}.json").read_text())
+                page["status"].update(attack_reported=True, **changes)
+                self.assertTrue(any("attack_reported" in w for w in build.editor_checks([page])))
+
     def test_attempts_are_qualified_on_page_and_in_feeds(self):
         self.assertIn("Attacks seen in the wild", build.checklist(self.page))
         self.page["status"].update(attacks="none", attempts_only=True)
