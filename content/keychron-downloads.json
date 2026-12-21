@@ -1,0 +1,275 @@
+{
+  "slug": "keychron-downloads",
+  "name": "Keychron downloads",
+  "product": "Assist and QMK Toolbox",
+  "aliases": [
+    "keychron",
+    "keychron assistant",
+    "keychron launcher",
+    "qmk toolbox",
+    "driver installer",
+    "keyboard",
+    "malware",
+    "twake.exe"
+  ],
+  "cves": [],
+  "disclosed": "2026-12-20",
+  "updated": "2026-12-21",
+  "recheck": "2026-12-22",
+  "verdict": "if",
+  "tile_line": "Reports of fake Assist and QMK Toolbox downloads.",
+  "tldr": "Notebookcheck reports that Keychron links for Assist and QMK Toolbox may have delivered malware. If you downloaded either through Keychron from 5 to 9 Dec 2026, leave it closed. If you ran it, disconnect the computer and scan it.",
+  "summary": "Notebookcheck says Keychron Support replied after a user flagged a download. We checked the published image of the file fingerprints but couldn’t verify the original reply. We found no evidence that anyone altered keyboard firmware or the QMK project’s own releases.",
+  "changes": [
+    {
+      "date": "2026-12-21",
+      "text": "Published."
+    }
+  ],
+  "kind": "incident",
+  "orgs": [
+    {
+      "name": "Keychron",
+      "url": "https://www.keychron.com/pages/contact-us"
+    }
+  ],
+  "status": {
+    "exploit": "none",
+    "attacks": "none",
+    "kev": null,
+    "scare": 1.9,
+    "attack_reported": true
+  },
+  "status_cite": {
+    "exploit": [
+      1,
+      2
+    ],
+    "attacks": [
+      1,
+      2
+    ],
+    "kev": [
+      10
+    ]
+  },
+  "incident": {
+    "checks": {
+      "confirmed": {
+        "state": "no",
+        "cite": [
+          1,
+          2
+        ]
+      },
+      "taken": {
+        "state": "no",
+        "cite": [
+          1,
+          2
+        ]
+      },
+      "reach": {
+        "state": "part",
+        "cite": [
+          1,
+          2
+        ]
+      },
+      "entry": {
+        "state": "no",
+        "cite": [
+          1,
+          2
+        ]
+      },
+      "contained": {
+        "state": "unknown",
+        "cite": [
+          1,
+          2
+        ]
+      }
+    }
+  },
+  "root_cause": {
+    "tags": [
+      "unknown"
+    ],
+    "text": "Notebookcheck reports that someone compromised official download links. It doesn’t identify the exact links or explain how someone changed them. We couldn’t confirm a link takeover, an infection or data theft.",
+    "cite": [
+      1,
+      2
+    ]
+  },
+  "timeline": [
+    {
+      "date": "2026-12-20",
+      "who": "press",
+      "text": "Notebookcheck reports that downloads from 5 to 9 Dec may contain malware. It says Keychron Support advised users to check their files. The report leaves open whether the macOS links were affected.",
+      "cite": [
+        1,
+        2
+      ]
+    }
+  ],
+  "affected": [
+    {
+      "label": "You used a Keychron download link",
+      "text": "Check your download history for Assist (also called Keychron-Assistant), QMK Toolbox or its driver installer. Assist adds Quick Start to Keychron Launcher. Toolbox helps you update firmware. Just owning the keyboard doesn’t put you at risk from these downloads.",
+      "cite": [
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "label": "Check the dates and any alerts",
+      "text": "Look for downloads from 5 to 9 Dec 2026, including on Macs. The report gives no exact times or time zone. Check files with uncertain dates or security alerts too. A download in that window means possible exposure. It doesn’t tell you whether your computer is infected.",
+      "cite": [
+        1,
+        2
+      ]
+    }
+  ],
+  "do": [
+    {
+      "label": "If you ran it, disconnect first",
+      "text": "We’d disconnect from the network. On a work computer, call your security team from another device before deleting anything. Tell them when you ran the file and whether you granted administrator access. Keychron’s normal Toolbox instructions ask for that access. If you only downloaded the file, don’t run it.",
+      "cite": [
+        1,
+        4,
+        5
+      ]
+    },
+    {
+      "label": "Check the original download",
+      "text": "A SHA-256 hash is a file’s fingerprint. Check the original file without opening it. For a ZIP download, compare the ZIP itself with the reference for that ZIP. In PowerShell on Windows, use `Get-FileHash` with the file path. On a Mac with `shasum`, type `shasum -a 256` in Terminal, add a space, drag in the file to enter its path and press Return.",
+      "cite": [
+        2,
+        6,
+        12,
+        13
+      ]
+    },
+    {
+      "label": "Compare all 64 characters",
+      "text": "Uppercase and lowercase letters mean the same thing here. Notebookcheck mentions two suspect fingerprints, but the image it published lists three. A match identifies a file listed as fake. A different result doesn’t prove the download is safe.",
+      "cite": [
+        1,
+        2,
+        6,
+        12
+      ]
+    },
+    {
+      "label": "Two suspect Assist files",
+      "text": "`4956BD200D5A5198A23DE20E5A1C79761E816C98EBE66C3F0F72A6545A7737B6` and `331566C4782559C3B521013E0B7725B3466BC413E4638A841C9F5A07D7AB04F8` are the two listed fingerprints. Either match is a warning.",
+      "cite": [
+        2
+      ]
+    },
+    {
+      "label": "Suspect Toolbox or driver installer",
+      "text": "The listed fingerprint is `2E74C917C62CE4DBC901F2FE6DFE8C012EAAB8C7A0EB55D04E01D3E51AD91476`. The report doesn’t identify the precise Toolbox link. Keychron’s guide links to QMK’s GitHub releases, but we found no evidence that those releases were compromised.",
+      "cite": [
+        1,
+        2,
+        4,
+        14
+      ]
+    },
+    {
+      "label": "If you ran a suspect file at home",
+      "text": "Keychron Support advises uninstalling matching software, removing leftover files and scanning, according to Notebookcheck. We’d use an updated antivirus for a full scan even if you no longer have the file. If you don’t recognize `twake.exe`, flag it for investigation. Its name alone can’t prove infection.",
+      "cite": [
+        1,
+        8,
+        9
+      ]
+    },
+    {
+      "label": "If you still suspect malware",
+      "text": "On Windows, save your work before a Microsoft Defender Offline scan. It restarts your PC. If antivirus can’t remove the infection, the UK National Cyber Security Centre recommends reinstalling the operating system and restoring a known clean backup. We’d check accounts from a clean device and change exposed passwords.",
+      "cite": [
+        1,
+        5,
+        8,
+        9,
+        11
+      ]
+    },
+    {
+      "label": "Before installing a replacement",
+      "text": "The image in source 2 lists reference fingerprints for Assist 1.1.7 (Windows ZIP and Mac DMG) and QMK Toolbox (Windows installer and Mac PKG). Use them only for those exact files. QMK 0.5.0 no longer offers a Mac PKG. For a different package or a publisher warning, stop and check with Keychron Support.",
+      "cite": [
+        2,
+        3,
+        7,
+        14
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "Notebookcheck reports Keychron Support’s warning, download dates and cleanup advice",
+      "url": "https://www.notebookcheck.net/Popular-keyboard-brand-issues-malware-warning-over-hijacked-official-download-links.1484078.0.html",
+      "date": "2026-12-20"
+    },
+    {
+      "title": "Keychron Support message reproduced by Notebookcheck, with three suspect file fingerprints",
+      "url": "https://www.notebookcheck.net/fileadmin/Notebooks/News/_nc5/SHA-256-hashes-of-the-compromised-and-non-compromised-software.jpg"
+    },
+    {
+      "title": "Keychron’s Assist guide for Windows and macOS, including publisher warnings",
+      "url": "https://www.keychron.com/blogs/news/how-to-download-and-install-keychron-assist"
+    },
+    {
+      "title": "Keychron’s guide distinguishes QMK Toolbox from keyboard firmware",
+      "url": "https://www.keychron.com/pages/how-to-factory-reset-or-use-the-launcher-web-app-to-flash-firmware-for-your-keyboard"
+    },
+    {
+      "title": "CISA’s incident response checklist for isolating devices, preserving evidence and reviewing accounts",
+      "url": "https://www.cisa.gov/stopransomware/ransomware-guide"
+    },
+    {
+      "title": "Microsoft on checking file fingerprints with PowerShell",
+      "url": "https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.utility/get-filehash?view=powershell-7.6"
+    },
+    {
+      "title": "Contact Keychron Support",
+      "url": "https://www.keychron.com/pages/contact-us"
+    },
+    {
+      "title": "Microsoft on full scans in Windows Security",
+      "url": "https://support.microsoft.com/en-us/windows/security/threat-malware-protection/virus-and-threat-protection-in-the-windows-security-app"
+    },
+    {
+      "title": "UK National Cyber Security Centre on recovering an infected computer",
+      "url": "https://www.ncsc.gov.uk/guidance/hacked-device-action-to-take"
+    },
+    {
+      "title": "US Cybersecurity and Infrastructure Security Agency (CISA), catalog of known exploited vulnerabilities",
+      "url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
+      "date": "2026-12-18"
+    },
+    {
+      "title": "UK National Cyber Security Centre on checking and recovering accounts",
+      "url": "https://www.ncsc.gov.uk/guidance/recovering-a-hacked-account"
+    },
+    {
+      "title": "Perl’s shasum manual, choosing SHA-256 and checking a file",
+      "url": "https://perldoc.perl.org/shasum"
+    },
+    {
+      "title": "Apple on entering file paths in Terminal",
+      "url": "https://support.apple.com/guide/terminal/drag-items-into-a-terminal-window-trml106/mac"
+    },
+    {
+      "title": "QMK Toolbox 0.5.0 release notes on changes to macOS downloads",
+      "url": "https://github.com/qmk/qmk_toolbox/releases/tag/0.5.0"
+    }
+  ],
+  "versions_skip": "The warning concerns downloads from specific links. A version number alone cannot identify the file."
+}

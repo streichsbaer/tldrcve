@@ -1,0 +1,204 @@
+{
+  "slug": "catdv-server",
+  "name": "CatDV Server",
+  "product": "Quantum CatDV Server",
+  "aliases": [
+    "catdv",
+    "square box",
+    "squarebox",
+    "quantum",
+    "media asset management",
+    "pegasus",
+    "enterprise server",
+    "administrator account",
+    "sql injection",
+    "unauthorized account creation"
+  ],
+  "cves": [
+    "CVE-2026-156441",
+    "CVE-2026-156442"
+  ],
+  "disclosed": "2026-12-21",
+  "updated": "2026-12-21",
+  "recheck": "2026-12-22",
+  "verdict": "now",
+  "tile_line": "One flaw lets attackers add admins without a login.",
+  "tldr": "Attackers have exploited two flaws in Quantum CatDV Server before 10.8.1. One lets them create an administrator account without signing in. Block public access, upgrade to 10.8.1 and check for unauthorized accounts now.",
+  "summary": "Quantum’s investigation indicates attackers created administrator accounts and used them to sign in to CatDV at a customer running 10.8.0. An account like that could give someone the privileges the second flaw requires. The reports don’t establish whether attackers used the two flaws together, gained control of the operating system or copied media files.",
+  "changes": [
+    {
+      "date": "2026-12-21",
+      "text": "Published."
+    }
+  ],
+  "status": {
+    "exploit": "none",
+    "exploit_search_limited": true,
+    "attacks": "seen",
+    "kev": null,
+    "scare": 3.6
+  },
+  "status_cite": {
+    "attacks": [
+      1,
+      3,
+      8
+    ],
+    "exploit": [
+      1,
+      3,
+      4,
+      6,
+      8,
+      9
+    ],
+    "kev": [
+      5
+    ]
+  },
+  "affected": [
+    {
+      "label": "You run CatDV Server before 10.8.1",
+      "text": "Check the installed server version on each host. CatDV Desktop and Worker Node have their own version numbers. If you only use the desktop client, ask your server administrator. Older installations may carry the Square Box name.",
+      "cite": [
+        2,
+        3,
+        4,
+        8
+      ]
+    },
+    {
+      "label": "Someone can reach the server",
+      "text": "Check public and internal access, including before any upgrade. The account creation flaw (CVE-2026-156441) needs no login. The second flaw (CVE-2026-156442) requires a logged-in user with high privileges. MITRE reports attacks on both in December 2026.",
+      "cite": [
+        1,
+        2,
+        3,
+        8
+      ]
+    }
+  ],
+  "do": [
+    {
+      "label": "Block public access and upgrade now",
+      "text": "We’d limit access to trusted systems immediately. Save account records and logs before restarting where possible. Check backups, migration and plugin requirements below before installing CatDV Server 10.8.1 or later. Update internal servers too and verify the running version.",
+      "cite": [
+        1,
+        2,
+        3,
+        4,
+        7,
+        8
+      ],
+      "versions": [
+        "catdv"
+      ]
+    },
+    {
+      "label": "Look for unauthorized accounts",
+      "text": "Even if you already patched, compare users and administrators with approved accounts. Check the audit log for unexpected sign-ins before and after the upgrade. We’d preserve evidence, disable unauthorized accounts and investigate permission changes. Don’t assume the patch removes accounts.",
+      "cite": [
+        1,
+        3,
+        4,
+        7
+      ]
+    },
+    {
+      "label": "Check for data access or changes",
+      "text": "MITRE classifies the second flaw as SQL injection, which can change what a database query does. We’d review the activity of privileged users for unexpected access to data or changes to records. Involve your security team if anything looks wrong.",
+      "cite": [
+        7,
+        8,
+        10
+      ]
+    },
+    {
+      "label": "Moving from Server 9 or earlier?",
+      "text": "We found no fixed 9.x release. Keep the server off the public internet during migration. For Server 9, Quantum says to test workflows and move older desktop clients to version 13 first. Ask Quantum about moving off discontinued Workgroup Server.",
+      "cite": [
+        2,
+        3,
+        4,
+        8
+      ]
+    },
+    {
+      "label": "Back up before migrating",
+      "text": "From Server 6, each production group except System needs a named field set before the move to Server 10. Back up first. The data conversion is irreversible. If you use MySQL 5.6 or earlier, check the database migration with Quantum first. The notes describe a move to 5.7 and also list support for 8.4 starting with Server 10.7.2.",
+      "cite": [
+        2,
+        4
+      ]
+    },
+    {
+      "label": "Check reports and plugins",
+      "text": "Test reports and custom themes. Server 10 requires the latest Black Pearl and S3 archive plugins if you use them. Read the plugin upgrade instructions first. For third-party S3 services, verify the plugin in a test environment or contact Quantum before upgrading it.",
+      "cite": [
+        2,
+        4
+      ]
+    },
+    {
+      "label": "Why 10.8.0 isn’t enough",
+      "text": "On 18 Aug 2026, version 10.8.0 fixed three critical flaws, including one that allowed remote code execution without signing in. It required an administrator password, but attackers could still create a new account. Quantum dates 10.8.1 to 4 Dec. MITRE published both CVE records on 21 Dec, after the 18 Dec CISA catalog we checked.",
+      "cite": [
+        1,
+        3,
+        4,
+        5,
+        8
+      ]
+    }
+  ],
+  "fixed_in": {
+    "catdv": {
+      "10": "10.8.1"
+    }
+  },
+  "sources": [
+    {
+      "title": "Quantum’s December bulletin confirms the attack on CatDV Server 10.8.0",
+      "url": "https://www.quantum.com/en/service-support/security-bulletins/"
+    },
+    {
+      "title": "Quantum’s mandatory CatDV Server update, installers and migration requirements",
+      "url": "https://www.quantum.com/en/service-support/downloads-and-firmware/catdv/"
+    },
+    {
+      "title": "MITRE’s CVE record for CVE-2026-156441, affected releases, access requirements and fix",
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-156441",
+      "date": "2026-12-21"
+    },
+    {
+      "title": "Quantum’s CatDV Server 10 release notes, including the 4 Dec fix and earlier password changes",
+      "url": "https://www.squarebox.com/download/ServerReleaseNotes.html"
+    },
+    {
+      "title": "US Cybersecurity and Infrastructure Security Agency (CISA), catalog of known exploited vulnerabilities",
+      "url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
+      "date": "2026-12-18"
+    },
+    {
+      "title": "CIRCL’s sightings for CVE-2026-156441, including the type of each report",
+      "url": "https://vulnerability.circl.lu/api/sighting/?vuln_id=cve-2026-156441&date_from=1970-01-01"
+    },
+    {
+      "title": "CISA’s incident response checklist for isolating devices, preserving evidence and reviewing accounts",
+      "url": "https://www.cisa.gov/stopransomware/ransomware-guide"
+    },
+    {
+      "title": "MITRE’s CVE-2026-156442 record, exploitation, high privileges and SQL injection",
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-156442",
+      "date": "2026-12-21"
+    },
+    {
+      "title": "CIRCL’s sightings for CVE-2026-156442, with report types",
+      "url": "https://vulnerability.circl.lu/api/sighting/?vuln_id=cve-2026-156442&date_from=1970-01-01"
+    },
+    {
+      "title": "MITRE on what SQL injection can do to data",
+      "url": "https://cwe.mitre.org/data/definitions/89.html"
+    }
+  ]
+}
