@@ -8,7 +8,7 @@
     "https://www.keycloak.org/2026/12/keycloak-2683-released"
   ],
   "filter": "keycloak",
-  "checked": "2026-12-18",
+  "checked": "2026-12-21",
   "lines": [
     {
       "line": "26.x",

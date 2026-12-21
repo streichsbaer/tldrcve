@@ -173,9 +173,10 @@ def zone(scare: float, zones: list = None):
 
 def zones_of(c: dict) -> list:
     """The meter's zones for a page: patch urgency, how bad an incident is, or how much a topic asks of you."""
-    if c.get("status", {}).get("mitigation_only"):
-        return [*ZONES[:-1], (ZONES[-1][0], ZONES[-1][1], "Attacks are under way. Apply the hardening steps now.")]
     status = c.get("status", {})
+    if status.get("mitigation_only"):
+        timing = "Attacks observed." if status.get("ongoing_unconfirmed") else "Attacks are under way."
+        return [*ZONES[:-1], (ZONES[-1][0], ZONES[-1][1], f"{timing} Apply the hardening steps now.")]
     if status.get("attacks") == "none" and status.get("exploit") == "public" and not (is_incident(c) or is_topic(c)):
         return [*ZONES[:-1], (ZONES[-1][0], ZONES[-1][1], "Working exploit code is public. Patch now.")]
     return {"incident": INCIDENT_ZONES, "topic": TOPIC_ZONES}.get(c.get("kind"), ZONES)
@@ -327,6 +328,8 @@ def exploit_label(c: dict) -> tuple:
 
 
 def attack_label(status: dict) -> tuple:
+    if status.get("suspected_use"):
+        return "part", f'Use of {status["suspected_use"]} suspected, unconfirmed'
     if status.get("attack_reported"):
         return "part", "Attack reported, confirmation pending"
     if status.get("suspected_attempts"):
@@ -2020,7 +2023,7 @@ def how_page() -> str:
       <div class="pane__head"><h2>Verdicts</h2></div>
       <dl class="defs">
         <dt><span class="verdict verdict--now">Patch now</span></dt><dd>Working exploit or attacks seen, and common setups are exposed.</dd>
-        <dt><span class="verdict verdict--now">Harden now</span></dt><dd>No vendor patch is available. Take protective steps immediately. If support has ended, move to a supported version.</dd>
+        <dt><span class="verdict verdict--now">Harden now</span></dt><dd>No vendor fix has been verified. Take protective steps immediately. If support has ended, move to a supported version.</dd>
         <dt><span class="verdict verdict--if">Patch now if…</span></dt><dd>Serious, but only under conditions we list. Each page shows you how to check them.</dd>
         <dt><span class="verdict verdict--cycle">Next cycle</span></dt><dd>Real, but hard to reach or low impact. Patch on your normal schedule.</dd>
         <dt><span class="verdict verdict--watch">Watching</span></dt><dd>People are talking about it, but too little is known to act on. We say what would change that, and update the page when it does.</dd>
@@ -2429,6 +2432,17 @@ def editor_checks(all_c: list) -> list:
                 or c["status"].get("attempts_only") or c["status"].get("suspected_attempts")
                 or c.get("incident", {}).get("checks", {}).get("confirmed", {}).get("state") != "no"):
             warnings.append(f'{c["slug"]}: attack_reported requires an unconfirmed incident with attacks none and no attempt flags')
+        s = c["status"]
+        if "suspected_use" in s:
+            cve = s["suspected_use"]
+            if (not isinstance(cve, str) or not re.fullmatch(r"CVE-\d{4}-\d{4,}", cve)
+                    or cve not in c["cves"] or is_incident(c) or is_topic(c)
+                    or s.get("attacks") != "none" or s.get("attack_reported")
+                    or s.get("attempts_only") or s.get("suspected_attempts")):
+                warnings.append(f'{c["slug"]}: suspected_use requires a CVE on this vulnerability page, attacks none and no other attack qualifiers')
+        if "ongoing_unconfirmed" in s and (
+                s["ongoing_unconfirmed"] is not True or not s.get("mitigation_only") or s.get("attacks") != "seen"):
+            warnings.append(f'{c["slug"]}: ongoing_unconfirmed requires mitigation_only and attacks seen')
         if c["status"].get("suspected_attempts") and (
                 c["status"].get("attacks") != "none" or c["status"].get("attempts_only") or is_incident(c) or is_topic(c)):
             warnings.append(f'{c["slug"]}: suspected_attempts requires a vulnerability with attacks none and no attempts_only')
@@ -2734,7 +2748,7 @@ def page_data(c: dict) -> dict:
              "lines": [{k: l[k] for k in ("line", "latest", "released", "note") if k in l} for l in safe_lines(VERSIONS[pid], c["slug"])],
              **({"older": VERSIONS[pid]["older"]} if VERSIONS[pid].get("older") else {})} for pid in pids]
     extra = {}
-    if c["status"].get("attack_reported"):
+    if c["status"].get("attack_reported") or c["status"].get("suspected_use"):
         extra["attacks_label"] = attack_label(c["status"])[1]
     if is_topic(c):  # spell out each audience's level and each claim's state for readers of the raw data
         extra = {"audiences": [{**a, "level_label": zone(a["level"], TOPIC_ZONES)[0]} for a in c.get("audiences", [])],
@@ -2745,11 +2759,12 @@ def page_data(c: dict) -> dict:
 
 
 def status_qualifiers(s: dict) -> dict:
-    keys = ("attempts_only", "suspected_attempts", "mitigation_only", "exploit_unverified",
+    keys = ("attempts_only", "suspected_attempts", "suspected_use", "attack_reported",
+            "mitigation_only", "ongoing_unconfirmed", "exploit_unverified",
             "exploit_search_limited", "code_availability_unknown", "campaign_used_public_exploits")
     qualifiers = {key: s[key] for key in keys if s.get(key)}
-    if s.get("attack_reported"):
-        qualifiers.update(attack_reported=True, attacks_label=attack_label(s)[1])
+    if s.get("attack_reported") or s.get("suspected_use"):
+        qualifiers["attacks_label"] = attack_label(s)[1]
     return qualifiers
 
 
