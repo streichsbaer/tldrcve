@@ -1,0 +1,70 @@
+{
+  "id": "7-zip-zs",
+  "name": "7-Zip ZS",
+  "about": "ZS 26.05 is the first release with all five archive fixes. It also fixes the separate Brotli flaw. It uses standard 7-Zip 26.05. The ZS project imported the security fixes from standard 7-Zip 26.06 after releasing ZS 26.05.",
+  "feed": null,
+  "latest_from": [
+    "https://github.com/mcmilk/7-Zip-zstd/releases"
+  ],
+  "filter": "7-zip zs",
+  "checked": "2026-12-21",
+  "lines": [
+    {
+      "line": "ZS",
+      "key": "zs",
+      "latest": "v26.05-v1.5.7-R1",
+      "released": "2026-11-02"
+    }
+  ],
+  "older": "ZS 26.01 and 26.02 lack the Lizard and Brotli fixes. Check the full version and update separately installed ZS plugins too.",
+  "sources": [
+    {
+      "title": "GitHub Security Lab, 18 Dec 2026, five flaws, test results and the incomplete June fix",
+      "url": "https://securitylab.github.com/advisories/GHSL-2026-135_GHSL-2026-139_7-Zip_ZS/"
+    },
+    {
+      "title": "7-Zip ZS 26.01 release notes listing all five security updates",
+      "url": "https://github.com/mcmilk/7-Zip-zstd/releases/tag/v26.01-v1.5.7-R1"
+    },
+    {
+      "title": "7-Zip ZS 26.05 release and downloads",
+      "url": "https://github.com/mcmilk/7-Zip-zstd/releases/tag/v26.05-v1.5.7-R1"
+    },
+    {
+      "title": "7-Zip ZS release history, installers and separate codec packages",
+      "url": "https://github.com/mcmilk/7-Zip-zstd/releases"
+    },
+    {
+      "title": "7-Zip ZS 26.05 installation guide, version labels and plugins for standard 7-Zip",
+      "url": "https://raw.githubusercontent.com/mcmilk/7-Zip-zstd/v26.05-v1.5.7-R1/README.md"
+    },
+    {
+      "title": "GitHub commit history for the 26.05 release tag",
+      "url": "https://api.github.com/repos/mcmilk/7-Zip-zstd/commits?sha=v26.05-v1.5.7-R1&per_page=12"
+    },
+    {
+      "title": "GitHub comparison from 26.02 R2 to 26.05 R1, including the Lizard correction",
+      "url": "https://api.github.com/repos/mcmilk/7-Zip-zstd/compare/v26.02-v1.5.7-R2...v26.05-v1.5.7-R1?per_page=100&page=2"
+    },
+    {
+      "title": "GitHub release dates and package lists for 7-Zip ZS",
+      "url": "https://api.github.com/repos/mcmilk/7-Zip-zstd/releases?per_page=10"
+    },
+    {
+      "title": "Google’s CVE record for the separate Brotli decoder flaw",
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-111497"
+    },
+    {
+      "title": "Standard 7-Zip release history",
+      "url": "https://www.7-zip.org/history.txt"
+    },
+    {
+      "title": "7-Zip ZS 26.02 R2 release notes and bundled Brotli version",
+      "url": "https://github.com/mcmilk/7-Zip-zstd/releases/tag/v26.02-v1.5.7-R2"
+    },
+    {
+      "title": "7-Zip ZS import of standard 7-Zip 26.06 after the 26.05 release",
+      "url": "https://api.github.com/repos/mcmilk/7-Zip-zstd/commits/430e33f611df800852e19fb97f5a34dbd8a100c6"
+    }
+  ]
+}

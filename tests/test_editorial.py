@@ -294,6 +294,52 @@ class EvidenceLabels(unittest.TestCase):
         self.assertIn(("attacks", label), build.feed_entries([self.page], weeks=False)[0]["tags"])
         self.assertTrue(build.index_row(self.page)["attempts_only"])
 
+    def test_lab_findings_are_scoped_across_page_feeds_and_api(self):
+        page = json.loads((build.ROOT / "content/7-zip-zs.json").read_text())
+        tests = ["CVE-2026-140114", "CVE-2026-140115", "CVE-2026-140116"]
+        labels = {"exploit": "Public tests for three flaws, no code execution shown",
+                  "attacks": "No attacks reported for these five flaws",
+                  "kev": "None of these five on CISA’s exploited list"}
+        checklist = build.checklist(page)
+        with tempfile.TemporaryDirectory() as tmp, patch.object(build, "OUT", Path(tmp)):
+            build.write_feed([page], "", "CVEs", "Reports", weeks=False)
+            rss = (Path(tmp) / "feed.xml").read_text()
+            item = json.loads((Path(tmp) / "feed.json").read_text())["items"][0]
+        self.assertEqual(page["status"]["public_tests"], tests)
+        for key, label in labels.items():
+            self.assertIn(label, checklist)
+            if key == "kev":
+                self.assertNotIn('<category domain="kev">', rss)
+                self.assertNotIn(label, item["tags"])
+                self.assertIn(label, rss)
+                self.assertIn(label, item["content_text"])
+                self.assertIn(label, item["content_html"])
+            else:
+                self.assertIn(f'<category domain="{key}">{label}</category>', rss)
+                self.assertIn(label, item["tags"])
+            self.assertEqual(build.page_data(page)[key + "_label"], label)
+            for row in (item["_tldrcve"], build.index_row(page)):
+                self.assertEqual(row[key + "_label"], label)
+                self.assertEqual(row["public_tests"], tests)
+                self.assertEqual(row[key], page["status"][key])
+        self.assertNotIn("No attacks seen yet", checklist)
+        self.assertNotIn("Public exploit code is out", checklist)
+
+    def test_lab_findings_reject_invalid_scope_and_never_hide_attacks(self):
+        page = json.loads((build.ROOT / "content/7-zip-zs.json").read_text())
+        cve = page["cves"][0]
+        for change in ({"public_tests": []}, {"public_tests": True}, {"public_tests": [cve, cve]},
+                       {"public_tests": ["CVE-2026-111497"]}, {"exploit": "public"},
+                       {"attacks": "seen"}, {"kev": {"added": "2026-10-27", "due": "2026-11-10"}},
+                       {"suspected_use": cve}, {"attempts_only": True}, {"exploit_unverified": True},
+                       {"cisa_alert": True}):
+            with self.subTest(change=change), patch.dict(page["status"], change):
+                self.assertTrue(any("public_tests" in w for w in build.editor_checks([page])))
+                self.assertFalse(build.public_test_labels(page))
+        page["status"]["attacks"] = "seen"
+        self.assertIn("Attacks seen in the wild", build.checklist(page))
+        self.assertNotIn("No attacks reported", build.checklist(page))
+
     def test_suspected_use_names_only_the_implicated_cve(self):
         page = json.loads((build.ROOT / "content/keycloak-broker.json").read_text())
         cve = "CVE-2026-127227"
