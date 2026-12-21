@@ -1,0 +1,324 @@
+{
+  "slug": "7-zip-zs",
+  "name": "7-Zip ZS",
+  "aliases": [
+    "7zip zs",
+    "7-zip zstd",
+    "7-zip-zstd",
+    "7-zip zstandard edition",
+    "mcmilk",
+    "lizard",
+    "brotli",
+    "ghsl-2026-135",
+    "ghsl-2026-136",
+    "ghsl-2026-137",
+    "ghsl-2026-138",
+    "ghsl-2026-139"
+  ],
+  "cves": [
+    "CVE-2026-140112",
+    "CVE-2026-140113",
+    "CVE-2026-140114",
+    "CVE-2026-140115",
+    "CVE-2026-140116"
+  ],
+  "product": "7-Zip ZS",
+  "disclosed": "2026-06-07",
+  "news": "2026-12-18",
+  "updated": "2026-12-21",
+  "verdict": "if",
+  "tile_line": "Opening an untrusted archive could let the sender run code.",
+  "tldr": "A malicious archive could crash 7-Zip ZS, expose private data or let the sender run code. Versions 26.01 and 26.02 still include a Brotli flaw used in attacks on other software. Update to 26.05 before opening files from others.",
+  "summary": "GitHub Security Lab reported five flaws in 7-Zip ZS. The June release fixed four, including a flaw that could leak program memory into extracted files. November’s update fixed the remaining Lizard flaw and the separate [Brotli flaw](/brotli/).",
+  "status": {
+    "exploit": "none",
+    "public_tests": [
+      "CVE-2026-140114",
+      "CVE-2026-140115",
+      "CVE-2026-140116"
+    ],
+    "attacks": "none",
+    "kev": null,
+    "scare": 2.9
+  },
+  "status_cite": {
+    "exploit": [
+      1
+    ],
+    "attacks": [
+      1,
+      9,
+      10,
+      11
+    ],
+    "kev": [
+      9
+    ]
+  },
+  "affected": [
+    {
+      "label": "Your copy includes an affected component",
+      "text": "The full 7-Zip Zstandard Edition includes Lizard, LZ4, LZ5, Brotli and the SquashFS reader with LZ4 support. Look for any of these ZS components. Standard 7-Zip is outside the advisory. Finding only the Zstandard plugin does not show you have an affected component. On Windows, run this check from your trusted installation. Look for ZS in the version line and check Libs for extra files in Codecs. Check where 7z.dll came from, too.",
+      "cite": [
+        1,
+        5,
+        15
+      ],
+      "cmd": "7z.exe i"
+    },
+    {
+      "label": "Your build lacks a fix",
+      "text": "Match each component to its version. Brotli 1.0.3 through 1.0.9, 1.1.0 and 1.2.0 are vulnerable unless your supplier applied the fix separately. Check older plugins too. GitHub Security Lab says the four flaws fixed in June affect 25.01 R4 and earlier builds with the relevant components. The Lizard flaw affects v25.01-v1.5.7-R2 through 26.02 R2. Check the full ZS version. The v1.5.7 part is the same on affected and fixed builds.",
+      "cite": [
+        1,
+        2,
+        3,
+        7,
+        8,
+        13,
+        14,
+        18
+      ]
+    },
+    {
+      "label": "You open files from other people",
+      "text": "Include services that test archives or unpack uploads automatically. On older builds, just opening a malicious .7z file can corrupt memory. The SquashFS leak requires extracting at least one file. If you process only trusted files, we recommend updating on your usual schedule.",
+      "cite": [
+        1,
+        5,
+        15
+      ]
+    }
+  ],
+  "do": [
+    {
+      "label": "Update to 7-Zip ZS 26.05",
+      "text": "Install v26.05-v1.5.7-R1 from the project’s releases page. It came out on 2 Nov 2026 and is the first ZS release with all five fixes. On Windows, look for 7-Zip 26.05 ZS v1.5.7 R1. Check the copy each automated job runs. Pause untrusted uploads and put files from others aside until you update.",
+      "cite": [
+        1,
+        3,
+        4,
+        5,
+        7,
+        8,
+        13
+      ],
+      "versions": [
+        "7-zip-zs"
+      ]
+    },
+    {
+      "label": "Why June and July users should update again",
+      "text": "ZS can unpack Brotli data in .br and .7z files. ZS 24.09 includes Brotli 1.0.9, 25.01 R1 includes 1.1.0 and 25.01 R2 through 26.02 R2 include 1.2.0. All three are vulnerable. A malicious file could crash the app, expose private memory or let the sender run code. ZS 26.05 includes Brotli 1.2.1, which fixes [CVE-2026-111497](/brotli/). ZS 26.01 also predates the fix for an XZ decompression flaw (CVE-2026-14266) in standard 7-Zip 26.02.",
+      "cite": [
+        2,
+        3,
+        7,
+        12,
+        13,
+        14,
+        15,
+        17,
+        18,
+        22
+      ]
+    },
+    {
+      "label": "Where attacks have been seen",
+      "text": "CISA added the separate Brotli flaw to its exploited list on 27 Oct 2026. ELLIO saw attack traffic and showed that the code worked against Node.js. We found no reports of attacks or successful code execution against 7-Zip ZS in the sources we checked.",
+      "cite": [
+        1,
+        9,
+        10,
+        11,
+        14,
+        16
+      ]
+    },
+    {
+      "label": "Update extra copies separately",
+      "text": "If you added ZS decoders to standard 7-Zip, refresh them from the matching 26.05 Codecs package. If you replaced 7z.dll with the ZS library, update that copy too. Ask the supplier about bundled copies. We could not verify which flaws affect each standalone plugin.",
+      "cite": [
+        1,
+        4,
+        5,
+        13
+      ]
+    },
+    {
+      "label": "Check Total Commander and Far Manager",
+      "text": "For the ZS plugin in Total Commander, replace tc7z.dll and tc7z64.dll from the 26.05 TotalCmd.7z package. If you copied the ZS library into Far Manager’s ArcLite folder, copy the updated 7z.dll there and restart Far Manager.",
+      "cite": [
+        5,
+        13
+      ]
+    },
+    {
+      "label": "What the June update missed",
+      "text": "The project published patches on 7 June 2026. The 13 June release notes for 26.01 listed all five fixes. On 18 Dec 2026, GitHub Security Lab detailed the five flaws and explained why the Lizard fix was incomplete. The correction shipped in 26.05.",
+      "cite": [
+        1,
+        2,
+        3,
+        6,
+        7,
+        8,
+        12,
+        13
+      ]
+    },
+    {
+      "label": "Can the remaining Lizard flaw crash the app?",
+      "text": "That remains unclear. A malicious .7z file can make Lizard read past a memory buffer (CVE-2026-140113). GitHub Security Lab detected the error in a test build with extra memory checks. The official build rejected the file without crashing. The lab says this flaw cannot run an attacker’s code.",
+      "cite": [
+        1,
+        6
+      ]
+    },
+    {
+      "label": "What can happen when you open a .7z file",
+      "text": "Before 26.01, opening a malicious .7z file with Lizard, LZ4 or LZ5 data could corrupt memory (CVE-2026-140112). The file can trigger parallel processing without you changing any settings. The lab considered code execution plausible but did not demonstrate it. The June update fixed this flaw in those three decoders. A similar race remained in the parallel decoder that ZS uses by default for Brotli in .7z files. ZS 26.05 fixed it separately. We found no evidence of code execution through that race.",
+      "cite": [
+        1,
+        2,
+        12,
+        19,
+        20,
+        21
+      ]
+    },
+    {
+      "label": "When an upload could expose private data",
+      "text": "Before 26.01, extracting a file from a malicious SquashFS disk image with LZ4 could copy private data from the program’s memory into that file (CVE-2026-140115). A service that sends the extracted file back to the uploader could give them that data. Keep suspect output private and extract it again after updating.",
+      "cite": [
+        1,
+        2,
+        12
+      ]
+    },
+    {
+      "label": "Two other June fixes",
+      "text": "CVE-2026-140114 can crash builds with extra memory checks when ZS reads LZ4, LZ5 and Lizard settings in .7z files. CVE-2026-140116 affects all three parallel decoders. Opening an .lz4 file can trigger it and crash the app if it reads inaccessible memory. Neither flaw sends the data it reads to the attacker.",
+      "cite": [
+        1,
+        2,
+        12
+      ]
+    },
+    {
+      "label": "What the public tests show",
+      "text": "The lab tested a development build after 25.01 R4. It published test code for CVE-2026-140114, CVE-2026-140115 and CVE-2026-140116. It reported memory errors in builds with extra checks. The advisory names test files for the other two flaws without linking them. CIRCL recorded mentions of two flaws. We found no reports of attacks using any of the five. None of the five IDs appeared in CISA’s 18 Dec 2026 catalog.",
+      "cite": [
+        1,
+        9,
+        10,
+        11
+      ]
+    }
+  ],
+  "fixed_in": {
+    "7-zip-zs": {
+      "zs": "v26.05-v1.5.7-R1"
+    }
+  },
+  "changes": [
+    {
+      "date": "2026-12-21",
+      "text": "Published."
+    }
+  ],
+  "sources": [
+    {
+      "title": "GitHub Security Lab, 18 Dec 2026, five flaws, test results and the incomplete June fix",
+      "url": "https://securitylab.github.com/advisories/GHSL-2026-135_GHSL-2026-139_7-Zip_ZS/"
+    },
+    {
+      "title": "7-Zip ZS 26.01 release notes listing all five security updates",
+      "url": "https://github.com/mcmilk/7-Zip-zstd/releases/tag/v26.01-v1.5.7-R1"
+    },
+    {
+      "title": "7-Zip ZS 26.05 release and downloads",
+      "url": "https://github.com/mcmilk/7-Zip-zstd/releases/tag/v26.05-v1.5.7-R1"
+    },
+    {
+      "title": "7-Zip ZS release history, installers and separate codec packages",
+      "url": "https://github.com/mcmilk/7-Zip-zstd/releases"
+    },
+    {
+      "title": "7-Zip ZS 26.05 installation guide, version labels and plugins for standard 7-Zip",
+      "url": "https://raw.githubusercontent.com/mcmilk/7-Zip-zstd/v26.05-v1.5.7-R1/README.md"
+    },
+    {
+      "title": "7-Zip ZS correction to Lizard error handling",
+      "url": "https://github.com/mcmilk/7-Zip-zstd/commit/13d2833a4066ddbe95d0fef846d63e89061ac73c"
+    },
+    {
+      "title": "GitHub commit history for the 26.05 release tag",
+      "url": "https://api.github.com/repos/mcmilk/7-Zip-zstd/commits?sha=v26.05-v1.5.7-R1&per_page=12"
+    },
+    {
+      "title": "GitHub comparison from 26.02 R2 to 26.05 R1, including the Lizard correction",
+      "url": "https://api.github.com/repos/mcmilk/7-Zip-zstd/compare/v26.02-v1.5.7-R2...v26.05-v1.5.7-R1?per_page=100&page=2"
+    },
+    {
+      "title": "CISA Known Exploited Vulnerabilities catalog, checked 21 Dec 2026",
+      "url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json"
+    },
+    {
+      "title": "CIRCL mentions of CVE-2026-140112, checked 21 Dec 2026",
+      "url": "https://vulnerability.circl.lu/api/sighting/?vuln_id=cve-2026-140112&date_from=1970-01-01"
+    },
+    {
+      "title": "CIRCL mention of CVE-2026-140115, checked 21 Dec 2026",
+      "url": "https://vulnerability.circl.lu/api/sighting/?vuln_id=cve-2026-140115&date_from=1970-01-01"
+    },
+    {
+      "title": "GitHub commit history for the 26.01 release tag",
+      "url": "https://api.github.com/repos/mcmilk/7-Zip-zstd/commits?sha=v26.01-v1.5.7-R1&per_page=24"
+    },
+    {
+      "title": "GitHub release dates and package lists for 7-Zip ZS",
+      "url": "https://api.github.com/repos/mcmilk/7-Zip-zstd/releases?per_page=10"
+    },
+    {
+      "title": "Google’s CVE record for the separate Brotli decoder flaw",
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-111497"
+    },
+    {
+      "title": "7-Zip ZS 26.02 R2 guide to Brotli files and archives",
+      "url": "https://raw.githubusercontent.com/mcmilk/7-Zip-zstd/v26.02-v1.5.7-R2/README.md"
+    },
+    {
+      "title": "ELLIO, 26 Oct 2026, Node.js tests and attack traffic",
+      "url": "https://ellio.tech/en/blog/node2shell-cve-2026-111497-rce-on-stock-nodejs-builds"
+    },
+    {
+      "title": "Standard 7-Zip release history",
+      "url": "https://www.7-zip.org/history.txt"
+    },
+    {
+      "title": "7-Zip ZS 26.02 R2 release notes and bundled Brotli version",
+      "url": "https://github.com/mcmilk/7-Zip-zstd/releases/tag/v26.02-v1.5.7-R2"
+    },
+    {
+      "title": "7-Zip ZS fix for a separate race in the parallel Brotli decoder",
+      "url": "https://api.github.com/repos/mcmilk/7-Zip-zstd/commits/1eab0f2dd8a0c5a1372670ce513ca513e927c1ab"
+    },
+    {
+      "title": "7-Zip ZS use of the parallel Brotli decoder in .7z files",
+      "url": "https://api.github.com/repos/mcmilk/7-Zip-zstd/commits/bcf9049b18e7eb295403e89fd3d44a14b1a4ea03"
+    },
+    {
+      "title": "7-Zip ZS changes from 26.02 R2 to 26.05 R1, including the parallel Brotli fix",
+      "url": "https://api.github.com/repos/mcmilk/7-Zip-zstd/compare/v26.02-v1.5.7-R2...v26.05-v1.5.7-R1?per_page=100"
+    },
+    {
+      "title": "7-Zip ZS 26.02 R2 history and standard 7-Zip base",
+      "url": "https://api.github.com/repos/mcmilk/7-Zip-zstd/commits?sha=v26.02-v1.5.7-R2&per_page=35"
+    },
+    {
+      "title": "7-Zip ZS import of standard 7-Zip 26.06 after the 26.05 release",
+      "url": "https://api.github.com/repos/mcmilk/7-Zip-zstd/commits/430e33f611df800852e19fb97f5a34dbd8a100c6"
+    }
+  ]
+}

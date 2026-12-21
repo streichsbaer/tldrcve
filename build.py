@@ -312,6 +312,33 @@ def mini_meter(scare: float, zones: list = None) -> str:
 
 # ---------- Brief page ----------
 
+def public_test_labels(c: dict) -> dict:
+    """Scope lab results to the listed CVEs without masking later evidence of attacks."""
+    s = c["status"]
+    if "public_tests" not in s:
+        return {}
+    tests, ids = s["public_tests"], c["cves"]
+    conflicts = ("exploit_unverified", "exploit_search_limited", "code_availability_unknown",
+                 "campaign_used_public_exploits", "attack_reported", "attempts_only",
+                 "suspected_attempts", "suspected_use", "cisa_alert")
+    if (is_incident(c) or is_topic(c) or len(ids) < 2 or len(set(ids)) != len(ids)
+            or not isinstance(tests, list) or not tests or any(i not in ids for i in tests)
+            or len(set(tests)) != len(tests) or s.get("exploit") != "none" or s.get("attacks") != "none"
+            or s.get("kev") is not None or any(s.get(k) for k in conflicts)):
+        return {}
+
+    words = ("zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten")
+
+    def count(items):
+        return words[len(items)] if len(items) < len(words) else str(len(items))
+
+    total = count(ids)
+    noun = "flaw" if len(tests) == 1 else "flaws"
+    return {"exploit_label": f"Public tests for {count(tests)} {noun}, no code execution shown",
+            "attacks_label": f"No attacks reported for these {total} flaws",
+            "kev_label": f"None of these {total} on CISA’s exploited list"}
+
+
 def exploit_label(c: dict) -> tuple:
     status = c["status"]["exploit"]
     if c["status"].get("code_availability_unknown"):
@@ -375,6 +402,12 @@ def checklist(c: dict) -> str:
     if "no_login" in s:
         rows.append(("no_login",) + (("yes", "Works without logging in") if s["no_login"]
                     else ("no", f"Needs {s.get('needs', 'a login')} first")))
+    labels = public_test_labels(c)
+    if labels:
+        rows.extend([("exploit", "part", labels["exploit_label"]),
+                     ("attacks", "no", labels["attacks_label"]),
+                     ("kev", "no", labels["kev_label"])])
+        return checklist_html(rows, c.get("status_cite", {}))
     rows.append(("exploit",) + exploit_label(c))
     rows.append(("attacks",) + attack_label(s))
     kev = s.get("kev")
@@ -2433,6 +2466,8 @@ def editor_checks(all_c: list) -> list:
                 or c.get("incident", {}).get("checks", {}).get("confirmed", {}).get("state") != "no"):
             warnings.append(f'{c["slug"]}: attack_reported requires an unconfirmed incident with attacks none and no attempt flags')
         s = c["status"]
+        if "public_tests" in s and not public_test_labels(c):
+            warnings.append(f'{c["slug"]}: public_tests requires distinct IDs from a multi-CVE vulnerability with no exploit, attacks, KEV or conflicting qualifiers')
         if "suspected_use" in s:
             cve = s["suspected_use"]
             if (not isinstance(cve, str) or not re.fullmatch(r"CVE-\d{4}-\d{4,}", cve)
@@ -2616,7 +2651,10 @@ def feed_entries(all_c: list, weeks: bool = True) -> list:
         new = t == "Published."
         s = c["status"]
         tags = [("type", "New page" if new else "Update"), ("verdict", badge_text(c)), ("scare", scare_label(c))]
-        if not is_topic(c):  # topics have no exploit or attack status
+        labels = public_test_labels(c)
+        if labels:
+            tags += [(key, labels[key + "_label"]) for key in ("exploit", "attacks")]
+        elif not is_topic(c):  # topics have no exploit or attack status
             tags += [("exploit", exploit_label(c)[1]), ("attacks", attack_label(s)[1])]
         if s.get("kev"):
             tags.append(("kev", kev_label(s["kev"])))
@@ -2629,6 +2667,11 @@ def feed_entries(all_c: list, weeks: bool = True) -> list:
             "html": (f'<p>{html.escape(plain(c["tldr"]))}</p>\n<p>{html.escape(plain(c["summary"]))}</p>' if new else
                      f'<p><strong>What changed:</strong> {html.escape(plain(t))}</p>\n<p><strong>Now:</strong> {html.escape(plain(c["tldr"]))}</p>'),
             "image": og_image(f'/{c["slug"]}/'), "tags": tags, "json": f'{SITE_URL}/{c["slug"]}.json'})
+        if labels:
+            # A KEV category or tag is reserved for a confirmed listing.
+            note = labels["kev_label"] + "."
+            out[-1]["text"] += "\n\n" + note
+            out[-1]["html"] += f"<p>{html.escape(note)}</p>"
     for wk in WEEKS if weeks else []:
         w = wk["week"]
         d = week_data(w, all_c)
@@ -2702,7 +2745,7 @@ def write_feed(pages: list, prefix: str, title: str, about: str, weeks: bool) ->
         return {"type": "new" if e["tags"][0][1] == "New page" else "update", "slug": c["slug"], "json": e["json"],
                 "product": c["product"], "cves": c["cves"], "verdict": c["verdict"], "scare": s["scare"],
                 "exploit": s["exploit"], "attacks": s["attacks"], "kev": s.get("kev"), "no_login": s.get("no_login"),
-                **status_qualifiers(s)}
+                **status_qualifiers(c)}
 
     feed = {
         "version": "https://jsonfeed.org/version/1.1", "title": title, "home_page_url": f"{SITE_URL}{prefix}/",
@@ -2747,7 +2790,7 @@ def page_data(c: dict) -> dict:
              "json": f"{SITE_URL}/versions/{pid}.json", "checked": VERSIONS[pid]["checked"],
              "lines": [{k: l[k] for k in ("line", "latest", "released", "note") if k in l} for l in safe_lines(VERSIONS[pid], c["slug"])],
              **({"older": VERSIONS[pid]["older"]} if VERSIONS[pid].get("older") else {})} for pid in pids]
-    extra = {}
+    extra = public_test_labels(c)
     if c["status"].get("attack_reported") or c["status"].get("suspected_use"):
         extra["attacks_label"] = attack_label(c["status"])[1]
     if is_topic(c):  # spell out each audience's level and each claim's state for readers of the raw data
@@ -2758,11 +2801,13 @@ def page_data(c: dict) -> dict:
             **c, **extra, **({"safe_versions": safe} if safe else {})}
 
 
-def status_qualifiers(s: dict) -> dict:
-    keys = ("attempts_only", "suspected_attempts", "suspected_use", "attack_reported",
+def status_qualifiers(c: dict) -> dict:
+    s = c["status"]
+    keys = ("public_tests", "attempts_only", "suspected_attempts", "suspected_use", "attack_reported",
             "mitigation_only", "ongoing_unconfirmed", "exploit_unverified",
             "exploit_search_limited", "code_availability_unknown", "campaign_used_public_exploits")
     qualifiers = {key: s[key] for key in keys if s.get(key)}
+    qualifiers.update(public_test_labels(c))
     if s.get("attack_reported") or s.get("suspected_use"):
         qualifiers["attacks_label"] = attack_label(s)[1]
     return qualifiers
@@ -2778,7 +2823,7 @@ def index_row(c: dict) -> dict:
                     "audiences": [{"who": a["who"], "level": a["level"], "level_label": zone(a["level"], TOPIC_ZONES)[0]}
                                   for a in c.get("audiences", [])]})
     else:
-        row.update({"exploit": s["exploit"], "attacks": s["attacks"], "kev": s["kev"], **status_qualifiers(s)})
+        row.update({"exploit": s["exploit"], "attacks": s["attacks"], "kev": s["kev"], **status_qualifiers(c)})
     row.update({k: c[k] for k in ("tldr", "ghsa", "also_in", "aliases", "advisory_id") if c.get(k)})
     if "no_login" in s:
         row["no_login"] = s["no_login"]
