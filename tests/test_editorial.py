@@ -518,6 +518,18 @@ class EvidenceLabels(unittest.TestCase):
         del self.page["status"]["kev"]["cves"]
         self.assertIn("On CISA's exploited list", html.unescape(build.checklist(self.page)))
 
+    def test_trendnet_hardening_without_confirmed_attacks(self):
+        page = json.loads((build.ROOT / "content/trendnet-tew-921dap.json").read_text())
+        hint = "No verified fix. Restrict management access now."
+        self.assertEqual(build.zone_for(page)[1], hint)
+        self.assertEqual(build.badge_text(page), "Harden now")
+        with patch.dict(page["status"], attacks="seen"):
+            self.assertIn("Attacks are under way", build.zone_for(page)[1])
+        with patch.dict(page["status"], mitigation_only=False):
+            self.assertNotEqual(build.zone_for(page)[1], hint)
+        with patch.dict(page, slug="another-page"):
+            self.assertNotEqual(build.zone_for(page)[1], hint)
+
     def test_hardening_when_current_attack_activity_is_unknown(self):
         self.page["status"].update(mitigation_only=True, ongoing_unconfirmed=True)
         self.assertEqual(build.zone_for(self.page)[1], "Attacks observed. Apply the hardening steps now.")

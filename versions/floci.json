@@ -1,0 +1,54 @@
+{
+  "id": "floci",
+  "name": "Floci",
+  "about": "Floci 2.7.0 blocks privileged builds in CodeBuild by default. Leave that protection on and limit access to the emulator.",
+  "feed": "github:floci-io/floci:major",
+  "latest_from": [
+    "https://github.com/floci-io/floci/releases"
+  ],
+  "filter": "floci",
+  "checked": "2026-12-21",
+  "lines": [
+    {
+      "line": "2.x",
+      "key": "2",
+      "latest": "2.7.0",
+      "released": "2026-12-15"
+    }
+  ],
+  "older": "The project lists no patched version of io.github.hectorvent:floci for this flaw. Move to io.floci:floci.",
+  "sources": [
+    {
+      "title": "Floci security advisory, 15 Dec 2026, affected packages, demonstration and impact",
+      "url": "https://github.com/floci-io/floci/security/advisories/GHSA-rx5g-fxx9-fc5r"
+    },
+    {
+      "title": "VulnCheck CVE record, 20 Dec 2026, affected versions and Docker host access",
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-156316"
+    },
+    {
+      "title": "Floci 2.7.0 release notes",
+      "url": "https://github.com/floci-io/floci/releases/tag/2.7.0"
+    },
+    {
+      "title": "Floci fix for privileged CodeBuild builds and extra ECS permissions",
+      "url": "https://github.com/floci-io/floci/commit/33ecf85ec4cc06cd023856b9864d94d74db67e20"
+    },
+    {
+      "title": "Floci 2.7.0 CodeBuild settings and default behaviour",
+      "url": "https://raw.githubusercontent.com/floci-io/floci/2.7.0/docs/services/codebuild.md"
+    },
+    {
+      "title": "Floci release history",
+      "url": "https://github.com/floci-io/floci/releases"
+    },
+    {
+      "title": "Floci security support policy",
+      "url": "https://raw.githubusercontent.com/floci-io/floci/2.7.0/SECURITY.md"
+    },
+    {
+      "title": "Floci fix commit compared with the 2.7.0 tag",
+      "url": "https://api.github.com/repos/floci-io/floci/compare/33ecf85ec4cc06cd023856b9864d94d74db67e20...2.7.0"
+    }
+  ]
+}

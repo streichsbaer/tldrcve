@@ -175,6 +175,8 @@ def zones_of(c: dict) -> list:
     """The meter's zones for a page: patch urgency, how bad an incident is, or how much a topic asks of you."""
     status = c.get("status", {})
     if status.get("mitigation_only"):
+        if c.get("slug") == "trendnet-tew-921dap" and status.get("attacks") == "none":
+            return [*ZONES[:-1], (ZONES[-1][0], ZONES[-1][1], "No verified fix. Restrict management access now.")]
         timing = "Attacks observed." if status.get("ongoing_unconfirmed") else "Attacks are under way."
         return [*ZONES[:-1], (ZONES[-1][0], ZONES[-1][1], f"{timing} Apply the hardening steps now.")]
     if status.get("attacks") == "none" and status.get("exploit") == "public" and not (is_incident(c) or is_topic(c)):

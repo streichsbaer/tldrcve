@@ -1,0 +1,189 @@
+{
+  "slug": "trendnet-tew-921dap",
+  "name": "TEW-921DAP",
+  "product": "TRENDnet TEW-921DAP",
+  "updated": "2026-12-21",
+  "changes": [
+    {
+      "date": "2026-12-21",
+      "text": "Published."
+    }
+  ],
+  "aliases": [
+    "trendnet",
+    "tew921dap",
+    "tew-921dap",
+    "921dap",
+    "ax1800 access point"
+  ],
+  "cves": [
+    "CVE-2026-156245",
+    "CVE-2026-155981"
+  ],
+  "disclosed": "2026-12-19",
+  "verdict": "now",
+  "tile_line": "VulDB reports a missing login check in TRENDnet 2.18B03.",
+  "tldr": "VulDB says someone who can reach the TRENDnet TEW-921DAP admin panel could use some functions without logging in. It names 2.13B02 and the latest listed firmware, 2.18B03. Restrict management access to trusted administrators now.",
+  "summary": "VulDB reports a separate flaw that could let an attacker run commands on firmware through 2.13B02. The submission title also names 2.18B03, but we could not confirm that claim. We could not verify the public exploits VulDB reports for both flaws and found no reports of attacks in the sources checked.",
+  "status": {
+    "exploit": "none",
+    "exploit_unverified": true,
+    "attacks": "none",
+    "no_login": true,
+    "mitigation_only": true,
+    "kev": null,
+    "scare": 3.1
+  },
+  "status_cite": {
+    "exploit": [
+      1,
+      2
+    ],
+    "attacks": [
+      1,
+      2,
+      8,
+      9,
+      10
+    ],
+    "no_login": [
+      1,
+      2
+    ],
+    "kev": [
+      8
+    ]
+  },
+  "affected": [
+    {
+      "label": "You use a TEW-921DAP",
+      "text": "Check your equipment inventory for this TRENDnet Wi-Fi access point. Record the hardware revision as well as the model. TRENDnet lists 2.18B03 for both v1.0R and v1.5R. The CVE records name the model and firmware without specifying a hardware revision. Check whether untrusted users can reach the admin panel now or could reach it in the past. Isolation limits exposure but does not fix the firmware.",
+      "cite": [
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "label": "Your firmware is in the affected range",
+      "text": "Find Firmware Version in the management panel’s system information. The guide points to Status and Main but also uses the label Dashboard. VulDB names 2.13B02 and 2.18B03 for the login flaw and lists the command flaw through 2.13B02. The command flaw remains unconfirmed on 2.18B03. For 2.14B01, 2.15B01 and 2.17B02, restrict access while you check both flaws with TRENDnet.",
+      "cite": [
+        1,
+        2,
+        5,
+        6
+      ]
+    }
+  ],
+  "do": [
+    {
+      "label": "Restrict the management interface now",
+      "text": "Allow management traffic only from trusted admin devices. Block access from the internet, guest Wi-Fi and ordinary user networks. Check the firewall rules and the access point’s Management VLAN settings. A private address alone still leaves the interface open to anyone who can reach it on your network. If you cannot separate management access, we recommend disconnecting the device until you can secure or replace it.",
+      "cite": [
+        1,
+        2,
+        5,
+        7
+      ]
+    },
+    {
+      "label": "Check who could reach the device before",
+      "text": "Review the access point’s System Log and any retained network logs. Look for unexpected changes to accounts, wireless settings and management access. Save the records before resetting the device. Missing entries cannot rule out a break-in.",
+      "cite": [
+        5,
+        7
+      ]
+    },
+    {
+      "label": "If you suspect a break-in",
+      "text": "Isolate the device and preserve evidence. Check for access to other systems on the network. We recommend replacing a compromised device if you cannot verify a secure rebuild. Replace exposed administrator and Wi-Fi passwords from a trusted device. Changing a password alone cannot fix a missing login check.",
+      "cite": [
+        1,
+        5,
+        7
+      ]
+    },
+    {
+      "label": "Ask TRENDnet for a confirmed fix",
+      "text": "TRENDnet’s January 2024 bulletin lists this model under buffer overflows and command injection. It does not identify either December 2026 flaw. The August 2026 notes for 2.18B03 say “Fixed vulnerability bug” without naming a CVE. Ask TRENDnet to confirm both fixes for your hardware revision. Use a wired connection for any firmware update.",
+      "cite": [
+        1,
+        2,
+        3,
+        4,
+        6,
+        11
+      ],
+      "versions": [
+        "trendnet-tew-921dap"
+      ]
+    },
+    {
+      "label": "What each flaw allows",
+      "text": "VulDB rates the reported missing login check (CVE-2026-156245) as critical. Its record does not say which management actions an attacker could perform. We could not independently confirm the report. For CVE-2026-155981, VulDB describes command injection through 2.13B02. The title of submission 1101390 in that record also names 2.18B03. We could not establish whether that build allows command execution.",
+      "cite": [
+        1,
+        2
+      ]
+    },
+    {
+      "label": "What is public",
+      "text": "VulDB dates disclosure to 19 Dec 2026 and published the CVE records on 20 Dec. It rates both flaws as reachable without a login and says the vendor did not respond before disclosure. CIRCL recorded mentions of both. Neither ID appeared in CISA’s 18 Dec catalog, which predates both records.",
+      "cite": [
+        1,
+        2,
+        8,
+        9,
+        10
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "VulDB CVE record, missing authentication on 2.13B02 and 2.18B03",
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-156245"
+    },
+    {
+      "title": "VulDB CVE record, command injection through 2.13B02",
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-155981"
+    },
+    {
+      "title": "TRENDnet v1.0R downloads, firmware and installation warning",
+      "url": "https://www.trendnet.com/support/support-detail.asp?prod=120_TEW-921DAP"
+    },
+    {
+      "title": "TRENDnet v1.5R downloads, firmware and installation warning",
+      "url": "https://www.trendnet.com/support/support-detail.asp?prod=125_TEW-921DAP"
+    },
+    {
+      "title": "TRENDnet user guide, management network, firmware and logs",
+      "url": "https://downloads.trendnet.com/TEW-921DAP/UG/UG_TEW-921DAP(v1.0R)6.5.24.pdf"
+    },
+    {
+      "title": "TRENDnet firmware download archive for the TEW-921DAP",
+      "url": "https://downloads.trendnet.com/TEW-921DAP/firmware/"
+    },
+    {
+      "title": "CISA #StopRansomware Guide, segmentation and incident response checklist",
+      "url": "https://www.cisa.gov/stopransomware/ransomware-guide"
+    },
+    {
+      "title": "CISA Known Exploited Vulnerabilities catalog, checked 21 Dec 2026",
+      "url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json"
+    },
+    {
+      "title": "CIRCL mentions of CVE-2026-156245, checked 21 Dec 2026",
+      "url": "https://vulnerability.circl.lu/api/sighting/?vuln_id=cve-2026-156245&date_from=1970-01-01"
+    },
+    {
+      "title": "CIRCL mentions of CVE-2026-155981, checked 21 Dec 2026",
+      "url": "https://vulnerability.circl.lu/api/sighting/?vuln_id=cve-2026-155981&date_from=1970-01-01"
+    },
+    {
+      "title": "TRENDnet security notices, including the January 2024 access point bulletin",
+      "url": "https://www.trendnet.com/support/"
+    }
+  ],
+  "news": "2026-12-20"
+}

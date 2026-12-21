@@ -1,0 +1,58 @@
+{
+  "id": "trendnet-tew-921dap",
+  "name": "TEW-921DAP",
+  "about": "TRENDnet lists 2.18B03 for hardware v1.0R and v1.5R. VulDB reports a missing login check on that build. Restrict management access now.",
+  "feed": null,
+  "latest_from": [
+    "https://www.trendnet.com/support/support-detail.asp?prod=120_TEW-921DAP",
+    "https://www.trendnet.com/support/support-detail.asp?prod=125_TEW-921DAP"
+  ],
+  "filter": "tew-921dap",
+  "checked": "2026-12-21",
+  "older": "No verified fix. VulDB lists 2.18B03 for the login flaw. Command injection on that build remains unconfirmed.",
+  "lines": [
+    {
+      "line": "v1.xR",
+      "key": "1",
+      "latest": "2.18B03"
+    }
+  ],
+  "unfixed": [
+    {
+      "line": "v1.xR",
+      "keys": [
+        "1"
+      ],
+      "pages": [
+        "trendnet-tew-921dap"
+      ],
+      "note": "No verified fix for the login flaw. Ask TRENDnet to confirm both fixes before relying on an update."
+    }
+  ],
+  "sources": [
+    {
+      "title": "VulDB CVE record, missing authentication on 2.13B02 and 2.18B03",
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-156245"
+    },
+    {
+      "title": "VulDB CVE record, command injection through 2.13B02",
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-155981"
+    },
+    {
+      "title": "TRENDnet v1.0R downloads, firmware and installation warning",
+      "url": "https://www.trendnet.com/support/support-detail.asp?prod=120_TEW-921DAP"
+    },
+    {
+      "title": "TRENDnet v1.5R downloads, firmware and installation warning",
+      "url": "https://www.trendnet.com/support/support-detail.asp?prod=125_TEW-921DAP"
+    },
+    {
+      "title": "TRENDnet user guide, management network, firmware and logs",
+      "url": "https://downloads.trendnet.com/TEW-921DAP/UG/UG_TEW-921DAP(v1.0R)6.5.24.pdf"
+    },
+    {
+      "title": "TRENDnet firmware download archive for the TEW-921DAP",
+      "url": "https://downloads.trendnet.com/TEW-921DAP/firmware/"
+    }
+  ]
+}
