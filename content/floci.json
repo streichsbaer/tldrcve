@@ -1,0 +1,337 @@
+{
+  "slug": "floci",
+  "name": "Floci",
+  "product": "Floci",
+  "updated": "2026-12-21",
+  "changes": [
+    {
+      "date": "2026-12-21",
+      "text": "Published."
+    }
+  ],
+  "aliases": [
+    "floci codebuild",
+    "floci-io",
+    "io.github.hectorvent",
+    "io.floci",
+    "aws emulator"
+  ],
+  "cves": [
+    "CVE-2026-156316"
+  ],
+  "ghsa": [
+    "GHSA-rx5g-fxx9-fc5r"
+  ],
+  "disclosed": "2026-12-10",
+  "news": "2026-12-20",
+  "verdict": "if",
+  "tile_line": "An attacker can use CodeBuild to take over the Docker host.",
+  "tldr": "An attacker who can start a CodeBuild job in Docker could take over the host. This affects Floci from 1.5.10 up to, but excluding, 2.7.0. CodeBuild is on by default, so update to 2.7.0 and keep privileged builds off even if you never use it.",
+  "summary": "Floci emulates Amazon Web Services locally. In a public test on Floci 1.5.28, a researcher created a project and started a build without logging in and read private files from the virtual machine running Docker. Even with identity checks on, Floci 2.6.0 and 2.7.0 exempt the default development key from policy checks.",
+  "status": {
+    "exploit": "public",
+    "attacks": "none",
+    "no_login": true,
+    "kev": null,
+    "scare": 2.9
+  },
+  "status_cite": {
+    "exploit": [
+      1
+    ],
+    "no_login": [
+      1,
+      2,
+      7,
+      21,
+      22,
+      23,
+      30
+    ],
+    "attacks": [
+      1,
+      2,
+      14,
+      15
+    ],
+    "kev": [
+      15
+    ]
+  },
+  "affected": [
+    {
+      "label": "You run an affected Floci version",
+      "text": "VulnCheck lists Floci from 1.5.10 up to, but excluding, 2.7.0. The project lists io.floci:floci before 2.7.0 and io.github.hectorvent:floci from 1.5.10 through 2.4.0. Check your package or deployment records. The command below lists running containers on the selected Docker daemon, including images and published ports. It misses native installations and cannot tell which release a tag like latest points to. Amazon’s hosted CodeBuild alone is outside this advisory.",
+      "cite": [
+        1,
+        2,
+        8,
+        9,
+        16
+      ],
+      "cmd": "docker ps"
+    },
+    {
+      "label": "Floci can start builds in Docker",
+      "text": "Check whether CodeBuild is enabled and Floci can start containers, for example through a mounted Docker socket. An attacker can create a project even if you have never used CodeBuild. In 2.6.0 and 2.7.0, `FLOCI_SERVICES_CODEBUILD_ENABLED` defaults to true. Include jobs started through CodePipeline. The machine running Docker may be a virtual machine.",
+      "cite": [
+        1,
+        4,
+        5,
+        6,
+        7,
+        8,
+        19
+      ]
+    },
+    {
+      "label": "An untrusted caller can start builds",
+      "text": "Check who can reach the API and get a build to run, including other users and jobs on shared servers. From 2.6.0, builds run under the project’s service role. If that role is missing, the build fails before running any commands. The default development key skips policy checks even when enforcement is on. Check port 4566, alternate ports, proxies and container networks. The 2.6.0 Docker image listens on all interfaces inside the container. Check the host’s port mappings. Local jobs can reach a port published to localhost. Before Docker 28.0.0, other machines on the same network segment could also reach it.",
+      "cite": [
+        1,
+        5,
+        6,
+        7,
+        10,
+        20,
+        21,
+        30,
+        31
+      ]
+    }
+  ],
+  "do": [
+    {
+      "label": "Upgrade Floci to 2.7.0",
+      "text": "Upgrade the running service and the images used by automated jobs. Keep privileged builds off. If you use the older io.github.hectorvent:floci package, move to io.floci:floci. The project lists no patched build under the old name. Version 2.7.0 came out on 15 Dec 2026.",
+      "cite": [
+        1,
+        2,
+        3,
+        16,
+        17,
+        18,
+        5
+      ],
+      "versions": [
+        "floci"
+      ]
+    },
+    {
+      "label": "Keep privileged builds off",
+      "text": "In 2.7.0, leave `FLOCI_SERVICES_CODEBUILD_ALLOW_PRIVILEGED_CONTAINERS` set to false, its default. Floci can still store a project requesting privileged access, but it refuses to start a privileged build unless you opt in. Enabling this setting lets someone who can start builds take control of the host.",
+      "cite": [
+        4,
+        5,
+        6
+      ]
+    },
+    {
+      "label": "Limit who can reach Floci",
+      "text": "Stop exposed instances or block access from untrusted networks and jobs. Keep those limits after upgrading. If you do not need CodeBuild, turn it off. The 1.5.28 advisory gives the setting `floci.services.codebuild.enabled=false`. In 2.6.0 and 2.7.0, set `FLOCI_SERVICES_CODEBUILD_ENABLED` to false. Check other services too, even if CodeBuild is off.",
+      "cite": [
+        1,
+        5,
+        6,
+        7,
+        10,
+        11,
+        12,
+        24,
+        25,
+        26
+      ]
+    },
+    {
+      "label": "Can a build start without a login?",
+      "text": "In the 1.5.28 test, Floci accepted unsigned requests even with identity policy enforcement and signature validation on. The separate identity advisory lists versions before 2.7.0 but says it confirmed no specific release. Floci changed its checks in 2.2.0. In 2.6.0, enforcement is off by default. Turning it on rejects unsigned management calls like those in the test. But the 2.6.0 and 2.7.0 guides say the default development key always skips policy checks. Signature validation accepts those credentials too. Restrict who can reach Floci even with both checks on.",
+      "cite": [
+        1,
+        2,
+        7,
+        20,
+        21,
+        22,
+        23,
+        28,
+        30
+      ]
+    },
+    {
+      "label": "Check other ways to reach the host",
+      "text": "Floci 2.7.0 restricts extra Docker permissions for ECS tasks and runs new EC2 instance containers without elevated privileges by default. Check that `FLOCI_SERVICES_ECS_ALLOW_PRIVILEGED_CONTAINERS` and `FLOCI_SERVICES_EC2_ALLOW_PRIVILEGED_INSTANCES` are both false. Check any EC2 containers you kept through the upgrade. Restarting them preserves their original privileges. We recommend saving any data you need and recreating privileged instances with the setting off. Disabling CodeBuild alone does not fix these separate flaws.",
+      "cite": [
+        3,
+        4,
+        6,
+        11,
+        12,
+        20,
+        29
+      ]
+    },
+    {
+      "label": "Why disabling privileged builds is not enough",
+      "text": "Floci 2.7.0 also fixes a separate flaw that could copy files from the machine running Floci into CodeBuild output. Other fixes limit the host files available to Lambda hot reload and the queries S3 Select can run. Turning off CodeBuild alone leaves those other services unchanged.",
+      "cite": [
+        3,
+        20,
+        24,
+        25,
+        26,
+        27
+      ]
+    },
+    {
+      "label": "If the service was exposed",
+      "text": "Review build histories and Docker logs for unexpected jobs and containers. If you suspect a break-in, isolate the Docker host, preserve logs and investigate what the attacker could read or change. Rebuild compromised systems from trusted copies and replace exposed credentials from a clean machine. Updating Floci cannot undo prior access.",
+      "cite": [
+        1,
+        2,
+        13
+      ]
+    },
+    {
+      "label": "What has been observed",
+      "text": "VulnCheck dates public disclosure to 10 Dec 2026, when the project merged the fix. The project published the advisory and test code on 15 Dec. VulnCheck published the CVE record on 20 Dec. CIRCL recorded two mentions as of 21 Dec. We found no reports of attacks in the sources checked. The CVE was absent from CISA’s 18 Dec catalog, which predates the CVE record.",
+      "cite": [
+        1,
+        2,
+        14,
+        15,
+        19
+      ]
+    }
+  ],
+  "fixed_in": {
+    "floci": {
+      "2": "2.7.0"
+    }
+  },
+  "sources": [
+    {
+      "title": "Floci security advisory, 15 Dec 2026, affected packages, demonstration and impact",
+      "url": "https://github.com/floci-io/floci/security/advisories/GHSA-rx5g-fxx9-fc5r"
+    },
+    {
+      "title": "VulnCheck CVE record, 20 Dec 2026, affected versions and Docker host access",
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-156316"
+    },
+    {
+      "title": "Floci 2.7.0 release notes",
+      "url": "https://github.com/floci-io/floci/releases/tag/2.7.0"
+    },
+    {
+      "title": "Floci fix for privileged CodeBuild builds and extra ECS permissions",
+      "url": "https://github.com/floci-io/floci/commit/33ecf85ec4cc06cd023856b9864d94d74db67e20"
+    },
+    {
+      "title": "Floci 2.7.0 CodeBuild settings and default behaviour",
+      "url": "https://raw.githubusercontent.com/floci-io/floci/2.7.0/docs/services/codebuild.md"
+    },
+    {
+      "title": "Floci 2.7.0 network, Docker and service settings",
+      "url": "https://raw.githubusercontent.com/floci-io/floci/2.7.0/docs/configuration/environment-variables.md"
+    },
+    {
+      "title": "Floci 2.6.0 network defaults and service settings",
+      "url": "https://raw.githubusercontent.com/floci-io/floci/2.6.0/docs/configuration/environment-variables.md"
+    },
+    {
+      "title": "Floci 2.7.0 guide to local AWS emulation and Docker",
+      "url": "https://raw.githubusercontent.com/floci-io/floci/2.7.0/README.md"
+    },
+    {
+      "title": "Docker guide to listing running containers, images and ports",
+      "url": "https://docs.docker.com/reference/cli/docker/container/ls/"
+    },
+    {
+      "title": "Docker guide to published ports and network access",
+      "url": "https://docs.docker.com/engine/network/port-publishing/"
+    },
+    {
+      "title": "Floci advisory on the separate ECS task flaw",
+      "url": "https://github.com/floci-io/floci/security/advisories/GHSA-cmfq-vr7g-28v7"
+    },
+    {
+      "title": "Floci advisory on privileged EC2 instance containers",
+      "url": "https://github.com/floci-io/floci/security/advisories/GHSA-j5cm-7h8m-6gm3"
+    },
+    {
+      "title": "CISA #StopRansomware Guide, incident response checklist",
+      "url": "https://www.cisa.gov/stopransomware/ransomware-guide"
+    },
+    {
+      "title": "CIRCL mentions for CVE-2026-156316, checked 21 Dec 2026",
+      "url": "https://vulnerability.circl.lu/api/sighting/?vuln_id=cve-2026-156316&date_from=1970-01-01"
+    },
+    {
+      "title": "CISA Known Exploited Vulnerabilities catalog, checked 21 Dec 2026",
+      "url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json"
+    },
+    {
+      "title": "Floci release history",
+      "url": "https://github.com/floci-io/floci/releases"
+    },
+    {
+      "title": "Floci security support policy",
+      "url": "https://raw.githubusercontent.com/floci-io/floci/2.7.0/SECURITY.md"
+    },
+    {
+      "title": "Floci fix commit compared with the 2.7.0 tag",
+      "url": "https://api.github.com/repos/floci-io/floci/compare/33ecf85ec4cc06cd023856b9864d94d74db67e20...2.7.0"
+    },
+    {
+      "title": "Floci pull request for the CodeBuild and ECS fixes",
+      "url": "https://api.github.com/repos/floci-io/floci/pulls/10641"
+    },
+    {
+      "title": "Floci release history, including the 2.2.0 and 2.7.0 fixes",
+      "url": "https://raw.githubusercontent.com/floci-io/floci/2.7.0/CHANGELOG.md"
+    },
+    {
+      "title": "Floci 2.6.0, how identity checks handle unsigned requests",
+      "url": "https://raw.githubusercontent.com/floci-io/floci/2.6.0/docs/services/iam.md"
+    },
+    {
+      "title": "Floci 2.7.0, what signature validation checks",
+      "url": "https://raw.githubusercontent.com/floci-io/floci/2.7.0/docs/configuration/multi-account.md"
+    },
+    {
+      "title": "Floci advisory on requests that skipped identity checks",
+      "url": "https://github.com/floci-io/floci/security/advisories/GHSA-cm9m-f478-64f7"
+    },
+    {
+      "title": "Floci advisory on files exposed in CodeBuild output",
+      "url": "https://github.com/floci-io/floci/security/advisories/GHSA-4hjc-ww34-35c4"
+    },
+    {
+      "title": "Floci advisory on host file access through Lambda hot reload",
+      "url": "https://github.com/floci-io/floci/security/advisories/GHSA-jvv3-hmpf-c8qj"
+    },
+    {
+      "title": "Floci advisory on S3 Select queries",
+      "url": "https://github.com/floci-io/floci/security/advisories/GHSA-97qq-qwfq-76fx"
+    },
+    {
+      "title": "Floci limits the host directories available to Lambda hot reload",
+      "url": "https://api.github.com/repos/floci-io/floci/commits/3e60bf464d94917b92544b587302896784b77fec"
+    },
+    {
+      "title": "Floci change to reject unsigned management calls when enforcing identity policies",
+      "url": "https://api.github.com/repos/floci-io/floci/commits/c26f782ea8b57f4d485f668ddce1d3a6a4402d3b"
+    },
+    {
+      "title": "Floci fix for new EC2 containers and handling of existing instances",
+      "url": "https://api.github.com/repos/floci-io/floci/commits/1e6e931ccda4d1841b4c90e378ba27b11dbe465e"
+    },
+    {
+      "title": "Floci 2.7.0, exceptions to identity policy checks",
+      "url": "https://raw.githubusercontent.com/floci-io/floci/2.7.0/docs/services/iam.md"
+    },
+    {
+      "title": "Floci 2.6.0, when builds can run under the project’s service role",
+      "url": "https://raw.githubusercontent.com/floci-io/floci/2.6.0/docs/services/codebuild.md"
+    }
+  ]
+}
