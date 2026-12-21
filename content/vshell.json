@@ -1,0 +1,212 @@
+{
+  "slug": "vshell",
+  "name": "VShell",
+  "aliases": [
+    "tenda",
+    "ac18",
+    "dcn",
+    "dcme-720",
+    "vshell backdoor",
+    "m12-agent",
+    "router",
+    "gateway"
+  ],
+  "cves": [
+    "CVE-2023-30135",
+    "CVE-2025-9387"
+  ],
+  "product": "Tenda AC18, DCN DCME-720",
+  "disclosed": "2023-05-05",
+  "news": "2026-12-17",
+  "updated": "2026-12-21",
+  "verdict": "now",
+  "tile_line": "Attackers put backdoors on Tenda AC18 and DCN DCME-720.",
+  "tldr": "Attackers used flaws in Tenda AC18 routers and DCN DCME-720 gateways to install backdoors. Take management panels off the internet now, check for compromise and replace devices if you cannot confirm a fix.",
+  "summary": "FortiGuard Labs saw attackers target the DCN gateway first, then switch to the Tenda router. A startup script can download the malware again after a reboot. FortiGuard says the same Tenda flaw affects other AC models, including routers on CISA’s exploited list.",
+  "status": {
+    "exploit": "none",
+    "exploit_unverified": true,
+    "attacks": "seen",
+    "mitigation_only": true,
+    "kev": null,
+    "scare": 3.6,
+    "ongoing_unconfirmed": true
+  },
+  "status_cite": {
+    "exploit": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "attacks": [
+      1
+    ],
+    "kev": [
+      6
+    ]
+  },
+  "affected": [
+    {
+      "label": "Check your device model",
+      "text": "The campaign report names two models, the Tenda AC18 router and the DCN DCME-720 gateway. If a provider manages your device, ask for its model and firmware history. For other Tenda AC routers, check the separate warning below even if your model is outside this campaign report.",
+      "cite": [
+        1,
+        2,
+        3,
+        6
+      ]
+    },
+    {
+      "label": "Check the firmware you ran, including before any upgrade",
+      "text": "FortiGuard names Tenda AC18 `v15.03.05.19(6318_)_cn` and DCN DCME-720 `9.1.5.11`. We could not verify the full affected ranges. If you ran a different build, ask the vendor whether it was vulnerable before ruling it out.",
+      "cite": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "label": "Check who could reach the web management panel",
+      "text": "Check past and current access from the internet and from untrusted users on internal networks. A panel that is private now may have been accessible before. If you cannot reconstruct past access, we recommend checking for compromise anyway.",
+      "cite": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    }
+  ],
+  "do": [
+    {
+      "label": "Restrict management access now",
+      "text": "Keep both web management panels off the internet. We recommend allowing access only from a trusted management network. If you cannot restrict access, take the device out of service. Check for compromise even if you have since closed the panel.",
+      "cite": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "label": "Look for signs before rebooting",
+      "text": "Check network logs for `snowgirl[.]zki[.]lol`, `ingest[.]zki[.]lol` and `5[.]161[.]217[.]124`. FortiGuard recommends blocking them. Ask your administrator or provider to check `/etc/rc.local` for unexpected entries that fetch `canary.sh`. We recommend saving logs and startup settings before a reboot. A clean check cannot rule out compromise.",
+      "cite": [
+        1,
+        7
+      ]
+    },
+    {
+      "label": "If you find signs of a break-in",
+      "text": "Isolate the device and preserve the evidence. We recommend having your provider or response team check other systems for suspicious activity and rebuild the device from trusted firmware or replace it. Reinstalling the same vulnerable build leaves the original flaw open.",
+      "cite": [
+        1,
+        7
+      ]
+    },
+    {
+      "label": "Get a verified fix or retire the device",
+      "text": "We could not verify a fixed release for either model. The public download pages we could read did not show a fix for these builds. Ask the vendor which update fixes the flaw on your hardware. If the vendor cannot confirm one, we recommend replacing the device with a supported model before reconnecting.",
+      "cite": [
+        1,
+        2,
+        3,
+        8,
+        9
+      ]
+    },
+    {
+      "label": "Other Tenda AC routers need a separate check",
+      "text": "FortiGuard says the same flaw affects many Tenda AC models. On 3 Nov 2021, CISA listed CVE-2018-14558 for AC7, AC9 and AC10 and CVE-2020-10987 for AC15. Check your model with Tenda and restrict management access. The report does not name those models as targets of this campaign. Login requirements can differ.",
+      "cite": [
+        1,
+        6
+      ]
+    },
+    {
+      "label": "Tenda AC18 (CVE-2023-30135)",
+      "text": "An attacker can make the router run commands. NIST and CISA rate the attack as requiring no account. The CVE record dates to 5 May 2023. FortiGuard reported attacks on 17 Dec 2026.",
+      "cite": [
+        1,
+        2,
+        4
+      ]
+    },
+    {
+      "label": "DCN DCME-720 (CVE-2025-9387)",
+      "text": "This separate flaw lets attackers run commands through the gateway’s web management panel. VulDB says they need limited privileges. NIST says they need none. Treat a reachable panel as at risk even if it asks for a password. The CVE record dates to 24 Aug 2025. VulDB says the vendor did not respond during disclosure.",
+      "cite": [
+        1,
+        3,
+        5
+      ]
+    },
+    {
+      "label": "What FortiGuard observed",
+      "text": "In October, FortiGuard saw attacks targeting Vietnam, Brazil, India, South Africa and Indonesia. The downloader selected a backdoor by processor type. It delivered VShell on several platforms and m12-agent on MIPS devices. VShell can run commands and access files.",
+      "cite": [
+        1
+      ]
+    },
+    {
+      "label": "What is public",
+      "text": "VulDB reports a public exploit for the DCN flaw. NIST tags the same third-party AC18 reference as both “Exploit” and “Patch”. That does not identify a vendor fix. We did not verify working downloadable code for either device. FortiGuard observed attacks using both flaws even though neither campaign CVE appeared in CISA’s 18 Dec 2026 catalog.",
+      "cite": [
+        1,
+        2,
+        3,
+        4,
+        6
+      ]
+    }
+  ],
+  "versions_skip": "No fixed firmware release verified for either device.",
+  "changes": [
+    {
+      "date": "2026-12-21",
+      "text": "Published."
+    }
+  ],
+  "sources": [
+    {
+      "title": "FortiGuard Labs, Vincent Li, 17 Dec 2026, attacks, affected builds and indicators",
+      "url": "https://www.fortinet.com/blog/threat-research/from-edge-device-to-backdoor-inside-multi-architecture-vshell-campaign"
+    },
+    {
+      "title": "MITRE and CISA, Tenda AC18 vulnerability and privileges",
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2023-30135"
+    },
+    {
+      "title": "VulDB, DCN DCME-720 vulnerability and public exploit report",
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2025-9387"
+    },
+    {
+      "title": "NIST National Vulnerability Database, Tenda AC18 assessment",
+      "url": "https://services.nvd.nist.gov/rest/json/cves/2.0?cveId=CVE-2023-30135"
+    },
+    {
+      "title": "NIST National Vulnerability Database, differing DCN privilege assessments",
+      "url": "https://services.nvd.nist.gov/rest/json/cves/2.0?cveId=CVE-2025-9387"
+    },
+    {
+      "title": "CISA Known Exploited Vulnerabilities catalog, checked 21 Dec 2026",
+      "url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json"
+    },
+    {
+      "title": "CISA #StopRansomware Guide, general advice on isolation, evidence and recovery",
+      "url": "https://www.cisa.gov/stopransomware/ransomware-guide"
+    },
+    {
+      "title": "Tenda firmware download center, checked 21 Dec 2026",
+      "url": "https://www.tendacn.com/download?urlFlag=B104"
+    },
+    {
+      "title": "DCN software downloads, checked 21 Dec 2026 (Chinese)",
+      "url": "https://dcnetworks.com.cn/ruanjian.html"
+    }
+  ]
+}

@@ -294,6 +294,33 @@ class EvidenceLabels(unittest.TestCase):
         self.assertIn(("attacks", label), build.feed_entries([self.page], weeks=False)[0]["tags"])
         self.assertTrue(build.index_row(self.page)["attempts_only"])
 
+    def test_suspected_use_names_only_the_implicated_cve(self):
+        page = json.loads((build.ROOT / "content/keycloak-broker.json").read_text())
+        cve = "CVE-2026-127227"
+        label = f"Use of {cve} suspected, unconfirmed"
+        self.assertIn(label, build.checklist(page))
+        self.assertNotIn("no confirmed compromise", build.checklist(page))
+        self.assertEqual(build.page_data(page)["attacks_label"], label)
+        with tempfile.TemporaryDirectory() as tmp, patch.object(build, "OUT", Path(tmp)):
+            build.write_feed([page], "", "CVEs", "Reports", weeks=False)
+            rss = (Path(tmp) / "feed.xml").read_text()
+            item = json.loads((Path(tmp) / "feed.json").read_text())["items"][0]
+        self.assertIn(label, rss)
+        self.assertIn(label, item["tags"])
+        for row in (item["_tldrcve"], build.index_row(page)):
+            self.assertEqual(row["suspected_use"], cve)
+            self.assertEqual(row["attacks_label"], label)
+            self.assertEqual(row["attacks"], "none")
+            self.assertNotIn("suspected_attempts", row)
+
+    def test_suspected_use_rejects_unknown_ids_and_conflicts(self):
+        page = json.loads((build.ROOT / "content/keycloak-broker.json").read_text())
+        for change in ({"suspected_use": "CVE-2025-9387"}, {"suspected_use": True},
+                       {"attacks": "seen"}, {"attempts_only": True},
+                       {"suspected_attempts": True}, {"attack_reported": True}):
+            with self.subTest(change=change), patch.dict(page["status"], change):
+                self.assertTrue(any("suspected_use" in w for w in build.editor_checks([page])))
+
     def test_suspected_attempts_are_distinct_from_observed_probes(self):
         self.page["status"].update(attacks="none", suspected_attempts=True)
         label = "Suspected attempts, no confirmed compromise"
@@ -444,6 +471,20 @@ class EvidenceLabels(unittest.TestCase):
         self.assertNotIn(other.lower(), build.ahead_items([event]).lower())
         del self.page["status"]["kev"]["cves"]
         self.assertIn("On CISA's exploited list", html.unescape(build.checklist(self.page)))
+
+    def test_hardening_when_current_attack_activity_is_unknown(self):
+        self.page["status"].update(mitigation_only=True, ongoing_unconfirmed=True)
+        self.assertEqual(build.zone_for(self.page)[1], "Attacks observed. Apply the hardening steps now.")
+        self.assertTrue(build.index_row(self.page)["ongoing_unconfirmed"])
+        self.assertIn("No vendor fix has been verified.", build.how_page())
+        del self.page["status"]["ongoing_unconfirmed"]
+        self.assertEqual(build.zone_for(self.page)[1], "Attacks are under way. Apply the hardening steps now.")
+
+    def test_ongoing_unconfirmed_requires_observed_attacks_and_hardening(self):
+        page = json.loads((build.ROOT / "content/vshell.json").read_text())
+        for change in ({"attacks": "none"}, {"mitigation_only": False}):
+            with self.subTest(change=change), patch.dict(page["status"], change):
+                self.assertTrue(any("ongoing_unconfirmed" in w for w in build.editor_checks([page])))
 
     def test_hardening_until_a_patch_is_available(self):
         self.page["advisory_id"] = "MISA-2026-0015"
