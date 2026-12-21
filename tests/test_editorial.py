@@ -503,6 +503,20 @@ class Cards(unittest.TestCase):
 
 
 class WeeklyReviews(unittest.TestCase):
+    def test_weekly_search_distinguishes_coverage_from_catalog(self):
+        for wk in build.WEEKS:
+            with self.subTest(week=wk["week"]):
+                page = build.week_page(wk, [])
+                if wk.get("kev_review"):
+                    self.assertIn('placeholder="Search site coverage"', page)
+                    self.assertIn('>Search site coverage</label>', page)
+                    self.assertIn('href="#kev-entries"', page)
+                    self.assertEqual(page.count('id="kev-entries"'), 1)
+                    self.assertNotIn("Nothing this week matches", page)
+                else:
+                    self.assertNotIn("#kev-entries", page)
+                    self.assertIn("Nothing this week matches", page)
+
     def test_week_50_chart_and_card_use_the_same_entries(self):
         wk = next(w for w in build.WEEKS if w["week"] == "2026-W50")
         pages = [json.loads(p.read_text()) for p in build.CONTENT.glob("*.json")]

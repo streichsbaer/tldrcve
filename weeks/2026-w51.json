@@ -1,0 +1,296 @@
+{
+  "week": "2026-W51",
+  "tldr": "CISA added 37 flaws to its Known Exploited Vulnerabilities catalog in four days, up from 12 in Week 50. Check MiCollab, MiVoice Business SVI, Barracuda email gateways and Drupal sites for missing fixes and break-ins, even if you patched in November.",
+  "intro": "CISA listed 37 flaws from 15 to 18 Dec, up from 12 in [Week 50](/week/2026-w50/). The catalog gave 21 of them weekend due dates. Eight more, all affecting MiCollab, have a listed due date of Monday, 21 Dec.",
+  "sources": [
+    {
+      "title": "CISA’s KEV catalog, 18 Dec 2026",
+      "url": "https://github.com/cisagov/kev-data/blob/b1ef00331a9d0310564b42d15796615e02b73a28/known_exploited_vulnerabilities.json"
+    },
+    {
+      "title": "How CISA sets federal deadlines",
+      "url": "https://www.cisa.gov/news-events/directives/bod-26-04-implementation-guidance-prioritizing-security-updates-based-risk"
+    },
+    {
+      "title": "Mitel’s 17 Dec update",
+      "url": "https://www.mitel.com/support/security-advisories/mitel-product-security-advisory-misa-2026-0015"
+    },
+    {
+      "title": "Mitel’s November patch",
+      "url": "https://www.mitel.com/support/security-advisories/mitel-product-security-advisory-misa-2026-0012"
+    },
+    {
+      "title": "Barracuda’s 18 Dec guidance",
+      "url": "https://trust.barracuda.com/security/cve-2026-151754"
+    },
+    {
+      "title": "Drupal’s 16 Dec advisory",
+      "url": "https://www.drupal.org/sa-core-2026-020"
+    },
+    {
+      "title": "CISA’s federal response rules",
+      "url": "https://www.cisa.gov/news-events/directives/bod-26-04-prioritizing-security-updates-based-risk"
+    },
+    {
+      "title": "Drupal’s installer checks",
+      "url": "https://www.drupal.org/docs/administering-a-drupal-site/security-in-drupal/checking-whether-your-site-was-compromised-through-the-installer"
+    },
+    {
+      "title": "Acronis SEC-12765",
+      "url": "https://security-advisory.acronis.com/advisories/SEC-12765"
+    },
+    {
+      "title": "Acronis SEC-12778",
+      "url": "https://security-advisory.acronis.com/advisories/SEC-12778"
+    }
+  ],
+  "kev_review": {
+    "headline": "CISA added 37 exploited flaws in 4 days",
+    "event": "Wednesday’s 22 additions",
+    "after": "2026-12-16",
+    "caption": "The latest catalog we found on 20 Dec was dated 18 Dec. The chart shows when CISA added each flaw. US federal civilian agencies calculate deadlines for each system. Their clock can start before listing, and some systems also require forensic triage.",
+    "comparison": "CISA listed 18 due dates for Saturday, 19 Dec, and three for Sunday, 20 Dec. The federal clock starts at listing or when the agency identifies the flaw on a system and updates both required dashboards, whichever comes first.",
+    "priorities": [
+      {
+        "label": "[Mitel](/mitel-hardening/)",
+        "text": "Mitel confirmed attacks on eight of the 15 flaws it fixed. The [November patch](/mitel-micollab/) leaves all eight open. One lets someone who knows an active conference call ID run commands without signing in. Save evidence if possible, then upgrade affected MiCollab systems to 10.3 HF1 (10.3.0.105) or later. A different flaw also affects MiVoice Business SVI. Upgrade affected systems to R2.1.0.9-6 or later. Check for a break-in. Review KB000129466 with your Mitel partner even after upgrading. If the upgrade must wait, apply the hardening measures for your setup now. They can disrupt service."
+      },
+      {
+        "label": "[Barracuda](/barracuda-esg/)",
+        "text": "On Email Security Gateways, save volatile evidence and logs before changes if possible. Restrict web access to trusted networks. Upgrade 9.1.x and earlier to 9.4.0.033. On 9.2.x through 9.4.x, including after an upgrade, verify BNSF-40690 and apply it manually now if missing. Check for a break-in even after patching. Barracuda’s 18 Dec advisory lists IP addresses to check against your logs."
+      },
+      {
+        "label": "[Drupal installer](/drupal-installer/)",
+        "text": "If anyone could reach the installer remotely at any point since 18 Nov, block access and check for a takeover before running database updates. If you find signs of a break-in, follow Drupal’s recovery guidance. Install fixed core code and run pending database updates after the checks. Already ran them? Follow Drupal’s checks for updated sites and compare with a backup from before 18 Nov."
+      },
+      {
+        "label": "[Drupal](/drupal-jsonapi/)",
+        "text": "If you use the core JSON:API module on an affected release, update Drupal now. Move 11.0 through 11.3 sites to 11.4.15. Update 11.4 to 11.4.15, 11.5.0 to 11.5.1 and 12.0.0 to 12.0.1. On Drupal 10, install 10.6.24 and plan a move to a supported release. Drupal Steward offers only partial protection. If the update must wait, check which apps need the module before temporarily uninstalling it. Check separate fixes for add-ons such as JSON:API Resources."
+      }
+    ],
+    "entries": [
+      {
+        "cve": "CVE-2026-142119",
+        "product": "ONLYOFFICE Workspace",
+        "added": "2026-12-15",
+        "due": "2026-12-18"
+      },
+      {
+        "cve": "CVE-2026-123903",
+        "product": "VMware vCenter Server",
+        "added": "2026-12-15",
+        "due": "2026-12-18"
+      },
+      {
+        "cve": "CVE-2025-46337",
+        "product": "ADOdb",
+        "added": "2026-12-16",
+        "due": "2026-12-19"
+      },
+      {
+        "cve": "CVE-2025-54249",
+        "product": "Adobe Experience Manager",
+        "added": "2026-12-16",
+        "due": "2026-12-30"
+      },
+      {
+        "cve": "CVE-2024-38474",
+        "product": "Apache HTTP Server",
+        "added": "2026-12-16",
+        "due": "2026-12-19"
+      },
+      {
+        "cve": "CVE-2023-45648",
+        "product": "Apache Tomcat",
+        "added": "2026-12-16",
+        "due": "2026-12-19"
+      },
+      {
+        "cve": "CVE-2022-26771",
+        "product": "Apple (multiple products)",
+        "added": "2026-12-16",
+        "due": "2026-12-19"
+      },
+      {
+        "cve": "CVE-2022-32793",
+        "product": "Apple (multiple products)",
+        "added": "2026-12-16",
+        "due": "2026-12-19"
+      },
+      {
+        "cve": "CVE-2024-37152",
+        "product": "Argo CD",
+        "added": "2026-12-16",
+        "due": "2026-12-19"
+      },
+      {
+        "cve": "CVE-2024-3157",
+        "product": "Chromium",
+        "added": "2026-12-16",
+        "due": "2026-12-30"
+      },
+      {
+        "cve": "CVE-2026-131524",
+        "product": "Cisco Secure Firewall ASA and FTD",
+        "added": "2026-12-16",
+        "due": "2026-12-19"
+      },
+      {
+        "cve": "CVE-2026-86934",
+        "product": "Claris FileMaker Server",
+        "added": "2026-12-16",
+        "due": "2026-12-19"
+      },
+      {
+        "cve": "CVE-2026-41225",
+        "product": "F5 BIG-IP",
+        "added": "2026-12-16",
+        "due": "2026-12-19"
+      },
+      {
+        "cve": "CVE-2026-142383",
+        "product": "Fortinet FortiWeb",
+        "added": "2026-12-16",
+        "due": "2026-12-19"
+      },
+      {
+        "cve": "CVE-2025-4123",
+        "product": "Grafana",
+        "added": "2026-12-16",
+        "due": "2026-12-30"
+      },
+      {
+        "cve": "CVE-2024-25608",
+        "product": "Liferay Portal and DXP",
+        "added": "2026-12-16",
+        "due": "2026-12-30"
+      },
+      {
+        "cve": "CVE-2025-4388",
+        "product": "Liferay Portal and DXP",
+        "added": "2026-12-16",
+        "due": "2026-12-19"
+      },
+      {
+        "cve": "CVE-2025-4576",
+        "product": "Liferay Portal and DXP",
+        "added": "2026-12-16",
+        "due": "2026-12-19"
+      },
+      {
+        "cve": "CVE-2026-145705",
+        "product": "Microsoft Windows",
+        "added": "2026-12-16",
+        "due": "2026-12-19"
+      },
+      {
+        "cve": "CVE-2025-29927",
+        "product": "Next.js",
+        "added": "2026-12-16",
+        "due": "2026-12-19"
+      },
+      {
+        "cve": "CVE-2026-120017",
+        "product": "SAP NetWeaver AS ABAP and ABAP Platform",
+        "added": "2026-12-16",
+        "due": "2026-12-19"
+      },
+      {
+        "cve": "CVE-2026-58072",
+        "product": "Veeam Service Provider Console",
+        "added": "2026-12-16",
+        "due": "2026-12-19"
+      },
+      {
+        "cve": "CVE-2026-58073",
+        "product": "Veeam Service Provider Console",
+        "added": "2026-12-16",
+        "due": "2026-12-19"
+      },
+      {
+        "cve": "CVE-2022-0342",
+        "product": "Zyxel firewalls",
+        "added": "2026-12-16",
+        "due": "2026-12-19"
+      },
+      {
+        "cve": "CVE-2026-151754",
+        "product": "Barracuda Email Security Gateway",
+        "added": "2026-12-17",
+        "due": "2026-12-20"
+      },
+      {
+        "cve": "CVE-2026-154269",
+        "product": "Drupal Core",
+        "added": "2026-12-17",
+        "due": "2026-12-20"
+      },
+      {
+        "cve": "CVE-2026-133146",
+        "product": "PingAM",
+        "added": "2026-12-17",
+        "due": "2026-12-20"
+      },
+      {
+        "cve": "CVE-2026-152070",
+        "product": "Acronis Backup plugin for cPanel & WHM",
+        "added": "2026-12-18",
+        "due": "2027-01-01"
+      },
+      {
+        "cve": "CVE-2026-152079",
+        "product": "Acronis Backup plugin for cPanel & WHM",
+        "added": "2026-12-18",
+        "due": "2027-01-01"
+      },
+      {
+        "cve": "CVE-2026-146857",
+        "product": "Mitel MiCollab",
+        "added": "2026-12-18",
+        "due": "2026-12-21"
+      },
+      {
+        "cve": "CVE-2026-146859",
+        "product": "Mitel MiCollab",
+        "added": "2026-12-18",
+        "due": "2026-12-21"
+      },
+      {
+        "cve": "CVE-2026-146879",
+        "product": "Mitel MiCollab",
+        "added": "2026-12-18",
+        "due": "2026-12-21"
+      },
+      {
+        "cve": "CVE-2026-146888",
+        "product": "Mitel MiCollab",
+        "added": "2026-12-18",
+        "due": "2026-12-21"
+      },
+      {
+        "cve": "CVE-2026-155111",
+        "product": "Mitel MiCollab",
+        "added": "2026-12-18",
+        "due": "2026-12-21"
+      },
+      {
+        "cve": "CVE-2026-155112",
+        "product": "Mitel MiCollab",
+        "added": "2026-12-18",
+        "due": "2026-12-21"
+      },
+      {
+        "cve": "CVE-2026-155117",
+        "product": "Mitel MiCollab",
+        "added": "2026-12-18",
+        "due": "2026-12-21"
+      },
+      {
+        "cve": "CVE-2026-146868",
+        "product": "Mitel MiCollab and MiVoice Business SVI",
+        "added": "2026-12-18",
+        "due": "2026-12-21"
+      }
+    ]
+  }
+}
