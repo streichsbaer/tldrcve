@@ -1,0 +1,264 @@
+{
+  "updated": "2026-12-22",
+  "verdict": "if",
+  "changes": [
+    {
+      "date": "2026-12-22",
+      "text": "Published."
+    }
+  ],
+  "slug": "bricksforge",
+  "name": "Bricksforge",
+  "product": "Bricksforge",
+  "aliases": [
+    "bricks forge",
+    "bricks builder",
+    "wordpress",
+    "pro forms",
+    "3d model",
+    "zip upload",
+    "remote code execution"
+  ],
+  "orgs": [
+    {
+      "name": "Bricksforge",
+      "url": "https://bricksforge.io/"
+    }
+  ],
+  "cves": [
+    "CVE-2026-147724"
+  ],
+  "ghsa": [
+    "GHSA-hmgr-qxf6-vpmx"
+  ],
+  "disclosed": "2026-12-21",
+  "news": "2026-12-22",
+  "tile_line": "A public ZIP upload can let visitors run code.",
+  "tldr": "Visitors can run code without a login on WordPress sites where Bricksforge unpacks public ZIP uploads and the server runs PHP there. Reports of attack attempts are unconfirmed. Update to 4.1.1 and check earlier uploads.",
+  "summary": "For the no-login attack in CVE-2026-147724, Wordfence describes a public Pro Form that saves ZIP files to the Media Library. Bricksforge’s 3D Model feature can unpack other files alongside a model. We would check upload settings even on sites that display no models.",
+  "status": {
+    "exploit": "none",
+    "exploit_search_limited": true,
+    "attacks": "none",
+    "suspected_attempts": true,
+    "kev": null,
+    "no_login": true,
+    "scare": 2.8
+  },
+  "status_cite": {
+    "exploit": [
+      2,
+      3,
+      10,
+      12
+    ],
+    "attacks": [
+      9,
+      10,
+      2
+    ],
+    "kev": [
+      17,
+      11
+    ],
+    "no_login": [
+      2,
+      3
+    ]
+  },
+  "affected": [
+    {
+      "label": "You ran Bricksforge 4.1.0 or earlier",
+      "text": "These four checks cover the reported way to run code without logging in. On a trusted installation, check the version under Plugins > Installed Plugins or use the WP-CLI command below. On multisite, select each site with `--url` and check network-wide activations too. If you suspect a break-in, use trusted deployment records instead. Check earlier versions in those records even if you have updated.",
+      "cite": [
+        1,
+        2,
+        5,
+        6,
+        7,
+        8
+      ],
+      "cmd": "wp plugin list"
+    },
+    {
+      "label": "Visitors could add a ZIP file to the Media Library",
+      "text": "Check File fields in public Pro Forms. Allowed File Types defaults to the WordPress setting, and WordPress lists ZIP by default. Upload to Media Library defaults to off. Verify what the site actually accepted and saved, including through other upload tools. If visitors could not create ZIP attachments without signing in, this no-login route does not apply.",
+      "cite": [
+        2,
+        4,
+        13,
+        16
+      ]
+    },
+    {
+      "label": "Bricksforge could unpack the file",
+      "text": "Check Bricks > Bricksforge > Elements for 3D Model. Wordfence says the plugin checks new ZIP attachments when WordPress creates them. We could not verify which module settings prevent extraction on older versions. If unsure, update.",
+      "cite": [
+        2,
+        5,
+        13,
+        14
+      ]
+    },
+    {
+      "label": "The server allowed PHP in the public model folder",
+      "text": "Ask your host whether visitors could reach files under `wp-content/uploads/bricksforge/models/` over the web and whether the server would run PHP there. Both are needed for the reported code execution. Update even if your host blocks PHP there. That restriction can limit code execution but still leave the site open to unwanted uploads.",
+      "cite": [
+        1,
+        2,
+        3
+      ]
+    }
+  ],
+  "do": [
+    {
+      "label": "Update Bricksforge to 4.1.1",
+      "text": "Bricksforge recommends updating every site. If WordPress offers the update, install it there. You can also get it from your Bricksforge customer dashboard. Verify the installed version on each site. If you cannot update yet, we recommend deactivating the plugin.",
+      "cite": [
+        1,
+        2,
+        3,
+        5,
+        6,
+        15
+      ],
+      "versions": [
+        "bricksforge"
+      ]
+    },
+    {
+      "label": "Review who can upload files",
+      "text": "We would also check accounts with media upload rights. Wordfence says the plugin checks any new ZIP attachment, so a signed-in user might trigger the same extraction. We could not verify that route separately. Ask your host to keep PHP execution blocked in the uploads folder.",
+      "cite": [
+        2,
+        13
+      ]
+    },
+    {
+      "label": "Look for files left behind",
+      "text": "If you ran an affected version, we recommend checking earlier uploads under `wp-content/uploads/bricksforge/models/` and its subfolders. If you ran a version before 3.1.8.10, check the entire uploads folder for unexpected files because Patchstack reports exploitation of a separate upload flaw, CVE-2026-85097. Look for unexpected scripts and requests to those files in web logs. Do not open suspect files in a browser. An update alone cannot tell you whether someone already ran code.",
+      "cite": [
+        2,
+        3,
+        8,
+        18,
+        19
+      ]
+    },
+    {
+      "label": "If you find signs of a break-in",
+      "text": "Preserve logs and a copy of the site. Ask your host to help investigate, check for unfamiliar administrators and restore from a known clean backup if needed. Apply the fix before reopening. Reset affected passwords from a clean device and change them again after cleanup.",
+      "cite": [
+        8,
+        1
+      ]
+    },
+    {
+      "label": "What the reports establish",
+      "text": "In the excerpt we saw, WindowsFAQ attributed attempted attacks to Wordfence. We could not confirm attempts or a break-in. We found no working public exploit in the sources checked. CISA’s live catalog search returned no entry for this CVE on 22 Dec 2026. The downloadable catalog was dated 18 Dec 2026.",
+      "cite": [
+        9,
+        10,
+        11,
+        17,
+        2,
+        3,
+        12,
+        15
+      ]
+    },
+    {
+      "label": "How we checked the fix",
+      "text": "Bricksforge released a security update on 16 Dec 2026 without naming the flaw. Wordfence lists disclosure on 21 Dec and affected versions through 4.1.0. Patchstack and WPScan identify 4.1.1 as the fix. WPScan marks its entry unverified. We could not inspect the patch. The CVE record appeared on 22 Dec.",
+      "cite": [
+        1,
+        2,
+        3,
+        15
+      ]
+    }
+  ],
+  "fixed_in": {
+    "bricksforge": {
+      "4.1": "4.1.1"
+    }
+  },
+  "sources": [
+    {
+      "title": "Bricksforge changelog, security update 4.1.1 on 16 Dec 2026",
+      "url": "https://bricksforge.io/version-changelog"
+    },
+    {
+      "title": "Wordfence CVE record, affected versions, conditions and disclosure dates",
+      "url": "https://www.cve.org/CVERecord?id=CVE-2026-147724"
+    },
+    {
+      "title": "WPScan, fix in 4.1.1 and verification status",
+      "url": "https://wpscan.com/vulnerability/9222bae8-2a81-4b87-a5a8-78c03099286a/"
+    },
+    {
+      "title": "Bricksforge, Pro Forms file types and Media Library settings",
+      "url": "https://docs.bricksforge.io/en/elements/pro-forms/"
+    },
+    {
+      "title": "Bricksforge, customer downloads and module settings",
+      "url": "https://docs.bricksforge.io/en/getting-started/"
+    },
+    {
+      "title": "WordPress, check, update and deactivate plugins",
+      "url": "https://wordpress.org/documentation/article/manage-plugins/"
+    },
+    {
+      "title": "WordPress command line, plugin list and multisite checks",
+      "url": "https://developer.wordpress.org/cli/commands/plugin/list/"
+    },
+    {
+      "title": "WordPress, recovering a hacked site",
+      "url": "https://wordpress.org/documentation/article/faq-my-site-was-hacked/"
+    },
+    {
+      "title": "WindowsFAQ, excerpt reporting attempted attacks in German",
+      "url": "https://mastodon.social/@windowsfaq/117829132451892617"
+    },
+    {
+      "title": "CIRCL, reports and sightings",
+      "url": "https://vulnerability.circl.lu/vuln/cve-2026-147724"
+    },
+    {
+      "title": "CISA, Known Exploited Vulnerabilities catalog dated 18 Dec 2026",
+      "url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json"
+    },
+    {
+      "title": "GitHub advisory, Wordfence disclosure and references",
+      "url": "https://github.com/advisories/GHSA-hmgr-qxf6-vpmx"
+    },
+    {
+      "title": "WordPress, when an attachment triggers plugin code",
+      "url": "https://developer.wordpress.org/reference/hooks/add_attachment/"
+    },
+    {
+      "title": "Bricksforge, 3D Model archives",
+      "url": "https://docs.bricksforge.io/en/elements/3d-model/"
+    },
+    {
+      "title": "Patchstack, CVE-2026-147724 patched in 4.1.1",
+      "url": "https://patchstack.com/database/wordpress/plugin/bricksforge/vulnerability/wordpress-bricksforge-plugin-4-1-0-unauthenticated-arbitrary-file-upload-to-remote-code-execution-vulnerability"
+    },
+    {
+      "title": "WordPress, default file types including ZIP",
+      "url": "https://developer.wordpress.org/reference/functions/wp_get_mime_types/"
+    },
+    {
+      "title": "CISA, catalog search for CVE-2026-147724, checked 22 Dec 2026",
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-147724"
+    },
+    {
+      "title": "Patchstack, reported exploitation of the separate upload flaw fixed in 3.1.8.10",
+      "url": "https://patchstack.com/database/wordpress/plugin/bricksforge/vulnerability/wordpress-bricksforge-plugin-3-1-8-9-unauthenticated-arbitrary-file-upload-via-temporaryfileuploads-parameter-vulnerability"
+    },
+    {
+      "title": "Wordfence CVE record, earlier form upload flaw CVE-2026-85097",
+      "url": "https://www.cve.org/CVERecord?id=CVE-2026-85097"
+    }
+  ]
+}

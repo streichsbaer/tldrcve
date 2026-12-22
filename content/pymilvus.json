@@ -1,0 +1,285 @@
+{
+  "updated": "2026-12-22",
+  "verdict": "if",
+  "changes": [
+    {
+      "date": "2026-12-22",
+      "text": "Published."
+    }
+  ],
+  "slug": "pymilvus",
+  "kind": "incident",
+  "versions_skip": "The indexes delisted both builds. Version 3.0.5 predates the compromise and is a recovery option for compatible deployments.",
+  "name": "PyMilvus",
+  "product": "PyMilvus",
+  "aliases": [
+    "milvus",
+    "python",
+    "pypi",
+    "testpypi",
+    "zilliz",
+    "3.0.6",
+    "3.1.0rc122",
+    "sre-ci-robot"
+  ],
+  "orgs": [
+    {
+      "name": "Milvus",
+      "url": "https://github.com/milvus-io/pymilvus"
+    }
+  ],
+  "cves": [],
+  "disclosed": "2026-12-22",
+  "tile_line": "3.0.6 and 3.1.0rc122 carried a credential stealer.",
+  "tldr": "PyMilvus 3.0.6 and the test build 3.1.0rc122 ran a credential stealer on import. A bug appears to have stopped it sending secrets. Rebuild affected environments and replace credentials the code could read if it ran.",
+  "summary": "The compromised builds of the Milvus Python client disappeared from PyPI and TestPyPI. On 22 Dec 2026, Upwind reported that direct download links for 3.0.6 still worked, so a lockfile could reinstall it. No successful theft has been confirmed.",
+  "incident": {
+    "checks": {
+      "confirmed": {
+        "state": "yes",
+        "cite": [
+          1,
+          2,
+          3
+        ]
+      },
+      "taken": {
+        "state": "possible",
+        "cite": [
+          2,
+          4
+        ]
+      },
+      "reach": {
+        "state": "yes",
+        "cite": [
+          1,
+          2,
+          5
+        ]
+      },
+      "entry": {
+        "state": "part",
+        "cite": [
+          1,
+          2,
+          6,
+          7
+        ]
+      },
+      "contained": {
+        "state": "unknown",
+        "cite": [
+          2,
+          3,
+          4,
+          8
+        ]
+      }
+    }
+  },
+  "root_cause": {
+    "tags": [
+      "supply-chain"
+    ],
+    "text": "The project’s automation account pushed the change straight to the main branch. An earlier pull request closed without merging. The official release workflow then published the compromised code to PyPI. How someone gained access to that account remains unknown.",
+    "cite": [
+      1,
+      2,
+      6,
+      7,
+      9
+    ]
+  },
+  "timeline": [
+    {
+      "date": "2026-12-22",
+      "who": "record",
+      "text": "Someone used the project’s automation account to push the code to the master branch at 07:06 UTC. The account triggered workflows that published 3.1.0rc122 to TestPyPI at 07:07 and 3.0.6 to PyPI at 07:24.",
+      "cite": [
+        1,
+        7
+      ]
+    },
+    {
+      "date": "2026-12-22",
+      "who": "record",
+      "text": "A commit removed the malicious code from the branch at 07:25 UTC. Upwind puts the removal of 3.0.6 from the PyPI index between 07:50 and 07:59 UTC. The researchers also reported that the project restored the branch to its earlier state.",
+      "cite": [
+        1,
+        9
+      ]
+    },
+    {
+      "date": "2026-12-22",
+      "who": "record",
+      "text": "The project confirmed that both releases were off the indexes. It said it replaced the automation account’s credentials and now requires a designated maintainer to approve publication to PyPI.",
+      "cite": [
+        3,
+        8
+      ]
+    }
+  ],
+  "status": {
+    "exploit": "none",
+    "attacks": "seen",
+    "kev": null,
+    "scare": 2.8
+  },
+  "status_cite": {
+    "exploit": [
+      1,
+      2
+    ],
+    "attacks": [
+      1,
+      2,
+      3
+    ],
+    "kev": [
+      10
+    ]
+  },
+  "affected": [
+    {
+      "label": "A compromised copy reached one of your environments",
+      "text": "Look for PyMilvus 3.0.6 from PyPI or 3.1.0rc122 from TestPyPI. Both wheels and both source archives carried the code. An installed version, an earlier installation log or a matching file hash can each identify a compromised copy. A clean environment now cannot rule out exposure in an earlier test job or a separate Git build. Finding a copy does not prove Python imported it. The command below reads package metadata without importing PyMilvus. Run it in each environment you trust. If you suspect a break-in, inspect the metadata from a clean system. The Milvus database server has separate version numbers.",
+      "cite": [
+        1,
+        2,
+        4,
+        6,
+        9,
+        11,
+        12,
+        13
+      ],
+      "cmd": "pip show pymilvus"
+    }
+  ],
+  "do": [
+    {
+      "label": "Block both builds and fix lockfiles first",
+      "text": "Stop affected jobs. Preserve logs and package metadata, then purge both releases from mirrors and caches. Replace affected version pins, direct download links and file hashes in lockfiles with ones from a trusted release before rebuilding. Upwind reported that direct links could bypass removal from the index. We did not test those links.",
+      "cite": [
+        1,
+        2,
+        4
+      ]
+    },
+    {
+      "label": "Check earlier builds and indirect dependencies",
+      "text": "Review earlier test jobs, lockfiles, installation logs and container images. Upwind says the version ranges in `langchain-milvus` and `milvus-haystack` allowed 3.0.6 as an indirect dependency. A lockfile entry alone cannot tell you whether the package was installed. Check the job logs for what actually ran.",
+      "cite": [
+        1,
+        2,
+        4
+      ]
+    },
+    {
+      "label": "Check the file itself, including in Git builds",
+      "text": "Upwind found the same file in all four archives. Compare the SHA-256 hash of each copy of `pymilvus/__init__.py` with `4a15afd2e627763b22d9ccba980d8a48a32ed7169dad4df7148dab0f1e5b8bef`. A match identifies the compromised file. A different hash cannot rule out a modified copy. Git history alone can mislead because the code appeared under different commits and was later removed.",
+      "cite": [
+        1,
+        4,
+        6,
+        9
+      ]
+    },
+    {
+      "label": "Rebuild environments and images",
+      "text": "For compatible 3.0 deployments, pin `pymilvus` to 3.0.5. Socket verified that it lacks this payload. Upwind found unreleased 3.1 code in 3.0.6, so check that your application works with the earlier client. Test the rebuilt application against your Milvus server before restarting jobs.",
+      "cite": [
+        1,
+        2,
+        5,
+        12,
+        14
+      ]
+    },
+    {
+      "label": "Find where Python imported the package",
+      "text": "Importing PyMilvus started the code in the background, even without a database call. Check indirect imports in applications and tests. Look in outbound network and proxy logs from 07:02 UTC on 22 Dec 2026 for `131[.]162[.]125[.]176`, especially port 8080 and the path `/collect`. Investigate any match. A quiet log cannot rule out execution.",
+      "cite": [
+        1,
+        2,
+        4
+      ]
+    },
+    {
+      "label": "Replace secrets if an import was possible",
+      "text": "From a clean machine, revoke and replace credentials available to those processes, starting with production access. Check cloud keys, Git tokens, AI coding tools, environment variables and secrets in shell history. Review account activity for unfamiliar sign-ins, code changes and API use. This is a precaution even if you find no outbound traffic.",
+      "cite": [
+        1,
+        2,
+        4
+      ]
+    },
+    {
+      "label": "Why theft remains unconfirmed",
+      "text": "Socket found that an error interrupted collection before the network request. Upwind tested the code as shipped with a simulated network destination. None of 120 runs reached the send step. Those tests covered the file shared by both releases. The researchers could not see what the attacker’s server received.",
+      "cite": [
+        2,
+        4
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "Upwind report to PyMilvus, affected files, hashes, timing and recovery",
+      "url": "https://github.com/milvus-io/pymilvus/issues/4037"
+    },
+    {
+      "title": "Socket, analysis of 3.0.6, import behavior and response",
+      "url": "https://socket.dev/blog/pymilvus-compromise"
+    },
+    {
+      "title": "PyMilvus, confirmation of both removals",
+      "url": "https://github.com/milvus-io/pymilvus/issues/4037#issuecomment-7942447802"
+    },
+    {
+      "title": "Upwind, tests and limits for both releases",
+      "url": "https://github.com/milvus-io/pymilvus/issues/4037#issuecomment-7943235910"
+    },
+    {
+      "title": "Python Package Index, PyMilvus release history",
+      "url": "https://pypi.org/project/pymilvus/"
+    },
+    {
+      "title": "PyMilvus, closed pull request 4035",
+      "url": "https://github.com/milvus-io/pymilvus/pull/4035"
+    },
+    {
+      "title": "PyMilvus publication workflow for the affected commit",
+      "url": "https://github.com/milvus-io/pymilvus/actions/runs/50999741587"
+    },
+    {
+      "title": "PyMilvus, credential rotation and release approvals",
+      "url": "https://github.com/milvus-io/pymilvus/issues/4037#issuecomment-7944853594"
+    },
+    {
+      "title": "PyMilvus, revert on 22 Dec",
+      "url": "https://github.com/milvus-io/pymilvus/commit/09a2cecfb39b3c4a2feaddaa0f9140b494142998"
+    },
+    {
+      "title": "CISA, Known Exploited Vulnerabilities catalog",
+      "url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json"
+    },
+    {
+      "title": "pip, showing installed package information",
+      "url": "https://pip.pypa.io/en/stable/cli/pip_show/"
+    },
+    {
+      "title": "Milvus, Python client and server compatibility",
+      "url": "https://milvus.io/docs/install-pymilvus.md"
+    },
+    {
+      "title": "Python Packaging Authority, reading installed package metadata",
+      "url": "https://packaging.python.org/en/latest/specifications/recording-installed-packages/"
+    },
+    {
+      "title": "PyMilvus 3.0.5 release notes",
+      "url": "https://github.com/milvus-io/pymilvus/releases/tag/v3.0.5"
+    }
+  ]
+}
