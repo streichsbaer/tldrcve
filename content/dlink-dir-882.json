@@ -1,0 +1,198 @@
+{
+  "slug": "dlink-dir-882",
+  "name": "D-Link DIR-882",
+  "product": "D-Link DIR-882",
+  "orgs": [
+    {
+      "name": "D-Link",
+      "url": "https://www.dlink.com/"
+    }
+  ],
+  "aliases": [
+    "dlink",
+    "dir-882",
+    "dir882",
+    "tr-069",
+    "cwmp",
+    "ac2600"
+  ],
+  "cves": [
+    "CVE-2026-156833"
+  ],
+  "ghsa": [
+    "GHSA-6252-fhx2-m4hg"
+  ],
+  "disclosed": "2026-12-21",
+  "news": "2026-12-22",
+  "updated": "2026-12-22",
+  "changes": [
+    {
+      "date": "2026-12-22",
+      "text": "Published."
+    }
+  ],
+  "versions_skip": "D-Link US and Canada list the router as unsupported. No verified firmware fix for this flaw.",
+  "verdict": "now",
+  "tile_line": "TR-069 on 4.0.1 could crash or allow code execution.",
+  "tldr": "On a DIR-882 running 4.0.1, an attacker who can reach the TR-069 management service could crash it or possibly run code without logging in. We found no confirmed attacks or fix. Check regional support and replace unsupported routers.",
+  "summary": "Internet providers can use TR-069 to manage routers. VulDB reports public exploit code, but we could not verify that it works or that the service is reachable by default. D-Link US and Canada recommend replacing every DIR-882, regardless of its settings.",
+  "status": {
+    "exploit": "none",
+    "exploit_unverified": true,
+    "attacks": "none",
+    "no_login": true,
+    "mitigation_only": true,
+    "kev": null,
+    "scare": 2.8
+  },
+  "status_cite": {
+    "exploit": [
+      1,
+      10
+    ],
+    "attacks": [
+      1,
+      7,
+      8,
+      9
+    ],
+    "no_login": [
+      1
+    ],
+    "kev": [
+      9,
+      8
+    ]
+  },
+  "affected": [
+    {
+      "label": "Your DIR-882 runs affected firmware",
+      "text": "VulDB names 4.0.1, a build in D-Link’s Russian archive. In the 4.0.1 interface, open System > Firmware Update and read Current firmware version. Other builds, including the 1.30 series in the US and Germany, remain unverified for this flaw. Do not assume they are safe. If the menus differ, check your revision and region with D-Link or your provider.",
+      "cite": [
+        1,
+        2,
+        3,
+        4,
+        12
+      ]
+    },
+    {
+      "label": "A request can reach the TR-069 client",
+      "text": "Open Advanced > TR-069 Client to check whether the service is enabled. Ask your provider who can reach it and whether it accepts management requests over UDP. Advanced > Remote Access controls the web interface separately. We could not verify which settings block this flaw.",
+      "cite": [
+        1,
+        2,
+        3,
+        5
+      ]
+    }
+  ],
+  "do": [
+    {
+      "label": "Replace an unsupported DIR-882",
+      "text": "D-Link US and Canada say support has ended for all DIR-882 revisions and recommend replacement. If your provider supplied the router, ask for a supported model. Outside the US and Canada, confirm support with your regional D-Link office. Use only firmware for your exact region and hardware revision.",
+      "cite": [
+        2,
+        6
+      ]
+    },
+    {
+      "label": "Limit management access",
+      "text": "Ask your provider to disable TR-069 if unnecessary or restrict who can reach it. Leave provider-managed settings to them. If you manage the router yourself and know you do not need TR-069, turn off Enable TR-069 client under Advanced > TR-069 Client. This is a precaution. We could not verify that the switch blocks the flaw.",
+      "cite": [
+        1,
+        2,
+        3,
+        5
+      ]
+    },
+    {
+      "label": "Check web access separately",
+      "text": "Turn off internet access to the web admin page if you do not need it. Use a strong, unique administrator password. A researcher who examined Russian firmware 4.0.1 reported that someone who can reach the web interface might run code without logging in. The researcher did not test a live device, and D-Link did not independently confirm this finding. Blocking web access alone does not tell you whether TR-069 is reachable.",
+      "cite": [
+        2,
+        3,
+        6
+      ]
+    },
+    {
+      "label": "What a remote request could do",
+      "text": "VulDB reports a stack buffer overflow in the TR-069 client. MITRE says this type of error can crash a service or let an attacker run code. Those are possible consequences. We could not verify either outcome on a physical DIR-882. VulDB dates disclosure to 21 Dec 2026. The CVE record appeared on 22 Dec.",
+      "cite": [
+        1,
+        7,
+        10,
+        11
+      ]
+    },
+    {
+      "label": "Why replace an unsupported router",
+      "text": "D-Link’s 21 Dec 2026 notice says unsupported models will receive no new firmware. It lists the DIR-882 in a separate report about TR-069 diagnostics. That issue requires control of management traffic, the ability to interfere with it or administrator access to configure the service. The notice’s transport security findings do not establish that all DIR-882 builds are affected. Replace an unsupported router even if TR-069 is off.",
+      "cite": [
+        1,
+        2,
+        6
+      ]
+    },
+    {
+      "label": "What we checked for attacks",
+      "text": "We found no confirmed attacks using CVE-2026-156833. CISA’s catalog search returned no entry on 22 Dec 2026. The downloadable edition was dated 18 Dec, before disclosure.",
+      "cite": [
+        1,
+        7,
+        8,
+        9
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "VulDB CVE record, firmware 4.0.1, remote attack and public exploit report",
+      "url": "https://www.cve.org/CVERecord?id=CVE-2026-156833"
+    },
+    {
+      "title": "D-Link US and Canada, end of support, regional differences and replacement advice",
+      "url": "https://supportannouncement.us.dlink.com/security/publication.aspx?name=SAP10527"
+    },
+    {
+      "title": "D-Link DIR-882 4.0.1 manual, pages 228, 262 and 268, management and firmware checks",
+      "url": "https://ftp.dlink.ru/pub/Router/DIR-882/Description/DIR-882_A1_R1_User%20Manual_v.4.0.1_19.04.21_EN.pdf"
+    },
+    {
+      "title": "D-Link Russia, DIR-882 firmware archive",
+      "url": "https://ftp.dlink.ru/pub/Router/DIR-882/Firmware/"
+    },
+    {
+      "title": "Broadband Forum, TR-069, Annex G on management requests over UDP",
+      "url": "https://www.broadband-forum.org/pdfs/tr-069-1-6-1.pdf"
+    },
+    {
+      "title": "FBI, general precautions for routers past end of support",
+      "url": "https://www.ic3.gov/PSA/2025/PSA250507"
+    },
+    {
+      "title": "CIRCL, reports for CVE-2026-156833",
+      "url": "https://vulnerability.circl.lu/vuln/cve-2026-156833"
+    },
+    {
+      "title": "CISA, Known Exploited Vulnerabilities catalog",
+      "url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json"
+    },
+    {
+      "title": "CISA, live catalog search for CVE-2026-156833, checked 22 Dec 2026",
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-156833"
+    },
+    {
+      "title": "GitHub advisory, affected component and exploit reference",
+      "url": "https://github.com/advisories/GHSA-6252-fhx2-m4hg"
+    },
+    {
+      "title": "MITRE, possible effects of stack buffer overflows, including crashes and code execution",
+      "url": "https://cwe.mitre.org/data/definitions/121.html"
+    },
+    {
+      "title": "D-Link Germany, DIR-882 revision A firmware archive",
+      "url": "https://ftp.dlink.de/dir/dir-882/driver_software/"
+    }
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "id": "zone-wallet",
+  "name": "ZONE Wallet",
+  "about": "Taiwan’s ZONE Wallet app for iPhone and Android. TWCERT/CC recommends 6.4.0 or later. The service is closing. Check the company’s notice before trying to recover assets.",
+  "feed": null,
+  "latest_from": [
+    "https://apps.apple.com/tw/app/id6470339289?l=en",
+    "https://play.google.com/store/apps/details?id=io.zonewallet&gl=tw&hl=en"
+  ],
+  "filter": "zone wallet",
+  "checked": "2026-12-22",
+  "lines": [
+    {
+      "line": "6.x",
+      "key": "6.x",
+      "latest": "6.4.1",
+      "note": "TWCERT/CC recommends 6.4.0 or later. Both Taiwan stores list 6.4.1."
+    }
+  ],
+  "older": "Update older copies before signing in. Check earlier account activity even if you already updated.",
+  "sources": [
+    {
+      "title": "TWCERT/CC, five ZONE Wallet flaws and update advice, 22 Dec 2026",
+      "url": "https://www.twcert.org.tw/en/cp-139-11610-6f174-2.html"
+    },
+    {
+      "title": "Apple App Store in Taiwan, ZONE Wallet for iPhone and version history",
+      "url": "https://apps.apple.com/tw/app/id6470339289?l=en"
+    },
+    {
+      "title": "Google Play in Taiwan, ZONE Wallet for Android",
+      "url": "https://play.google.com/store/apps/details?id=io.zonewallet&gl=tw&hl=en"
+    },
+    {
+      "title": "ZONE Wallet, closure and withdrawal deadline",
+      "url": "https://www.zonewallet.io/en"
+    },
+    {
+      "title": "ZONE Wallet, account access and refunds by customer level, in Chinese",
+      "url": "https://zonewallet.zendesk.com/hc/zh-tw/articles/18734158502159"
+    }
+  ]
+}
