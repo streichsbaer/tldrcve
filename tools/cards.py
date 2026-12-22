@@ -57,6 +57,7 @@ INCIDENT_TYPES = {
     "optimizely-malware": "Supply chain attack",
     "popup-maker": "Supply chain attack",
     "posthog-breach": "API key theft",
+    "pymilvus": "Supply chain attack",
     "q-dir-desktopok-trojan": "Supply chain attack",
     "quest-diagnostics-breach": "Patient data breach",
     "redis-cloud-breach": "Customer data breach",
