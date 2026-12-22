@@ -1,0 +1,51 @@
+{
+  "id": "khoj",
+  "name": "Khoj",
+  "about": "Updating the server image alone can leave Khoj’s remote desktop exposed. Apply the Khoj 2.0.0 Docker Compose changes and remove or recreate the old desktop container. Check that untrusted users can no longer reach it.",
+  "feed": "github:khoj-ai/khoj:major",
+  "latest_from": [
+    "https://github.com/khoj-ai/khoj/releases"
+  ],
+  "filter": "khoj",
+  "checked": "2026-12-22",
+  "lines": [
+    {
+      "line": "2.x",
+      "key": "2",
+      "latest": "2.0.0",
+      "released": "2026-12-20",
+      "note": "Use the updated Compose file. Leave the computer profile off unless needed."
+    }
+  ],
+  "older": "VulnCheck lists releases from 1.42.0 up to, but excluding, 2.0.0. The 2.0.0 desktop image still uses a built-in VNC password. Restrict remote desktop access even after upgrading.",
+  "sources": [
+    {
+      "title": "VulnCheck CVE record, affected range, disclosure date and impact",
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-156964"
+    },
+    {
+      "title": "Khoj fix, why the computer service needs no published VNC port",
+      "url": "https://github.com/khoj-ai/khoj/commit/1a98b6f946cbe01017842ad936d0e99262dbbd41"
+    },
+    {
+      "title": "Khoj 2.0.0 release notes, upgrade requirements and maintenance status",
+      "url": "https://github.com/khoj-ai/khoj/releases/tag/2.0.0"
+    },
+    {
+      "title": "Khoj 2.0.0 Compose file, computer profile and local port binding",
+      "url": "https://raw.githubusercontent.com/khoj-ai/khoj/2.0.0/docker-compose.yml"
+    },
+    {
+      "title": "Khoj 2.0.0 computer image recipe, VNC and operator privileges",
+      "url": "https://raw.githubusercontent.com/khoj-ai/khoj/2.0.0/computer.Dockerfile"
+    },
+    {
+      "title": "Docker Compose, recreating containers after a configuration change",
+      "url": "https://docs.docker.com/reference/cli/docker/compose/up/"
+    },
+    {
+      "title": "Khoj releases",
+      "url": "https://github.com/khoj-ai/khoj/releases"
+    }
+  ]
+}
