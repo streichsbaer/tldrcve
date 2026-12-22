@@ -1,0 +1,290 @@
+{
+  "slug": "zone-wallet",
+  "name": "ZONE Wallet",
+  "product": "ZONE Wallet",
+  "orgs": [
+    {
+      "name": "ZONE Wallet",
+      "url": "https://www.zonewallet.io/en"
+    }
+  ],
+  "aliases": [
+    "zonewallet",
+    "zone wallet app",
+    "TVN-202612013",
+    "biometric verification"
+  ],
+  "cves": [
+    "CVE-2026-157039",
+    "CVE-2026-157037",
+    "CVE-2026-157038"
+  ],
+  "ghsa": [
+    "GHSA-hqx4-2x4m-7vj5",
+    "GHSA-wqpg-6h94-349g",
+    "GHSA-95jq-rc2j-rg8p"
+  ],
+  "disclosed": "2026-12-22",
+  "news": "2026-12-22",
+  "updated": "2026-12-22",
+  "changes": [
+    {
+      "date": "2026-12-22",
+      "text": "Published."
+    }
+  ],
+  "verdict": "if",
+  "tile_line": "Attackers could take over accounts without a login.",
+  "tldr": "Three flaws in Taiwan’s ZONE Wallet app could let outsiders change security settings or take over accounts. We found no confirmed attacks. Even if you stopped trading, update to 6.4.0 or later before signing in and check your records.",
+  "summary": "ZONE Wallet set a withdrawal deadline of 21 Dec 2026, a day before Taiwan’s computer emergency response team published its warning. The company planned to keep only login and record lookup available. We could not verify which functions still work.",
+  "status": {
+    "exploit": "none",
+    "attacks": "none",
+    "kev": null,
+    "no_login": true,
+    "scare": 2.8,
+    "exploit_search_limited": true
+  },
+  "status_cite": {
+    "exploit": [
+      1,
+      10,
+      11,
+      12
+    ],
+    "attacks": [
+      1,
+      10,
+      11,
+      12,
+      13
+    ],
+    "kev": [
+      13,
+      18,
+      19,
+      20
+    ],
+    "no_login": [
+      1,
+      2,
+      3,
+      4
+    ]
+  },
+  "affected": [
+    {
+      "label": "Your account was with Taiwan’s ZONE Wallet",
+      "text": "Check the app publisher, ZONE Wallet Taiwan Co., Ltd. These three flaws concern accounts on its cryptocurrency service. Taiwan’s response team, TWCERT/CC, rates all three flaws as exploitable without any action on your part.",
+      "cite": [
+        1,
+        2,
+        3,
+        4,
+        7,
+        8
+      ]
+    },
+    {
+      "label": "Your account existed while vulnerable versions were in use",
+      "text": "TWCERT/CC lists app versions through 5.20.0. Its individual CVE records stop at 5.19.0. Treat 5.20.0 as affected. We could not verify the versions between 5.20.0 and 6.4.0 or whether exposure depended on the app installed on your phone. Check your app history against the release dates below if you can. Even if you stopped using the app, review past activity.",
+      "cite": [
+        1,
+        2,
+        3,
+        4,
+        14
+      ]
+    }
+  ],
+  "do": [
+    {
+      "label": "Update before signing in",
+      "text": "TWCERT/CC recommends 6.4.0 or later. The App Store and Google Play in Taiwan both listed 6.4.1 on 22 Dec 2026. Update every copy, including on old phones. If you cannot update, use the contact details in ZONE Wallet’s closure notice instead of signing in.",
+      "cite": [
+        1,
+        5,
+        6,
+        7,
+        8,
+        16
+      ],
+      "versions": [
+        "zone-wallet"
+      ]
+    },
+    {
+      "label": "Check for earlier access",
+      "text": "An update cannot rule out a past takeover. Review the transactions, linked accounts and security settings you can see. If the app shows a bank account for your refund, check that it is yours. Ask ZONE Wallet’s official support team about records you cannot see, changes you did not make or lost access.",
+      "cite": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        9
+      ]
+    },
+    {
+      "label": "Compare your iPhone app history",
+      "text": "Apple’s Taiwan store lists 5.20.0 on 3 Sep 2026 and 5.21.0 on 17 Sep. It lists 6.0.0 on 5 Oct, 6.3 on 13 Nov, 6.4 on 26 Nov and 6.4.1 on 13 Dec. These iPhone release dates cannot tell you when you installed an update or whether your account was safe. We could not verify the Android release history.",
+      "cite": [
+        1,
+        7,
+        8
+      ]
+    },
+    {
+      "label": "Check whether your refund arrived",
+      "text": "ZONE Wallet’s homepage describes automatic payouts without mentioning a customer level. Its detailed notice limits them to Level 3 and above. From 21 Dec 2026, the company planned to convert those customers’ crypto to Taiwan dollars and pay their linked bank accounts. Check your bank statement. If you are below Level 3 or a payment is missing, contact the refund team through the closure notice.",
+      "cite": [
+        5,
+        6,
+        15
+      ]
+    },
+    {
+      "label": "Verify the refund contact yourself",
+      "text": "Open ZONE Wallet’s website yourself. The closure notice lists zonewalletrefund@gmail.com for refunds. The site lists service@zonewallet.io for general support. Check the full address on the site before writing. Deposits stopped on 14 Dec 2026. Do not send money to recover a balance or share passwords or verification codes.",
+      "cite": [
+        5,
+        6,
+        9,
+        15
+      ]
+    },
+    {
+      "label": "If a bank transfer failed",
+      "text": "The notice says ZONE Wallet will hold the funds in a dedicated account. Its FAQ describes conversion to the stablecoin USDT and storage in a separate wallet. Ask the refund team how it holds your balance and how to recover it. A missing transfer alone does not establish theft.",
+      "cite": [
+        6
+      ]
+    },
+    {
+      "label": "What an attacker could change",
+      "text": "Without logging in, an attacker could impersonate a user and replace biometric verification data to take over an account (CVE-2026-157039). Changing account links could also allow takeover (CVE-2026-157037). A third flaw could allow changes to security settings (CVE-2026-157038). The reports do not say whether the account links include bank details. We found no evidence of stolen biometric data or redirected refunds.",
+      "cite": [
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "label": "What else the update covers",
+      "text": "TWCERT/CC also lists two separate issues through 5.19.0. Someone with the device could read credentials from logs. Excess requests could slow the service. The same update advice covers all five flaws. An OffSeq alert said there was no patch for the biometric flaw. We follow TWCERT/CC because its advisory and the three CVE records for the identity flaws explicitly recommend 6.4.0 or later.",
+      "cite": [
+        1,
+        2,
+        3,
+        4,
+        14,
+        17
+      ]
+    },
+    {
+      "label": "What the evidence shows",
+      "text": "CIRCL lists Sploitus entries for both takeover flaws. The entries show titles and scores. They do not establish that code is available. We found no confirmed attacks. CISA’s catalog search returned no match for these three flaws on 22 Dec 2026. The downloadable edition was dated 18 Dec, before disclosure.",
+      "cite": [
+        1,
+        2,
+        3,
+        10,
+        11,
+        12,
+        13,
+        18,
+        19,
+        20
+      ]
+    }
+  ],
+  "fixed_in": {
+    "zone-wallet": {
+      "6.x": "6.4.0"
+    }
+  },
+  "sources": [
+    {
+      "title": "TWCERT/CC, five ZONE Wallet flaws and update advice, 22 Dec 2026",
+      "url": "https://www.twcert.org.tw/en/cp-139-11610-6f174-2.html"
+    },
+    {
+      "title": "TWCERT/CC, biometric verification and account takeover",
+      "url": "https://www.cve.org/CVERecord?id=CVE-2026-157039"
+    },
+    {
+      "title": "TWCERT/CC, changes to account links",
+      "url": "https://www.cve.org/CVERecord?id=CVE-2026-157037"
+    },
+    {
+      "title": "TWCERT/CC, changes to security settings",
+      "url": "https://www.cve.org/CVERecord?id=CVE-2026-157038"
+    },
+    {
+      "title": "ZONE Wallet, closure and withdrawal deadline",
+      "url": "https://www.zonewallet.io/en"
+    },
+    {
+      "title": "ZONE Wallet, account access and refunds by customer level, in Chinese",
+      "url": "https://zonewallet.zendesk.com/hc/zh-tw/articles/18734158502159"
+    },
+    {
+      "title": "Apple App Store in Taiwan, ZONE Wallet for iPhone and version history",
+      "url": "https://apps.apple.com/tw/app/id6470339289?l=en"
+    },
+    {
+      "title": "Google Play in Taiwan, ZONE Wallet for Android",
+      "url": "https://play.google.com/store/apps/details?id=io.zonewallet&gl=tw&hl=en"
+    },
+    {
+      "title": "ZONE Wallet, how to spot impersonation and verify messages, in Chinese",
+      "url": "https://zonewallet.zendesk.com/hc/zh-tw/articles/14922589589519"
+    },
+    {
+      "title": "CIRCL, reports for CVE-2026-157039",
+      "url": "https://vulnerability.circl.lu/vuln/cve-2026-157039"
+    },
+    {
+      "title": "CIRCL, reports for CVE-2026-157037",
+      "url": "https://vulnerability.circl.lu/vuln/cve-2026-157037"
+    },
+    {
+      "title": "CIRCL, reports for CVE-2026-157038",
+      "url": "https://vulnerability.circl.lu/vuln/cve-2026-157038"
+    },
+    {
+      "title": "CISA, Known Exploited Vulnerabilities catalog",
+      "url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json"
+    },
+    {
+      "title": "TWCERT/CC, original advisory and affected versions in Chinese",
+      "url": "https://www.twcert.org.tw/tw/cp-132-11609-8cdb1-1.html"
+    },
+    {
+      "title": "ZONE Wallet, restrictions after the withdrawal deadline, in Chinese",
+      "url": "https://www.zonewallet.io/"
+    },
+    {
+      "title": "Google Play, how to check for Android app updates",
+      "url": "https://support.google.com/googleplay/answer/113412?hl=en"
+    },
+    {
+      "title": "OffSeq, report on the biometric flaw",
+      "url": "https://infosec.exchange/@offseq/117827727235075570"
+    },
+    {
+      "title": "CISA, CVE-2026-157039 lookup",
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-157039"
+    },
+    {
+      "title": "CISA, CVE-2026-157037 lookup",
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-157037"
+    },
+    {
+      "title": "CISA, CVE-2026-157038 lookup",
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-157038"
+    }
+  ]
+}

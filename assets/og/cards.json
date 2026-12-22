@@ -26,12 +26,13 @@
   "cisco-vpn": "af48ba6f4d3c3bb5",
   "cisco-vpn-login": "27b1aeeed4decdea",
   "citrix-netscaler": "582a2548783f1429",
-  "cves": "48a6402e1d4b07e1",
-  "default": "6717e009dcca489a",
+  "cves": "1bbdc54f592da6ac",
+  "default": "ddf9227c0855b4ee",
   "deloitte-breach": "de7924b6444dd9c0",
   "dirty-wrap": "b64751a3226ece33",
   "django-2026-12-02": "86a2bb89a830ece2",
   "dlink-dir-868l": "d8481cc4038ff5ea",
+  "dlink-dir-882": "37efdbe9d8704dde",
   "docker-sandboxes-kit-swap": "e5b55e83c3a998a0",
   "dropbear-ecdsa": "d7af7b5d9b13eae8",
   "drupal-installer": "1b643df3164c9889",
@@ -243,6 +244,7 @@
   "versions/wechat-android": "cf2b973b885b8f8d",
   "versions/wordpress": "bae7d49a5240f5ed",
   "versions/wp-rocket": "dfb8b5f6315ff1b1",
+  "versions/zone-wallet": "a8f17ad103e91c41",
   "vite-dev-server": "d5fc2639ebe67d24",
   "vmsa-2026-0011": "95d961616d9fe98b",
   "vshell": "05d6539a8b53c46f",
@@ -256,5 +258,6 @@
   "whatsapp-nov-2026": "3ad9308115ef5340",
   "wordpress-7-1-5": "2c56b882cb4c7b0b",
   "wp-rocket-rce": "65814462fbe63b9f",
-  "yotpo-breach": "e144fc139ab0eb66"
+  "yotpo-breach": "e144fc139ab0eb66",
+  "zone-wallet": "5004ded575c9132e"
 }
