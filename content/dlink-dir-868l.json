@@ -1,0 +1,223 @@
+{
+  "slug": "dlink-dir-868l",
+  "name": "D-Link DIR-868L",
+  "product": "D-Link DIR-868L",
+  "aliases": [
+    "dlink",
+    "dir868l",
+    "dir-868l",
+    "ds-lite",
+    "dhcpv6",
+    "aftr",
+    "wireless ac1750"
+  ],
+  "orgs": [
+    {
+      "name": "D-Link",
+      "url": "https://www.dlink.com/"
+    }
+  ],
+  "cves": [
+    "CVE-2026-156590"
+  ],
+  "ghsa": [
+    "GHSA-xwq5-m9fx-rg62"
+  ],
+  "disclosed": "2026-12-21",
+  "news": "2026-12-22",
+  "updated": "2026-12-22",
+  "verdict": "now",
+  "tile_line": "A forged DS-Lite setting could allow router takeover.",
+  "tldr": "A forged DHCPv6 reply could let an attacker take over a DIR-868L without logging in. Turning off remote administration won’t help, and disabling automatic DS-Lite is an unverified workaround. D-Link UK lists the router as unsupported, so replace it.",
+  "summary": "VulDB names firmware 2.03B01 and 2.05B02. The researcher reports testing 2.05B02 in a lab, without a physical router. We found no verified fix or reported attacks in the sources we checked.",
+  "status": {
+    "exploit": "none",
+    "exploit_unverified": true,
+    "attacks": "none",
+    "no_login": true,
+    "mitigation_only": true,
+    "kev": null,
+    "scare": 3.1
+  },
+  "status_cite": {
+    "exploit": [
+      1,
+      2,
+      9
+    ],
+    "attacks": [
+      1,
+      2,
+      12,
+      13
+    ],
+    "no_login": [
+      1,
+      2
+    ],
+    "kev": [
+      12
+    ]
+  },
+  "affected": [
+    {
+      "label": "You use a DIR-868L with affected firmware",
+      "text": "Check the model and hardware revision. The researcher tested revision B1 firmware 2.05B02 in a lab. VulDB also lists 2.03B01. On the B1 interface, open Management, then Upgrade to see the firmware version and date. If the build number is missing, ask your provider or D-Link. We could not verify whether other builds have this flaw. Do not assume they are safe.",
+      "cite": [
+        1,
+        2,
+        4,
+        7,
+        14
+      ]
+    },
+    {
+      "label": "The router can receive a forged DHCPv6 reply",
+      "text": "VulDB rates this as a network attack. The researcher says the attacker must be able to supply or change the upstream DHCPv6 reply. That could be a compromised provider, someone along the connection or an unauthorized server on the same network segment as the router’s internet port. Knowing your public IP address alone is not enough.",
+      "cite": [
+        1,
+        2,
+        5
+      ]
+    }
+  ],
+  "do": [
+    {
+      "label": "Replace the unsupported router",
+      "text": "D-Link UK says support ended in 2020. Replace the DIR-868L even if you do not use DS-Lite. Ask your provider for a supported replacement. Changing the connection type yourself could cut off internet access.",
+      "cite": [
+        3,
+        4,
+        6
+      ]
+    },
+    {
+      "label": "Check the connection settings with your provider",
+      "text": "On B1, open Settings, then Internet. Look for DS-Lite with DS-Lite DHCPv6 selected. Dual-Stack Lite (DS-Lite) carries IPv4 traffic over IPv6. In automatic mode, the provider supplies the name of the other end of that connection. Ordinary IPv6 service alone does not establish exposure. Ask your provider before changing modes. We could not verify that disabling automatic DS-Lite prevents this attack.",
+      "cite": [
+        1,
+        2,
+        4,
+        5
+      ]
+    },
+    {
+      "label": "Why replace it even without DS-Lite?",
+      "text": "VulDB also reports a separate flaw in the DHCP service on DIR-868L B1 builds 203b01 and 203b03 (CVE-2025-14659). That report concerns a different component. It does not establish that 203b03 has the DS-Lite flaw.",
+      "cite": [
+        2,
+        15
+      ]
+    },
+    {
+      "label": "Why remote administration is a separate issue",
+      "text": "The flaw concerns settings the router receives from the network. It does not require access to the admin page. As a separate precaution, open Management, then Admin on B1. Clear Enable Remote Management and save the change. A new admin password cannot fix this flaw.",
+      "cite": [
+        1,
+        2,
+        4,
+        6
+      ]
+    },
+    {
+      "label": "If you suspect a break-in",
+      "text": "Watch for settings you did not change. Disconnect the router from the internet, preserve available logs and contact your provider from a trusted connection. On B1, open Management, then System Log to see whether the router sent logs to a server or email address. Check those copies. We recommend setting up the replacement from scratch and changing exposed passwords from a clean device.",
+      "cite": [
+        2,
+        4,
+        6,
+        11
+      ]
+    },
+    {
+      "label": "What the lab showed",
+      "text": "The researcher reports running commands with full administrator rights in a copy of the B1 firmware outside the router. VulDB reports a public exploit. The public files include a lab test. The researcher did not test a physical router. We could not verify a working exploit against a router.",
+      "cite": [
+        1,
+        2,
+        9
+      ]
+    },
+    {
+      "label": "What the dates mean",
+      "text": "D-Link Australia’s B1 archive lists 2.03B01. Its 2015 note mentions a security fix without identifying this issue. The researcher’s repository has commits dated 7 Dec 2026, but we could not establish when they became public. VulDB dates disclosure to 21 Dec and published the CVE record on 22 Dec. The CISA catalog we checked was dated 18 Dec. CIRCL’s sightings were mentions.",
+      "cite": [
+        1,
+        7,
+        8,
+        10,
+        12,
+        13
+      ]
+    }
+  ],
+  "versions_skip": "D-Link UK lists the DIR-868L as end of life. We could not verify a firmware fix.",
+  "sources": [
+    {
+      "title": "VulDB CVE record, firmware builds, network rating and disclosure timeline",
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-156590"
+    },
+    {
+      "title": "Researcher’s report, revision B1, lab testing and required network access",
+      "url": "https://raw.githubusercontent.com/Zimo-666/cves/main/d-link-dir-868l/01-dhcpv6-aftr-name-command-injection/README.md"
+    },
+    {
+      "title": "D-Link UK, DIR-868L end of life and support dates",
+      "url": "https://www.dlink.com/uk/en/products/dir-868l-wireless-ac1750-dual-band-gigabit-router"
+    },
+    {
+      "title": "D-Link DIR-868L B1 manual, pages 72, 80 and 117 to 120, DS-Lite, logs and management",
+      "url": "https://files.dlink.com.au/products/DIR-868L/REV_B/Manuals/DIR-868L_B1_Manual_v2.00(DI).pdf"
+    },
+    {
+      "title": "IETF RFC 6334, how a router learns the provider’s DS-Lite tunnel endpoint",
+      "url": "https://www.rfc-editor.org/rfc/rfc6334.txt"
+    },
+    {
+      "title": "FBI guidance on replacing unsupported routers and disabling remote management",
+      "url": "https://www.ic3.gov/PSA/2025/PSA250507"
+    },
+    {
+      "title": "D-Link Australia, revision B firmware archive",
+      "url": "https://files.dlink.com.au/products/DIR-868L/REV_B/Firmware/"
+    },
+    {
+      "title": "D-Link Australia, 2015 firmware release notes for revision B1",
+      "url": "https://files.dlink.com.au/products/DIR-868L/REV_B/Firmware/DIR-868L_FW_release_notes.txt"
+    },
+    {
+      "title": "Researcher’s public file listing, lab test and report",
+      "url": "https://api.github.com/repos/Zimo-666/cves/contents/d-link-dir-868l/01-dhcpv6-aftr-name-command-injection"
+    },
+    {
+      "title": "Researcher’s publication history, December commits",
+      "url": "https://api.github.com/repos/Zimo-666/cves/commits?path=d-link-dir-868l/01-dhcpv6-aftr-name-command-injection"
+    },
+    {
+      "title": "CISA incident response checklist, isolation, evidence and recovery",
+      "url": "https://www.cisa.gov/stopransomware/ransomware-guide"
+    },
+    {
+      "title": "CISA Known Exploited Vulnerabilities catalog, 18 Dec 2026 snapshot",
+      "url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json"
+    },
+    {
+      "title": "CIRCL Vulnerability-Lookup timeline and sightings for CVE-2026-156590",
+      "url": "https://vulnerability.circl.lu/api/vulnerability/cve-2026-156590/timeline"
+    },
+    {
+      "title": "GitHub Advisory Database, DIR-868L CVE and advisory ID",
+      "url": "https://github.com/advisories/GHSA-xwq5-m9fx-rg62"
+    },
+    {
+      "title": "VulDB, separate DHCP flaw in DIR-868L B1 firmware, CVE-2025-14659",
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2025-14659"
+    }
+  ],
+  "changes": [
+    {
+      "date": "2026-12-22",
+      "text": "Published."
+    }
+  ]
+}

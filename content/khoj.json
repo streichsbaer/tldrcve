@@ -1,0 +1,316 @@
+{
+  "slug": "khoj",
+  "name": "Khoj",
+  "product": "Khoj",
+  "aliases": [
+    "khoj-ai",
+    "khoj-computer",
+    "vnc",
+    "docker compose",
+    "computer operator"
+  ],
+  "orgs": [
+    {
+      "name": "Khoj",
+      "url": "https://github.com/khoj-ai/khoj"
+    }
+  ],
+  "cves": [
+    "CVE-2026-156964"
+  ],
+  "disclosed": "2026-12-17",
+  "news": "2026-12-21",
+  "updated": "2026-12-22",
+  "verdict": "if",
+  "tile_line": "A built-in password gives control of exposed desktops.",
+  "tldr": "Anyone who can reach Khoj’s remote desktop can use its built-in password to take over the container. They need no Khoj account or special exploit code. Block access, apply the 2.0.0 Compose changes and remove or recreate the old desktop container.",
+  "summary": "The old Compose file exposes the desktop by default even with the operator tool off. VulnCheck says attackers can reach other Khoj services but does not report a Docker host takeover. We found no confirmed attacks in the sources we checked.",
+  "status": {
+    "exploit": "none",
+    "attacks": "none",
+    "kev": null,
+    "scare": 2.9,
+    "exploit_unverified": true
+  },
+  "status_cite": {
+    "exploit": [
+      1,
+      2,
+      20
+    ],
+    "attacks": [
+      1,
+      2,
+      19,
+      20
+    ],
+    "kev": [
+      19
+    ]
+  },
+  "affected": [
+    {
+      "label": "You run Khoj’s computer container",
+      "text": "VulnCheck lists Khoj from 1.42.0 up to, but excluding, 2.0.0. The 1.41.0 Compose file had no computer service. The supplied Docker Compose file starts the computer service by default in 1.42.0, 1.42.10 and 2.0.0-beta.28. Turning off the operator tool in Khoj does not turn off the desktop. If you never ran the computer service, this flaw does not apply. Check older deployments too, even if you upgraded the server.",
+      "cite": [
+        1,
+        3,
+        4,
+        5,
+        9,
+        11,
+        22,
+        24,
+        25
+      ]
+    },
+    {
+      "label": "The desktop uses the built-in password",
+      "text": "Virtual Network Computing (VNC) is the desktop’s remote access service. Check whether your deployment replaces the built-in VNC password. It is separate from your Khoj login. Check the running image, the desktop user’s home directory, the active VNC settings and the mounted volumes. The Compose files use the `latest` image tag, so the Khoj version alone cannot tell you which image is running.",
+      "cite": [
+        1,
+        3,
+        4,
+        5,
+        6,
+        9,
+        10,
+        23,
+        26
+      ]
+    },
+    {
+      "label": "Someone else can reach the desktop",
+      "text": "Look for `khoj-computer` in the output below and check the PORTS column. This lists running containers on the selected Docker daemon. Check each host. Review stopped containers separately before restarting them. A mapping like `0.0.0.0:5900->5900/tcp` publishes the desktop on every IPv4 interface. Check IPv6, custom ports, firewall rules and access from other containers too. A bare `5900/tcp` does not show a published host port.",
+      "cite": [
+        3,
+        5,
+        12,
+        13,
+        15,
+        16,
+        21
+      ],
+      "cmd": "docker ps"
+    }
+  ],
+  "do": [
+    {
+      "label": "Block access and replace the old container",
+      "text": "Block untrusted access to VNC now. If you suspect a break-in, isolate the container and preserve evidence first. Upgrade to Khoj 2.0.0 or later and apply its `docker-compose.yml` changes. Stop and remove the old computer container or recreate it with restricted access. Verify that no exposed copy is still running. Updating the server image alone leaves the old port mapping in place.",
+      "cite": [
+        1,
+        7,
+        8,
+        9,
+        11,
+        14,
+        18
+      ],
+      "versions": [
+        "khoj"
+      ]
+    },
+    {
+      "label": "If you use the computer tool",
+      "text": "The 2.0.0 file starts the desktop only when selected, for example through the `computer` profile. When enabled, it binds the host port to `127.0.0.1`. We recommend removing the VNC port mapping entirely unless you need direct desktop access. Khoj controls the computer through Docker. Recreate the service with the new configuration and check the running ports again.",
+      "cite": [
+        7,
+        9,
+        11,
+        12,
+        14,
+        22
+      ]
+    },
+    {
+      "label": "Check who still has access",
+      "text": "Even without a published port, the host and other containers on the same Linux Docker bridge can reach the desktop by default. Keep untrusted workloads off the host and that network. Before Docker 28.0.0, machines on the same network segment could also reach ports published to localhost.",
+      "cite": [
+        10,
+        13,
+        15,
+        16
+      ]
+    },
+    {
+      "label": "Check the desktop and saved data separately",
+      "text": "The 1.42.0 and 1.42.10 image recipes put the VNC password file under `/home/operator`. The 2.0.0-beta.28 and 2.0.0 recipes use `/home/khoj` and still set a fixed password. All four Compose files mount the saved volume at `/home/operator`. A change there may leave the active password untouched. Volumes can survive container removal. Review retained data before reusing it.",
+      "cite": [
+        3,
+        4,
+        5,
+        6,
+        9,
+        10,
+        17,
+        23,
+        26
+      ]
+    },
+    {
+      "label": "Check your session key too",
+      "text": "Closing VNC leaves a separate risk in the old Compose files. Khoj 1.42.0, 1.42.10 and 2.0.0-beta.28 set the same default session key. Remove that default when upgrading. Khoj 2.0.0 rejects the old key and generates a new one if you have not set your own. Users of the old key will need to sign in again.",
+      "cite": [
+        3,
+        4,
+        5,
+        8,
+        9
+      ]
+    },
+    {
+      "label": "If the desktop was exposed",
+      "text": "Review past deployments and logs for unexpected access. Check the database and server on the same Compose network for changes. If you followed the operator guide, the server also has access to the Docker socket. If you suspect compromise, investigate the host too, rebuild affected systems from trusted sources and replace exposed credentials from a clean device.",
+      "cite": [
+        1,
+        3,
+        5,
+        9,
+        15,
+        18,
+        22
+      ]
+    },
+    {
+      "label": "What the exploit listing means",
+      "text": "CIRCL lists a Sploitus entry that claims an exploit. We could not verify working code. VulnCheck describes a normal VNC sign-in with the built-in password. It says an attacker can gain full control inside the container.",
+      "cite": [
+        1,
+        2,
+        10,
+        20
+      ]
+    },
+    {
+      "label": "What changed and when",
+      "text": "VulnCheck dates disclosure to 17 Dec 2026. Khoj released 2.0.0 on 20 Dec and is in maintenance mode. VulnCheck published its advisory on 21 Dec. The CISA catalog we checked was dated 18 Dec and predates the CVE record.",
+      "cite": [
+        1,
+        2,
+        8,
+        19
+      ]
+    }
+  ],
+  "fixed_in": {
+    "khoj": {
+      "2": "2.0.0"
+    }
+  },
+  "sources": [
+    {
+      "title": "VulnCheck CVE record, affected range, disclosure date and impact",
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-156964"
+    },
+    {
+      "title": "VulnCheck advisory, 21 Dec 2026, default remote desktop exposure",
+      "url": "https://www.vulncheck.com/advisories/khoj-1.42.0-before-2.0.0-insecure-default-configuration-via-exposed-vnc-service"
+    },
+    {
+      "title": "Khoj 1.42.0 Compose file, computer service and operator setting",
+      "url": "https://raw.githubusercontent.com/khoj-ai/khoj/1.42.0/docker-compose.yml"
+    },
+    {
+      "title": "Khoj 1.42.10 Compose file",
+      "url": "https://raw.githubusercontent.com/khoj-ai/khoj/1.42.10/docker-compose.yml"
+    },
+    {
+      "title": "Khoj 2.0.0-beta.28 Compose file",
+      "url": "https://raw.githubusercontent.com/khoj-ai/khoj/2.0.0-beta.28/docker-compose.yml"
+    },
+    {
+      "title": "Khoj beta.28 computer image recipe, VNC and operator privileges",
+      "url": "https://raw.githubusercontent.com/khoj-ai/khoj/2.0.0-beta.28/computer.Dockerfile"
+    },
+    {
+      "title": "Khoj fix, why the computer service needs no published VNC port",
+      "url": "https://github.com/khoj-ai/khoj/commit/1a98b6f946cbe01017842ad936d0e99262dbbd41"
+    },
+    {
+      "title": "Khoj 2.0.0 release notes, upgrade requirements and maintenance status",
+      "url": "https://github.com/khoj-ai/khoj/releases/tag/2.0.0"
+    },
+    {
+      "title": "Khoj 2.0.0 Compose file, computer profile and local port binding",
+      "url": "https://raw.githubusercontent.com/khoj-ai/khoj/2.0.0/docker-compose.yml"
+    },
+    {
+      "title": "Khoj 2.0.0 computer image recipe, VNC and operator privileges",
+      "url": "https://raw.githubusercontent.com/khoj-ai/khoj/2.0.0/computer.Dockerfile"
+    },
+    {
+      "title": "Docker Compose profiles, default startup and explicitly selected services",
+      "url": "https://docs.docker.com/compose/how-tos/profiles/"
+    },
+    {
+      "title": "Docker container listing, running containers and published ports",
+      "url": "https://docs.docker.com/reference/cli/docker/container/ls/"
+    },
+    {
+      "title": "Docker port publishing, loopback and the exception before Docker 28.0.0",
+      "url": "https://docs.docker.com/engine/network/port-publishing/"
+    },
+    {
+      "title": "Docker Compose, recreating containers after a configuration change",
+      "url": "https://docs.docker.com/reference/cli/docker/compose/up/"
+    },
+    {
+      "title": "Docker Compose networking, services on the default network",
+      "url": "https://docs.docker.com/compose/how-tos/networking/"
+    },
+    {
+      "title": "Docker bridge networks, access from the host and other containers",
+      "url": "https://docs.docker.com/engine/network/drivers/bridge/"
+    },
+    {
+      "title": "Docker volumes, data retained after a container is removed",
+      "url": "https://docs.docker.com/engine/storage/volumes/"
+    },
+    {
+      "title": "CISA incident response checklist, isolation, evidence and recovery",
+      "url": "https://www.cisa.gov/stopransomware/ransomware-guide"
+    },
+    {
+      "title": "CISA Known Exploited Vulnerabilities catalog, 18 Dec 2026 snapshot",
+      "url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json"
+    },
+    {
+      "title": "CIRCL Vulnerability-Lookup timeline and sightings for CVE-2026-156964",
+      "url": "https://vulnerability.circl.lu/api/vulnerability/cve-2026-156964/timeline"
+    },
+    {
+      "title": "Docker contexts, selecting a Docker daemon",
+      "url": "https://docs.docker.com/engine/manage-resources/contexts/"
+    },
+    {
+      "title": "Khoj operator guide, enabling the optional computer service",
+      "url": "https://raw.githubusercontent.com/khoj-ai/khoj/2.0.0/src/khoj/processor/operator/README.md"
+    },
+    {
+      "title": "Khoj 1.42.0 computer image recipe",
+      "url": "https://raw.githubusercontent.com/khoj-ai/khoj/1.42.0/computer.Dockerfile"
+    },
+    {
+      "title": "Khoj 1.41.0 Compose file for comparison",
+      "url": "https://raw.githubusercontent.com/khoj-ai/khoj/1.41.0/docker-compose.yml"
+    },
+    {
+      "title": "GitHub Advisory Database, Khoj CVE and advisory ID",
+      "url": "https://github.com/advisories/GHSA-7q2q-q8mc-c79c"
+    },
+    {
+      "title": "Khoj 1.42.10 computer image recipe, desktop account and home directory",
+      "url": "https://raw.githubusercontent.com/khoj-ai/khoj/1.42.10/computer.Dockerfile"
+    }
+  ],
+  "changes": [
+    {
+      "date": "2026-12-22",
+      "text": "Published."
+    }
+  ],
+  "ghsa": [
+    "GHSA-7q2q-q8mc-c79c"
+  ]
+}
