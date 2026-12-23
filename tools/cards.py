@@ -63,6 +63,7 @@ INCIDENT_TYPES = {
     "quest-diagnostics-breach": "Patient data breach",
     "redis-cloud-breach": "Customer data breach",
     "sap-github-incident": "Suspicious activity",
+    "sompo-japan": "Third-party data breach",
     "todoist-breach": "Customer data breach",
     "turntag": "Controller tampering",
     "userway-widget": "Supply chain attack",
