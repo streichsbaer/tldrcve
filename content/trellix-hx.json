@@ -1,0 +1,205 @@
+{
+  "slug": "trellix-hx",
+  "name": "Trellix HX",
+  "product": "Trellix HX Console",
+  "aliases": [
+    "hx primary",
+    "hx-dmz",
+    "host remediation module",
+    "managed defense",
+    "ssrf",
+    "remote command execution",
+    "000015975"
+  ],
+  "cves": [
+    "CVE-2026-13403",
+    "CVE-2026-107105",
+    "CVE-2026-107101"
+  ],
+  "ghsa": [
+    "GHSA-9mrc-fp4p-23ph",
+    "GHSA-85hf-xp26-4m8x",
+    "GHSA-vcqv-6jg5-2f3m"
+  ],
+  "disclosed": "2026-12-14",
+  "news": "2026-12-16",
+  "updated": "2026-12-23",
+  "verdict": "now",
+  "changes": [
+    {
+      "date": "2026-12-23",
+      "text": "Published."
+    }
+  ],
+  "tile_line": "Attacks on HX. Internet-facing units risk takeover.",
+  "tldr": "Trellix confirmed attacks on HX without naming the flaw. Anyone who can reach the web service for agents could take over without a login. Disconnect HX-DMZ immediately, apply HX-DMZ HF1, patch all HX appliances and check for past compromise.",
+  "summary": "Trellix lists three flaws in HX Console 10.0.5 and earlier. The automatic rollout that began on 12 Dec 2026 preceded further updates. Check the installed Security Content package against your appliance’s role, software version and service plan.",
+  "status": {
+    "exploit": "demonstrated",
+    "code_availability_unknown": true,
+    "attacks": "seen",
+    "kev": null,
+    "no_login": true,
+    "scare": 3.7
+  },
+  "status_cite": {
+    "exploit": [
+      1
+    ],
+    "attacks": [
+      1,
+      5,
+      6,
+      7,
+      9
+    ],
+    "kev": [
+      8
+    ],
+    "no_login": [
+      1,
+      2,
+      3,
+      4
+    ]
+  },
+  "affected": [
+    {
+      "label": "You run an HX appliance",
+      "text": "Only HX is affected. Check every HX Primary and HX-DMZ appliance, including any that missed automatic updates. Ask your provider if it manages yours. Disconnect HX-DMZ immediately and apply HF1. Confirm the right package for your plan with Trellix Support, including for builds missing from the table. Even patched appliances need a check for earlier compromise.",
+      "cite": [
+        1,
+        2,
+        3,
+        4
+      ]
+    }
+  ],
+  "do": [
+    {
+      "label": "Disconnect HX-DMZ immediately",
+      "text": "Trellix says to disconnect HX-DMZ appliances from the network immediately and apply HX-DMZ Hotfix 1 (HF1). For 10.0.5 and 10.0.4, check for at least `999.110` or `999.210` on the appropriate Security Content channel. Trellix identifies the second as the Mandiant package. Confirm your channel with Support.",
+      "cite": [
+        1
+      ]
+    },
+    {
+      "label": "Verify every appliance",
+      "text": "Check the installed Security Content version and keep regular updates enabled. Trellix says a Security Content update needs no further action, yet its checklist explicitly requires HX-DMZ HF1 and a search for past compromise. Follow the checklist even if your package is current. Contact Trellix Support for any missing package or unlisted build.",
+      "cite": [
+        1
+      ]
+    },
+    {
+      "label": "HX Primary on 5.3.3 and listed 10.x builds",
+      "text": "For 10.0.5, 10.0.4, 10.0.2, 10.0.1 and 5.3.3, the minimum is `999.108` or `999.208` for Managed Defense. The manual alternative listed for HX Primary 10.0.5 requires all three hotfixes, HF 22, HF 24 and HF 25. Follow the instructions Trellix sent to customers.",
+      "cite": [
+        1
+      ]
+    },
+    {
+      "label": "HX Primary on 5.3.0 through 5.3.2",
+      "text": "For 5.3.0, 5.3.1 and 5.3.2, Trellix lists minimums of `999.109` and `999.209`. Confirm which one applies to your service plan with Trellix Support. The general recommendation of `999.108` or `999.208` in the notice falls short of these rows in the table.",
+      "cite": [
+        1
+      ]
+    },
+    {
+      "label": "Check for earlier compromise",
+      "text": "Ask Trellix for its latest indicators of compromise. Checks run on a compromised appliance can be unreliable. Use the check Trellix provides or examine offline disk images. The update itself needs no reboot, but Trellix says you must reboot to confirm a clean result. If you find any indicators, rotate the public key infrastructure (PKI) keys and redeploy agents.",
+      "cite": [
+        1
+      ]
+    },
+    {
+      "label": "Limit access to the service agents use",
+      "text": "Trellix says to limit direct internet access to the controller. Where agents connect over the internet, take DMZ appliances and agent virtual IP addresses off the public internet or use a proxy that inspects requests and blocks non-agent paths such as `/femex/`. Restrict the web interface and SSH to trusted IP ranges and keep management port 3000 restricted.",
+      "cite": [
+        1
+      ]
+    },
+    {
+      "label": "Harden the link between appliances",
+      "text": "Ask your Trellix customer success manager for the updated instructions for securing communication between the DMZ appliance and the associated HX appliance.",
+      "cite": [
+        1
+      ]
+    },
+    {
+      "label": "Check what arrived automatically",
+      "text": "Trellix began pushing Hotfix 25 to online appliances on 12 Dec 2026. That update also disables and removes the Host Remediation Module. Trellix distributed `999.108` and `999.208` on 14 Dec 2026, then released the HX-DMZ update and refreshed the indicators of compromise on 16 Dec 2026.",
+      "cite": [
+        1
+      ]
+    },
+    {
+      "label": "What the three flaws allow",
+      "text": "CVE-2026-13403 lets someone run commands without a login through the console’s PDF generator. CVE-2026-107105 lets someone bypass access controls without logging in and upload arbitrary files to the security content update directory. CVE-2026-107101 lets someone bypass sign-in checks and read protected information.",
+      "cite": [
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "label": "Why it’s Patch now",
+      "text": "Trellix confirmed exploitation on 5 Dec 2026 after reports from a small number of customers. Attackers need access to the controller’s web service for agents, which is typically reachable on internet-facing appliances. Offline or strictly segmented deployments face less risk. The vendor update reproduced by CIRCL names no specific flaw as the one used and does not establish whether working exploit code is public.",
+      "cite": [
+        1
+      ]
+    },
+    {
+      "label": "Why the records differ",
+      "text": "CISA recorded no exploitation in its 15 Dec 2026 assessments. The Dutch National Cyber Security Centre reported exploitation that same day. The European Union’s vulnerability database lists 16 Dec 2026 in the exploitation field for all three flaws. That date does not establish when attacks began or whether anyone used all three together. None appears in CISA’s 22 Dec 2026 catalog.",
+      "cite": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ]
+    }
+  ],
+  "versions_skip": "Trellix gives Security Content minimums by role, version and service plan. The HX Console version alone cannot confirm the fix.",
+  "sources": [
+    {
+      "title": "CIRCL, copy of the Trellix security update with the package table and timeline",
+      "url": "https://vulnerability.circl.lu/bundle/3fd2bf81-541a-4f1f-bfb5-30d9a88e1f7c"
+    },
+    {
+      "title": "Trellix, command execution and CISA assessment for CVE-2026-13403",
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-13403"
+    },
+    {
+      "title": "Trellix, file uploads and CISA assessment for CVE-2026-107105",
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-107105"
+    },
+    {
+      "title": "Trellix, information access and CISA assessment for CVE-2026-107101",
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-107101"
+    },
+    {
+      "title": "ENISA, exploitation status for CVE-2026-13403",
+      "url": "https://euvdservices.enisa.europa.eu/api/enisaid?id=EUVD-2026-155649"
+    },
+    {
+      "title": "ENISA, exploitation status for CVE-2026-107105",
+      "url": "https://euvdservices.enisa.europa.eu/api/enisaid?id=EUVD-2026-155651"
+    },
+    {
+      "title": "ENISA, exploitation status for CVE-2026-107101",
+      "url": "https://euvdservices.enisa.europa.eu/api/enisaid?id=EUVD-2026-155652"
+    },
+    {
+      "title": "CISA, Known Exploited Vulnerabilities catalog",
+      "url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json"
+    },
+    {
+      "title": "Dutch National Cyber Security Centre, 15 Dec advisory on the three HX flaws and exploitation",
+      "url": "https://advisories.ncsc.nl/csaf/v2/2026/ncsc-2026-0568.json"
+    }
+  ]
+}
