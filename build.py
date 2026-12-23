@@ -182,7 +182,11 @@ def zones_of(c: dict) -> list:
         if c.get("slug") == "trendnet-tew-921dap" and status.get("attacks") == "none":
             return [*ZONES[:-1], (ZONES[-1][0], ZONES[-1][1], "No verified fix. Restrict management access now.")]
         timing = "Attacks observed." if status.get("ongoing_unconfirmed") else "Attacks are under way."
-        return [*ZONES[:-1], (ZONES[-1][0], ZONES[-1][1], f"{timing} Apply the hardening steps now.")]
+        zones = [*ZONES[:-1], (ZONES[-1][0], ZONES[-1][1], f"{timing} Apply the hardening steps now.")]
+        if c.get("slug") == "nasa-fprime" and status.get("attacks") == "none":
+            limit, label, _ = zones[-2]
+            zones[-2] = (limit, label, "No verified fix. Restrict incoming file transfers to trusted senders.")
+        return zones
     if status.get("attacks") == "none" and status.get("exploit") == "public" and not (is_incident(c) or is_topic(c)):
         return [*ZONES[:-1], (ZONES[-1][0], ZONES[-1][1], "Working exploit code is public. Patch now.")]
     return {"incident": INCIDENT_ZONES, "topic": TOPIC_ZONES}.get(c.get("kind"), ZONES)

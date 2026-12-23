@@ -1,0 +1,238 @@
+{
+  "slug": "nasa-fprime",
+  "name": "NASA F Prime",
+  "product": "NASA F Prime",
+  "aliases": [
+    "fprime",
+    "f prime",
+    "flight software",
+    "cfdp",
+    "cfdpmanager"
+  ],
+  "cves": [
+    "CVE-2026-158339"
+  ],
+  "ghsa": [
+    "GHSA-38wc-cv6h-4h6w"
+  ],
+  "disclosed": "2026-07-31",
+  "news": "2026-12-22",
+  "updated": "2026-12-23",
+  "verdict": "now",
+  "changes": [
+    {
+      "date": "2026-12-23",
+      "text": "Published."
+    }
+  ],
+  "tile_line": "CFDP senders could overwrite flight files.",
+  "tldr": "VulnCheck says CFDP senders could create or overwrite files outside the intended folder in NASA F Prime 4.3.0 through 4.4.2. We found no confirmed fix or attacks. Check custom and prerelease builds too, and restrict transfers to trusted senders.",
+  "summary": "The receiver trusts the destination path sent from the ground. The flight software’s permissions limit which files a sender can change, so elevated privileges can put more files at risk. The report does not identify an affected mission.",
+  "status": {
+    "exploit": "none",
+    "exploit_search_limited": true,
+    "attacks": "none",
+    "mitigation_only": true,
+    "kev": null,
+    "scare": 2.6
+  },
+  "status_cite": {
+    "exploit": [
+      1,
+      2,
+      6,
+      7,
+      8
+    ],
+    "attacks": [
+      1,
+      2,
+      6,
+      7,
+      8
+    ],
+    "kev": [
+      9
+    ]
+  },
+  "affected": [
+    {
+      "label": "Your build includes the affected receiver",
+      "text": "Check the F Prime tag and component list for each deployed image. VulnCheck names 4.3.0 through 4.4.2. NASA’s 4.3.0a1 and 4.3.0b1 notes already mention CfdpManager. For prereleases, development builds, forks and custom builds, ask your team to check the receiver and its handling of destination paths. A version number alone cannot settle those cases.",
+      "cite": [
+        1,
+        2,
+        3,
+        4,
+        15,
+        16
+      ]
+    },
+    {
+      "label": "Incoming file transfers reach CfdpManager",
+      "text": "The CCSDS File Delivery Protocol (CFDP) transfers files between ground systems and spacecraft. Check the mission’s data routes. If no incoming transfers reach `Svc::Ccsds::CfdpManager`, this receive path does not apply.",
+      "cite": [
+        1,
+        3,
+        4
+      ]
+    },
+    {
+      "label": "A sender can supply a destination path",
+      "text": "Check which accounts and ground systems can send files over the uplink and which destinations they can specify. NASA’s design guide says CfdpManager accepts paths without checking them and relies on lower layers to authenticate senders. A compromised authorized sender could still supply an unsafe path.",
+      "cite": [
+        1,
+        4
+      ]
+    }
+  ],
+  "do": [
+    {
+      "label": "Restrict file transfers",
+      "text": "NASA’s component guide recommends protecting radio links, authenticating and authorizing ground users and verifying file paths before sending transfers. We recommend limiting senders to those required for the mission and checking which files the flight software can write.",
+      "cite": [
+        1,
+        4
+      ]
+    },
+    {
+      "label": "Check earlier transfers",
+      "text": "We recommend comparing transfer records with approved destinations. Investigate unexpected file changes under your mission’s recovery procedures. We found no reports of attacks or working public exploit code in the records we checked on 23 Dec 2026.",
+      "cite": [
+        1,
+        2,
+        4,
+        6,
+        7,
+        8
+      ]
+    },
+    {
+      "label": "Do not rely on the closed issue",
+      "text": "The 4.3.0 notes mention both “path traversal” and “malformed CFDP PDU handling”. Pull request 5585 fixed other receive errors and explicitly left destination restrictions open. A comment on issue 5583 points to issue 5510 for that work. The 4.4.2 guide describes trusting paths over authenticated channels as a design choice. VulnCheck lists 4.4.2, the latest release we found, as affected.",
+      "cite": [
+        1,
+        3,
+        4,
+        5,
+        10,
+        11,
+        12,
+        13
+      ]
+    },
+    {
+      "label": "Check FileUplink separately",
+      "text": "The 4.3.0 notes name FileUplink for destination checks. NASA lists 4.3 as the fix for CVE-2026-92153 in FileUplink. In 4.3.0, FileUplink allows writes wherever the process can write unless you restrict it with `configure(directory)`. In 4.4.0, the standard `FileHandling` setup still allows that access. Check `sandboxDir` and any later configuration. Outside that setup, 4.4.0 rejects writes until configured. Check the directory passed to `configure(directory)`. These settings do not restrict CfdpManager.",
+      "cite": [
+        3,
+        4,
+        13,
+        14,
+        17,
+        19,
+        20
+      ]
+    },
+    {
+      "label": "When the issue became public",
+      "text": "On 27 Jul 2026 a contributor asked for file restrictions in issue 5510. A 31 Jul comment described how the proposed CfdpManager code could write outside the intended folder. That code merged on 4 Aug. The CVE record gives 4 Aug as the public disclosure date, when issue 5583 opened. VulnCheck published its advisory on 22 Dec. CISA’s 22 Dec catalog predates publication of the CVE record and has no entry for it.",
+      "cite": [
+        1,
+        2,
+        9,
+        10,
+        13,
+        18,
+        21
+      ]
+    }
+  ],
+  "versions_skip": "The latest release checked, 4.4.2, is affected. No fixed version verified for CfdpManager.",
+  "sources": [
+    {
+      "title": "VulnCheck CVE record, scope, file permissions and dates",
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-158339"
+    },
+    {
+      "title": "VulnCheck, affected releases and uplink requirement",
+      "url": "https://www.vulncheck.com/advisories/f-prime-4.3.0-through-4.4.2-path-traversal-via-cfdp-metadata-pdu-filename"
+    },
+    {
+      "title": "NASA F Prime 4.3.0 release notes, new CFDP component",
+      "url": "https://github.com/nasa/fprime/releases/tag/v4.3.0"
+    },
+    {
+      "title": "NASA F Prime 4.4.2, CfdpManager design and security guidance",
+      "url": "https://raw.githubusercontent.com/nasa/fprime/v4.4.2/Svc/Ccsds/CfdpManager/docs/sdd.md"
+    },
+    {
+      "title": "NASA F Prime, latest release checked 23 Dec 2026",
+      "url": "https://api.github.com/repos/nasa/fprime/releases/latest"
+    },
+    {
+      "title": "GitHub Advisory Database, GHSA-38wc-cv6h-4h6w",
+      "url": "https://api.github.com/advisories?cve_id=CVE-2026-158339"
+    },
+    {
+      "title": "NIST, National Vulnerability Database record",
+      "url": "https://services.nvd.nist.gov/rest/json/cves/2.0?cveId=CVE-2026-158339"
+    },
+    {
+      "title": "CIRCL, sightings for CVE-2026-158339",
+      "url": "https://vulnerability.circl.lu/api/sighting/?vuln_id=cve-2026-158339&date_from=1970-01-01"
+    },
+    {
+      "title": "CISA Known Exploited Vulnerabilities catalog, 22 Dec 2026",
+      "url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json"
+    },
+    {
+      "title": "NASA F Prime issue 5583, receive path findings",
+      "url": "https://github.com/nasa/fprime/issues/5583"
+    },
+    {
+      "title": "NASA F Prime, closure recommendation and remaining work",
+      "url": "https://api.github.com/repos/nasa/fprime/issues/5583/comments"
+    },
+    {
+      "title": "NASA F Prime, pull request 5585 and exclusions",
+      "url": "https://github.com/nasa/fprime/pull/5585"
+    },
+    {
+      "title": "NASA F Prime issue 5510, file sandboxing",
+      "url": "https://github.com/nasa/fprime/issues/5510"
+    },
+    {
+      "title": "NASA F Prime advisory, separate FileUplink fix for CVE-2026-92153",
+      "url": "https://github.com/nasa/fprime/security/advisories/GHSA-5rfj-hw2g-vwmv"
+    },
+    {
+      "title": "NASA F Prime 4.3.0a1, CfdpManager in a prerelease",
+      "url": "https://github.com/nasa/fprime/releases/tag/v4.3.0a1"
+    },
+    {
+      "title": "NASA F Prime 4.3.0b1, CfdpManager changes",
+      "url": "https://github.com/nasa/fprime/releases/tag/v4.3.0b1"
+    },
+    {
+      "title": "NASA F Prime 4.4.0, FileHandling defaults and configuration",
+      "url": "https://github.com/nasa/fprime/releases/tag/v4.4.0"
+    },
+    {
+      "title": "NASA F Prime, 31 Jul discussion of destination paths",
+      "url": "https://github.com/nasa/fprime/issues/5510#issuecomment-5137753682"
+    },
+    {
+      "title": "NASA F Prime 4.3.0, FileUplink directory configuration",
+      "url": "https://raw.githubusercontent.com/nasa/fprime/v4.3.0/Svc/FileUplink/docs/sdd.md"
+    },
+    {
+      "title": "NASA F Prime 4.4.0, FileUplink defaults and custom deployments",
+      "url": "https://raw.githubusercontent.com/nasa/fprime/v4.4.0/Svc/FileUplink/docs/sdd.md"
+    },
+    {
+      "title": "NASA F Prime, CfdpManager pull request 5138 merged on 4 Aug",
+      "url": "https://github.com/nasa/fprime/pull/5138"
+    }
+  ]
+}
