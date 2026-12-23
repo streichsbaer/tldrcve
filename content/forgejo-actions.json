@@ -1,0 +1,163 @@
+{
+  "slug": "forgejo-actions",
+  "name": "Forgejo Actions",
+  "product": "Forgejo",
+  "aliases": [
+    "codeberg",
+    "forgejo actions",
+    "forgejo runner"
+  ],
+  "cves": [],
+  "disclosed": "2026-12-22",
+  "updated": "2026-12-23",
+  "verdict": "now",
+  "changes": [
+    {
+      "date": "2026-12-23",
+      "text": "Published."
+    }
+  ],
+  "tile_line": "Codeberg warns public hosts after Forgejo exploit.",
+  "tldr": "Codeberg says a Forgejo contributor used an exploit against the Forgejo organization on its service. Codeberg disabled Actions and recommends that public Forgejo hosts do the same until a fix is in place.",
+  "summary": "Actions runs automated jobs for repositories. Codeberg says no other users or organizations on its service were affected. Its notice does not describe the contributor’s intent, the impact on the project or whether any release was affected.",
+  "status": {
+    "exploit": "demonstrated",
+    "code_availability_unknown": true,
+    "attacks": "seen",
+    "mitigation_only": true,
+    "ongoing_unconfirmed": true,
+    "kev": null,
+    "scare": 3.2
+  },
+  "status_cite": {
+    "exploit": [
+      1,
+      2
+    ],
+    "attacks": [
+      1,
+      2
+    ],
+    "kev": [
+      3
+    ]
+  },
+  "affected": [
+    {
+      "label": "You run a Forgejo server",
+      "text": "Running a server means you should check your settings. It does not establish that your server was exposed. Codeberg recommends disabling Actions on public servers and gives no test for ruling out private servers. If you use a hosted service, ask its operator. Codeberg has already disabled Actions.",
+      "cite": [
+        1,
+        2
+      ]
+    }
+  ],
+  "do": [
+    {
+      "label": "Disable Actions on public servers now",
+      "text": "Codeberg recommends temporarily disabling Actions. Set `ENABLED = false` under `[actions]` in the active `app.ini` and fully restart Forgejo. If Actions is already off, leave it off. Coordinate the pause with teams that rely on automated builds and releases.",
+      "cite": [
+        1,
+        4,
+        5,
+        6,
+        7
+      ]
+    },
+    {
+      "label": "Check the settings in use",
+      "text": "From Forgejo 1.21, Actions defaults to on if the setting is missing. Check any environment variables your deployment converts to `app.ini` settings. On private servers, we recommend pausing Actions too if people you do not trust can run workflows.",
+      "cite": [
+        1,
+        4,
+        5,
+        9
+      ]
+    },
+    {
+      "label": "Review recent jobs",
+      "text": "If you recently disabled Actions, include earlier activity in your review. We recommend checking workflow changes, job logs and releases against what your team authorized. Workflows can use stored passwords and tokens. Revoke and replace any secret a job may have exposed. Codeberg’s notice does not say that secrets were exposed.",
+      "cite": [
+        1,
+        8,
+        9
+      ]
+    },
+    {
+      "label": "Check for a fix before switching Actions back on",
+      "text": "On 23 Dec 2026 Forgejo listed 17.0.4 and 15.0.14 LTS, both released on 17 Dec. Those releases predate the warning. We found no confirmed fix or affected version range in the notices we checked. Follow Forgejo’s security announcements before resuming jobs.",
+      "cite": [
+        1,
+        10,
+        11,
+        12,
+        13
+      ]
+    },
+    {
+      "label": "Why we recommend hardening now",
+      "text": "On 22 Dec 2026 Codeberg reported one target, the Forgejo organization on its service. That use on a live service is why we mark attacks as seen. The notice gives no details about the permissions needed, use elsewhere, ongoing attacks or public exploit code. Actions is on by default from 1.21, and Codeberg gives no affected version range. The 22 Dec CISA catalog predates the notice and has no matching entry.",
+      "cite": [
+        1,
+        2,
+        3,
+        4
+      ]
+    }
+  ],
+  "versions_skip": "Codeberg recommends disabling Actions. We could not verify a fixed release or affected version range.",
+  "sources": [
+    {
+      "title": "Codeberg, exploitation and advice to public Forgejo operators",
+      "url": "https://social.anoxinon.de/@Codeberg/117831508891479730"
+    },
+    {
+      "title": "Codeberg, full notice and publication time",
+      "url": "https://social.anoxinon.de/api/v1/statuses/117831508891479730"
+    },
+    {
+      "title": "CISA Known Exploited Vulnerabilities catalog, 22 Dec 2026",
+      "url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json"
+    },
+    {
+      "title": "Forgejo, default setting and how to disable Actions",
+      "url": "https://forgejo.org/docs/latest/admin/actions/"
+    },
+    {
+      "title": "Forgejo, configuration file and restart requirement",
+      "url": "https://forgejo.org/docs/latest/admin/config-cheat-sheet/"
+    },
+    {
+      "title": "Forgejo 15, disabling Actions",
+      "url": "https://forgejo.org/docs/v15.0/admin/actions/"
+    },
+    {
+      "title": "Forgejo 17, disabling Actions",
+      "url": "https://forgejo.org/docs/v17.0/admin/actions/"
+    },
+    {
+      "title": "Forgejo, workflows and job tokens",
+      "url": "https://forgejo.org/docs/latest/user/actions/basic-concepts/"
+    },
+    {
+      "title": "Forgejo, access to stored secrets and logs",
+      "url": "https://forgejo.org/docs/latest/user/actions/security/"
+    },
+    {
+      "title": "Forgejo, stable and long-term support releases",
+      "url": "https://forgejo.org/releases/"
+    },
+    {
+      "title": "Forgejo, security announcements",
+      "url": "https://codeberg.org/forgejo/security-announcements/issues"
+    },
+    {
+      "title": "Forgejo 17.0.4 release notes",
+      "url": "https://codeberg.org/forgejo/forgejo/raw/branch/forgejo/release-notes-published/17.0.4.md"
+    },
+    {
+      "title": "Forgejo 15.0.14 release notes",
+      "url": "https://codeberg.org/forgejo/forgejo/raw/branch/forgejo/release-notes-published/15.0.14.md"
+    }
+  ]
+}

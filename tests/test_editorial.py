@@ -530,6 +530,17 @@ class EvidenceLabels(unittest.TestCase):
         with patch.dict(page, slug="another-page"):
             self.assertNotEqual(build.zone_for(page)[1], hint)
 
+    def test_fprime_hint_only_for_check_today_without_a_fix(self):
+        page = json.loads((build.ROOT / "content/nasa-fprime.json").read_text())
+        hint = "No verified fix. Restrict incoming file transfers to trusted senders."
+        self.assertEqual(build.zone_for(page), ("Check today", hint))
+        self.assertEqual(build.badge_text(page), "Harden now")
+        with patch.dict(page, slug="another-page"):
+            self.assertEqual(build.zone_for(page), build.ZONES[-2][1:])
+        for change in ({"mitigation_only": False}, {"attacks": "seen"}, {"scare": 1.5}):
+            with self.subTest(change=change), patch.dict(page["status"], change):
+                self.assertNotEqual(build.zone_for(page)[1], hint)
+
     def test_dlink_replacement_hint_without_confirmed_attacks(self):
         hint = "No verified fix. Replace the unsupported router."
         for slug, label in (("dlink-dir-868l", "Drop everything"), ("dlink-dir-882", "Check today")):
