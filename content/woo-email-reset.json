@@ -1,0 +1,217 @@
+{
+  "slug": "woo-email-reset",
+  "name": "WooCommerce add-on",
+  "product": "Barn2 email plugin",
+  "aliases": [
+    "woocommerce multiple email recipients",
+    "woocommerce-multiple-email-recipients",
+    "barn2",
+    "wordpress",
+    "woocommerce",
+    "password reset",
+    "administrator account takeover",
+    "privilege escalation",
+    "yc_infosec"
+  ],
+  "cves": [
+    "CVE-2026-144413"
+  ],
+  "ghsa": [
+    "GHSA-gj8r-xfgv-2fvg"
+  ],
+  "disclosed": "2026-12-22",
+  "updated": "2026-12-23",
+  "verdict": "if",
+  "tile_line": "Barn2’s plugin can leak customer and admin reset links.",
+  "tldr": "Barn2’s WooCommerce Multiple Email Recipients through 1.2.16 can let strangers take over customer and admin accounts. We found no confirmed attacks. For any build below 1.3.0, install the reported fix (1.3.0 or later) or deactivate the plugin.",
+  "summary": "By default, the plugin allows extra recipients on password reset emails. If the account has no extra recipient details saved, a stranger can get a copy of the reset link and use it to change the password. The attacker needs no login and the account owner need not click anything.",
+  "status": {
+    "exploit": "none",
+    "attacks": "none",
+    "kev": null,
+    "no_login": true,
+    "scare": 2.9,
+    "exploit_search_limited": true
+  },
+  "status_cite": {
+    "exploit": [
+      1,
+      3,
+      11,
+      12
+    ],
+    "attacks": [
+      1,
+      2,
+      12
+    ],
+    "kev": [
+      10
+    ],
+    "no_login": [
+      1,
+      2,
+      3
+    ]
+  },
+  "affected": [
+    {
+      "label": "Barn2’s plugin is active on version 1.2.16 or earlier",
+      "text": "Check Plugins in WordPress for WooCommerce Multiple Email Recipients. WooCommerce alone is outside the scope of this flaw. Wordfence, Patchstack and WPScan’s description list versions through 1.2.16. WPScan’s headline says anything below 1.3.0. If your version falls between those numbers, we recommend the same precautions. On a trusted site, the command below lists plugin status and version without checking for updates. On multisite, select each site with `--url` and check network activation too.",
+      "cmd": "wp plugin list --skip-update-check",
+      "cite": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        13
+      ]
+    },
+    {
+      "label": "Someone can request a WooCommerce password reset",
+      "text": "The person must be able to reach the store’s lost password form. The form supplies a security token, but the token is not tied to the account owner. No login is required.",
+      "cite": [
+        1,
+        3
+      ]
+    },
+    {
+      "label": "The plugin allows extra recipients for password resets",
+      "text": "Wordfence says this is on by default. The plugin adds addresses directly to the recipient list. Even where WooCommerce hides its own CC and BCC fields for resets, that does not rule out a copy. We could not verify where to check Barn2’s setting. If unsure, update or deactivate the plugin.",
+      "cite": [
+        1,
+        6
+      ]
+    },
+    {
+      "label": "An account has no saved recipient details in the plugin",
+      "text": "Check each account separately. Even if a customer has saved extra recipients, the plugin may have none on file for an administrator. If you cannot verify this for every account, we recommend updating or deactivating the plugin.",
+      "cite": [
+        1,
+        3
+      ]
+    }
+  ],
+  "do": [
+    {
+      "label": "Install the reported fix, 1.3.0 or later",
+      "text": "Patchstack and WPScan name 1.3.0 as the fix. WPScan marks its entry unverified. We could not verify the release with Barn2 or inspect the patch. For any earlier version, we recommend backing up the site, installing the update from Barn2 or through WordPress if offered, and checking the installed version on each site. If you cannot get a trusted update, deactivate the plugin immediately.",
+      "cite": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "label": "If you cannot update, deactivate the plugin",
+      "text": "Under Plugins, select Deactivate for WooCommerce Multiple Email Recipients. If it says Network Active, ask your network administrator to deactivate it in Network Admin and check each site. We recommend keeping it off until you can install the update. Ask your host or developer for help if you cannot confirm the version.",
+      "cite": [
+        2,
+        4,
+        13
+      ]
+    },
+    {
+      "label": "Check who received earlier reset emails",
+      "text": "If you ran an affected version, we recommend checking your mail provider’s delivery logs for unexpected recipients on password resets, especially for administrators. WooCommerce’s transactional email log omits raw customer addresses and may miss WordPress resets. A clean log or an unchanged list of saved recipients cannot rule out a copied link.",
+      "cite": [
+        1,
+        7
+      ]
+    },
+    {
+      "label": "Check for takeovers of existing accounts",
+      "text": "Patchstack’s general description suggests a user gains privileges. Its entry says no login is required, and Wordfence explains that the attacker takes over an existing account. We recommend checking the Users screen for unfamiliar accounts, email addresses and roles. Investigate unexpected reset emails or reports that a password stopped working. Review sign-ins if records are available. A reset request alone does not prove a takeover.",
+      "cite": [
+        1,
+        2,
+        8
+      ]
+    },
+    {
+      "label": "If someone got in, sign everyone out",
+      "text": "Record what happened and when, save the logs and contact your host or security team. WordPress recommends replacing the secret keys in `wp-config.php` to end active sessions and forcing a password reset for all users. We recommend fixing or disabling the plugin before sending fresh reset links. Check the site for other changes and change passwords again after cleanup.",
+      "cite": [
+        1,
+        4,
+        9
+      ]
+    },
+    {
+      "label": "What the reports establish",
+      "text": "Wordfence credits YC_Infosec and dates disclosure to 22 Dec 2026. The CVE record appeared on 23 Dec. Patchstack expects attacks. We found no confirmed attacks or working public exploit in the reports we checked on 23 Dec. The CISA catalog we checked was dated 22 Dec, before the CVE record appeared.",
+      "cite": [
+        1,
+        2,
+        3,
+        10,
+        11,
+        12
+      ]
+    }
+  ],
+  "versions_skip": "We could not verify the latest release directly with Barn2. Patchstack and WPScan identify 1.3.0 as the fix.",
+  "sources": [
+    {
+      "title": "Wordfence CVE record, affected versions, reset conditions and disclosure",
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-144413"
+    },
+    {
+      "title": "Patchstack, affected versions, required access and update to 1.3.0",
+      "url": "https://patchstack.com/database/wordpress/plugin/woocommerce-multiple-email-recipients/vulnerability/wordpress-woocommerce-multiple-email-recipients-plugin-1-2-16-unauthenticated-privilege-escalation-to-administrator-vulnerability"
+    },
+    {
+      "title": "WPScan, affected plugin, reported fix and verification status",
+      "url": "https://wpscan.com/vulnerability/613fc79b-d7b0-4066-ae62-45d976297fc7/"
+    },
+    {
+      "title": "WordPress, updating and deactivating plugins",
+      "url": "https://wordpress.org/documentation/article/manage-plugins/"
+    },
+    {
+      "title": "WordPress, listing plugin versions and activation across sites",
+      "url": "https://developer.wordpress.org/cli/commands/plugin/list/"
+    },
+    {
+      "title": "WooCommerce, password reset emails and built-in copy settings",
+      "url": "https://woocommerce.com/document/configuring-woocommerce-settings/emails/"
+    },
+    {
+      "title": "WooCommerce, email logs, missing addresses and mail provider records",
+      "url": "https://woocommerce.com/document/email-faq/"
+    },
+    {
+      "title": "WordPress, checking users, email addresses and roles",
+      "url": "https://wordpress.org/documentation/article/users-screen/"
+    },
+    {
+      "title": "WordPress, documenting a compromise, securing accounts and recovery",
+      "url": "https://wordpress.org/documentation/article/faq-my-site-was-hacked/"
+    },
+    {
+      "title": "CISA, Known Exploited Vulnerabilities catalog",
+      "url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json"
+    },
+    {
+      "title": "GitHub, unreviewed advisory GHSA-gj8r-xfgv-2fvg",
+      "url": "https://github.com/advisories/GHSA-gj8r-xfgv-2fvg"
+    },
+    {
+      "title": "CIRCL, reports about CVE-2026-144413",
+      "url": "https://vulnerability.circl.lu/api/sighting/?vuln_id=cve-2026-144413&date_from=1970-01-01"
+    },
+    {
+      "title": "WordPress, how network activation affects individual sites",
+      "url": "https://developer.wordpress.org/advanced-administration/multisite/administration/"
+    }
+  ],
+  "changes": [
+    {
+      "date": "2026-12-23",
+      "text": "Published."
+    }
+  ]
+}
