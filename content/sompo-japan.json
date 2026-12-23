@@ -1,0 +1,259 @@
+{
+  "slug": "sompo-japan",
+  "kind": "incident",
+  "name": "Sompo Japan",
+  "product": "i-entry surveys",
+  "orgs": [
+    {
+      "name": "Sompo Japan Insurance",
+      "url": "https://www.sompo-japan.co.jp/"
+    },
+    {
+      "name": "Scala Communications",
+      "url": "https://scala-com.jp/"
+    }
+  ],
+  "aliases": [
+    "sompo japan insurance",
+    "scala communications",
+    "i-entry",
+    "insurance surveys",
+    "損保ジャパン",
+    "損害保険ジャパン"
+  ],
+  "cves": [],
+  "disclosed": "2026-12-07",
+  "news": "2026-12-21",
+  "updated": "2026-12-23",
+  "verdict": "if",
+  "changes": [
+    {
+      "date": "2026-12-23",
+      "text": "Published."
+    }
+  ],
+  "tile_line": "Up to 27.57 million records may have leaked.",
+  "tldr": "An intruder stole data from eight clients of Sompo Japan’s survey provider. Up to 27.57 million Sompo Japan records may have leaked. If someone calls unexpectedly claiming to be from Sompo Japan or your agent, hang up and call a verified number.",
+  "summary": "One person may appear in several records, so the number of people affected is still unknown. Some survey comments may contain health information. Sompo Japan said on 21 Dec that it had not confirmed any public posting or misuse of the data.",
+  "status": {
+    "exploit": "none",
+    "attacks": "seen",
+    "kev": null,
+    "scare": 2.9
+  },
+  "status_cite": {
+    "exploit": [
+      1
+    ],
+    "attacks": [
+      1
+    ],
+    "kev": [
+      5
+    ]
+  },
+  "incident": {
+    "checks": {
+      "confirmed": {
+        "state": "yes",
+        "cite": [
+          1,
+          2
+        ]
+      },
+      "taken": {
+        "state": "part",
+        "cite": [
+          1,
+          2,
+          3
+        ]
+      },
+      "reach": {
+        "state": "yes",
+        "cite": [
+          1
+        ]
+      },
+      "entry": {
+        "state": "no",
+        "cite": [
+          1
+        ]
+      },
+      "contained": {
+        "state": "part",
+        "cite": [
+          1
+        ]
+      }
+    }
+  },
+  "root_cause": {
+    "tags": [
+      "unknown"
+    ],
+    "text": "An intruder installed a malicious program on a web server for i-entry, the survey service Sompo Japan used. Scala Communications, which runs the service, confirmed theft from its shared database. How the intruder got in remains unclear. On 21 Dec, Sompo Japan was still checking which records were affected.",
+    "cite": [
+      1,
+      2
+    ]
+  },
+  "timeline": [
+    {
+      "date": "2026-12-04",
+      "who": "record",
+      "text": "Scala says the intruder stole survey and application data from eight companies that used i-entry. Scala blocked access, shut down the survey and admin sites and began notifying clients that day.",
+      "cite": [
+        1
+      ]
+    },
+    {
+      "date": "2026-12-07",
+      "who": "press",
+      "text": "BleepingComputer reports that Sompo Japan first warned of a possible leak.",
+      "cite": [
+        2,
+        3
+      ]
+    },
+    {
+      "date": "2026-12-08",
+      "who": "record",
+      "text": "Scala said it had disabled the malicious program, removed credentials the intruder added and changed the database password. It said it blocked access at 18:02 on 4 Dec and disabled subsequent access. Its timeline runs to about 18:11 without explaining the difference. It planned to keep i-entry offline until it fixed the weakness and improved monitoring.",
+      "cite": [
+        1
+      ]
+    },
+    {
+      "date": "2026-12-08",
+      "who": "record",
+      "text": "Scala said the intruder stole data in a different way than in the October breach of its i-ask service. The services use separate sign-in systems and databases. Scala was arranging an outside investigation to check for a link, establish how the intruder got in and determine the extent of the breach.",
+      "cite": [
+        1
+      ]
+    },
+    {
+      "date": "2026-12-21",
+      "who": "record",
+      "text": "Sompo Japan put the potential exposure at up to 27.57 million records, according to ITmedia. Sompo Japan had not confirmed any unauthorised access to its internal systems, public posting of the data or misuse. It was still matching records to people and checking for duplicates.",
+      "cite": [
+        2,
+        3
+      ]
+    }
+  ],
+  "affected": [
+    {
+      "label": "Your details were in Sompo Japan’s i-entry records",
+      "text": "This includes policy and claims surveys, other forms for customers and insurance agencies, and internal surveys. Policyholders, people covered by a policy, agency staff, other respondents and current and former group employees may be affected. Sompo Japan plans to contact affected customers as it identifies them. A missing notice cannot rule out exposure.",
+      "cite": [
+        2,
+        3
+      ]
+    }
+  ],
+  "do": [
+    {
+      "label": "Verify the caller yourself",
+      "text": "Up to 11.62 million records contain a policyholder’s name, contact details, date of birth and policy number together. If someone calls unexpectedly claiming to be from Sompo Japan or your agent, hang up, even if they know your policy number. We recommend calling back using the number on your policy or the company’s official website. If you gave a suspicious caller personal information, contact the company’s support team immediately.",
+      "cite": [
+        2,
+        4,
+        7
+      ]
+    },
+    {
+      "label": "Check emails separately",
+      "text": "Scala warns that someone could pose as the company or one of its clients. Avoid links and attachments in suspicious messages and do not provide personal information. Open Sompo Japan’s website yourself to check the request. In Japan, you can report phishing emails that reached your inbox through the Council of Anti-Phishing Japan’s web form.",
+      "cite": [
+        1,
+        2,
+        4,
+        6
+      ]
+    },
+    {
+      "label": "Check whether a password was involved",
+      "text": "Scala lists login passwords for membership sites among the data stolen across clients. The fields varied by client. Sompo Japan’s list does not mention passwords. Scala also confirmed theft of i-entry administrator account details. It said it stored the admin passwords as hashes.",
+      "cite": [
+        1,
+        2
+      ]
+    },
+    {
+      "label": "If your password was exposed",
+      "text": "If the service confirms your password was exposed or you entered it on a suspicious site, we recommend changing it through the official app or website. Check for unfamiliar sign-ins. Contact support if you see any. We recommend changing that password anywhere else you reused it and choosing a different one for each account.",
+      "cite": [
+        7
+      ]
+    },
+    {
+      "label": "Current and former staff",
+      "text": "Internal survey records may include employee numbers, names and email addresses alongside survey responses. Sompo Japan says this could affect current and former employees across the group. We recommend verifying unexpected requests through a work contact you already know.",
+      "cite": [
+        2,
+        4
+      ]
+    },
+    {
+      "label": "How the October breach differs",
+      "text": "On 7 Oct, Sompo Japan warned that a separate breach of Scala’s i-ask service may have exposed about 60,000 inquiries about SMILING ROAD dashcams, according to ITmedia. The December warning concerns i-entry surveys and forms.",
+      "cite": [
+        1,
+        2,
+        8
+      ]
+    },
+    {
+      "label": "Check which details were involved",
+      "text": "Up to 960,000 records have a field for written comments. Some answers may include health information. Up to 9.7 million records need a match in Sompo Japan’s database to identify someone. Sompo Japan said the information was spread across files.",
+      "cite": [
+        2
+      ]
+    },
+    {
+      "label": "What about bank details and ID numbers?",
+      "text": "BleepingComputer says bank account details, credit card data and Japanese national ID numbers were excluded. Sompo Japan’s 21 Dec notice is more cautious. It said it had not confirmed a leak of those details as of that date.",
+      "cite": [
+        2,
+        3
+      ]
+    }
+  ],
+  "versions_skip": "The breach occurred at a survey provider. Customers have no software to patch.",
+  "sources": [
+    {
+      "title": "Scala Communications, confirmed i-entry theft, response and warning on 8 Dec (Japanese)",
+      "url": "https://scala-com.jp/news/2026/12-1/"
+    },
+    {
+      "title": "ITmedia NEWS, Sompo Japan’s 21 Dec notice and tables showing survey types, data fields and record counts (Japanese)",
+      "url": "https://www.itmedia.co.jp/news/article/2612/21/2000004258/"
+    },
+    {
+      "title": "BleepingComputer, Sompo Japan’s first warning and updated figures",
+      "url": "https://www.bleepingcomputer.com/news/security/insurance-giant-sompo-warns-of-breach-exposing-276-million-records/"
+    },
+    {
+      "title": "CISA, how to verify unexpected calls and messages and report phishing",
+      "url": "https://www.cisa.gov/secure-our-world/recognize-and-report-phishing"
+    },
+    {
+      "title": "CISA, Known Exploited Vulnerabilities catalog",
+      "url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json"
+    },
+    {
+      "title": "Council of Anti-Phishing Japan, how to report suspicious emails and websites (Japanese)",
+      "url": "https://www.antiphishing.jp/registration.html"
+    },
+    {
+      "title": "Council of Anti-Phishing Japan, what to do after a suspicious call or sign-in (Japanese)",
+      "url": "https://www.antiphishing.jp/consumer/antiphishing-for-users.html"
+    },
+    {
+      "title": "ITmedia NEWS, Sompo Japan’s 7 Oct warning about SMILING ROAD inquiries (Japanese)",
+      "url": "https://www.itmedia.co.jp/news/article/2610/07/2000002099/"
+    }
+  ]
+}
