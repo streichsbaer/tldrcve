@@ -18,18 +18,26 @@
     "CVE-2026-138442"
   ],
   "disclosed": "2026-12-16",
-  "updated": "2026-12-18",
-  "recheck": "2026-12-19",
+  "updated": "2026-12-23",
+  "recheck": "2026-12-24",
   "verdict": "if",
   "status": {
     "exploit": "none",
     "exploit_search_limited": true,
     "attacks": "seen",
-    "kev": null,
+    "kev": {
+      "added": "2026-12-22",
+      "due": "2026-12-25"
+    },
     "scare": 2.9,
     "no_login": true
   },
   "changes": [
+    {
+      "date": "2026-12-23",
+      "minor": true,
+      "text": "CISA listed this flaw on 22 Dec. ServiceNow’s bulletin now confirms limited attacks and gives more build details. Recheck the week and hotfix even if you matched a patch number earlier, especially for Australia Patch 9 and Brazil Patch 2m. Added federal guidance."
+    },
     {
       "date": "2026-12-18",
       "text": "Published."
@@ -40,8 +48,8 @@
   ],
   "news": "2026-12-17",
   "tile_line": "No login needed. ServiceNow saw attacks.",
-  "tldr": "Attackers could run code on ServiceNow AI Platform without logging in. ServiceNow saw limited attacks before the fix and has patched the instances it hosts. Check for a notice and apply any missing fix to self-hosted instances now.",
-  "summary": "The bug let an attacker bypass the limits ServiceNow puts on scripts. ServiceNow’s combined bulletin says it found no evidence of malicious use, but its record for this specific bug reports attacks.",
+  "tldr": "Attackers can run code on ServiceNow AI Platform without logging in. CISA confirms exploitation, and ServiceNow patched its hosted instances. Check for a notice, recheck the full build (week and hotfix) and patch self-hosted instances now if needed.",
+  "summary": "The flaw lets attackers bypass limits on scripts. ServiceNow detected limited attacks before the fix and says it contacted customers it identified as affected.",
   "status_cite": {
     "no_login": [
       1,
@@ -54,10 +62,13 @@
       8
     ],
     "attacks": [
-      1
+      1,
+      2,
+      12
     ],
     "kev": [
-      5
+      5,
+      12
     ]
   },
   "affected": [
@@ -81,29 +92,39 @@
   "do": [
     {
       "label": "Patch self-hosted instances now",
-      "text": "Apply the update from ServiceNow or upgrade to a patched release. If a partner runs your instance, ask them to confirm installation. The November patching program delivered Zurich Patch 12a W48 and Australia Patch 5b W48.",
+      "text": "US federal civilian teams should preserve evidence before patching when possible for forensic triage. Apply the update from ServiceNow or upgrade to a patched release. If a partner runs your instance, ask them to confirm installation. The November patching program delivered Zurich Patch 12a W48 and Australia Patch 5b W48.",
       "cite": [
         1,
-        2
+        2,
+        5,
+        14
+      ]
+    },
+    {
+      "label": "Recheck the full build",
+      "text": "The lists below come from ServiceNow bulletin KB3241765 and cover all three December flaws. Open the entries in its table and compare the patch letter, week (W) and hotfix (HF), even if you checked before. The first example shown under a heading does not establish a cutoff. If your scanner shows only a patch number, compare the full installed build with the bulletin. Ask Support about any discrepancy or build you cannot match.",
+      "cite": [
+        2,
+        8
       ]
     },
     {
       "label": "Check Zurich builds",
-      "text": "ServiceNow says Zurich Patch 12, 12m, 12a and 13 each include all three December fixes from W46 onward. Match the letter and week as well as the patch number.",
+      "text": "ServiceNow lists Zurich Patch 12, 12m, 12a, 12b and 13, each from week 46 (W46) onward. Match the letter and week as well as the patch number.",
       "cite": [
         2
       ]
     },
     {
       "label": "Check Australia builds",
-      "text": "The bulletin lists Patch 5a, 5b, 6, 6m, 7 and 8, each from W46 onward. It also lists Patch 5c and Patch 9 without specifying a week.",
+      "text": "The bulletin lists Patch 5a, 5b, 6, 6m, 7, 7m and 8 from W46 onward. Under “Patch 5c and later” the expanded list starts at W46. Under “Patch 8m and later” it starts at W48 and includes W48 HF1. ServiceNow also lists Patch 9m. Under “Patch 9 and later” it shows HF1, W50 and W51.",
       "cite": [
         2
       ]
     },
     {
       "label": "Check Brazil builds",
-      "text": "The bulletin lists Patch 2 from W46 onward. It gives no week for Patch 2m.",
+      "text": "ServiceNow lists Brazil Patch 2 from W46 onward. The expanded list under “Patch 2m and later” starts at W48. Under “Patch 3 and later” it shows HF1, W50 and W51.",
       "cite": [
         2
       ]
@@ -124,6 +145,17 @@
       ]
     },
     {
+      "label": "For US federal civilian agencies",
+      "text": "CISA added this flaw on 22 Dec 2026 and lists 25 Dec 2026 as the due date. CISA rates automation as “yes” and technical impact as “total”. Directive 26-04 gives both public and internal instances three calendar days to fix or mitigate, plus forensic triage to check for compromise. The clock starts at listing or when the agency identifies the flaw on that asset and updates its Continuous Diagnostics and Mitigation dashboard, whichever happens first. Follow the directive’s cloud rules for hosted instances. If neither a patch nor a mitigation is available, stop using the instance.",
+      "cite": [
+        1,
+        5,
+        12,
+        13,
+        14
+      ]
+    },
+    {
       "label": "Why your setup matters",
       "text": "ServiceNow says an attacker can run code over the network without a login or any action from a user. Its security score assumes the settings needed for an attack. ServiceNow does not say whether the default settings expose the flaw. If your instance lacks the fix, patch it now.",
       "cite": [
@@ -134,24 +166,26 @@
     },
     {
       "label": "Why the patch lists differ",
-      "text": "ServiceNow says it fixed the three bugs independently. The other two records also list cutoffs such as Zurich Patch 12b and Brazil Patch 3. The record for CVE-2026-133518 also lists Zurich Patch 14. Use the bulletin to check which builds ServiceNow confirms cover all three bugs. A single patch number can be misleading.",
+      "text": "ServiceNow fixed the three bugs separately. The record for CVE-2026-138442 omits Zurich Patch 12b and 12m, which the combined bulletin lists. The record for CVE-2026-133518 lists Zurich Patch 14, Australia Patch 10 and Brazil Patch 4. Those numbers do not appear in the combined list. Ask Support to confirm coverage before drawing conclusions from a single cutoff.",
       "cite": [
+        1,
         2,
         10,
         11
       ]
     },
     {
-      "label": "Why we count attacks",
-      "text": "ServiceNow’s bulletin, first published on 16 Dec 2026, says it found no evidence of malicious use of the three bugs. Its 17 Dec record for CVE-2026-138442 specifically says it detected limited exploitation before the fix.",
+      "label": "Which flaw attackers used",
+      "text": "An earlier copy of the combined bulletin reported no evidence of malicious use. The bulletin now confirms limited attacks on CVE-2026-138442, matching ServiceNow’s 17 Dec record. ServiceNow found no malicious use of CVE-2026-133518 or CVE-2026-129922. The bulletin’s metadata shows an edit on 22 Dec 2026, although the visible change log still lists only the 16 Dec publication.",
       "cite": [
         1,
-        2
+        2,
+        12
       ]
     },
     {
       "label": "What we checked for public code",
-      "text": "On 18 Dec 2026 we found no public exploit in ServiceNow’s disclosures, the GitHub advisory or the US National Vulnerability Database. GitHub’s public repository search for the CVE returned no matches. CIRCL classified all 11 sightings as mentions or observations. None was marked as a public proof of concept.",
+      "text": "On 18 Dec 2026 we found no public exploit in ServiceNow’s disclosures, the GitHub advisory or the US National Vulnerability Database. GitHub’s public repository search for the CVE returned no matches. CIRCL classified all 11 sightings as mentions or observations. None was marked as a public proof of concept. On 23 Dec 2026, CIRCL listed two exploitation entries linked to the Previdian and CISA catalogs. We found no working public exploit in the updated vendor, GitHub advisory, NIST or CIRCL records.",
       "cite": [
         1,
         2,
@@ -159,7 +193,9 @@
         4,
         7,
         8,
-        9
+        9,
+        15,
+        16
       ]
     }
   ],
@@ -208,6 +244,26 @@
     {
       "title": "ServiceNow, CVE-2026-129922 and its separate version list",
       "url": "https://cveawg.mitre.org/api/cve/CVE-2026-129922"
+    },
+    {
+      "title": "CISA, evidence of exploitation for both additions on 22 Dec 2026",
+      "url": "https://www.cisa.gov/news-events/alerts/2026/12/22/cisa-adds-two-known-exploited-vulnerabilities-catalog"
+    },
+    {
+      "title": "CISA, Binding Operational Directive 26-04, Appendix A and Table 1",
+      "url": "https://www.cisa.gov/news-events/directives/bod-26-04-prioritizing-security-updates-based-risk"
+    },
+    {
+      "title": "CISA, forensic triage and how agencies determine deadlines",
+      "url": "https://www.cisa.gov/news-events/directives/bod-26-04-implementation-guidance-prioritizing-security-updates-based-risk"
+    },
+    {
+      "title": "CIRCL, Previdian catalog entry for CVE-2026-138442",
+      "url": "https://vulnerability.circl.lu/known-exploited-vulnerabilities-catalog/ee3af74d-c285-49b8-a696-c9f0816998a3"
+    },
+    {
+      "title": "CIRCL, CISA catalog entry for CVE-2026-138442",
+      "url": "https://vulnerability.circl.lu/known-exploited-vulnerabilities-catalog/ac860764-ffe6-43aa-bbe2-c0afb4bfc2b7"
     }
   ]
 }

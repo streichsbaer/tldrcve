@@ -1,0 +1,260 @@
+{
+  "slug": "apple-mobilebackup",
+  "name": "Apple MobileBackup",
+  "product": "iOS and iPadOS",
+  "aliases": [
+    "iphone",
+    "ipad",
+    "apple",
+    "mobilebackup",
+    "mobile backup",
+    "ios",
+    "ipados",
+    "sqlite",
+    "ios 27.3.1",
+    "ipados 27.3.1",
+    "backup",
+    "sql injection"
+  ],
+  "cves": [
+    "CVE-2026-145459"
+  ],
+  "ghsa": [
+    "GHSA-c7wr-6357-x3m7"
+  ],
+  "disclosed": "2026-12-21",
+  "news": "2026-12-22",
+  "updated": "2026-12-23",
+  "recheck": "2026-12-24",
+  "verdict": "if",
+  "tile_line": "Exploited flaw can run code on iPhones and iPads.",
+  "tldr": "A malicious database could let an attacker run code during an iPhone or iPad backup. CISA confirms exploitation. Install iOS or iPadOS 27.3.1 now if your device supports it, even on 27.3.",
+  "summary": "Apple received a report that someone may have used this flaw against specific people running iOS versions before 27.3. Apple lists a wider range as affected, including iOS and iPadOS 27.3. It has not confirmed a fix for older branches in the release notes we checked.",
+  "status": {
+    "exploit": "none",
+    "exploit_search_limited": true,
+    "attacks": "seen",
+    "kev": {
+      "added": "2026-12-22",
+      "due": "2026-12-25"
+    },
+    "scare": 2.9
+  },
+  "status_cite": {
+    "exploit": [
+      1,
+      2,
+      13,
+      14,
+      15
+    ],
+    "attacks": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "kev": [
+      3,
+      4
+    ]
+  },
+  "affected": [
+    {
+      "label": "Your iPhone or iPad runs a version before 27.3.1",
+      "text": "Open Settings > General > Software Update. Check the installed version on each device. If it shows 27.3.1 or later, you have the fix. Updating cannot tell you whether someone attacked the device earlier.",
+      "cite": [
+        1,
+        2,
+        7
+      ]
+    }
+  ],
+  "do": [
+    {
+      "label": "Install 27.3.1 if your device supports it",
+      "text": "US federal civilian teams handling forensic triage should preserve evidence before patching when possible. To update, connect to Wi-Fi and power. Open Settings > General > Software Update and tap Download and Install if offered. If the update is missing, Apple also explains how to update with a computer.",
+      "cite": [
+        6,
+        7,
+        8
+      ],
+      "versions": [
+        "ios"
+      ]
+    },
+    {
+      "label": "Check which devices can get 27.3.1",
+      "text": "Apple lists iPhone 11 and later. For iPads, the list starts at iPad Pro 12.9-inch (4th generation), iPad Pro 11-inch (2nd generation), iPad Air (4th generation), iPad (9th generation) and iPad mini (6th generation).",
+      "cite": [
+        1,
+        8
+      ]
+    },
+    {
+      "label": "If your device cannot run 27.3.1",
+      "text": "Install the latest update Apple offers. The older releases below fix a separate certificate issue, CVE-2026-114015. Apple lists versions below 27.3.1 as affected by MobileBackup and does not name a fix for it in those release notes. We recommend asking Apple or your IT team before relying on an older device for sensitive work.",
+      "cite": [
+        2,
+        8,
+        9,
+        10,
+        11
+      ]
+    },
+    {
+      "label": "Check older iPhones and iPads",
+      "text": "Apple lists 18.7.13 for iPhone XS, XS Max, XR and iPad (7th generation). iOS 18 falls within the broad “before iOS 27.3” description of the attack report. That does not establish attacks on those models.",
+      "cite": [
+        1,
+        2,
+        8,
+        10
+      ]
+    },
+    {
+      "label": "Check iPads on the 26 and 17 branches",
+      "text": "Apple lists 26.7.5 for iPad Pro 12.9-inch (3rd generation), iPad Pro 11-inch (1st generation), iPad Air (3rd generation), iPad (8th generation) and iPad mini (5th generation). It lists 17.7.12 for iPad Pro 12.9-inch (2nd generation), iPad Pro 10.5-inch and iPad (6th generation). Neither release lists a MobileBackup fix.",
+      "cite": [
+        8,
+        9,
+        11
+      ]
+    },
+    {
+      "label": "Why the backup matters",
+      "text": "MobileBackup has to process a database an attacker prepared. Apple restricted the folders where it processes SQLite databases during backup. CISA calls this SQL injection and rates the attack as local and requiring user interaction. Neither source explains how the database arrives, what the user does or which backup settings expose it. Apple’s update guide says to back up first using iCloud or a computer. Neither Apple nor CISA advises turning off backups for this flaw.",
+      "cite": [
+        1,
+        2,
+        3,
+        7
+      ]
+    },
+    {
+      "label": "If you think someone targeted you",
+      "text": "Check any Apple threat notification by signing in directly at `account.apple.com`. Apple recommends that people who receive a threat notification get expert help, for example from Access Now’s Digital Security Helpline. If Apple warned you or you have good reason to suspect targeted spyware, consider Lockdown Mode. This is general protection. Apple does not say it blocks this flaw.",
+      "cite": [
+        12
+      ]
+    },
+    {
+      "label": "Why update even if you received no warning",
+      "text": "CISA confirms exploitation. Apple describes a report about specific iPhone users, without identifying the models. The report does not establish that anyone attacked iPads. Apple lists the same fix for both systems.",
+      "cite": [
+        1,
+        2,
+        3,
+        4,
+        16
+      ]
+    },
+    {
+      "label": "What the public reports show",
+      "text": "We found no working public exploit in the Apple, GitHub, NIST and CIRCL records we checked on 23 Dec 2026. Apple credits Maddie Stone of OpenAI and Bill Marczak of the Citizen Lab.",
+      "cite": [
+        1,
+        2,
+        13,
+        14,
+        15
+      ]
+    },
+    {
+      "label": "For US federal civilian agencies",
+      "text": "CISA added this flaw on 22 Dec 2026. Its 25 Dec catalog date reflects the publicly exposed case. CISA rates automation as “no” and technical impact as “total”. Under Directive 26-04, publicly exposed devices have three calendar days for a fix or mitigation, plus forensic triage to check for compromise. Other in-scope devices have 14 calendar days. If neither a patch nor a mitigation is available, stop using the device.",
+      "cite": [
+        2,
+        3,
+        4,
+        5,
+        6
+      ]
+    },
+    {
+      "label": "How agencies determine exposure",
+      "text": "Assess each device. Treat it as public if untrusted users can reach it over a public network. If exposure data is missing, CISA’s fallback treats a device communicating on a publicly routable IP address as public. Check the remaining criteria before classifying it as internal. The clock starts at listing or when the agency identifies the flaw on that asset and updates its Continuous Diagnostics and Mitigation dashboard, whichever happens first.",
+      "cite": [
+        5,
+        6
+      ]
+    }
+  ],
+  "fixed_in": {
+    "ios": {
+      "27": "27.3.1"
+    }
+  },
+  "sources": [
+    {
+      "title": "Apple, MobileBackup impact, targeted attack report and supported devices",
+      "url": "https://support.apple.com/en-us/150281"
+    },
+    {
+      "title": "Apple CVE record, affected versions and CISA’s assessment",
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-145459"
+    },
+    {
+      "title": "CISA, Known Exploited Vulnerabilities catalog, dates and required actions",
+      "url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json"
+    },
+    {
+      "title": "CISA, evidence of exploitation for both additions on 22 Dec 2026",
+      "url": "https://www.cisa.gov/news-events/alerts/2026/12/22/cisa-adds-two-known-exploited-vulnerabilities-catalog"
+    },
+    {
+      "title": "CISA, Binding Operational Directive 26-04, Appendix A and Table 1",
+      "url": "https://www.cisa.gov/news-events/directives/bod-26-04-prioritizing-security-updates-based-risk"
+    },
+    {
+      "title": "CISA, forensic triage and how agencies determine deadlines",
+      "url": "https://www.cisa.gov/news-events/directives/bod-26-04-implementation-guidance-prioritizing-security-updates-based-risk"
+    },
+    {
+      "title": "Apple, how to check and update an iPhone or iPad",
+      "url": "https://support.apple.com/en-us/118575"
+    },
+    {
+      "title": "Apple, security releases and device compatibility",
+      "url": "https://support.apple.com/en-us/100100"
+    },
+    {
+      "title": "Apple, iPadOS 26.7.5 security notes",
+      "url": "https://support.apple.com/en-us/150282"
+    },
+    {
+      "title": "Apple, iOS and iPadOS 18.7.13 security notes",
+      "url": "https://support.apple.com/en-us/150283"
+    },
+    {
+      "title": "Apple, iPadOS 17.7.12 security notes",
+      "url": "https://support.apple.com/en-us/150284"
+    },
+    {
+      "title": "Apple, how to verify a threat notification and get help",
+      "url": "https://support.apple.com/en-us/102174"
+    },
+    {
+      "title": "GitHub Advisory Database, GHSA-c7wr-6357-x3m7",
+      "url": "https://github.com/advisories/GHSA-c7wr-6357-x3m7"
+    },
+    {
+      "title": "NIST, CVE-2026-145459 and references",
+      "url": "https://services.nvd.nist.gov/rest/json/cves/2.0?cveId=CVE-2026-145459"
+    },
+    {
+      "title": "CIRCL, reports for CVE-2026-145459",
+      "url": "https://vulnerability.circl.lu/api/sighting/?vuln_id=cve-2026-145459&date_from=1970-01-01"
+    },
+    {
+      "title": "Apple, security advisory data and fixed versions for both systems",
+      "url": "https://support.apple.com/content/dam/edam/applecare/images/en_US/otherassets/security/150281.json"
+    }
+  ],
+  "changes": [
+    {
+      "date": "2026-12-23",
+      "text": "Published."
+    }
+  ]
+}
