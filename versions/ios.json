@@ -1,0 +1,86 @@
+{
+  "id": "ios",
+  "name": "iOS and iPadOS",
+  "about": "Apple lists iOS and iPadOS versions before 27.3.1 as affected. Only 27.3.1 has a confirmed MobileBackup fix in the releases we checked. Check Settings > General > Software Update.",
+  "feed": null,
+  "latest_from": [
+    "https://support.apple.com/en-us/100100"
+  ],
+  "filter": "mobilebackup",
+  "checked": "2026-12-23",
+  "lines": [
+    {
+      "line": "iOS and iPadOS 27",
+      "key": "27",
+      "latest": "27.3.1",
+      "released": "2026-12-21"
+    },
+    {
+      "line": "iPadOS 26",
+      "key": "26",
+      "latest": "26.7.5",
+      "released": "2026-12-21"
+    },
+    {
+      "line": "iOS and iPadOS 18",
+      "key": "18",
+      "latest": "18.7.13",
+      "released": "2026-12-21"
+    },
+    {
+      "line": "iPadOS 17",
+      "key": "17",
+      "latest": "17.7.12",
+      "released": "2026-12-21"
+    }
+  ],
+  "unfixed": [
+    {
+      "line": "iPadOS 26 and 17, iOS and iPadOS 18",
+      "keys": [
+        "26",
+        "18",
+        "17"
+      ],
+      "note": "Versions 26.7.5, 18.7.13 and 17.7.12 fall within Apple’s affected range. Their release notes list a certificate fix but no MobileBackup fix.",
+      "pages": [
+        "apple-mobilebackup"
+      ]
+    }
+  ],
+  "older": "If 27.3.1 is unavailable, install the latest update your device supports. Apple lists no MobileBackup fix for these older releases.",
+  "sources": [
+    {
+      "title": "Apple, security releases and device compatibility",
+      "url": "https://support.apple.com/en-us/100100"
+    },
+    {
+      "title": "Apple, MobileBackup impact, targeted attack report and supported devices",
+      "url": "https://support.apple.com/en-us/150281"
+    },
+    {
+      "title": "Apple, security advisory data and fixed versions for both systems",
+      "url": "https://support.apple.com/content/dam/edam/applecare/images/en_US/otherassets/security/150281.json"
+    },
+    {
+      "title": "Apple CVE record, affected versions and CISA’s assessment",
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-145459"
+    },
+    {
+      "title": "Apple, iPadOS 26.7.5 security notes",
+      "url": "https://support.apple.com/en-us/150282"
+    },
+    {
+      "title": "Apple, iOS and iPadOS 18.7.13 security notes",
+      "url": "https://support.apple.com/en-us/150283"
+    },
+    {
+      "title": "Apple, iPadOS 17.7.12 security notes",
+      "url": "https://support.apple.com/en-us/150284"
+    },
+    {
+      "title": "Apple, how to check and update an iPhone or iPad",
+      "url": "https://support.apple.com/en-us/118575"
+    }
+  ]
+}
