@@ -1,0 +1,74 @@
+{
+  "id": "papercut",
+  "name": "PaperCut NG/MF",
+  "about": "Attackers are targeting internet-facing NG and MF servers. Block public access and check all servers for signs of compromise. PaperCut plans to release the updates at 23:00 UTC on 28 Dec 2026 (10:00 Australian Eastern Daylight Time on 29 Dec).",
+  "feed": null,
+  "latest_from": [
+    "https://www.papercut.com/products/upgrade/"
+  ],
+  "filter": "papercut",
+  "checked": "2026-12-24",
+  "lines": [
+    {
+      "line": "26.x",
+      "key": "26",
+      "latest": "26.0.7",
+      "released": "2026-11-23"
+    },
+    {
+      "line": "25.x",
+      "key": "25",
+      "latest": "25.0.14",
+      "released": "2026-12-08"
+    }
+  ],
+  "unfixed": [
+    {
+      "line": "26.x and 25.x",
+      "keys": [
+        "26",
+        "25"
+      ],
+      "pages": [
+        "papercut-ng-mf"
+      ],
+      "expected": "2026-12-28",
+      "note": "26.0.7 and 25.0.14 still need an update. PaperCut plans to ship 26.0.8 and 25.0.15 at 23:00 UTC. Check the notice for timing changes."
+    }
+  ],
+  "older": "No confirmed fix yet. On version 24 or earlier, move to 26 as soon as possible and apply the security update when available. Follow the 10 Dec configuration steps even if you don’t use Release Stations. Check that bulletin for Print Deploy and Linux or macOS Print Provider updates too.",
+  "sources": [
+    {
+      "title": "24 Dec warning and release plan",
+      "url": "https://www.papercut.com/kb/Main/advance-notice-papercut-ng-mf-security-update-scheduled-for-tuesday-29-december-2026/"
+    },
+    {
+      "title": "NG and MF downloads",
+      "url": "https://www.papercut.com/products/upgrade/"
+    },
+    {
+      "title": "Upgrade guide",
+      "url": "https://www.papercut.com/help/manuals/ng-mf/common/upgrade/"
+    },
+    {
+      "title": "10 Dec bulletin",
+      "url": "https://www.papercut.com/kb/Main/security-bulletin-dec-2026/"
+    },
+    {
+      "title": "NG 26 releases",
+      "url": "https://www.papercut.com/products/ng/release-history/26-0/"
+    },
+    {
+      "title": "NG 25 releases",
+      "url": "https://www.papercut.com/products/ng/release-history/25-0/"
+    },
+    {
+      "title": "MF 26 releases",
+      "url": "https://www.papercut.com/products/mf/release-history/26-0/"
+    },
+    {
+      "title": "MF 25 releases",
+      "url": "https://www.papercut.com/products/mf/release-history/25-0/"
+    }
+  ]
+}
