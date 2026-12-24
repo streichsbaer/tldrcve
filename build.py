@@ -352,9 +352,14 @@ def public_test_labels(c: dict) -> dict:
             "kev_label": f"None of these {total} on CISA’s exploited list"}
 
 
+KEV_UNCONFIRMED = "CISA listing unconfirmed"
+
+
 def exploit_label(c: dict) -> tuple:
     status = c["status"]["exploit"]
     if c["status"].get("code_availability_unknown"):
+        if c["status"].get("potential_exploits_reproduced"):
+            return "part", "Potential attacks reproduced in a lab, public code unknown"
         return "part", "Shown working, code availability unknown"
     if c["status"].get("campaign_used_public_exploits"):
         return "yes", "Campaign used public exploits"
@@ -437,6 +442,8 @@ def checklist(c: dict) -> str:
                 rows.append(("kev", "yes", f"{kev_label({'cves': ids})} ({when})"))
     elif s.get("cisa_alert"):
         rows.append(("kev", "part", "CISA says patch now (not on its exploited list)"))
+    elif s.get("kev_unconfirmed"):
+        rows.append(("kev", "unknown", KEV_UNCONFIRMED))
     else:
         rows.append(("kev", "no", "Not on CISA's exploited list"))
 
@@ -2494,6 +2501,13 @@ def editor_checks(all_c: list) -> list:
                 or c.get("incident", {}).get("checks", {}).get("confirmed", {}).get("state") != "no"):
             warnings.append(f'{c["slug"]}: attack_reported requires an unconfirmed incident with attacks none and no attempt flags')
         s = c["status"]
+        if s.get("potential_exploits_reproduced") and (
+                s.get("exploit") != "demonstrated" or not s.get("code_availability_unknown")
+                or is_incident(c) or is_topic(c)):
+            warnings.append(f'{c["slug"]}: potential_exploits_reproduced requires a demonstrated vulnerability with code_availability_unknown')
+        if s.get("kev_unconfirmed") and (
+                c.get("cves") or s.get("kev") is not None or s.get("cisa_alert") or is_incident(c) or is_topic(c)):
+            warnings.append(f'{c["slug"]}: kev_unconfirmed requires a vulnerability without CVE IDs, a KEV listing or a CISA alert')
         if "public_tests" in s and not public_test_labels(c):
             warnings.append(f'{c["slug"]}: public_tests requires distinct IDs from a multi-CVE vulnerability with no exploit, attacks, KEV or conflicting qualifiers')
         if "suspected_use" in s:
@@ -2818,9 +2832,7 @@ def page_data(c: dict) -> dict:
              "json": f"{SITE_URL}/versions/{pid}.json", "checked": VERSIONS[pid]["checked"],
              "lines": [{k: l[k] for k in ("line", "latest", "released", "note") if k in l} for l in safe_lines(VERSIONS[pid], c["slug"])],
              **({"older": VERSIONS[pid]["older"]} if VERSIONS[pid].get("older") else {})} for pid in pids]
-    extra = public_test_labels(c)
-    if c["status"].get("attack_reported") or c["status"].get("suspected_use"):
-        extra["attacks_label"] = attack_label(c["status"])[1]
+    extra = evidence_labels(c)
     if is_topic(c):  # spell out each audience's level and each claim's state for readers of the raw data
         extra = {"audiences": [{**a, "level_label": zone(a["level"], TOPIC_ZONES)[0]} for a in c.get("audiences", [])],
                  "claims": [{**cl, "state_label": CLAIM_STATES.get(cl["state"], cl["state"])} for cl in c.get("claims", [])]}
@@ -2829,15 +2841,26 @@ def page_data(c: dict) -> dict:
             **c, **extra, **({"safe_versions": safe} if safe else {})}
 
 
+def evidence_labels(c: dict) -> dict:
+    s = c["status"]
+    labels = public_test_labels(c)
+    if s.get("attack_reported") or s.get("suspected_use"):
+        labels["attacks_label"] = attack_label(s)[1]
+    if s.get("potential_exploits_reproduced"):
+        labels["exploit_label"] = exploit_label(c)[1]
+    if s.get("kev_unconfirmed") and not s.get("kev") and not s.get("cisa_alert"):
+        labels["kev_label"] = KEV_UNCONFIRMED
+    return labels
+
+
 def status_qualifiers(c: dict) -> dict:
     s = c["status"]
     keys = ("public_tests", "attempts_only", "suspected_attempts", "suspected_use", "attack_reported",
             "mitigation_only", "ongoing_unconfirmed", "exploit_unverified",
-            "exploit_search_limited", "code_availability_unknown", "campaign_used_public_exploits")
+            "exploit_search_limited", "code_availability_unknown", "campaign_used_public_exploits",
+            "potential_exploits_reproduced", "kev_unconfirmed")
     qualifiers = {key: s[key] for key in keys if s.get(key)}
-    qualifiers.update(public_test_labels(c))
-    if s.get("attack_reported") or s.get("suspected_use"):
-        qualifiers["attacks_label"] = attack_label(s)[1]
+    qualifiers.update(evidence_labels(c))
     return qualifiers
 
 

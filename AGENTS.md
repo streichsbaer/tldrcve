@@ -99,6 +99,7 @@ Copy the shape of an existing file (`content/nginx2root.json` is a good model).
 | `summary` | **More details**, under the TL;DR: 1-3 sentences with only what the TL;DR leaves out, such as how the bug works, who found it, numbers, where sources disagree, related bugs, useful trivia and the one setting or command that matters most. Never repeat the TL;DR, but don't drop facts either: each one belongs in the TL;DR, here, or a section below |
 | `status.exploit` | `public` (working code anyone can download), `demonstrated` (shown, code not public) or `none` |
 | `status.exploit_unverified` | Optional `true` with `exploit: "none"` when public code is reported but no source verifies that the download works. Explain the reports and uncertainty on the page. Cite both under `status_cite.exploit` |
+| `status.potential_exploits_reproduced` | Optional `true` with `exploit: "demonstrated"` and `code_availability_unknown: true` when researchers reproduced potential attacks in a lab. Report observed attacks separately. |
 | `status.public_tests` | Optional list of distinct CVEs on a multi-flaw page with public test cases but no demonstrated code execution. Use only with `exploit: "none"`, `attacks: "none"`, no other exploit or attack qualifiers and `kev: null` without a CISA alert. Cite the tests and distinguish any separate exploited flaw in the text. |
 | `status.attacks` | `seen` (a credible, named report) or `none` |
 | `status.suspected_attempts` | Optional `true` with `attacks: "none"` when a vendor or security team reports suspected attempts without confirming compromise. Cite the report under `status_cite.attacks`. Use `attempts_only` instead for observed probes |
@@ -107,6 +108,7 @@ Copy the shape of an existing file (`content/nginx2root.json` is a good model).
 | `status.mitigation_only` | Optional `true` for an urgent vulnerability with documented protective steps and no verified vendor fix. Explain any limits on verification. If support has ended, explain how to migrate to a supported version. The verdict stays `now` and reads "Harden now". Remove the flag when a fix is verified |
 | `status.ongoing_unconfirmed` | Optional `true` with `mitigation_only` and `attacks: "seen"` when attacks were observed but the source does not establish that they continue. Remove with `mitigation_only` |
 | `status.kev` | `{"added": "...", "due": "..."}` from CISA's KEV catalog, or `null`. On a roundup, use `status.kev.cves` to identify the CVEs the listing covers when only some are listed. If catalog deadlines differ, set `due_by_cve` to a map from every listed CVE to its own date. Keep `due` as the earliest date for older readers |
+| `status.kev_unconfirmed` | Optional `true` with `kev: null` and no CISA alert when undisclosed CVE IDs prevent matching a vulnerability to the catalog. Cite the notice and catalog. Remove and recheck when IDs are published. |
 | `status.cisa_alert` | Optional `true`: CISA alert, but not on KEV |
 | `status.no_login` | Optional `true`/`false`; leave out when it depends |
 | `status.needs` | Required when `no_login` is `false`: exactly what access the attacker needs |

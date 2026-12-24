@@ -464,6 +464,48 @@ class EvidenceLabels(unittest.TestCase):
         self.assertIn(("exploit", label), build.feed_entries([self.page], weeks=False)[0]["tags"])
         self.assertTrue(build.index_row(self.page)["code_availability_unknown"])
 
+    def test_potential_lab_attacks_and_unknown_catalog_match(self):
+        page = self.page
+        page["do"] = []
+        page["status"].update(exploit="demonstrated", code_availability_unknown=True,
+                              potential_exploits_reproduced=True, kev_unconfirmed=True)
+        lab = "Potential attacks reproduced in a lab, public code unknown"
+        kev = "CISA listing unconfirmed"
+        checklist = build.checklist(page)
+        self.assertIn(lab, checklist)
+        self.assertIn(kev, checklist)
+        self.assertIn("check--unknown", checklist)
+        self.assertNotIn("Not on CISA", checklist)
+        self.assertIn("Attacks seen in the wild", checklist)
+        with tempfile.TemporaryDirectory() as tmp, patch.object(build, "OUT", Path(tmp)):
+            build.write_feed([page], "", "CVEs", "Reports", weeks=False)
+            rss = (Path(tmp) / "feed.xml").read_text()
+            item = json.loads((Path(tmp) / "feed.json").read_text())["items"][0]
+        self.assertIn(f'<category domain="exploit">{lab}</category>', rss)
+        self.assertNotIn('<category domain="kev">', rss)
+        self.assertIn(lab, item["tags"])
+        self.assertNotIn(kev, item["tags"])
+        for row in (build.page_data(page), build.index_row(page), item["_tldrcve"]):
+            self.assertEqual(row["exploit_label"], lab)
+            self.assertEqual(row["kev_label"], kev)
+            status = row.get("status", row)
+            self.assertTrue(status["potential_exploits_reproduced"])
+            self.assertTrue(status["kev_unconfirmed"])
+            self.assertIsNone(status["kev"])
+
+    def test_unconfirmed_listing_rejects_identifiers_and_confirmed_evidence(self):
+        page = json.loads((build.ROOT / "content/onepassword-autofill.json").read_text())
+        page["cves"] = []
+        page["status"] = dict(self.page["status"], kev_unconfirmed=True)
+        self.assertFalse(any("kev_unconfirmed" in w for w in build.editor_checks([page])))
+        with patch.dict(page, cves=["CVE-2026-111497"]):
+            self.assertTrue(any("kev_unconfirmed" in w for w in build.editor_checks([page])))
+        for change in ({"kev": {"added": "2026-10-27", "due": "2026-11-10"}}, {"cisa_alert": True}):
+            with self.subTest(change=change), patch.dict(page["status"], change):
+                self.assertTrue(any("kev_unconfirmed" in w for w in build.editor_checks([page])))
+                self.assertNotIn("CISA listing unconfirmed", build.checklist(page))
+                self.assertNotIn("kev_label", build.index_row(page))
+
     def test_limited_exploit_search_is_opt_in_and_preserves_attacks(self):
         self.assertEqual(build.exploit_label(self.page), ("no", "No public exploit"))
         self.page["status"]["exploit_search_limited"] = True
@@ -492,6 +534,10 @@ class EvidenceLabels(unittest.TestCase):
             ("onepassword-autofill", "code_availability_unknown", {"exploit": "public"}),
             ("onepassword-autofill", "campaign_used_public_exploits", {"exploit": "none", "attacks": "seen"}),
             ("ghostbroker", "code_availability_unknown", {"exploit": "demonstrated"}),
+            ("onepassword-autofill", "potential_exploits_reproduced", {"exploit": "demonstrated"}),
+            ("onepassword-autofill", "potential_exploits_reproduced", {"code_availability_unknown": True}),
+            ("ghostbroker", "potential_exploits_reproduced", {"exploit": "demonstrated", "code_availability_unknown": True}),
+            ("ghostbroker", "kev_unconfirmed", {}),
             ("ghostbroker", "campaign_used_public_exploits", {"attacks": "none"}),
             ("ghostbroker", "campaign_used_public_exploits", {"exploit_unverified": True}),
         ):
