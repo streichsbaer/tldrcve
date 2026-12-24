@@ -83,7 +83,33 @@ class IncidentEvidence(unittest.TestCase):
                     self.assertIn("Unknown: ", rendered)
                     self.assertNotIn("Partly contained", rendered)
 
-    def test_only_containment_accepts_unknown_and_still_requires_evidence(self):
+    def test_unknown_reach_and_reported_containment_are_distinct(self):
+        page = json.loads((build.ROOT / "content/abbott-cancer-breach.json").read_text())
+        checks = page["incident"]["checks"]
+        checks["reach"] = {"state": "unknown", "cite": [1]}
+        checks["contained"] = {"state": "reported", "cite": [1]}
+        rendered = build.checklist(page)
+        self.assertIn("Further impact unknown", rendered)
+        self.assertIn("Company reports containment", rendered)
+        self.assertIn("Reported: </span><span>Company reports containment", rendered)
+        self.assertIn("Unknown: </span><span>Further impact unknown", rendered)
+        self.assertNotIn("May have reached others", rendered)
+        self.assertNotIn("Attackers shut out", rendered)
+        self.assertNotIn("Containment unconfirmed", rendered)
+        self.assertFalse(any("incident.checks" in w for w in build.editor_checks([page])))
+        checks["reach"]["state"] = "part"
+        self.assertIn("May have reached others", build.checklist(page))
+        checks["reach"]["state"] = "reported"
+        self.assertTrue(any("incident.checks.reach" in w for w in build.editor_checks([page])))
+
+    def test_unknown_and_reported_states_require_evidence(self):
+        page = json.loads((build.ROOT / "content/abbott-cancer-breach.json").read_text())
+        for key, state in (("reach", "unknown"), ("contained", "reported")):
+            with self.subTest(key=key):
+                page["incident"]["checks"][key] = {"state": state, "cite": []}
+                self.assertTrue(any(f"incident.checks.{key}" in w for w in build.editor_checks([page])))
+
+    def test_unknown_entry_is_invalid_and_unknown_containment_requires_evidence(self):
         page = json.loads((build.ROOT / "content/abbott-cancer-breach.json").read_text())
         checks = page["incident"]["checks"]
         checks["entry"]["state"] = "unknown"

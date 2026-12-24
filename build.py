@@ -40,11 +40,12 @@ INCIDENT_CHECKS = [
     ("confirmed", {"yes": "Confirmed on the record", "part": "Confirmed only by unnamed sources", "no": "Not confirmed"}),
     ("taken", {"yes": "Data, money or secrets taken", "part": "Data exposed; what was taken is unclear", "no": "Nothing reported taken",
                "possible": "Data exposure possible, theft unconfirmed"}),
-    ("reach", {"yes": "Reached other organisations or the public", "part": "May have reached others", "no": "Limited to one organisation"}),
+    ("reach", {"yes": "Reached other organisations or the public", "part": "May have reached others", "no": "Limited to one organisation",
+               "unknown": "Further impact unknown"}),
     ("entry", {"yes": "How they got in is known", "part": "Entry point named, details missing", "no": "How they got in is unknown",
                "reported": "Reported entry point remains unconfirmed"}),
     ("contained", {"yes": "Attackers shut out", "part": "Partly contained", "no": "Not contained",
-                   "unknown": "Containment unconfirmed"}),
+                   "unknown": "Containment unconfirmed", "reported": "Company reports containment"}),
 ]
 ENTRY_TAGS = {"yes": "Entry point known", "part": "Entry point named", "no": "Entry point unknown",
               "reported": "Entry point reported"}
@@ -52,10 +53,12 @@ INCIDENT_CHECK_HELP = {
     "confirmed": "A named person, the victim, the vendor or an official body says it happened. Partly: only unnamed sources.",
     "taken": "A source says data, money or secrets were taken, not just exposed. Partly: exposed, but what was taken is unclear. "
              "Possible exposure means the evidence does not establish whether anyone accessed the data.",
-    "reach": "It reached other organisations, their customers or the public. Partly: sources say others may be hit.",
+    "reach": "It reached other organisations, their customers or the public. “May have reached others” means a source warns that others could be affected. "
+             "“Further impact unknown” means the sources leave open whether anyone else was affected.",
     "entry": "How the attackers got in is known. Partly: a flaw or route is named, but not explained.",
-    "contained": "The way in is closed and the attackers are out. Partly: closed, but stolen secrets still work or sources disagree. "
-                 "Containment unconfirmed means the sources do not say whether the attackers still have access.",
+    "contained": "The way in is closed and the attackers are out. “Partly contained” means the way in is closed but stolen secrets still work, or sources disagree. "
+                 "“Company reports containment” means the company says it stopped the intrusion and we could not independently verify that. "
+                 "“Containment unconfirmed” means the sources do not say whether the attackers still have access.",
 }
 WHO_HELP = {
     "record": "A named person or organisation said it publicly.",
@@ -402,7 +405,9 @@ def checklist(c: dict) -> str:
             label = words[st]
             if key == "entry" and st == "no" and s.get("attack_reported"):
                 label = "No confirmed entry point"
-            rows.append((key, "unknown" if st in ("possible", "reported") else st, label))
+            if st == "possible" or (key == "entry" and st == "reported"):
+                st = "unknown"
+            rows.append((key, st, label))
         kev = s.get("kev")
         if kev:
             rows.append(("kev", "yes", f"Its bug is on CISA's exploited list (since {incident_date(kev['added'])})"))
@@ -439,8 +444,8 @@ def checklist(c: dict) -> str:
 
 
 def checklist_html(rows: list, cites: dict) -> str:
-    marks = {"yes": "✓", "part": "~", "no": "", "unknown": "?"}
-    words = {"yes": "Yes", "part": "Partly", "no": "No", "unknown": "Unknown"}
+    marks = {"yes": "✓", "part": "~", "no": "", "unknown": "?", "reported": "?"}
+    words = {"yes": "Yes", "part": "Partly", "no": "No", "unknown": "Unknown", "reported": "Reported"}
     items = "\n".join(
         f'          <li class="check check--{st}"><span class="check__box" aria-hidden="true">{marks[st]}</span>'
         f'<span class="visually-hidden">{words[st]}: </span><span>{html.escape(t)}{cite_marks({"cite": cites.get(k, [])})}</span></li>'
@@ -2108,7 +2113,7 @@ def how_page() -> str:
 
     <section class="pane">
       <div class="pane__head"><h2>The checklist</h2></div>
-      <div class="pane__body"><p>Each answer has a source. We mark containment as unconfirmed when the evidence is unclear.</p></div>
+      <div class="pane__body"><p>Each answer has a source. The labels below explain what the evidence supports.</p></div>
       <dl class="defs">
 {checks}
         <dt>Campaign used public exploits</dt><dd>This feed label means the attackers used publicly available exploit code. The malware itself may still be private.</dd>
