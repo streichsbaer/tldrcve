@@ -1,0 +1,292 @@
+{
+  "slug": "scylladb-cloud",
+  "kind": "incident",
+  "name": "ScyllaDB Cloud",
+  "product": "Managed databases",
+  "orgs": [
+    {
+      "name": "ScyllaDB",
+      "url": "https://www.scylladb.com/"
+    }
+  ],
+  "aliases": [
+    "scylla cloud",
+    "scylladb",
+    "jenkins",
+    "nebusec",
+    "byoa",
+    "cloudtrail",
+    "database passwords"
+  ],
+  "cves": [],
+  "disclosed": "2026-12-18",
+  "news": "2026-12-22",
+  "updated": "2026-12-23",
+  "verdict": "if",
+  "changes": [
+    {
+      "date": "2026-12-23",
+      "text": "Published."
+    }
+  ],
+  "tile_line": "An intruder stole passwords and read customer data.",
+  "tldr": "An intruder stole database passwords and read data on some Scylla Cloud clusters. ScyllaDB notified 11 customers of a data breach. All Scylla Cloud users should change the database passwords they manage and check who can connect to each cluster.",
+  "summary": "Network records show data left a small number of clusters. ScyllaDB found no evidence of access to data on the remaining clusters, even where firewall rules changed. It saw no evidence that anyone changed, deleted or encrypted customer data.",
+  "status": {
+    "exploit": "none",
+    "attacks": "seen",
+    "kev": null,
+    "scare": 3.2
+  },
+  "status_cite": {
+    "exploit": [
+      1,
+      2
+    ],
+    "attacks": [
+      1,
+      2
+    ],
+    "kev": [
+      4
+    ]
+  },
+  "incident": {
+    "checks": {
+      "confirmed": {
+        "state": "yes",
+        "cite": [
+          1,
+          2
+        ]
+      },
+      "taken": {
+        "state": "yes",
+        "cite": [
+          1,
+          2
+        ]
+      },
+      "reach": {
+        "state": "yes",
+        "cite": [
+          1,
+          2
+        ]
+      },
+      "entry": {
+        "state": "yes",
+        "cite": [
+          2
+        ]
+      },
+      "contained": {
+        "state": "yes",
+        "cite": [
+          2,
+          3
+        ]
+      }
+    }
+  },
+  "root_cause": {
+    "tags": [
+      "vendor-flaw",
+      "stolen-login"
+    ],
+    "text": "ScyllaDB’s FAQ says the intruder used an old, unused access key and build credentials to enter its development systems. NebuSec, the firm ScyllaDB hired to investigate, traced the first break-in to a previously unknown flaw in ScyllaDB’s build monitor. It did not explain where the old key fit in. The monitor was reachable online without signing in and sent its Jenkins administrator token to the intruder. The token gave the intruder access to credentials stored on the Jenkins build server. Even with database passwords, the intruder had to change firewall rules to connect to customer clusters.",
+    "cite": [
+      1,
+      2
+    ]
+  },
+  "timeline": [
+    {
+      "date": "2026-12-16",
+      "who": "record",
+      "text": "The intrusion began. Over 16 and 17 Dec 2026 the intruder reached ScyllaDB’s production systems and read stored database passwords. NebuSec also found sessions in customers’ own Amazon Web Services (AWS) accounts.",
+      "cite": [
+        1,
+        2
+      ]
+    },
+    {
+      "date": "2026-12-18",
+      "who": "record",
+      "text": "ScyllaDB spotted unexpected firewall rules in a customer account and disclosed the breach. In its production AWS account, ScyllaDB removed the rules the intruder had added. It took the portal and public API offline while the databases kept serving requests.",
+      "cite": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "date": "2026-12-19",
+      "who": "record",
+      "text": "ScyllaDB reported that NebuSec believed the known ways in were blocked. The intruder exploited the build monitor again and used credentials that still worked at the services that issued them, even after ScyllaDB removed them from Jenkins. ScyllaDB restricted the affected AWS roles. The last access NebuSec confirmed was at 18:52 UTC.",
+      "cite": [
+        2,
+        3
+      ]
+    },
+    {
+      "date": "2026-12-19",
+      "who": "record",
+      "text": "ScyllaDB said it found no changes to published release files during the incident. It planned to replace its package signing key as a precaution.",
+      "cite": [
+        1
+      ]
+    },
+    {
+      "date": "2026-12-20",
+      "who": "record",
+      "text": "ScyllaDB said it had notified 11 customers of the breach. It restored the portal and API for existing users. By this date it had reset database credentials, revoked or replaced credentials at their issuers, isolated the build monitor and reversed the intruder’s changes to test branches.",
+      "cite": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "date": "2026-12-21",
+      "who": "record",
+      "text": "NebuSec verified that the original monitor was off the public internet and the account the intruder created could no longer provide access. ScyllaDB deployed a fixed monitor on its internal network and marked the service incident resolved.",
+      "cite": [
+        2,
+        3
+      ]
+    },
+    {
+      "date": "2026-12-22",
+      "who": "record",
+      "text": "NebuSec reported that the intruder copied private code repositories and that the exposed Jenkins credentials included signing keys. It said attempts to tamper with the software supply chain were stopped or reversed before release.",
+      "cite": [
+        2
+      ]
+    }
+  ],
+  "affected": [
+    {
+      "label": "You used Scylla Cloud during the incident",
+      "text": "Include trials. ScyllaDB says the breach did not involve a database software flaw and did not affect people running Enterprise or open source without Scylla Cloud. It sent all cloud customers a general notice. It said it found no evidence of compromise for customers it did not also contact directly. Follow any instructions for your clusters first. If you got no notice, email security@scylladb.com or cloud-support@scylladb.com.",
+      "cite": [
+        1,
+        2,
+        3
+      ]
+    }
+  ],
+  "do": [
+    {
+      "label": "Change every database password you manage",
+      "text": "ScyllaDB reset database credentials across the service. Get the new credentials and change the password of each database user you own, including any superuser you manage. Ask support to confirm the administrator password change for each cluster.",
+      "cite": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "label": "Check who can connect",
+      "text": "Review the allowed IP addresses in Scylla Cloud and your cloud account. Remove unfamiliar addresses. On AWS, remove only unauthorised inbound rules and keep the security groups themselves. On Google Cloud, remove unfamiliar IP addresses from firewall rules.",
+      "cite": [
+        1,
+        3
+      ]
+    },
+    {
+      "label": "Remove unauthorised database access",
+      "text": "Remove database users, roles and permissions your team did not create. Leave ScyllaDB’s managed `scylla_*` roles in place. Its FAQ gives one exception to the earlier advice. Delete `scylla_user` if you did not create that user.",
+      "cite": [
+        1,
+        3
+      ]
+    },
+    {
+      "label": "Restore portal and automation access",
+      "text": "The portal reopened after the outage described in the FAQ. Go directly to the portal and use Forgot Password at your first sign-in. ScyllaDB says it will never ask you to send your password. Replace revoked personal API tokens in any automation that used them.",
+      "cite": [
+        1,
+        3
+      ]
+    },
+    {
+      "label": "Check logs for suspicious activity",
+      "text": "Search logs from 14 Dec 2026 onward for the addresses in Table 2 of NebuSec’s report. Check the timing and activity before blocking an address, as addresses can change hands. Review database sign-ins and audit logs from 16 Dec 2026 if available. Ask support for its findings and the last 30 days of account audit logs.",
+      "cite": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "label": "If you gave Scylla Cloud access to a cloud account",
+      "text": "Rotate the cloud credentials you configured in Scylla Cloud. Review their use and activity under delegated roles from 16 Dec 2026 onward, including the return on 19 Dec 2026. Keep the Scylla Cloud role and its External ID condition in place. Ask support before restricting the role to a network address.",
+      "cite": [
+        1,
+        2
+      ]
+    },
+    {
+      "label": "If clusters run in your account, export the logs",
+      "text": "ScyllaDB requests an export for 16 Dec 2026 at 00:00 to 18 Dec 2026 at 10:00 UTC. That ends before the intruder returned. In AWS CloudTrail or Google Cloud Audit Logs, check `ScyllaCloud` or `ScyllaCloudRole` activity in every region. For the export, exclude calls from the two ScyllaDB addresses in its FAQ. Send it through your support ticket.",
+      "cite": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "label": "Inspect changes in your cloud account",
+      "text": "Look for new users, roles, keys, policies, firewall or security group rules, connections between private networks, virtual machines and shared snapshots. Remove cloud permissions your team did not grant. ScyllaDB asks you to remove unauthorised users, roles, keys and policies created during the export period. We recommend checking for unauthorised accounts and keys from 16 Dec 2026 onward, including after the export window. Revoke any access you confirm was unauthorised.",
+      "cite": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "label": "On AWS, check the shorter window closely",
+      "text": "NebuSec highlights 16 Dec 2026 at 21:11 to 17 Dec 2026 at 07:28 UTC for the AWS role. We recommend reviewing that window within the full period ScyllaDB requested.",
+      "cite": [
+        1,
+        2
+      ]
+    },
+    {
+      "label": "Check the replacement schedule",
+      "text": "ScyllaDB said it was replacing database servers across the platform as a precaution. NebuSec reported that ScyllaDB had replaced the virtual machines for clusters with firewall changes and scheduled the rest. Ask support about your cluster and consult your legal team about any notification duties if customer data may be involved.",
+      "cite": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "label": "If you run a build server",
+      "text": "Secure the tool that exposed the credentials and revoke them with each service that issued them. The intruder used both the original flaw and credentials removed from Jenkins on the return visit. NebuSec recommends requiring sign-in on every build monitor endpoint, keeping management ports off the internet and limiting what build accounts can access.",
+      "cite": [
+        2
+      ]
+    }
+  ],
+  "versions_skip": "The flaw was in ScyllaDB’s internal build monitor. The notices identify no database version for customers to install.",
+  "sources": [
+    {
+      "title": "ScyllaDB, customer notices, affected clusters and account checks",
+      "url": "https://www.scylladb.com/2026/12/19/scylla-cloud-security-incident/"
+    },
+    {
+      "title": "NebuSec, investigation, return access and addresses to check in Table 2",
+      "url": "https://nebusec.ai/research/scylladb-security-incident/"
+    },
+    {
+      "title": "ScyllaDB, first disclosure, cloud audit instructions and portal recovery",
+      "url": "https://status.cloud.scylladb.com/incidents/8fs1nfq141x0"
+    },
+    {
+      "title": "CISA, Known Exploited Vulnerabilities catalog dated 22 Dec 2026",
+      "url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json"
+    }
+  ]
+}

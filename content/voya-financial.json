@@ -1,0 +1,255 @@
+{
+  "slug": "voya-financial",
+  "kind": "incident",
+  "name": "Voya Financial",
+  "product": "Online portals",
+  "orgs": [
+    {
+      "name": "Voya Financial",
+      "url": "https://www.voya.com/"
+    }
+  ],
+  "aliases": [
+    "voya",
+    "financial advisers",
+    "financial advisors",
+    "social security numbers",
+    "ssn",
+    "equifax",
+    "credit freeze",
+    "vpro",
+    "voya for professionals",
+    "voya financial advisors"
+  ],
+  "cves": [],
+  "disclosed": "2026-12-15",
+  "news": "2026-12-23",
+  "updated": "2026-12-23",
+  "verdict": "if",
+  "changes": [
+    {
+      "date": "2026-12-23",
+      "text": "Published."
+    }
+  ],
+  "tile_line": "Advisers’ Social Security numbers were stolen.",
+  "tldr": "An intruder stole financial advisers’ names and Social Security numbers from Voya. Advisers should check for a notice or contact Voya, review their accounts and consider a free credit freeze at all three bureaus.",
+  "summary": "Voya said it contained the breach, found no evidence of further unauthorised activity and kept customer funds secure. It reported no known misuse of recipients’ information. Whether the intruder also took customers’ personal data remains unclear.",
+  "status": {
+    "exploit": "none",
+    "attacks": "seen",
+    "kev": null,
+    "scare": 2.8
+  },
+  "status_cite": {
+    "exploit": [
+      3,
+      7
+    ],
+    "attacks": [
+      3,
+      7
+    ],
+    "kev": [
+      6
+    ]
+  },
+  "incident": {
+    "checks": {
+      "confirmed": {
+        "state": "yes",
+        "cite": [
+          1,
+          3,
+          7
+        ]
+      },
+      "taken": {
+        "state": "yes",
+        "cite": [
+          2,
+          3,
+          7
+        ]
+      },
+      "reach": {
+        "state": "unknown",
+        "cite": [
+          3,
+          7
+        ]
+      },
+      "entry": {
+        "state": "no",
+        "cite": [
+          3,
+          7
+        ]
+      },
+      "contained": {
+        "state": "reported",
+        "cite": [
+          3,
+          7
+        ]
+      }
+    }
+  },
+  "root_cause": {
+    "tags": [
+      "unknown"
+    ],
+    "text": "Voya’s California notice names Voya for Professionals (VPro). The parts of Voya’s federal filing quoted by BleepingComputer describe access to two portals. The second portal’s name and how the intruder got in remain unclear. Voya’s California notice says it added access restrictions and sign-in controls. We could not independently verify that the way into both portals was closed.",
+    "cite": [
+      3,
+      7
+    ]
+  },
+  "timeline": [
+    {
+      "date": "2026-10-26",
+      "who": "record",
+      "text": "Voya says someone accessed VPro and took data between 26 and 27 Oct 2026. Those dates apply to VPro. The California notice identifies names and Social Security numbers.",
+      "cite": [
+        7
+      ]
+    },
+    {
+      "date": "2026-10-29",
+      "who": "record",
+      "text": "Voya discovered the incident. It said it brought in a forensic investigation firm and notified law enforcement. It reported no disruption to operations or customer account access during regular business hours and no sign of unauthorised financial activity at Voya linked to the breach.",
+      "cite": [
+        1,
+        3,
+        7
+      ]
+    },
+    {
+      "date": "2026-12-15",
+      "who": "record",
+      "text": "California lists 15 Dec 2026 as the date Voya Financial Advisors reported the breach. Its sample letter describes the VPro incident.",
+      "cite": [
+        7,
+        8,
+        9
+      ]
+    },
+    {
+      "date": "2026-12-21",
+      "who": "record",
+      "text": "In a filing quoted by BleepingComputer, Voya told the US Securities and Exchange Commission that someone had obtained the personal information of a “significant number” of financial advisers. Voya said it was notifying people directly while the investigation continued.",
+      "cite": [
+        3
+      ]
+    },
+    {
+      "date": "2026-12-22",
+      "who": "record",
+      "text": "Massachusetts recorded 2,108 affected residents under case 2026-2321 and flagged Social Security numbers as exposed. The sample letter does not list the information taken from each person.",
+      "cite": [
+        1,
+        2
+      ]
+    },
+    {
+      "date": "2026-12-23",
+      "who": "press",
+      "text": "BleepingComputer reported that filings in Texas and Massachusetts identified more than 8,400 advisers whose names and Social Security numbers were exposed. We verified the Massachusetts count but could not check the Texas filing. The national total remains unknown.",
+      "cite": [
+        2,
+        3
+      ]
+    }
+  ],
+  "affected": [
+    {
+      "label": "Voya held your details as a financial adviser",
+      "text": "Check for a personal notice, even if you did not use VPro. Voya reported access to two portals and was still notifying people when it filed its report. A missing letter cannot rule out exposure. If you are unsure, we recommend contacting Voya through its official site to check what information was involved.",
+      "cite": [
+        3,
+        5,
+        7
+      ]
+    }
+  ],
+  "do": [
+    {
+      "label": "Check your accounts and credit reports",
+      "text": "Review statements for unfamiliar transactions and credit reports for accounts you did not open. Voya’s letter points to AnnualCreditReport.com for free reports. Contact the financial institution immediately about suspicious activity. Report suspected identity theft to the Federal Trade Commission or law enforcement.",
+      "cite": [
+        1,
+        5
+      ]
+    },
+    {
+      "label": "Consider freezing your credit at all three bureaus",
+      "text": "Contact Equifax, Experian and TransUnion separately. A free freeze makes it harder to open a credit account in your name. You can lift it temporarily when applying for credit. Keep reviewing existing accounts for suspicious activity.",
+      "cite": [
+        1,
+        4
+      ]
+    },
+    {
+      "label": "Check the deadline on your own letter",
+      "text": "Voya’s sample letters in California and Massachusetts offer 24 months of free Equifax Credit Watch Gold monitoring. Both give recipients 90 days from the date on their own letter to activate it. Keep your code private and check your letter for the terms that apply to you.",
+      "cite": [
+        1,
+        7
+      ]
+    },
+    {
+      "label": "You can also request a fraud alert",
+      "text": "A fraud alert tells lenders who check your credit report to verify your identity before opening a new account. Call one of the three bureaus to request it. That bureau must notify the other two.",
+      "cite": [
+        1,
+        4
+      ]
+    },
+    {
+      "label": "Verify unexpected messages before responding",
+      "text": "If a message looks suspicious, avoid its links and attachments. Contact Voya through its official site before sharing information. Use a unique password and turn on multi-factor authentication where available. Tell Voya immediately if you see activity you did not authorise.",
+      "cite": [
+        5
+      ]
+    }
+  ],
+  "versions_skip": "The incident concerns personal information obtained through Voya portals. There is no software version for readers to update.",
+  "sources": [
+    {
+      "title": "Voya, sample Massachusetts notice with monitoring terms and fraud advice (PDF)",
+      "url": "https://www.mass.gov/doc/2026-2321-voya/download"
+    },
+    {
+      "title": "Massachusetts, 2026 data breach report, case 2026-2321 (PDF)",
+      "url": "https://www.mass.gov/doc/data-breach-report-2026/download"
+    },
+    {
+      "title": "BleepingComputer, quotes from Voya’s 21 Dec filing and reported two-state count",
+      "url": "https://www.bleepingcomputer.com/news/security/voya-financial-discloses-data-breach-exposing-financial-advisors-info/"
+    },
+    {
+      "title": "Consumer Financial Protection Bureau, free credit freezes and their limits",
+      "url": "https://www.consumerfinance.gov/ask-cfpb/what-is-a-credit-freeze-or-security-freeze-on-my-credit-report-en-1341/"
+    },
+    {
+      "title": "Voya, account security and how to report suspicious activity",
+      "url": "https://www.voya.com/terms-use/voya-security"
+    },
+    {
+      "title": "CISA, Known Exploited Vulnerabilities catalog dated 22 Dec 2026",
+      "url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json"
+    },
+    {
+      "title": "Voya, California notice naming Voya for Professionals, dates, affected fields and response (PDF)",
+      "url": "https://oag.ca.gov/system/files/Sample%20Notice%20Letter_9.pdf"
+    },
+    {
+      "title": "California Attorney General, Voya Financial Advisors notice record",
+      "url": "https://oag.ca.gov/ecrime/databreach/reports/sb24-634423"
+    },
+    {
+      "title": "California Attorney General, reported date for Voya Financial Advisors",
+      "url": "https://oag.ca.gov/privacy/databreach/list"
+    }
+  ]
+}
