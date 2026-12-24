@@ -1,0 +1,197 @@
+{
+  "slug": "mcmaster",
+  "name": "McMaster",
+  "product": "McMaster University",
+  "aliases": [
+    "mcmaster university",
+    "hamilton",
+    "ontario",
+    "canada",
+    "students",
+    "social insurance number",
+    "sin",
+    "equifax"
+  ],
+  "cves": [],
+  "disclosed": "2026-12-10",
+  "news": "2026-12-23",
+  "updated": "2026-12-24",
+  "verdict": "if",
+  "changes": [
+    {
+      "date": "2026-12-24",
+      "text": "Published."
+    }
+  ],
+  "kind": "incident",
+  "orgs": [
+    {
+      "name": "McMaster University",
+      "url": "https://news.mcmaster.ca/incident-december-2026/"
+    }
+  ],
+  "tile_line": "Someone posted personal data from McMaster online.",
+  "tldr": "McMaster says someone posted personal information online. Students, staff and other community members should check with McMaster and review their accounts. If sensitive data may be involved, look for an offer of 24 months of credit monitoring.",
+  "summary": "MobileSyrup reports that more than 1,000 current and former students may be affected and mentions social insurance numbers, addresses and grades. It is unclear whether a sample posted on a forum came from this incident. McMaster’s notice confirms neither the count nor the types of data involved.",
+  "status": {
+    "exploit": "none",
+    "attacks": "seen",
+    "kev": null,
+    "scare": 2.7
+  },
+  "status_cite": {
+    "exploit": [
+      1,
+      2
+    ],
+    "attacks": [
+      1
+    ],
+    "kev": [
+      5
+    ]
+  },
+  "incident": {
+    "checks": {
+      "confirmed": {
+        "state": "yes",
+        "cite": [
+          1
+        ]
+      },
+      "taken": {
+        "state": "yes",
+        "cite": [
+          1,
+          2
+        ]
+      },
+      "reach": {
+        "state": "unknown",
+        "cite": [
+          1
+        ]
+      },
+      "entry": {
+        "state": "no",
+        "cite": [
+          1
+        ]
+      },
+      "contained": {
+        "state": "unknown",
+        "cite": [
+          1
+        ]
+      }
+    }
+  },
+  "root_cause": {
+    "tags": [
+      "unknown"
+    ],
+    "text": "McMaster traced the information to one internal system. It has not said who could see the online post. It found no evidence the user reached other university systems. McMaster says its environment remains secure, but its notice does not explain how the user got in or whether that access was closed.",
+    "cite": [
+      1
+    ]
+  },
+  "timeline": [
+    {
+      "date": "2026-11-27",
+      "text": "McMaster says it first learned of a possible incident that evening. It called in outside security experts and notified the authorities.",
+      "who": "record",
+      "cite": [
+        1
+      ]
+    },
+    {
+      "date": "2026-12-10",
+      "text": "McMaster published its incident notice.",
+      "who": "record",
+      "cite": [
+        1
+      ]
+    },
+    {
+      "date": "2026-12-17",
+      "text": "In the notice marked as updated on 17 Dec, McMaster says university services continued normally and it would contact affected people directly.",
+      "who": "record",
+      "cite": [
+        1
+      ]
+    },
+    {
+      "date": "2026-12-23",
+      "text": "MobileSyrup reported the student count and cited the Hamilton Spectator for the types of data involved. According to MobileSyrup, the Spectator questioned whether the information advertised on a forum came from this incident.",
+      "who": "press",
+      "cite": [
+        2
+      ]
+    }
+  ],
+  "affected": [
+    {
+      "label": "McMaster held personal information about you",
+      "text": "McMaster says some members of its community may be affected, including current and former students and employees. The university gives no cutoff by year. Even if you have not received a notice, you can ask `incident@mcmaster.ca` whether your information was involved.",
+      "cite": [
+        1
+      ]
+    }
+  ],
+  "do": [
+    {
+      "label": "Check your notice for credit monitoring",
+      "text": "McMaster says it will offer 24 months of Equifax credit monitoring to people whose sensitive personal information may have been affected. Check the instructions in your own notice. We recommend confirming unexpected offers with the university before enrolling.",
+      "cite": [
+        1,
+        3
+      ]
+    },
+    {
+      "label": "If your social insurance number was exposed",
+      "text": "Ask Equifax Canada and TransUnion Canada for your credit reports. Look for accounts you did not open and credit checks you did not request. Consider a fraud alert with both bureaus. Fees may apply. Check My Service Canada Account for unfamiliar employment records.",
+      "cite": [
+        4
+      ]
+    },
+    {
+      "label": "Review bank and credit card activity",
+      "text": "Report suspicious transactions to the financial institution promptly. If you spot an account you did not open, contact the creditor and ask it to close the account. Report suspected fraud to the Canadian Anti-Fraud Centre.",
+      "cite": [
+        1,
+        4
+      ]
+    },
+    {
+      "label": "Verify requests for personal information",
+      "text": "Be wary of unexpected calls, texts or emails. Avoid unfamiliar links. Contact the organisation directly using details you already trust. Use a different password for each account and turn on multi-factor authentication where available.",
+      "cite": [
+        1,
+        3
+      ]
+    }
+  ],
+  "versions_skip": "This is a university data breach. McMaster has not identified a software flaw or a reader update.",
+  "sources": [
+    {
+      "title": "McMaster University, incident notice dated 10 Dec and updated 17 Dec 2026",
+      "url": "https://news.mcmaster.ca/incident-december-2026/"
+    },
+    {
+      "title": "MobileSyrup, reported student impact and limits of the forum claim",
+      "url": "https://mobilesyrup.com/2026/12/23/mcmaster-university-data-breach-exposes-addresses-sins-more/"
+    },
+    {
+      "title": "Government of Canada, protecting your social insurance number",
+      "url": "https://www.canada.ca/en/employment-social-development/services/sin/protection.html"
+    },
+    {
+      "title": "Government of Canada, credit checks, fraud alerts and reporting misuse",
+      "url": "https://www.canada.ca/en/employment-social-development/services/sin/fraud-data-breaches.html"
+    },
+    {
+      "title": "CISA, Known Exploited Vulnerabilities catalog checked on 24 Dec 2026",
+      "url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json"
+    }
+  ]
+}
