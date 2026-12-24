@@ -54,6 +54,7 @@ INCIDENT_TYPES = {
     "konami-style-breach": "Online store breach",
     "latitude-sh-incident": "Infrastructure compromise",
     "mailbird-malware": "Supply chain attack",
+    "mcmaster": "Personal data breach",
     "onepassword-breach": "Customer data breach",
     "optimizely-malware": "Supply chain attack",
     "popup-maker": "Supply chain attack",

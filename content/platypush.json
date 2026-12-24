@@ -1,0 +1,236 @@
+{
+  "slug": "platypush",
+  "name": "Platypush",
+  "product": "Platypush",
+  "aliases": [
+    "platypush",
+    "home automation",
+    "resource_dirs",
+    "shared folders",
+    "path traversal",
+    "cwa security"
+  ],
+  "cves": [
+    "CVE-2026-159153"
+  ],
+  "disclosed": "2026-12-20",
+  "news": "2026-12-23",
+  "updated": "2026-12-24",
+  "verdict": "if",
+  "changes": [
+    {
+      "date": "2026-12-24",
+      "text": "Published."
+    }
+  ],
+  "tile_line": "Sharing one folder can expose files outside it.",
+  "tldr": "Sharing a Platypush folder can expose other files without a login. Upgrade to 1.4.2 for the leak, then end sessions, check API tokens and replace credentials if files were at risk. In the PyPI 1.4.2 web app, a Music notification can still trigger commands.",
+  "summary": "Folder sharing is off by default. In a lab, a researcher used a session from the exposed database to run commands as the Platypush service after the user had passed two-factor sign-in. Even without a share, avoid the Music panel and widget, Torrent, Media and extension installation screens until you verify the notification fix.",
+  "affected": [
+    {
+      "label": "You ran Platypush 1.4.1 or earlier",
+      "text": "Check the version running on each server. The researcher tested 1.4.1. The advisory includes earlier versions based on the history of the affected code. If you already upgraded, check whether you shared folders before the update.",
+      "cite": [
+        1,
+        2,
+        3,
+        5
+      ]
+    },
+    {
+      "label": "You shared a folder through the web server",
+      "text": "Look for entries under `resource_dirs` in the `backend.http` section of your active configuration. Even one photo folder counts. Without a share this file leak does not apply. The separate notification issue below does not require a share.",
+      "cite": [
+        1,
+        2,
+        8,
+        9
+      ]
+    },
+    {
+      "label": "Someone untrusted could reach the web service",
+      "text": "Include access from your local network or through a reverse proxy. Someone who knows or guesses the share name can read files outside that folder, subject to the service account’s permissions. A proxy can limit which files are reachable. Reading files requires no active session. Running commands in the test required a valid session.",
+      "cite": [
+        1,
+        2
+      ]
+    }
+  ],
+  "do": [
+    {
+      "label": "Upgrade to 1.4.2 or later for the file leak",
+      "text": "Version 1.4.2 keeps file requests inside the shared folder, even when a symbolic link points outside it. Check the running version after updating. The separate notification issue below still affects the 1.4.2 package on PyPI.",
+      "cite": [
+        1,
+        2,
+        5,
+        6,
+        7,
+        8,
+        9,
+        12,
+        13
+      ],
+      "versions": [
+        "platypush"
+      ]
+    },
+    {
+      "label": "If you cannot update yet, stop sharing folders",
+      "text": "CWA Security recommends removing `resource_dirs` from `backend.http`. We recommend applying the configuration change and keeping untrusted users off the web service until you verify that sharing has stopped.",
+      "cite": [
+        2
+      ]
+    },
+    {
+      "label": "Keep the Music panel and widget closed until fixed",
+      "text": "A malicious track title can use your signed-in session to run commands on the Platypush host. Someone with access to the music service or control over an unencrypted stream can change titles, even for familiar tracks. Restrict access to Music Player Daemon (MPD) to trusted devices.",
+      "cite": [
+        8,
+        9,
+        12,
+        13
+      ]
+    },
+    {
+      "label": "Check which web app your package includes",
+      "text": "The Music advisory and release notes list 1.4.2 as patched. The source code has the fix, but we checked the PyPI 1.4.2 files without running them and found the old notification code in the bundled web app. Keep the Music panel and widget closed and avoid the Torrent, Media and extension installation screens until you or your package maintainer confirm that the installed web app treats those notification values as plain text. Compare the bundled files with the fix in source 13.",
+      "cite": [
+        5,
+        8,
+        9,
+        12,
+        13
+      ]
+    },
+    {
+      "label": "Restrict access and end exposed sessions",
+      "text": "If the database may have leaked, restrict access to trusted devices. Ask every user to sign out in each browser on every device. Signing out invalidates that session. Some sessions never expire. Neither upgrading nor changing a password ends every session. We found no documented way to sign out everywhere at once.",
+      "cite": [
+        1,
+        2,
+        6,
+        10,
+        11
+      ]
+    },
+    {
+      "label": "Check API tokens before restoring access",
+      "text": "Someone with a copied session could have created a separate API token. It can stay valid indefinitely, even after sign-out and a password change. Ask each affected user to open API Tokens and delete any token they cannot account for. Keep access restricted until all exposed sessions have ended and all unexplained tokens are gone.",
+      "cite": [
+        10,
+        11,
+        12
+      ]
+    },
+    {
+      "label": "Change passwords and replace exposed credentials",
+      "text": "Replace credentials from any exposed files. If the database may have leaked, change web panel passwords. It stores password hashes and encrypted two-factor secrets. If someone could also read the key file that protects those secrets, we recommend setting up two-factor sign-in again with a new secret. Check the host for unexpected actions.",
+      "cite": [
+        1,
+        2,
+        11,
+        12
+      ]
+    },
+    {
+      "label": "Why the folder setting matters",
+      "text": "The researcher published working code. Tests succeeded directly and through the project’s sample nginx proxy, where folder depth limited how far some requests could reach. The test failed with sharing off, the default. We found no confirmed attacks in the sources checked.",
+      "cite": [
+        1,
+        2,
+        3,
+        4
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "Platypush advisory, affected versions, working code and test results",
+      "url": "https://github.com/blacklight/platypush/security/advisories/GHSA-8722-g7jc-8v8r"
+    },
+    {
+      "title": "CWA Security, folder settings, session risk and cleanup",
+      "url": "https://cwasecurity.com/research/platypush-ghsa-8722-g7jc-8v8r/"
+    },
+    {
+      "title": "VulnCheck, CVE-2026-159153 and disclosure date",
+      "url": "https://www.cve.org/CVERecord?id=CVE-2026-159153"
+    },
+    {
+      "title": "CISA, Known Exploited Vulnerabilities catalog checked on 24 Dec 2026",
+      "url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json"
+    },
+    {
+      "title": "Python Package Index, Platypush release files and upload dates",
+      "url": "https://pypi.org/pypi/platypush/json"
+    },
+    {
+      "title": "Platypush fix and regression tests for shared folders",
+      "url": "https://github.com/blacklight/platypush/commit/6909191220f949e8965d0577ecfc37ceb9e6ba9c"
+    },
+    {
+      "title": "Platypush 1.4.2 release tag",
+      "url": "https://github.com/blacklight/platypush/releases/tag/v1.4.2"
+    },
+    {
+      "title": "Platypush, separate Music notification flaw and announced fix",
+      "url": "https://github.com/blacklight/platypush/security/advisories/GHSA-xrj5-87ch-4xjm"
+    },
+    {
+      "title": "Platypush 1.4.2 changelog, shared folders and notification fixes",
+      "url": "https://raw.githubusercontent.com/blacklight/platypush/v1.4.2/CHANGELOG.md"
+    },
+    {
+      "title": "Platypush 1.4.2, sign-out for the current browser session",
+      "url": "https://raw.githubusercontent.com/blacklight/platypush/v1.4.2/platypush/backend/http/app/routes/logout.py"
+    },
+    {
+      "title": "Platypush 1.4.2, sessions, passwords and API token management",
+      "url": "https://raw.githubusercontent.com/blacklight/platypush/v1.4.2/platypush/user/__init__.py"
+    },
+    {
+      "title": "PyPI, Platypush 1.4.2 archive with the bundled web app (tar.gz)",
+      "url": "https://files.pythonhosted.org/packages/1f/1c/22d91b6b655eaba47c0658e3ead458f790b866bc46e66172bd8694219839/platypush-1.4.2.tar.gz"
+    },
+    {
+      "title": "Platypush, source changes to web notifications",
+      "url": "https://api.github.com/repos/blacklight/platypush/commits/4b234a653b38d452e2397abfd6d58b3826fae454"
+    }
+  ],
+  "ghsa": [
+    "GHSA-8722-g7jc-8v8r"
+  ],
+  "status": {
+    "exploit": "public",
+    "attacks": "none",
+    "kev": null,
+    "no_login": true,
+    "scare": 2.8
+  },
+  "status_cite": {
+    "exploit": [
+      1,
+      2
+    ],
+    "attacks": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "kev": [
+      4
+    ],
+    "no_login": [
+      1,
+      2,
+      3
+    ]
+  },
+  "fixed_in": {
+    "platypush": {
+      "1.4": "1.4.2"
+    }
+  }
+}

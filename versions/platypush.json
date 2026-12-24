@@ -1,0 +1,76 @@
+{
+  "id": "platypush",
+  "name": "Platypush",
+  "about": "Platypush 1.4.2 fixes the shared-folder leak. The PyPI package still lacks a separate notification fix. If files may have leaked, replace exposed credentials. Keep access restricted until users end exposed sessions and revoke unfamiliar tokens in API Tokens.",
+  "feed": "pypi:platypush",
+  "latest_from": [
+    "https://pypi.org/pypi/platypush/json",
+    "https://github.com/blacklight/platypush/releases/tag/v1.4.2"
+  ],
+  "filter": "platypush",
+  "checked": "2026-12-24",
+  "lines": [
+    {
+      "line": "PyPI",
+      "key": "1.4",
+      "latest": "1.4.2",
+      "released": "2026-12-20"
+    }
+  ],
+  "older": "Until you verify the notification fix, keep the Music panel and widget closed and avoid the Torrent, Media and extension installation screens. Restrict access to Music Player Daemon (MPD) to trusted devices, even if you only play familiar tracks.",
+  "sources": [
+    {
+      "title": "Platypush advisory, affected versions, working code and test results",
+      "url": "https://github.com/blacklight/platypush/security/advisories/GHSA-8722-g7jc-8v8r"
+    },
+    {
+      "title": "CWA Security, folder settings, session risk and cleanup",
+      "url": "https://cwasecurity.com/research/platypush-ghsa-8722-g7jc-8v8r/"
+    },
+    {
+      "title": "Python Package Index, Platypush release files and upload dates",
+      "url": "https://pypi.org/pypi/platypush/json"
+    },
+    {
+      "title": "Platypush fix and regression tests for shared folders",
+      "url": "https://github.com/blacklight/platypush/commit/6909191220f949e8965d0577ecfc37ceb9e6ba9c"
+    },
+    {
+      "title": "Platypush 1.4.2 release tag",
+      "url": "https://github.com/blacklight/platypush/releases/tag/v1.4.2"
+    },
+    {
+      "title": "Platypush, separate Music notification flaw and announced fix",
+      "url": "https://github.com/blacklight/platypush/security/advisories/GHSA-xrj5-87ch-4xjm"
+    },
+    {
+      "title": "Platypush 1.4.2 changelog, shared folders and notification fixes",
+      "url": "https://raw.githubusercontent.com/blacklight/platypush/v1.4.2/CHANGELOG.md"
+    },
+    {
+      "title": "Platypush 1.4.2, sessions, passwords and API token management",
+      "url": "https://raw.githubusercontent.com/blacklight/platypush/v1.4.2/platypush/user/__init__.py"
+    },
+    {
+      "title": "PyPI, Platypush 1.4.2 archive with the bundled web app (tar.gz)",
+      "url": "https://files.pythonhosted.org/packages/1f/1c/22d91b6b655eaba47c0658e3ead458f790b866bc46e66172bd8694219839/platypush-1.4.2.tar.gz"
+    },
+    {
+      "title": "Platypush, source changes to web notifications",
+      "url": "https://api.github.com/repos/blacklight/platypush/commits/4b234a653b38d452e2397abfd6d58b3826fae454"
+    }
+  ],
+  "unfixed": [
+    {
+      "line": "Notifications on PyPI",
+      "pages": [
+        "platypush"
+      ],
+      "note": "Version 1.4.2 fixes the folder leak. The PyPI package still ships the old notification code for Music, Torrent, media downloads and extension installation.",
+      "keys": [
+        "1.4"
+      ],
+      "related_ghsa": "GHSA-xrj5-87ch-4xjm"
+    }
+  ]
+}

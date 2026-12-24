@@ -928,6 +928,18 @@ def product_pages(pid: str, all_c: list) -> list:
     return [c for c in all_c if pid in c.get("fixed_in", {}) or c["slug"] in unfixed]
 
 
+def separate_advisory(c: dict, gap: dict) -> bool:
+    """A related GHSA may still be open on a line that fixes the brief's own bug."""
+    ghsa = gap.get("related_ghsa")
+    if not (isinstance(ghsa, str) and re.fullmatch(r"GHSA-(?:[a-z0-9]{4}-){2}[a-z0-9]{4}", ghsa)):
+        return False
+    primary = c.get("ghsa", [])
+    return bool(primary and ghsa not in primary and any(
+        re.fullmatch(r"https://github\.com/(?:[^/]+/[^/]+/security/)?advisories/" + ghsa + "/?", s.get("url", ""))
+        for s in c.get("sources", [])
+    ))
+
+
 def versions_checks(all_c: list) -> list:
     """Every embedded product exists, and its latest safe version is at or above each page's fix."""
     warnings = []
@@ -943,7 +955,8 @@ def versions_checks(all_c: list) -> list:
             for key, fixed in fixes.items():
                 if key not in lines:
                     warnings.append(f'{c["slug"]}.fixed_in.{pid}.{key}: no such line in versions/{pid}.json')
-                elif lines[key] not in safe_lines(VERSIONS[pid], c["slug"]):
+                elif any(c["slug"] in gap["pages"] and key in gap.get("keys", [])
+                         and not separate_advisory(c, gap) for gap in VERSIONS[pid].get("unfixed", [])):
                     warnings.append(f'{c["slug"]}.fixed_in.{pid}.{key}: line also marked unfixed')
                 elif vkey(lines[key]["latest"]) < vkey(fixed):
                     warnings.append(f'versions/{pid}.json: {key} latest {lines[key]["latest"]} is older than the fix {fixed} '

@@ -1,0 +1,242 @@
+{
+  "slug": "facilemanager",
+  "name": "facileManager",
+  "product": "facileManager",
+  "aliases": [
+    "facilemanager",
+    "fmdns",
+    "fmdhcp",
+    "fmfirewall",
+    "fmwifi",
+    "ssh private key",
+    "cwa security"
+  ],
+  "cves": [
+    "CVE-2026-159152"
+  ],
+  "disclosed": "2026-12-20",
+  "news": "2026-12-23",
+  "updated": "2026-12-24",
+  "verdict": "if",
+  "changes": [
+    {
+      "date": "2026-12-24",
+      "text": "Published."
+    }
+  ],
+  "tile_line": "A stored SSH private key can leak without a login.",
+  "tldr": "If an administrator generated an SSH key in facileManager, anyone who can reach the vulnerable console can steal the private key without a login. Exploit code is public. Patch the core (6.0.11) and installed modules before replacing an exposed key.",
+  "summary": "Patch even if SSH is off. A separate flaw can expose the whole database without a login, including password hashes and API credentials. In an fmDNS test, a researcher used the stolen Secure Shell (SSH) key to take full control of a server that trusted it.",
+  "affected": [
+    {
+      "label": "You ran facileManager 6.0.10 or earlier",
+      "text": "Check the web console’s core version, including what ran before an upgrade. The advisory covers versions through 6.0.10. The researcher tested 6.0.10 only. Even with a patched core, check your modules for the separate key leak below.",
+      "cite": [
+        1,
+        2,
+        3,
+        5,
+        11,
+        12
+      ]
+    },
+    {
+      "label": "The console stored an SSH key pair",
+      "text": "Check Settings > General > SSH Key Pair. If no administrator generated a pair, there was no private key to steal this way. Even with SSH off, a separate flaw can expose the whole database, including password hashes and API credentials, without a login.",
+      "cite": [
+        1,
+        2,
+        8,
+        5,
+        13
+      ]
+    },
+    {
+      "label": "Someone you don’t trust could reach the web console",
+      "text": "Include people on internal networks. The flaw exposes the key before sign-in. An attacker needs a separate route to a server that accepts the key to use it there. Check which servers use SSH updates and which still trust an old key.",
+      "cite": [
+        1,
+        2,
+        8
+      ]
+    }
+  ],
+  "do": [
+    {
+      "label": "Upgrade the core and all installed modules",
+      "text": "Limit console access to trusted systems while you update. Back up the database and `config.inc.php`. With update checks enabled, select Update Core under Modules and have a super-admin complete the database upgrade. This signs users out. Then update each installed module under Modules. Check the versions below before generating a replacement key.",
+      "cite": [
+        1,
+        5,
+        6,
+        7,
+        11,
+        12
+      ],
+      "versions": [
+        "facilemanager"
+      ]
+    },
+    {
+      "label": "Why the core update alone is not enough",
+      "text": "Core 6.0.11 stops the console’s installer from returning the private key. It also fixes a flaw that lets a stranger bypass the agent’s identity check and read the database, and another that can load a PHP file already on the server. A separate client registration flaw can expose the same key even after the core update. The researcher identified that risk with fmDNS or fmFirewall active. Update every installed module.",
+      "cite": [
+        1,
+        5,
+        9,
+        11,
+        12,
+        13,
+        14
+      ]
+    },
+    {
+      "label": "Update clients and check their privileges",
+      "text": "Update clients under Config > Servers. The release includes command handling fixes for fmDNS, fmDHCP and fmWifi clients. The installer can still grant the update account broad administrator privileges through `sudo`. We recommend reviewing those rules and limiting SSH access for that account to the management server. Updating the client does not revoke a copied key.",
+      "cite": [
+        1,
+        2,
+        5,
+        7,
+        10,
+        15
+      ]
+    },
+    {
+      "label": "Replace the key after updating the core and modules",
+      "text": "If untrusted users could reach the vulnerable console while it stored a key, treat the key as exposed. Generate a new pair after patching. We recommend installing the new public key where needed and checking access before removing the old one. Remove the old public key from the update account’s `authorized_keys` on every server that trusted it, including former clients.",
+      "cite": [
+        1,
+        2,
+        8,
+        11,
+        12
+      ]
+    },
+    {
+      "label": "Change console passwords and replace exposed credentials",
+      "text": "If anyone untrusted could reach a console running 6.0.10 or earlier, we recommend changing console passwords and replacing potentially exposed API credentials after updating the core and modules. Do this even if SSH was off. Both the core flaw and the client registration flaw can expose the database. Take the same steps if vulnerable modules remained exposed after a core upgrade.",
+      "cite": [
+        11,
+        13
+      ]
+    },
+    {
+      "label": "Check for unauthorised access",
+      "text": "Review SSH sign-ins for the update account on each managed server. We recommend investigating unexpected changes to accounts, keys and configurations. If the console was exposed, check for servers activated without your approval.",
+      "cite": [
+        1,
+        2,
+        11,
+        13
+      ]
+    },
+    {
+      "label": "What the researcher demonstrated",
+      "text": "The fmDNS test showed that someone with the key and network access to SSH could gain administrator rights on a managed server. CWA Security published working code. We found no confirmed attacks in the sources checked.",
+      "cite": [
+        1,
+        2,
+        3,
+        4
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "facileManager security advisory, affected versions and lab results",
+      "url": "https://github.com/facileManager/facileManager/security/advisories/GHSA-5v84-fh5m-7446"
+    },
+    {
+      "title": "CWA Security, exposure conditions, key replacement and access review",
+      "url": "https://cwasecurity.com/research/facilemanager-ghsa-5v84-fh5m-7446/"
+    },
+    {
+      "title": "VulnCheck, CVE-2026-159152 and disclosure date",
+      "url": "https://www.cve.org/CVERecord?id=CVE-2026-159152"
+    },
+    {
+      "title": "CISA, Known Exploited Vulnerabilities catalog checked on 24 Dec 2026",
+      "url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json"
+    },
+    {
+      "title": "facileManager 6.0.11 release notes and module versions",
+      "url": "https://github.com/facileManager/facileManager/releases/tag/v6.0.11-complete"
+    },
+    {
+      "title": "facileManager downloads, core and complete packages",
+      "url": "https://www.facilemanager.com/download/"
+    },
+    {
+      "title": "facileManager, upgrading the core, modules and clients",
+      "url": "https://docs.facilemanager.com/getting-started/update/"
+    },
+    {
+      "title": "facileManager, client update methods and SSH configuration",
+      "url": "https://docs.facilemanager.com/getting-started/basic-install/"
+    },
+    {
+      "title": "facileManager server patch, installer restrictions in admin-servers.php",
+      "url": "https://github.com/facileManager/facileManager/commit/fb2c777616b1111c90c07fcfa3aeb41af6fc7c9f"
+    },
+    {
+      "title": "facileManager client patch, command handling",
+      "url": "https://github.com/facileManager/facileManager/commit/636d6a64a16a819ee059a6303534a931ffe40300"
+    },
+    {
+      "title": "facileManager, separate client registration flaw and required module versions",
+      "url": "https://github.com/facileManager/facileManager/security/advisories/GHSA-5qxh-hgqp-268p"
+    },
+    {
+      "title": "facileManager, client registration fixes in the server modules",
+      "url": "https://github.com/facileManager/facileManager/commit/57e43f91ce3bd6d29495e61176c72c9887f1ea6d"
+    },
+    {
+      "title": "facileManager, database exposure and agent authentication bypass in the core",
+      "url": "https://github.com/facileManager/facileManager/security/advisories/GHSA-jxhm-pv2j-ggcg"
+    },
+    {
+      "title": "facileManager, separate PHP file inclusion flaw",
+      "url": "https://github.com/facileManager/facileManager/security/advisories/GHSA-qcv6-j3qw-78gr"
+    },
+    {
+      "title": "facileManager 6.0.11, client installer and update account permissions",
+      "url": "https://raw.githubusercontent.com/facileManager/facileManager/v6.0.11-complete/client/facileManager/functions.php"
+    }
+  ],
+  "ghsa": [
+    "GHSA-5v84-fh5m-7446"
+  ],
+  "status": {
+    "exploit": "public",
+    "attacks": "none",
+    "kev": null,
+    "no_login": true,
+    "scare": 2.9
+  },
+  "status_cite": {
+    "exploit": [
+      1,
+      2
+    ],
+    "attacks": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "kev": [
+      4
+    ],
+    "no_login": [
+      1,
+      2,
+      3
+    ]
+  },
+  "fixed_in": {
+    "facilemanager": {
+      "6.0": "6.0.11"
+    }
+  }
+}

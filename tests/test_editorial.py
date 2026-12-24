@@ -206,6 +206,37 @@ class Versions(unittest.TestCase):
             self.assertNotIn("7.2.12", build.versions_embed(["sample"], "notice"))
             self.assertIn('class="chip pending"><span>7.2</span><b>7.2.12</b>', cards.product_card(v, 1))
 
+    def test_related_advisory_keeps_first_fix_but_withholds_the_build(self):
+        other = "GHSA-2222-3333-4444"
+        gap = {"line": "Notifications", "keys": ["1.4"], "pages": ["folder"],
+               "related_ghsa": other, "note": "The bundled app still needs a fix."}
+        v = {"id": "sample", "name": "Sample", "filter": "sample", "checked": "2026-12-24",
+             "lines": [{"line": "PyPI", "key": "1.4", "latest": "1.4.2"}], "unfixed": [gap]}
+        c = {"slug": "folder", "do": [{"versions": ["sample"]}], "verdict": "if",
+             "status": {"scare": 2.8}, "fixed_in": {"sample": {"1.4": "1.4.2"}},
+             "ghsa": ["GHSA-5555-6666-7777"],
+             "sources": [{"url": "https://github.com/example/sample/security/advisories/" + other}]}
+        with patch.object(build, "VERSIONS", {"sample": v}):
+            self.assertEqual(build.versions_checks([c]), [])
+            data = build.page_data(c)
+            self.assertEqual(data["fixed_in"]["sample"]["1.4"], "1.4.2")
+            self.assertEqual(data["safe_versions"][0]["lines"], [])
+            self.assertEqual(build.version_data("sample", [c])["lines"], [])
+            self.assertNotIn("1.4.2", build.versions_embed(["sample"], "folder"))
+            self.assertNotIn("1.4.2", build.product_search(v, []))
+            self.assertIn('class="chip pending"><span>PyPI</span><b>1.4.2</b>', cards.product_card(v, 1))
+            v["lines"][0]["latest"] = "1.4.1"
+            self.assertIn("older than the fix", build.versions_checks([c])[0])
+            v["lines"][0]["latest"] = "1.4.2"
+            v["unfixed"].append({**gap, "related_ghsa": None})
+            self.assertIn("also marked unfixed", build.versions_checks([c])[0])
+            v["unfixed"].pop()
+            c["sources"].append({"url": "https://github.com/advisories/" + c["ghsa"][0]})
+            c["sources"].append({"url": "https://example.org/advisories/GHSA-8888-9999-cccc"})
+            for invalid in (None, "GHSA-8888-9999-cccc", c["ghsa"][0]):
+                gap["related_ghsa"] = invalid
+                self.assertIn("also marked unfixed", build.versions_checks([c])[0])
+
     def test_partial_fixes_are_scoped_to_the_brief_and_product(self):
         v = {"id": "sample", "name": "Sample", "filter": "sample", "checked": "2026-12-17",
              "lines": [{"line": name, "key": name, "latest": ver}

@@ -1,0 +1,80 @@
+{
+  "id": "facilemanager",
+  "name": "facileManager",
+  "about": "Core 6.0.11 fixes the console installer’s SSH key leak. A separate flaw in client registration can expose the same key. Update the core and every installed module before replacing exposed keys.",
+  "feed": null,
+  "latest_from": [
+    "https://www.facilemanager.com/download/",
+    "https://github.com/facileManager/facileManager/releases/tag/v6.0.11-complete"
+  ],
+  "filter": "facilemanager",
+  "checked": "2026-12-24",
+  "lines": [
+    {
+      "line": "Core",
+      "key": "6.0",
+      "latest": "6.0.11",
+      "released": "2026-12-20",
+      "note": "Fixes CVE-2026-159152 in the console."
+    },
+    {
+      "line": "fmDNS",
+      "key": "fmdns",
+      "latest": "7.4.8",
+      "released": "2026-12-20"
+    },
+    {
+      "line": "fmDHCP",
+      "key": "fmdhcp",
+      "latest": "0.12.4",
+      "released": "2026-12-20"
+    },
+    {
+      "line": "fmFirewall",
+      "key": "fmfirewall",
+      "latest": "3.4.2",
+      "released": "2026-12-20"
+    },
+    {
+      "line": "fmWifi",
+      "key": "fmwifi",
+      "latest": "0.9.5",
+      "released": "2026-12-20"
+    }
+  ],
+  "older": "Update clients too. Even with SSH off, a separate core flaw can expose the database. If untrusted users could reach the vulnerable console, we recommend changing console passwords and replacing exposed credentials after patching. If the SSH key may have leaked, replace it and remove the old public key from every server that trusted it.",
+  "sources": [
+    {
+      "title": "facileManager security advisory, affected versions and lab results",
+      "url": "https://github.com/facileManager/facileManager/security/advisories/GHSA-5v84-fh5m-7446"
+    },
+    {
+      "title": "CWA Security, exposure conditions, key replacement and access review",
+      "url": "https://cwasecurity.com/research/facilemanager-ghsa-5v84-fh5m-7446/"
+    },
+    {
+      "title": "facileManager 6.0.11 release notes and module versions",
+      "url": "https://github.com/facileManager/facileManager/releases/tag/v6.0.11-complete"
+    },
+    {
+      "title": "facileManager downloads, core and complete packages",
+      "url": "https://www.facilemanager.com/download/"
+    },
+    {
+      "title": "facileManager, upgrading the core, modules and clients",
+      "url": "https://docs.facilemanager.com/getting-started/update/"
+    },
+    {
+      "title": "facileManager, separate client registration flaw and required module versions",
+      "url": "https://github.com/facileManager/facileManager/security/advisories/GHSA-5qxh-hgqp-268p"
+    },
+    {
+      "title": "facileManager, client registration fixes in the server modules",
+      "url": "https://github.com/facileManager/facileManager/commit/57e43f91ce3bd6d29495e61176c72c9887f1ea6d"
+    },
+    {
+      "title": "facileManager, database exposure and agent authentication bypass in the core",
+      "url": "https://github.com/facileManager/facileManager/security/advisories/GHSA-jxhm-pv2j-ggcg"
+    }
+  ]
+}
