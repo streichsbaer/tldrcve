@@ -1,0 +1,244 @@
+{
+  "slug": "vimms-lair",
+  "kind": "incident",
+  "name": "Vimm’s Lair",
+  "product": "Vimm’s Lair",
+  "aliases": [
+    "vimm's lair",
+    "vimms lair",
+    "vimm.net",
+    "the vault",
+    "emulation lair",
+    "roms",
+    "emulators",
+    "setup-instaler.exe",
+    "setup-installer.exe",
+    "mopsstealer"
+  ],
+  "orgs": [
+    {
+      "name": "Vimm’s Lair",
+      "url": "https://vimm.net/"
+    }
+  ],
+  "cves": [],
+  "disclosed": "2026-12-21",
+  "news": "2026-12-24",
+  "updated": "2026-12-24",
+  "verdict": "if",
+  "tile_line": "Game and emulator links served Windows malware.",
+  "tldr": "Vimm’s Lair served Windows malware through game and emulator links. Leave suspect files closed, especially downloads from 21 and 22 Dec 2026, even those ending in .zip. If you ran one, disconnect the PC and secure your accounts from a clean device.",
+  "summary": "Vimm says browsing alone didn’t deliver the malware. Censys found that running the disguised program on 64-bit Windows could give the attacker remote control of the PC. The attacker also took over two dormant accounts on the site.",
+  "status": {
+    "exploit": "none",
+    "attacks": "seen",
+    "kev": null,
+    "scare": 3.1,
+    "exploit_unverified": true
+  },
+  "status_cite": {
+    "exploit": [
+      2
+    ],
+    "attacks": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "kev": [
+      9
+    ]
+  },
+  "incident": {
+    "checks": {
+      "confirmed": {
+        "state": "yes",
+        "cite": [
+          1,
+          2
+        ]
+      },
+      "taken": {
+        "state": "possible",
+        "cite": [
+          2
+        ]
+      },
+      "reach": {
+        "state": "yes",
+        "cite": [
+          1,
+          2
+        ]
+      },
+      "entry": {
+        "state": "yes",
+        "cite": [
+          2
+        ]
+      },
+      "contained": {
+        "state": "unknown",
+        "cite": [
+          1,
+          2,
+          3
+        ]
+      }
+    }
+  },
+  "root_cause": {
+    "tags": [
+      "supply-chain",
+      "vendor-flaw"
+    ],
+    "text": "An attacker directed an AI tool to change download links. A flaw in the site’s administration code gave the attacker control of the database. A separate flaw in how two download servers handled archives let the attacker run commands there. Censys found attack scripts alongside the malware in a public directory. We couldn’t verify whether those scripts included a working exploit for Vimm’s Lair.",
+    "cite": [
+      2
+    ]
+  },
+  "timeline": [
+    {
+      "date": "2026-12-21",
+      "who": "record",
+      "text": "At 22:30 UTC, Vimm said the malicious code had been live for about an hour and reported disabling it and pausing game uploads. Records examined by Censys show the attacker had already put malware in 59 game archives at 20:15 UTC. By 22:41 UTC, Vimm had removed the upload feature. The attacker lost access to both download servers but kept control of the database.",
+      "cite": [
+        2,
+        4
+      ]
+    },
+    {
+      "date": "2026-12-22",
+      "who": "record",
+      "text": "At 01:50 UTC, the attacker added code to all 129,444 game pages, then set up database rules to restore malicious changes if removed. By 03:07 UTC the site was serving a Windows program under game titles ending in .zip. We don’t know how many people ran it.",
+      "cite": [
+        2
+      ]
+    },
+    {
+      "date": "2026-12-24",
+      "who": "record",
+      "text": "Vimm said the attacker had failed to get back in so far and downloads in The Vault remained offline while work continued. We could not independently verify that the attacker had lost all access.",
+      "cite": [
+        1,
+        3
+      ]
+    }
+  ],
+  "do": [
+    {
+      "label": "If you ran a suspect file, disconnect the PC now",
+      "text": "If you ran a suspect download on Windows, unplug the network cable and turn off Wi-Fi. If you’re unsure whether the program ran, we recommend taking the same precautions. On a work device, contact your security team from another device before removing files or reinstalling Windows.",
+      "cite": [
+        2,
+        5,
+        6
+      ]
+    },
+    {
+      "label": "Check your game and emulator downloads",
+      "text": "Check your browser’s download history for game files (ROMs) from The Vault and emulators from the Emulation Lair, especially on 21 and 22 Dec 2026 in UTC. Check nearby dates in your time zone too. We couldn’t establish an exact end time. Vimm says the attacker redirected all downloads in those sections. Censys found changes to 72 of 83 emulator download icons. We recommend checking both sections regardless of which download button you used.",
+      "cite": [
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "label": "If you only downloaded it, leave it closed",
+      "text": "Vimm identifies two files as MopsStealer malware, `setup-instaler.exe` and `setup-installer.exe`. Censys found both game archives containing malware and a Windows program renamed to look like a ZIP archive. The program Censys analysed targets 64-bit Windows. A download alone doesn’t mean the program ran, even on Windows. On personal devices, we recommend deleting suspect files without opening them.",
+      "cite": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "label": "Secure accounts from a clean device",
+      "text": "If the program may have run, we recommend changing passwords for accounts you used on the PC, starting with email. Replace reused passwords elsewhere, sign out other sessions and turn on two-step verification. Check for unfamiliar activity. The reports don’t establish whether anyone stole players’ passwords.",
+      "cite": [
+        1,
+        2,
+        7
+      ]
+    },
+    {
+      "label": "Get expert help if the program ran on your PC",
+      "text": "The attacker could run commands and install other software. Trying to stop the malicious program yourself can crash Windows. If you ran it on a personal PC, we recommend getting expert help to wipe the PC completely and reinstall Windows and your apps from scratch. A wipe erases everything on the drive, including any files you haven’t backed up. Restore data only from a backup you know was clean before the infection. On a work PC, let your security team handle recovery.",
+      "cite": [
+        2,
+        6
+      ]
+    },
+    {
+      "label": "Don’t rely on a clean scan",
+      "text": "Censys found that `setup-instaler.exe` told Microsoft Defender to skip certain files and folders. A scan can miss changes the attacker made. If you use Microsoft Defender’s offline scan on a personal PC, save your work first. The scan restarts the PC. Even a clean result can’t tell you what commands the attacker ran.",
+      "cite": [
+        2,
+        8
+      ]
+    },
+    {
+      "label": "Check your Vimm account even if you didn’t download a file",
+      "text": "The attacker had administrator access to the database and took over two dormant accounts. Other account details may have been exposed. Censys didn’t establish that the attacker copied the user database. Check for unfamiliar changes. As a precaution, change your Vimm password from a clean device and replace it everywhere you reused it, even if nothing looks wrong.",
+      "cite": [
+        2,
+        7
+      ]
+    },
+    {
+      "label": "Check downloads from four other sites",
+      "text": "Censys traced the same Windows program to MyRealGames and ETS2World. It found links to a different program named `setup-file.exe` on Ziperto and Windows10Download. Check your download history for these sites too. Leave suspect files closed, whatever their names. The dates above apply to Vimm’s Lair.",
+      "cite": [
+        2
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "Vimm’s Lair, 24 Dec notice on affected downloads and Windows malware",
+      "url": "https://vimm.net/"
+    },
+    {
+      "title": "Censys, how the attacker changed downloads and what the Windows program does",
+      "url": "https://censys.com/blog/agentic-offensive-framework-rom-game-mod-malware/"
+    },
+    {
+      "title": "Vimm’s incident statement on the message board, posted 24 Dec UTC",
+      "url": "https://vimm.net/bbs/?p=viewPost&Post=40801"
+    },
+    {
+      "title": "Vimm’s first removal notice, 21 Dec UTC",
+      "url": "https://vimm.net/bbs/?Post=39691"
+    },
+    {
+      "title": "US Cybersecurity and Infrastructure Security Agency (CISA), isolating affected devices",
+      "url": "https://www.cisa.gov/stopransomware/ransomware-guide"
+    },
+    {
+      "title": "UK National Cyber Security Centre, recovering an infected device",
+      "url": "https://www.ncsc.gov.uk/guidance/hacked-device-action-to-take"
+    },
+    {
+      "title": "UK National Cyber Security Centre, recovering accounts and signing out devices",
+      "url": "https://www.ncsc.gov.uk/guidance/recovering-a-hacked-account"
+    },
+    {
+      "title": "Microsoft, Defender exclusions and offline scans",
+      "url": "https://support.microsoft.com/en-us/windows/security/threat-malware-protection/virus-and-threat-protection-in-the-windows-security-app"
+    },
+    {
+      "title": "CISA, Known Exploited Vulnerabilities catalog checked on 24 Dec 2026",
+      "url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json"
+    }
+  ],
+  "versions_skip": "The attacker changed website downloads. No software version identifies a safe copy.",
+  "changes": [
+    {
+      "date": "2026-12-24",
+      "text": "Published."
+    }
+  ]
+}

@@ -69,6 +69,7 @@ INCIDENT_TYPES = {
     "todoist-breach": "Customer data breach",
     "turntag": "Controller tampering",
     "userway-widget": "Supply chain attack",
+    "vimms-lair": "Malicious downloads",
     "voya-financial": "Personal data breach",
     "yotpo-breach": "Third-party data breach",
 }
