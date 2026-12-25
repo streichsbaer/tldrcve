@@ -1,14 +1,14 @@
 {
   "id": "catdv",
   "name": "CatDV Server",
-  "about": "CatDV Server 10.8.1 fixes two flaws exploited in December 2026. One lets attackers create administrator accounts without a login. Check for unauthorized accounts even after upgrading.",
+  "about": "CatDV Server 10.8.1 fixes two flaws exploited in December 2026. Attackers created administrator accounts and wrote files to a server. Check for unauthorized accounts and unexpected programs even after upgrading.",
   "feed": null,
   "latest_from": [
     "https://www.quantum.com/en/service-support/downloads-and-firmware/catdv/",
     "https://www.squarebox.com/download/ServerReleaseNotes.html"
   ],
   "filter": "catdv",
-  "checked": "2026-12-21",
+  "checked": "2026-12-25",
   "lines": [
     {
       "line": "Server 10",
@@ -17,7 +17,7 @@
       "released": "2026-12-04"
     }
   ],
-  "older": "Both affected ranges cover 9.3.3, which Quantum still offers. We found no fixed 9.x release. Block public access while you test migration. Check backups, desktop licenses, database requirements and plugins with Quantum first. These versions apply to the server only.",
+  "older": "Both affected ranges cover 9.3.3, which Quantum still offers. We found no fixed 9.x release. Keep unpatched servers offline while you test migration. Check backups, desktop licenses, database requirements and plugins with Quantum first. These versions apply to the server only.",
   "sources": [
     {
       "title": "Quantum’s mandatory CatDV Server update, installers and migration requirements",
@@ -40,6 +40,10 @@
       "title": "MITRE’s CVE-2026-156442 record, exploitation, high privileges and SQL injection",
       "url": "https://cveawg.mitre.org/api/cve/CVE-2026-156442",
       "date": "2026-12-21"
+    },
+    {
+      "title": "Quantum, confirmed file writes, offline workaround and checks for unexpected executables",
+      "url": "https://www.quantum.com/en/service-support/security-bulletins/december-2026-zero-day-catdv-vulnerability"
     }
   ]
 }

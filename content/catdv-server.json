@@ -19,13 +19,17 @@
     "CVE-2026-156442"
   ],
   "disclosed": "2026-12-21",
-  "updated": "2026-12-21",
-  "recheck": "2026-12-22",
+  "updated": "2026-12-25",
   "verdict": "now",
   "tile_line": "One flaw lets attackers add admins without a login.",
-  "tldr": "Attackers have exploited two flaws in Quantum CatDV Server before 10.8.1. One lets them create an administrator account without signing in. Block public access, upgrade to 10.8.1 and check for unauthorized accounts now.",
-  "summary": "Quantum’s investigation indicates attackers created administrator accounts and used them to sign in to CatDV at a customer running 10.8.0. An account like that could give someone the privileges the second flaw requires. The reports don’t establish whether attackers used the two flaws together, gained control of the operating system or copied media files.",
+  "tldr": "Attackers have exploited two flaws in Quantum CatDV Server before 10.8.1. One lets them add administrators without signing in. Take unpatched servers offline, upgrade to 10.8.1 and check for unauthorized accounts and unexpected files.",
+  "summary": "At one customer running 10.8.0, Quantum says attackers created administrator accounts, signed in and used the reporting feature to write files to the server. Quantum doesn’t tie the file writes to a specific CVE. It reports no confirmed deletion or corruption, and the reports don’t establish whether attackers ran those files or copied media.",
   "changes": [
+    {
+      "date": "2026-12-25",
+      "text": "CISA listed both flaws on 23 Dec 2026 with a 26 Dec due date. Quantum says attackers wrote files on a customer’s server. We added its advice to check for unexpected programs and take unpatched servers offline.",
+      "minor": true
+    },
     {
       "date": "2026-12-21",
       "text": "Published."
@@ -35,14 +39,19 @@
     "exploit": "none",
     "exploit_search_limited": true,
     "attacks": "seen",
-    "kev": null,
+    "kev": {
+      "added": "2026-12-23",
+      "due": "2026-12-26"
+    },
     "scare": 3.6
   },
   "status_cite": {
     "attacks": [
       1,
       3,
-      8
+      5,
+      8,
+      11
     ],
     "exploit": [
       1,
@@ -80,15 +89,16 @@
   ],
   "do": [
     {
-      "label": "Block public access and upgrade now",
-      "text": "We’d limit access to trusted systems immediately. Save account records and logs before restarting where possible. Check backups, migration and plugin requirements below before installing CatDV Server 10.8.1 or later. Update internal servers too and verify the running version.",
+      "label": "Take unpatched servers offline",
+      "text": "Quantum recommends taking CatDV Server offline until you can install 10.8.1. Preserve logs and account records before restarting where possible. Check backups, migration and plugin requirements below. Upgrade internal servers too. Verify the running version and restrict direct internet access.",
       "cite": [
         1,
         2,
         3,
         4,
         7,
-        8
+        8,
+        11
       ],
       "versions": [
         "catdv"
@@ -101,26 +111,37 @@
         1,
         3,
         4,
-        7
+        7,
+        11
+      ]
+    },
+    {
+      "label": "Inspect the server for unexpected files",
+      "text": "Quantum says attackers used the reporting feature to write files after signing in. Quantum says the flaws could also let an attacker run commands, access credentials or change server settings or data. Check server logs and look for unexpected executable files. If you find suspicious changes, isolate the host, preserve evidence and ask your incident response team to check what the service could access, including credentials. Quantum recommends running the background service as a non-system user.",
+      "cite": [
+        7,
+        11
       ]
     },
     {
       "label": "Check for data access or changes",
-      "text": "MITRE classifies the second flaw as SQL injection, which can change what a database query does. We’d review the activity of privileged users for unexpected access to data or changes to records. Involve your security team if anything looks wrong.",
+      "text": "MITRE describes CVE-2026-156442 as SQL injection, which can change what a database query does. An unauthorized administrator account could supply the privileges needed. We’d review privileged users’ activity for unexpected access or changes to records. The reports don’t establish whether attackers used the two named flaws together.",
       "cite": [
         7,
         8,
-        10
+        10,
+        11
       ]
     },
     {
       "label": "Moving from Server 9 or earlier?",
-      "text": "We found no fixed 9.x release. Keep the server off the public internet during migration. For Server 9, Quantum says to test workflows and move older desktop clients to version 13 first. Ask Quantum about moving off discontinued Workgroup Server.",
+      "text": "We found no fixed 9.x release. Keep the unpatched server offline during migration. For Server 9, Quantum says to test workflows and move older desktop clients to version 13 first. Ask Quantum about moving off discontinued Workgroup Server.",
       "cite": [
         2,
         3,
         4,
-        8
+        8,
+        11
       ]
     },
     {
@@ -141,13 +162,14 @@
     },
     {
       "label": "Why 10.8.0 isn’t enough",
-      "text": "On 18 Aug 2026, version 10.8.0 fixed three critical flaws, including one that allowed remote code execution without signing in. It required an administrator password, but attackers could still create a new account. Quantum dates 10.8.1 to 4 Dec. MITRE published both CVE records on 21 Dec, after the 18 Dec CISA catalog we checked.",
+      "text": "On 18 Aug 2026, 10.8.0 fixed two ways to run code, one with a login and one without. It also made an administrator password mandatory at startup. Attackers could still create an administrator account. Quantum released 10.8.1 on 4 Dec 2026. MITRE published both CVE records on 21 Dec. CISA added both on 23 Dec and lists 26 Dec 2026 as the due date.",
       "cite": [
         1,
         3,
         4,
         5,
-        8
+        8,
+        11
       ]
     }
   ],
@@ -177,7 +199,7 @@
     {
       "title": "US Cybersecurity and Infrastructure Security Agency (CISA), catalog of known exploited vulnerabilities",
       "url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
-      "date": "2026-12-18"
+      "date": "2026-12-23"
     },
     {
       "title": "CIRCL’s sightings for CVE-2026-156441, including the type of each report",
@@ -199,6 +221,10 @@
     {
       "title": "MITRE on what SQL injection can do to data",
       "url": "https://cwe.mitre.org/data/definitions/89.html"
+    },
+    {
+      "title": "Quantum, confirmed file writes, offline workaround and checks for unexpected executables",
+      "url": "https://www.quantum.com/en/service-support/security-bulletins/december-2026-zero-day-catdv-vulnerability"
     }
   ]
 }

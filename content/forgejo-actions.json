@@ -7,36 +7,48 @@
     "forgejo actions",
     "forgejo runner"
   ],
-  "cves": [],
+  "cves": [
+    "CVE-2026-159194"
+  ],
   "disclosed": "2026-12-22",
-  "updated": "2026-12-23",
+  "updated": "2026-12-25",
   "verdict": "now",
   "changes": [
+    {
+      "date": "2026-12-25",
+      "text": "You can resume Actions after installing 15.0.15 or 17.0.5. Pausing jobs alone leaves a separate code execution risk when creating repositories. Added CVE-2026-159194 and checks for exposed secrets."
+    },
     {
       "date": "2026-12-23",
       "text": "Published."
     }
   ],
-  "tile_line": "Codeberg warns public hosts after Forgejo exploit.",
-  "tldr": "Codeberg says a Forgejo contributor used an exploit against the Forgejo organization on its service. Codeberg disabled Actions and recommends that public Forgejo hosts do the same until a fix is in place.",
-  "summary": "Actions runs automated jobs for repositories. Codeberg says no other users or organizations on its service were affected. Its notice does not describe the contributor’s intent, the impact on the project or whether any release was affected.",
+  "tile_line": "Exploited flaw can expose repository secrets.",
+  "tldr": "An exploited Forgejo flaw can expose repository secrets to someone who can run jobs. Install 15.0.15 or 17.0.5 before resuming Actions and replace exposed secrets. Pausing jobs alone leaves a separate risk of code execution when creating repositories.",
+  "summary": "A contributor could run a workflow with access to the target repository’s secrets. On 22 Dec 2026 Codeberg said a contributor had used an exploit against the Forgejo organization on its service and no other users or organizations there were affected. It didn’t say whether anyone took secrets or changed a release.",
   "status": {
     "exploit": "demonstrated",
     "code_availability_unknown": true,
     "attacks": "seen",
-    "mitigation_only": true,
-    "ongoing_unconfirmed": true,
+    "no_login": false,
+    "needs": "permission to run Actions jobs",
     "kev": null,
-    "scare": 3.2
+    "scare": 3.3
   },
   "status_cite": {
     "exploit": [
-      1,
-      2
+      12,
+      13,
+      14,
+      15
     ],
     "attacks": [
       1,
-      2
+      2,
+      15
+    ],
+    "no_login": [
+      12
     ],
     "kev": [
       3
@@ -44,68 +56,96 @@
   },
   "affected": [
     {
-      "label": "You run a Forgejo server",
-      "text": "Running a server means you should check your settings. It does not establish that your server was exposed. Codeberg recommends disabling Actions on public servers and gives no test for ruling out private servers. If you use a hosted service, ask its operator. Codeberg has already disabled Actions.",
+      "label": "Your server runs an affected version",
+      "text": "Check the deployed Forgejo version. Versions before 15.0.15, all of 16 and 17 through 17.0.4 are affected. If someone else runs the service, ask which build they deployed and when.",
       "cite": [
-        1,
-        2
+        10,
+        15
+      ]
+    },
+    {
+      "label": "Someone could run Actions jobs",
+      "text": "Forgejo says the attacker must be allowed to run jobs. Actions defaults to on from 1.21. Check whether outside contributors’ pull requests could start jobs and whether a runner was available to execute them. Include past access and runners shared across the server or an organization. If Actions was always off, the workflow flaw didn’t apply. The other fixes below still matter.",
+      "cite": [
+        4,
+        8,
+        9,
+        12,
+        13,
+        14
       ]
     }
   ],
   "do": [
     {
-      "label": "Disable Actions on public servers now",
-      "text": "Codeberg recommends temporarily disabling Actions. Set `ENABLED = false` under `[actions]` in the active `app.ini` and fully restart Forgejo. If Actions is already off, leave it off. Coordinate the pause with teams that rely on automated builds and releases.",
+      "label": "Upgrade before restarting Actions",
+      "text": "Back up your server. Install 15.0.15 on the long-term support branch or 17.0.5 on the current branch. If you run 16, move to 17.0.5. Check Forgejo’s upgrade notes for your starting version. Verify the running build before turning Actions back on.",
       "cite": [
-        1,
+        10,
+        12,
+        13,
+        14,
+        15,
+        16
+      ],
+      "versions": [
+        "forgejo"
+      ]
+    },
+    {
+      "label": "Pause jobs on unpatched servers",
+      "text": "If you can’t upgrade yet, pause jobs. Set `ENABLED = false` under `[actions]` in the active `app.ini` and fully restart Forgejo. Check any environment variables your deployment uses to write that file. Tell teams that automated builds and releases will pause.",
+      "cite": [
         4,
         5,
         6,
-        7
+        7,
+        11,
+        12
       ]
     },
     {
-      "label": "Check the settings in use",
-      "text": "From Forgejo 1.21, Actions defaults to on if the setting is missing. Check any environment variables your deployment converts to `app.ini` settings. On private servers, we recommend pausing Actions too if people you do not trust can run workflows.",
-      "cite": [
-        1,
-        4,
-        5,
-        9
-      ]
-    },
-    {
-      "label": "Review recent jobs",
-      "text": "If you recently disabled Actions, include earlier activity in your review. We recommend checking workflow changes, job logs and releases against what your team authorized. Workflows can use stored passwords and tokens. Revoke and replace any secret a job may have exposed. Codeberg’s notice does not say that secrets were exposed.",
+      "label": "Check past jobs and replace exposed secrets",
+      "text": "We recommend checking workflow changes, job logs and published releases against what the team approved. Include jobs from before you paused Actions. Revoke and replace passwords or tokens an unauthorized job could read, then check where they were used.",
       "cite": [
         1,
         8,
-        9
+        9,
+        13,
+        14
       ]
     },
     {
-      "label": "Check for a fix before switching Actions back on",
-      "text": "On 23 Dec 2026 Forgejo listed 17.0.4 and 15.0.14 LTS, both released on 17 Dec. Those releases predate the warning. We found no confirmed fix or affected version range in the notices we checked. Follow Forgejo’s security announcements before resuming jobs.",
+      "label": "Upgrade even if Actions is off",
+      "text": "Forgejo says 15.0.14 and 17.0.4 left another route to running code during repository creation. Disabling jobs doesn’t close it. The new releases also fix a risk of access to the wrong account over SSH. Forgejo says that would require a trusted certificate authority to sign a key incorrectly, indicating a separate compromise.",
       "cite": [
-        1,
-        10,
-        11,
-        12,
-        13
+        13,
+        14,
+        17,
+        18
       ]
     },
     {
-      "label": "Why we recommend hardening now",
-      "text": "On 22 Dec 2026 Codeberg reported one target, the Forgejo organization on its service. That use on a live service is why we mark attacks as seen. The notice gives no details about the permissions needed, use elsewhere, ongoing attacks or public exploit code. Actions is on by default from 1.21, and Codeberg gives no affected version range. The 22 Dec CISA catalog predates the notice and has no matching entry.",
+      "label": "Rebuild the issue index if needed",
+      "text": "The same releases fix a search problem that could show issues from public repositories with private owners to people who aren’t signed in. If you use Bleve, Elasticsearch or Meilisearch for issues, run “Rebuild issue indexer” in the admin panel’s scheduled tasks after updating.",
+      "cite": [
+        13,
+        14
+      ]
+    },
+    {
+      "label": "Why we recommend patching now",
+      "text": "Actions defaults to on from 1.21. MITRE reports exploitation in December 2026. Codeberg temporarily disabled Actions and advised public hosts to do the same. Its notice doesn’t name a CVE or describe the contributor’s intent. We couldn’t confirm ongoing attacks or public exploit code. CISA’s 23 Dec 2026 catalog predates the 24 Dec publication of CVE-2026-159194.",
       "cite": [
         1,
         2,
         3,
-        4
+        4,
+        12,
+        15
       ]
     }
   ],
-  "versions_skip": "Codeberg recommends disabling Actions. We could not verify a fixed release or affected version range.",
   "sources": [
     {
       "title": "Codeberg, exploitation and advice to public Forgejo operators",
@@ -116,7 +156,7 @@
       "url": "https://social.anoxinon.de/api/v1/statuses/117831508891479730"
     },
     {
-      "title": "CISA Known Exploited Vulnerabilities catalog, 22 Dec 2026",
+      "title": "CISA Known Exploited Vulnerabilities catalog, 23 Dec 2026",
       "url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json"
     },
     {
@@ -148,16 +188,42 @@
       "url": "https://forgejo.org/releases/"
     },
     {
-      "title": "Forgejo, security announcements",
-      "url": "https://codeberg.org/forgejo/security-announcements/issues"
+      "title": "Forgejo, original notice for server operators",
+      "url": "https://codeberg.org/api/v1/repos/forgejo/security-announcements/issues/66"
     },
     {
-      "title": "Forgejo 17.0.4 release notes",
-      "url": "https://codeberg.org/forgejo/forgejo/raw/branch/forgejo/release-notes-published/17.0.4.md"
+      "title": "Forgejo, job permissions, temporary pause and when to resume Actions",
+      "url": "https://codeberg.org/forgejo/security-announcements/issues/66"
     },
     {
-      "title": "Forgejo 15.0.14 release notes",
-      "url": "https://codeberg.org/forgejo/forgejo/raw/branch/forgejo/release-notes-published/15.0.14.md"
+      "title": "Forgejo 15.0.15 release notes, workflow and search fixes",
+      "url": "https://codeberg.org/forgejo/forgejo/raw/branch/forgejo/release-notes-published/15.0.15.md"
+    },
+    {
+      "title": "Forgejo 17.0.5 release notes, workflow and search fixes",
+      "url": "https://codeberg.org/forgejo/forgejo/raw/branch/forgejo/release-notes-published/17.0.5.md"
+    },
+    {
+      "title": "MITRE, affected versions, repository secrets and exploitation",
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-159194"
+    },
+    {
+      "title": "Forgejo, backup and upgrade instructions",
+      "url": "https://forgejo.org/docs/latest/admin/upgrade/"
+    },
+    {
+      "title": "Forgejo, four security fixes merged for 15.0.15",
+      "url": "https://codeberg.org/forgejo/forgejo/pulls/15767"
+    },
+    {
+      "title": "Forgejo, four security fixes merged for 17.0.5",
+      "url": "https://codeberg.org/forgejo/forgejo/pulls/15766"
     }
-  ]
+  ],
+  "fixed_in": {
+    "forgejo": {
+      "17": "17.0.5",
+      "15": "15.0.15"
+    }
+  }
 }

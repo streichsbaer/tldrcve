@@ -1,0 +1,290 @@
+{
+  "slug": "movable-type",
+  "name": "Movable Type",
+  "product": "Six Apart Movable Type",
+  "aliases": [
+    "movable type premium",
+    "movable type advanced",
+    "six apart",
+    "mt-wizard.cgi",
+    "mt-data-api.cgi",
+    "listing framework",
+    "data api"
+  ],
+  "cves": [
+    "CVE-2026-125615",
+    "CVE-2026-144980",
+    "CVE-2026-139968"
+  ],
+  "disclosed": "2026-12-01",
+  "news": "2026-12-24",
+  "updated": "2026-12-25",
+  "verdict": "now",
+  "changes": [
+    {
+      "date": "2026-12-25",
+      "text": "Published."
+    }
+  ],
+  "tile_line": "Three flaws exploited, no login needed.",
+  "tldr": "Attackers exploited three Movable Type flaws that allow code execution or data access without a login. Update self-hosted sites even if you applied the 1 Dec 2026 fixes. On Premium 2, keep access restricted because the sources disagree about the fix.",
+  "summary": "On 24 Dec 2026 Six Apart reported attacks on the Listing Framework behind the admin panel and Data API. It had already seen attacks on the Data API itself and the installation wizard. CISA lists two of the three flaws.",
+  "status": {
+    "exploit": "none",
+    "exploit_search_limited": true,
+    "attacks": "seen",
+    "no_login": true,
+    "kev": {
+      "added": "2026-12-23",
+      "due": "2026-12-26",
+      "cves": [
+        "CVE-2026-125615",
+        "CVE-2026-144980"
+      ]
+    },
+    "scare": 3.7
+  },
+  "status_cite": {
+    "exploit": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "attacks": [
+      1,
+      3,
+      5,
+      6,
+      9
+    ],
+    "no_login": [
+      3,
+      5
+    ],
+    "kev": [
+      6
+    ]
+  },
+  "affected": [
+    {
+      "label": "You manage your own installation",
+      "text": "Include self-hosted sites and Amazon machine images (AMIs), even old installations you no longer publish to. Check Advanced and Premium editions too. Six Apart says it updated all its cloud customers, including those who turned off automatic updates. It contacted customers where it suspected attacks.",
+      "cite": [
+        1,
+        3,
+        5
+      ]
+    },
+    {
+      "label": "You ran a version missing a fix",
+      "text": "Check for 9.3.2 or earlier on 9.3, 9.0.12 or earlier on 9.0, or 8.8.8 or earlier on 8.8. Include Premium 1 and 2, even 2.21 while its status is disputed. The wizard issue goes back to Movable Type 3.3 and the later issues to 5.1. Include unsupported versions.",
+      "cite": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        9,
+        10,
+        12,
+        13
+      ]
+    },
+    {
+      "label": "Someone could reach an affected feature",
+      "text": "Check past and present access to the admin panel, Data API and installation wizard. Include internal access and old copies of the site. A reachable vulnerable feature is enough. Removing the wizard alone leaves the other routes open.",
+      "cite": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    }
+  ],
+  "do": [
+    {
+      "label": "Install the 22 Dec 2026 updates",
+      "text": "For Movable Type 9 and Premium 9, install 9.3.3 or 9.0.13 on the matching branch. For Movable Type 8 use 8.8.9. Include Advanced editions. Move unsupported installations to a supported branch. Back up the database first. Six Apart recommends installing in a new directory. For Amazon machine images, follow the AMI update guide.",
+      "cite": [
+        1,
+        2,
+        3,
+        7,
+        18,
+        19,
+        20
+      ],
+      "versions": [
+        "movable-type"
+      ]
+    },
+    {
+      "label": "On Premium 2, keep restrictions in place",
+      "text": "Six Apart and Japan Vulnerability Notes recommend Premium 2.21, including Advanced Edition. Six Apart’s advisory says 2.21 is based on 8.8.9. The release notes name 8.8.8 as the base but link to 8.8.9 changes and list 8.8.9 packages. All four CVE records for the 22 Dec update mark 2.21 affected. We’re keeping it off the safe list. Follow Six Apart’s update guidance, keep the controls below and confirm coverage with the vendor.",
+      "cite": [
+        1,
+        3,
+        9,
+        10,
+        12,
+        14,
+        15
+      ]
+    },
+    {
+      "label": "Restrict access and remove the wizard",
+      "text": "While you update, limit the admin panel (`mt.cgi`) and Data API (`mt-data-api.cgi`) to trusted IP addresses. Disable the Data API if unused. On existing installations remove `mt-wizard.cgi` now. It’s only needed for initial setup. Check that old directories are no longer reachable.",
+      "cite": [
+        1,
+        2,
+        4,
+        5
+      ]
+    },
+    {
+      "label": "Review logs even after patching",
+      "text": "Six Apart advises checking access logs for suspicious requests to `mt-data-api.cgi`. We recommend including the admin panel and installer too. Preserve logs and investigate unexpected changes to files, accounts or published content. A clean log alone can’t rule out earlier access.",
+      "cite": [
+        1,
+        2,
+        4,
+        8
+      ]
+    },
+    {
+      "label": "Check what the first update covered",
+      "text": "CVE-2026-125615 allows operating system commands through the wizard. Six Apart and Japan Vulnerability Notes list 9.3.2, 9.0.12, 8.8.8 and Premium 2.20 as the 1 Dec 2026 fixes. The CVE record marks Premium 2.20 affected. All these builds still need the later update.",
+      "cite": [
+        2,
+        3,
+        4,
+        5,
+        11,
+        13
+      ]
+    },
+    {
+      "label": "Which flaws did CISA list?",
+      "text": "CISA listed the wizard and data disclosure flaws on 23 Dec 2026 with a 26 Dec due date. CVE-2026-144980 can expose hidden data through the Data API. CVE-2026-139968 allows code execution through the Listing Framework. CISA recorded no exploitation of the latter on 23 Dec, before Six Apart reported attacks on 24 Dec. We couldn’t verify public exploit code for the three flaws.",
+      "cite": [
+        1,
+        2,
+        3,
+        6,
+        9,
+        12
+      ]
+    },
+    {
+      "label": "Check the other fixes in the same release",
+      "text": "The 22 Dec 2026 update also addresses password reset email tampering (CVE-2026-150519) and unauthorized database commands (CVE-2026-154040). The notices don’t confirm attacks on those two.",
+      "cite": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "label": "If you run PowerCMS",
+      "text": "PowerCMS confirms the wizard flaw. Remove the wizard after installation. Three of the four 22 Dec issues also affect PowerCMS. One allows database commands through the admin panel after login. The other two can expose hidden data or alter password reset emails through the Data API. The Listing Framework code execution flaw doesn’t apply. On 24 Dec 2026, PowerCMS said it planned fixes for its next release. Restrict admin access and disable the Data API or limit it to trusted sources. The Movable Type builds above don’t apply to PowerCMS.",
+      "cite": [
+        13,
+        16,
+        17
+      ]
+    }
+  ],
+  "fixed_in": {
+    "movable-type": {
+      "9.3": "9.3.3",
+      "9.0": "9.0.13",
+      "8.8": "8.8.9"
+    }
+  },
+  "sources": [
+    {
+      "title": "Six Apart, attacks, affected editions and recovery steps, updated 24 Dec 2026 (Japanese)",
+      "url": "https://www.sixapart.jp/movabletype/news/2026/12/22-1100.html"
+    },
+    {
+      "title": "Six Apart, 22 Dec 2026 fixes and temporary access restrictions",
+      "url": "https://movabletype.org/news/2026/12/mt-933-released.html"
+    },
+    {
+      "title": "Japan Vulnerability Notes, affected versions, attacks and login requirements",
+      "url": "https://jvn.jp/en/jp/JVN87281170/"
+    },
+    {
+      "title": "Six Apart, 1 Dec 2026 installation wizard fix and workaround",
+      "url": "https://movabletype.org/news/2026/12/mt-932-released.html"
+    },
+    {
+      "title": "Japan Vulnerability Notes, wizard attacks and first fixed versions",
+      "url": "https://jvn.jp/en/jp/JVN73624238/"
+    },
+    {
+      "title": "CISA Known Exploited Vulnerabilities catalog, 23 Dec 2026",
+      "url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json"
+    },
+    {
+      "title": "Six Apart, product support policy",
+      "url": "https://movabletype.org/product-life-cycle-policy.html"
+    },
+    {
+      "title": "CISA, preserve evidence and investigate suspicious activity",
+      "url": "https://www.cisa.gov/stopransomware/ransomware-guide"
+    },
+    {
+      "title": "CVE-2026-139968, including CISA’s 23 Dec 2026 assessment",
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-139968"
+    },
+    {
+      "title": "Six Apart, Premium 2.21 release notes and package names (Japanese)",
+      "url": "https://www.movabletype.jp/release-notes/mtp/2.21.html"
+    },
+    {
+      "title": "Six Apart, Premium 2.20 release notes (Japanese)",
+      "url": "https://www.movabletype.jp/release-notes/mtp/2.20.html"
+    },
+    {
+      "title": "CVE-2026-144980, conflicting Premium version record",
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-144980"
+    },
+    {
+      "title": "CVE-2026-125615, Premium version record and PowerCMS scope",
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-125615"
+    },
+    {
+      "title": "CVE-2026-150519, affected editions",
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-150519"
+    },
+    {
+      "title": "CVE-2026-154040, affected editions",
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-154040"
+    },
+    {
+      "title": "PowerCMS, installation wizard fixes and removal instructions (Japanese)",
+      "url": "https://www.powercms.jp/news/cve-2026-125615.html"
+    },
+    {
+      "title": "PowerCMS, affected features and temporary controls for the later issues (Japanese)",
+      "url": "https://www.powercms.jp/news/jvn87281170_powercms.html"
+    },
+    {
+      "title": "Six Apart, updating an existing Amazon machine image (Japanese)",
+      "url": "https://www.movabletype.jp/documentation/mt9/installation/aws/update/"
+    },
+    {
+      "title": "Six Apart, Premium 9.3.3 release notes (Japanese)",
+      "url": "https://www.movabletype.jp/release-notes/mtp/9.3.3.html"
+    },
+    {
+      "title": "Six Apart, Premium 9.0.13 release notes (Japanese)",
+      "url": "https://www.movabletype.jp/release-notes/mtp/9.0.13.html"
+    }
+  ],
+  "recheck": "2026-12-28"
+}
