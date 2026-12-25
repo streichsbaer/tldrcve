@@ -1,0 +1,232 @@
+{
+  "slug": "kev-deadlines",
+  "title": "The patch is due on Christmas Day",
+  "published": "2026-12-25",
+  "snapshot": "2026-12-23",
+  "tags": [
+    "CISA KEV",
+    "Patch priorities",
+    "On call"
+  ],
+  "aliases": [
+    "BOD 26-04",
+    "weekends",
+    "holiday coverage",
+    "Christmas",
+    "deadline",
+    "3 days",
+    "21 days"
+  ],
+  "headline": "CISA gave three days’ notice for two exploited flaws due on Christmas Day.",
+  "card_line": "CISA’s due date for two exploited flaws is Christmas Day 2026, three days after it listed them. In 2023 and 2024, it was three weeks. Here’s the short list for whoever is on call.",
+  "highlight": "Three days.",
+  "tldr": "Three days. That’s how much notice CISA gave for two exploited flaws due on Christmas Day 2026. The last time one was due on 25 December, in 2024, it was three weeks. Check iPhones, iPads and ServiceNow first.",
+  "intro": "If you’re reading this with a laptop balanced next to the gravy, thank you. Here’s the short list, and how to get back to the table.",
+  "cite": [
+    1
+  ],
+  "figure": {
+    "stat": "3 days",
+    "title": "of notice from CISA for the flaws due on Christmas Day 2026. It was 21 in 2023 and 2024. None were due in 2025.",
+    "unit": "days",
+    "bars": [
+      [
+        "Christmas 2023",
+        21
+      ],
+      [
+        "Christmas 2024",
+        21
+      ],
+      [
+        "Christmas 2026",
+        3
+      ]
+    ],
+    "caption": "Days between a flaw joining CISA’s Known Exploited Vulnerabilities (KEV) catalog and a due date of 25 December. No entry was due on that day in 2021, 2022 or 2025."
+  },
+  "sections": [
+    {
+      "title": "The short list",
+      "cite": [
+        1,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        18
+      ],
+      "paragraphs": [
+        "Start with the phones around the table. If an iPhone or iPad processes a malicious database during a backup, a flaw in [Apple’s backup service](/apple-mobilebackup/) may let an attacker run code on it. Apple knows of a report that it may have been used against specific people on versions before iOS 27.3. Open Settings, then General, then Software Update, and install 27.3.1, even if you’re on 27.3. Include any that were under the tree. If a device can’t run it, install the newest update it offers, though Apple’s notes for those older versions don’t list a fix for this flaw.",
+        "[ServiceNow](/servicenow-138442/) is also due on the 25th. Attackers can run code on it without logging in. ServiceNow says it patched the instances it hosts and contacted the customers it identified as affected by attacks. If you got that message, investigate, even if the patch is already in. If you or a partner host it, confirm the fix as well. Compare the full build with ServiceNow’s list, and ask Support or the partner about any build you can’t match. If the fix is missing, save the logs, then patch. Either way, look for signs of a break-in, because attacks came before the fix.",
+        "Four more are due on the 26th, two each in [CatDV Server](/catdv-server/) and [Movable Type](/movable-type/). If your CatDV is older than 10.8.1, save its logs, take it offline and upgrade. We found no fix for Server 9 or older, including Workgroup Server, so those stay offline until you’ve migrated. Then look for admin accounts and files nobody recognises, even if you upgraded earlier.",
+        "If you run Movable Type yourself, install the 22 December update even if you have the one from 1 December. Unsupported versions need to move to a supported one. Six Apart, which makes it, has also seen attacks on a third flaw, which the same update fixes. It says every cloud installation is updated, and it has contacted customers it suspects were attacked. If you can’t update yet, delete the setup wizard, `mt-wizard.cgi`, switch off the Data API and restrict access to the admin pages. Do all three on Premium 2 even after updating, because the sources disagree about the fixes. Either way, check the access logs for odd requests to `mt-wizard.cgi`, `mt-data-api.cgi` and `mt.cgi`.",
+        "PowerCMS shares both Movable Type flaws due on the 26th. If you run it yourself, delete the setup wizard once PowerCMS is installed. If you can’t, there’s a separate fix for 7.2, 6.84, 5.44 and 4.74. Then switch off the Data API or restrict who can reach it, because the fix for that flaw is still to come."
+      ]
+    },
+    {
+      "title": "We used to get three weeks",
+      "cite": [
+        1,
+        14,
+        15
+      ],
+      "paragraphs": [
+        "Christmas has had due dates before. On 10 December 2021, CISA listed the Log4j flaw and set the date for Christmas Eve, two weeks later. An emergency directive then brought the first actions forward to 23 December. Two Apple flaws in 2023 and one in CyberPanel in 2024 were due on Christmas Day itself. Each came with 21 days’ notice. In 2025, nothing fell on the day, but three flaws due on 24 or 26 December came with a week.",
+        "In 2026, three days’ notice also ended on Presidents’ Day, Juneteenth, the Fourth of July and Thanksgiving. Before 2026, no KEV due date on any of the 11 yearly US federal holidays came with less than two weeks.",
+        "Short notice isn’t new, but it used to be rare. From 1 January to 23 December 2025, 225 of the 244 new entries came with 21 days and 7 with three days or less. In the same period of 2026, 232 of 383 had three days or less.",
+        "Weekends went the same way. None of those 2025 entries were due on a Saturday or Sunday. In 2026, 104 were."
+      ],
+      "comparison": {
+        "caption": "KEV entries due within three days of listing",
+        "columns": [
+          "Added",
+          "3 days or less",
+          "Share"
+        ],
+        "rows": [
+          [
+            "1 Jan–23 Dec 2025",
+            "7 of 244",
+            "2.9%"
+          ],
+          [
+            "Jan–Mar 2026",
+            "13 of 71",
+            "18.3%"
+          ],
+          [
+            "Apr–Jun 2026",
+            "32 of 75",
+            "42.7%"
+          ],
+          [
+            "Jul–Sep 2026",
+            "78 of 100",
+            "78.0%"
+          ],
+          [
+            "1 Oct–23 Dec 2026",
+            "109 of 137",
+            "79.6%"
+          ]
+        ]
+      }
+    },
+    {
+      "title": "What if the patch has to wait?",
+      "cite": [
+        2,
+        3,
+        5,
+        16,
+        17
+      ],
+      "paragraphs": [
+        "If it’s a server, save its logs first if you can, because patching it or switching it off can destroy evidence of a break-in. Then disconnect it. If it can stay down until the right person is back, that may be the kindest fix for everyone.",
+        "Someone still has to install the update and look for signs that an attacker got in first. This way, they can do it with the door shut.",
+        "US federal civilian agencies have less room, and so do contractors whose contract applies the same rules. Their deadline depends on the system, and the clock can start before CISA lists a flaw, so it can differ from the catalog’s date. For ServiceNow (CVE-2026-138442), CatDV (CVE-2026-156441) and Movable Type (CVE-2026-125615), it’s three days plus a check for compromise, even if the internet can’t reach the system. On publicly exposed systems, the same goes for the Apple flaw and the other CatDV flaw. If the required steps can’t be done in time, CISA says to take the system off the agency’s network.",
+        "Everyone else sets their own dates. The attacks are still a good reason not to leave them until January."
+      ]
+    },
+    {
+      "title": "Before you close the laptop",
+      "cite": [
+        1
+      ],
+      "paragraphs": [
+        "Write down what you checked, what you found and what you switched off. Whoever is on next can then start from your notes instead of calling you during dinner.",
+        "Then tell someone what you did. When a holiday stays quiet, it’s easy to think nothing needed doing. Sometimes it’s quiet because you got up from the table.",
+        "And if someone you know is on call, send them a message. Ask how it’s going. Save them a plate.",
+        "Merry Christmas from tldrcve. We hope the only alarm you hear is the oven."
+      ]
+    }
+  ],
+  "method": "We used CISA’s KEV snapshot of 23 December 2026, with 1,867 unique CVE IDs, and counted calendar days from dateAdded to dueDate. For holidays, we checked every due date since the catalog began in November 2021 against the 11 US federal holidays that recur every year, on both the actual and the observed day. We left out Inauguration Day and one-off closures. The year comparisons run from 1 January through 23 December and include due dates after the cutoff. Of the 232 short gaps in 2026, 230 were three days and two were two days. An agency’s own deadline can differ by system. These dates don’t show when a patch became available, when attacks started or how quickly anyone patched.",
+  "sources": [
+    {
+      "title": "CISA, KEV catalog snapshot of 23 December 2026",
+      "url": "https://raw.githubusercontent.com/cisagov/kev-data/2907ab2297f5f3350e92cc0e1359bcc703371a57/known_exploited_vulnerabilities.json"
+    },
+    {
+      "title": "CISA, Binding Operational Directive 26-04, scope and timing",
+      "url": "https://www.cisa.gov/news-events/directives/bod-26-04-prioritizing-security-updates-based-risk"
+    },
+    {
+      "title": "CISA, how agencies apply the deadlines to individual systems",
+      "url": "https://www.cisa.gov/news-events/directives/bod-26-04-implementation-guidance-prioritizing-security-updates-based-risk"
+    },
+    {
+      "title": "Apple, MobileBackup and supported devices",
+      "url": "https://support.apple.com/en-us/150281"
+    },
+    {
+      "title": "ServiceNow, hosted and self-hosted installations",
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-138442"
+    },
+    {
+      "title": "Six Apart, 22 December fixes and 24 December attack update (Japanese)",
+      "url": "https://www.sixapart.jp/movabletype/news/2026/12/22-1100.html"
+    },
+    {
+      "title": "Japan Vulnerability Notes, installation wizard flaw",
+      "url": "https://jvn.jp/en/jp/JVN73624238/"
+    },
+    {
+      "title": "PowerCMS, installation wizard guidance (Japanese)",
+      "url": "https://www.powercms.jp/news/cve-2026-125615.html"
+    },
+    {
+      "title": "PowerCMS, Data API scope and workarounds (Japanese)",
+      "url": "https://www.powercms.jp/news/jvn87281170_powercms.html"
+    },
+    {
+      "title": "Quantum, incident details and recovery advice",
+      "url": "https://www.quantum.com/en/service-support/security-bulletins/december-2026-zero-day-catdv-vulnerability"
+    },
+    {
+      "title": "Six Apart, Premium 2.21 release notes (Japanese)",
+      "url": "https://www.movabletype.jp/release-notes/mtp/2.21.html"
+    },
+    {
+      "title": "CVE-2026-139968, Premium version data",
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-139968"
+    },
+    {
+      "title": "CVE-2026-144980, Premium version data",
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-144980"
+    },
+    {
+      "title": "CISA, Emergency Directive 22-02 on Log4j, December 2021",
+      "url": "https://www.cisa.gov/news-events/directives/ed-22-02-mitigate-apache-log4j-vulnerability-closed"
+    },
+    {
+      "title": "US Office of Personnel Management, federal holidays",
+      "url": "https://www.opm.gov/policy-data-oversight/pay-leave/federal-holidays/"
+    },
+    {
+      "title": "CVE-2026-156441, CISA’s automation and impact ratings for CatDV",
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-156441"
+    },
+    {
+      "title": "CVE-2026-125615, CISA’s automation and impact ratings for Movable Type",
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-125615"
+    },
+    {
+      "title": "ServiceNow, KB3241765, fixed builds and customer notifications",
+      "url": "https://support.servicenow.com/kb?id=kb_article_view&sysparm_article=KB3241765"
+    }
+  ],
+  "changes": [
+    {
+      "date": "2026-12-25",
+      "text": "Published."
+    }
+  ]
+}

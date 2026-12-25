@@ -957,7 +957,7 @@ class Insights(unittest.TestCase):
             output = build.insight_figure(article)
             self.assertNotIn("<img", output)
             self.assertIn(f'<strong>{article["figure"]["stat"]}</strong>', output)
-        bars = next(a for a in build.INSIGHTS if "bars" in a["figure"])
+        bars = next(a for a in build.INSIGHTS if a["slug"] == "kev-publication-age")
         output = build.insight_figure(bars)
         self.assertIn('<ol class="insight-columns">', output)
         self.assertIn('<strong>5.5 <span class="visually-hidden">days</span></strong>', output)
