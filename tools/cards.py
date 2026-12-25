@@ -36,6 +36,7 @@ INCIDENT_TYPES = {
     "agent-framework-pypi": "Supply chain attack",
     "ai-hulud": "Supply chain attack",
     "alberta-breach": "Government data breach",
+    "anacron": "Supply chain attack",
     "apexx-breach": "Third-party data breach",
     "azure-apim-secrets": "Secret exposure",
     "booking-id-breach": "Third-party data breach",

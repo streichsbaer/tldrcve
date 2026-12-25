@@ -292,5 +292,646 @@
         "due": "2026-12-21"
       }
     ]
+  },
+  "snapshot": {
+    "start": "2026-12-14",
+    "end": "2026-12-20",
+    "new": [
+      "cisco-vpn",
+      "barracuda-esg",
+      "fortiweb-admin",
+      "onlyoffice-workspace",
+      "alberta-breach",
+      "mitel-hardening",
+      "veeam-console",
+      "abbott-cancer-breach",
+      "grafana-4123",
+      "turntag",
+      "drupal-jsonapi",
+      "joomla-regular-labs",
+      "ai-hulud",
+      "dirty-wrap",
+      "keenadu-android",
+      "node-json-parse",
+      "popup-maker",
+      "liferay-blogs",
+      "nextjs-middleware",
+      "quest-diagnostics-breach",
+      "redis-cloud-breach",
+      "hmrc-breach",
+      "userway-widget",
+      "acronis-cpanel-escalation",
+      "deloitte-breach",
+      "ghostbroker",
+      "github-fake-fixes",
+      "grpc-python",
+      "keycloak-broker",
+      "oracle24shell",
+      "perfex-crm",
+      "pingam-registration",
+      "sap-saml",
+      "servicenow-138442",
+      "sonicwall-sma-1000",
+      "cisco-vpn-login",
+      "hostelworld-breach",
+      "macos-system-keychain",
+      "mailbird-malware",
+      "pgbouncer",
+      "wechat-badfriend",
+      "booking-id-breach",
+      "dropbear-ecdsa",
+      "konami-style-breach",
+      "pickbucket",
+      "glance-swift",
+      "onepassword-autofill",
+      "tomcat-2026-12-15"
+    ],
+    "changed": [
+      [
+        "2026-12-20",
+        "teamviewer-rce",
+        "TeamViewer now lists 15.84.2 as the first fix for both iOS apps and says LAN-only clients can be at risk. Move desktop clients to 15.85.3 or the latest legacy build for later security fixes. Reports of public code remain unverified."
+      ],
+      [
+        "2026-12-20",
+        "sonicwall-sma-1000",
+        "We still could not verify hotfix availability behind the MySonicWall login. The new CIRCL entry cites reported attempts. It does not establish a successful break-in."
+      ],
+      [
+        "2026-12-20",
+        "sap-github-incident",
+        "We clarified that the reported use of stolen tokens is unconfirmed. Containment remains uncertain. We found no affected customer release in SAP’s News Center or the cited coverage."
+      ],
+      [
+        "2026-12-20",
+        "redis-cloud-breach",
+        "Redis cleared its releases, including Terraform provider 2.21.0. Our earlier advice to pin older versions no longer applies. Users of packages.redis.io need the new APT or RPM key before installing or updating."
+      ],
+      [
+        "2026-12-20",
+        "posthog-breach",
+        "We rechecked PostHog’s notice. The scope and advice on replacing secrets remain the same."
+      ],
+      [
+        "2026-12-20",
+        "php-2026-12-17",
+        "We rechecked PHP’s 15 advisories and the CIRCL timelines. We found no reported attacks or public code for the two Apache demonstrations there."
+      ],
+      [
+        "2026-12-20",
+        "openssl-encodeblock",
+        "OpenSSL applied the fix to the 4.0 and 4.1 branches on 18 Dec. We found no release containing it on either line. Keep checking input sizes."
+      ],
+      [
+        "2026-12-20",
+        "linux-sctp-root",
+        "Check for built-in SCTP even if no module is loaded. Blocking the module cannot protect those kernels. Debian 12’s optional linux-6.12 package has a fix from 6.12.121-1~deb12u1."
+      ],
+      [
+        "2026-12-20",
+        "latitude-sh-incident",
+        "Latitude.sh says existing virtual machine disk images will not return in their current form. Check backups before deleting anything. Access to the back-office database remains unconfirmed."
+      ],
+      [
+        "2026-12-20",
+        "hexpm-break-in",
+        "Hex still says it is waiting for a compatible Gleam release. We found none in the published Gleam releases."
+      ],
+      [
+        "2026-12-20",
+        "glance-swift",
+        "OpenStack lists the branch fixes. We still found no corresponding package in its release list or on PyPI."
+      ],
+      [
+        "2026-12-20",
+        "fortiweb-admin",
+        "Fortinet confirms active exploitation and lists five IP addresses to check against your logs. We still could not verify availability of the 7.2.13 download."
+      ],
+      [
+        "2026-12-20",
+        "exchange-owa-xss",
+        "The Exchange Team still says the December updates leave this flaw open. Keep the mitigation in place and verify it."
+      ],
+      [
+        "2026-12-20",
+        "cia-odni-breach",
+        "We clarified that exposure at other agencies remains uncertain. We found no named software fix or on-the-record attribution by the agencies in the reports we rechecked."
+      ],
+      [
+        "2026-12-20",
+        "azure-apim-secrets",
+        "We rechecked Microsoft’s guidance. The platform fix leaves previously exposed secrets valid. The rotation advice stands."
+      ],
+      [
+        "2026-12-20",
+        "apexx-breach",
+        "We rechecked the airline statements reported by the BBC. The advice on booking messages and payment details stands."
+      ],
+      [
+        "2026-12-19",
+        "yotpo-breach",
+        "Added Fenwick’s warning. ChronicleLive and The Sun report that the breach exposed names, contact details including email addresses and, in some cases, order information. Check unexpected emails, texts and calls directly with Fenwick."
+      ],
+      [
+        "2026-12-19",
+        "mitel-micollab",
+        "Upgrade to 10.3 HF1 for both the November and December fixes. We previously implied all five flaws were used before the November patch. The evidence doesn’t establish that timing for each one. We explain why our November reading pointed to NuPoint and why the code claim remains unverified."
+      ],
+      [
+        "2026-12-19",
+        "mitel-hardening",
+        "Mitel released fixes for 15 flaws and confirmed attacks on eight. Upgrade even after hardening. Added the affected SVI builds, CISA dates and compromise checks. Explained why our earlier reading of the November code leaves its relevance to NuPoint unverified."
+      ],
+      [
+        "2026-12-19",
+        "acronis-backup-plugin",
+        "Replaced the old 1.9.3.1031 downgrade advice. It leaves two more exploited cPanel bugs open. Added HF6, the separate Plesk update and when to replace API credentials."
+      ],
+      [
+        "2026-12-18",
+        "yotpo-breach",
+        "Published and updated with Indigo’s warning. Corrected the disclosure date to 14 Dec. Lumene says an intruder downloaded customer data and Yotpo blocked the route the intruder used."
+      ],
+      [
+        "2026-12-18",
+        "onepassword-breach",
+        "Added the 1 Dec notification update and the 17 Dec investigation. A fake interview led to the breach, which affected only the US service. Clarified the stolen data and how 1Password stopped further releases."
+      ],
+      [
+        "2026-12-18",
+        "grafana-2026-11-24",
+        "Added Grafana 13.4.0 to the versions that include all three November fixes."
+      ],
+      [
+        "2026-12-18",
+        "drupal-jsonapi",
+        "CISA added the core JSON:API flaw to its exploited list on 17 Dec. Added US federal deadlines for public and internal systems."
+      ],
+      [
+        "2026-12-17",
+        "tomcat-2026-11-19",
+        "Corrected the Maven override instructions and added Debian's wider cluster warning. Apache now lists the December releases as shipped. Linked the 17 bugs disclosed on 15 Dec. Clarified the EncryptInterceptor advisory date and the earlier redirect fix."
+      ],
+      [
+        "2026-12-17",
+        "react-typed-array-rce",
+        "Updated the recommended Next.js release to cover the separate December middleware bypass."
+      ],
+      [
+        "2026-12-17",
+        "php-2026-12-17",
+        "Published an advance notice, then updated it with the 15 CVEs and all five fixed builds. Raised the verdict from “Watching” to “Patch now if…”. Added checks for affected setups and steps to take after upgrading."
+      ],
+      [
+        "2026-12-17",
+        "pan-os-saml",
+        "Palo Alto now lists hotfixes for the seven remaining builds. We previously listed them as expected on 16 Dec. All 21 listed fixes also cover the separate administrator flaw. We could no longer verify the sign-in workaround for 12.2.5."
+      ],
+      [
+        "2026-12-17",
+        "noisytcp",
+        "Ubuntu has released main kernel fixes. Red Hat lists fixes for RHEL 9.8 EUS and 10.2. The OpenShift 5 CoreOS 10 image is still affected."
+      ],
+      [
+        "2026-12-17",
+        "nfs2root",
+        "Correction. We previously listed RHEL 6 as affected. Red Hat says it lacks the vulnerable code. Ubuntu fixed its standard kernels on 26.04 and 26.10. Earlier LTS releases still have updates in progress."
+      ],
+      [
+        "2026-12-17",
+        "nextjs-image-rce",
+        "Updated the Next.js recommendation for the December image crashes and middleware bypass. Added the sharp dependency range for 15.5.31."
+      ],
+      [
+        "2026-12-17",
+        "nemesiis",
+        "Clarified that the partner data came from one of Trend Micro’s affected servers and highlighted the worm in the summary."
+      ],
+      [
+        "2026-12-17",
+        "linux-socket-race",
+        "Ubuntu 26.10 has a fix in its standard kernel. The tracked Ubuntu LTS kernels still need an update. Debian 12 has a fix for its optional 6.12 kernel only."
+      ],
+      [
+        "2026-12-17",
+        "linux-bpf-reuseport",
+        "Red Hat has released kernel fixes for RHEL 10.2 and 10.3."
+      ],
+      [
+        "2026-12-17",
+        "iis2bleed",
+        "Raised the verdict to Patch now. We previously had evidence of probes. Microsoft reported reliable evidence of exploitation on 16 Dec, and CISA added the flaw to its exploited list. Added Etherscan’s update on securing the affected servers."
+      ],
+      [
+        "2026-12-17",
+        "drupal-installer",
+        "Updated the upgrade advice for the end of Drupal 10 and 11.3 support and linked the separate JSON:API fix. Added checks for sites that already ran database updates."
+      ],
+      [
+        "2026-12-16",
+        "vmsa-2026-0011",
+        "CISA added the vCenter login bypass (CVE-2026-123903) to KEV on 15 Dec. We previously reported no known attacks. HivePro describes a break-in that left an extra administrator account. Check for compromise even if you've patched."
+      ],
+      [
+        "2026-12-16",
+        "nemesiis",
+        "Trend Micro says an attack exposed Partner Portal passwords. Change any you reused elsewhere. Microsoft also reported a worm that looks for vulnerable servers. Added the separate 10 Dec IIS update and Azure guidance. In one attack ThreatDown attributes to NemesIIS, Weaxor had encrypted 232 files by the first alert. ThreatDown recommends changing keys and credentials on any server that may have been exposed. Siemens added SENTRON Powermanager V8, V9 and V10 to its list of affected products."
+      ],
+      [
+        "2026-12-16",
+        "mitel-micollab",
+        "Mitel issued separate hardening guidance in December. We'd check KB000129466 even if you applied the November conferencing patch."
+      ],
+      [
+        "2026-12-16",
+        "iis2bleed",
+        "We previously said there were no attacks. Previdian recorded probes on 10 and 11 Dec. Etherscan confirmed a break-in but didn't say whether attackers used IIS2Bleed or NemesIIS. Successful exploitation of IIS2Bleed remains unconfirmed. Siemens added SENTRON Powermanager V8, V9 and V10 to its list of affected products."
+      ],
+      [
+        "2026-12-16",
+        "iis-access-bypass",
+        "Correction: we previously said sites needed both Forms authentication and configuration-based restrictions. Microsoft says Forms authentication or URL-based authorization can expose protected pages. Some sites can crash regardless of how users sign in. Changed the verdict to Patch now and added IIS Express, Azure App Service and key replacement guidance."
+      ],
+      [
+        "2026-12-15",
+        "vite-dev-server",
+        "Lupovis saw a Vite backdoor targeting AI coding logins and SSH keys. Added checks for access that can survive an update and steps to replace exposed credentials."
+      ],
+      [
+        "2026-12-15",
+        "hashicorp-ci-hack",
+        "HCP Terraform is back. HashiCorp turned off auto-apply for all workspaces. Standard and Premium customers can save audit logs back to 26 Nov 2026 before the usual 14-day limit returns on 28 Dec 2026."
+      ]
+    ],
+    "releases": [
+      [
+        "2026-12-20",
+        "khoj",
+        "Khoj",
+        "2.x",
+        "2.0.0"
+      ],
+      [
+        "2026-12-20",
+        "facilemanager",
+        "facileManager",
+        "Core",
+        "6.0.11"
+      ],
+      [
+        "2026-12-20",
+        "facilemanager",
+        "facileManager",
+        "fmDNS",
+        "7.4.8"
+      ],
+      [
+        "2026-12-20",
+        "facilemanager",
+        "facileManager",
+        "fmDHCP",
+        "0.12.4"
+      ],
+      [
+        "2026-12-20",
+        "facilemanager",
+        "facileManager",
+        "fmFirewall",
+        "3.4.2"
+      ],
+      [
+        "2026-12-20",
+        "facilemanager",
+        "facileManager",
+        "fmWifi",
+        "0.9.5"
+      ],
+      [
+        "2026-12-17",
+        "php",
+        "PHP",
+        "8.6",
+        "8.6.1"
+      ],
+      [
+        "2026-12-17",
+        "php",
+        "PHP",
+        "8.5",
+        "8.5.14"
+      ],
+      [
+        "2026-12-17",
+        "php",
+        "PHP",
+        "8.4",
+        "8.4.29"
+      ],
+      [
+        "2026-12-17",
+        "php",
+        "PHP",
+        "8.3",
+        "8.3.38"
+      ],
+      [
+        "2026-12-17",
+        "php",
+        "PHP",
+        "8.2",
+        "8.2.37"
+      ],
+      [
+        "2026-12-17",
+        "acronis-backup",
+        "Acronis Backup",
+        "cPanel & WHM 1.9.3",
+        "1.9.3.1040"
+      ],
+      [
+        "2026-12-17",
+        "acronis-backup",
+        "Acronis Backup",
+        "Plesk 1.8",
+        "1.8.13.666"
+      ],
+      [
+        "2026-12-16",
+        "drupal",
+        "Drupal core",
+        "12.0",
+        "12.0.1"
+      ],
+      [
+        "2026-12-16",
+        "drupal",
+        "Drupal core",
+        "11.5",
+        "11.5.1"
+      ],
+      [
+        "2026-12-16",
+        "drupal",
+        "Drupal core",
+        "11.4",
+        "11.4.15"
+      ],
+      [
+        "2026-12-16",
+        "bricksforge",
+        "Bricksforge",
+        "4.1",
+        "4.1.1"
+      ],
+      [
+        "2026-12-15",
+        "veeam-console",
+        "Veeam VSPC",
+        "9",
+        "9.4.0.37477"
+      ],
+      [
+        "2026-12-15",
+        "teamviewer-legacy",
+        "TeamViewer legacy",
+        "15.64 (Windows 7 and 8)",
+        "15.64.13"
+      ],
+      [
+        "2026-12-15",
+        "teamviewer-legacy",
+        "TeamViewer legacy",
+        "14.7",
+        "14.7.48894"
+      ],
+      [
+        "2026-12-15",
+        "teamviewer-legacy",
+        "TeamViewer legacy",
+        "13.2 (Windows)",
+        "13.2.36234"
+      ],
+      [
+        "2026-12-15",
+        "teamviewer-legacy",
+        "TeamViewer legacy",
+        "13.2 (Linux)",
+        "13.2.154034"
+      ],
+      [
+        "2026-12-15",
+        "teamviewer-legacy",
+        "TeamViewer legacy",
+        "13.2 (macOS)",
+        "13.2.154033"
+      ],
+      [
+        "2026-12-15",
+        "teamviewer",
+        "TeamViewer",
+        "15.85",
+        "15.85.3"
+      ],
+      [
+        "2026-12-15",
+        "pgbouncer",
+        "PgBouncer",
+        "1.x",
+        "1.26.2"
+      ],
+      [
+        "2026-12-15",
+        "nextjs",
+        "Next.js",
+        "16.x",
+        "16.5.2"
+      ],
+      [
+        "2026-12-15",
+        "nextjs",
+        "Next.js",
+        "15.x",
+        "15.5.31"
+      ],
+      [
+        "2026-12-15",
+        "keycloak",
+        "Keycloak",
+        "26.x",
+        "26.8.3"
+      ],
+      [
+        "2026-12-15",
+        "headlessx",
+        "HeadlessX",
+        "2.x",
+        "2.2.0"
+      ],
+      [
+        "2026-12-15",
+        "grpc-python",
+        "gRPC Python (CVE-2026-149818)",
+        "1.84",
+        "1.84.5"
+      ],
+      [
+        "2026-12-15",
+        "floci",
+        "Floci",
+        "2.x",
+        "2.7.0"
+      ],
+      [
+        "2026-12-14",
+        "macos",
+        "macOS",
+        "Golden Gate 27",
+        "27.3"
+      ],
+      [
+        "2026-12-14",
+        "grpc-python",
+        "gRPC Python (CVE-2026-149818)",
+        "1.86",
+        "1.86.1"
+      ],
+      [
+        "2026-12-14",
+        "grpc-python",
+        "gRPC Python (CVE-2026-149818)",
+        "1.85",
+        "1.85.5"
+      ]
+    ],
+    "ahead": [
+      {
+        "date": "2026-12-21",
+        "kind": "deadline",
+        "title": "CVE-2026-146868, CVE-2026-146888, CVE-2026-146879, CVE-2026-146859, CVE-2026-146857, CVE-2026-155117, CVE-2026-155111, CVE-2026-155112 (CISA catalog due date)",
+        "product": "MiCollab and MiVB SVI",
+        "note": "US federal civilian agencies determine the deadline for each system.",
+        "expected": false,
+        "url": "/mitel-hardening/",
+        "source": "",
+        "match": "mitel december micollab and mivb svi                mitel micollab mivoice business mivb svi solution virtual instance misa-2026-0015 kb000129466 10.3.0.18 r2.1.0.9 r2.1.0.9-2 mitel hardening 10.3 hf1 10.3.0.105 r2.1.0.9-6 r2.1.0.9-06 nupoint awv micollab client service"
+      },
+      {
+        "date": "2026-12-23",
+        "kind": "deadline",
+        "title": "WhatsApp Nov fixes (CISA catalog due date)",
+        "product": "WhatsApp",
+        "note": "US federal civilian agencies determine the deadline for each system.",
+        "expected": false,
+        "url": "/whatsapp-nov-2026/",
+        "source": "",
+        "match": "whatsapp nov fixes whatsapp cve-2026-23871 cve-2026-102769 cve-2026-44908 whatsapp whatsapp business meta click to whatsapp ad reply ip address order details sql injection meta ai private processing cve-2026-23871 cve-2026-102769 cve-2026-44908"
+      },
+      {
+        "date": "2026-12-24",
+        "kind": "deadline",
+        "title": "PAN-OS SAML (CISA catalog due date)",
+        "product": "Palo Alto Networks PAN-OS",
+        "note": "US federal civilian agencies determine the deadline for each system.",
+        "expected": false,
+        "url": "/pan-os-saml/",
+        "source": "",
+        "match": "pan-os saml palo alto networks pan-os cve-2026-0342 palo alto networks pan-os panos globalprotect globalprotect vpn clientless vpn prisma access panorama pa-series vm-series m-series saml single sign-on sso user-id captive portal denial of service cwe-347"
+      },
+      {
+        "date": "2026-12-25",
+        "kind": "deadline",
+        "title": "Apple MobileBackup (CISA catalog due date)",
+        "product": "iOS and iPadOS",
+        "note": "US federal civilian agencies determine the deadline for each system.",
+        "expected": false,
+        "url": "/apple-mobilebackup/",
+        "source": "",
+        "match": "apple mobilebackup ios and ipados cve-2026-145459 ghsa-c7wr-6357-x3m7 iphone ipad apple mobilebackup mobile backup ios ipados sqlite ios 27.3.1 ipados 27.3.1 backup sql injection"
+      },
+      {
+        "date": "2026-12-25",
+        "kind": "deadline",
+        "title": "ServiceNow (CISA catalog due date)",
+        "product": "ServiceNow AI Platform",
+        "note": "US federal civilian agencies determine the deadline for each system.",
+        "expected": false,
+        "url": "/servicenow-138442/",
+        "source": "",
+        "match": "servicenow servicenow ai platform cve-2026-138442 ghsa-26g2-vxj6-5fh6 servicenow ai platform sandbox escape remote code execution rce prb2090664 kb3241765 zurich australia brazil yokohama"
+      },
+      {
+        "date": "2026-12-28",
+        "kind": "pending",
+        "title": "PaperCut NG/MF: Install the fixes due at 23:00 UTC",
+        "product": "PaperCut NG/MF",
+        "note": "We'll check again by this date.",
+        "expected": true,
+        "url": "/papercut-ng-mf/",
+        "source": "",
+        "match": "papercut ng/mf papercut ng/mf papercut papercut ng papercut mf print server print management papercut application server"
+      },
+      {
+        "date": "2026-12-30",
+        "kind": "deadline",
+        "title": "Grafana link flaw (CISA catalog due date)",
+        "product": "Grafana",
+        "note": "US federal civilian agencies determine the deadline for each system.",
+        "expected": false,
+        "url": "/grafana-4123/",
+        "source": "",
+        "match": "grafana link flaw grafana cve-2025-4123 ghsa-q53q-gxq9-mgrj grafana oss grafana enterprise image renderer open redirect cross-site scripting xss ssrf grafana labs"
+      },
+      {
+        "date": "2027-01-01",
+        "kind": "deadline",
+        "title": "Acronis privileges (CISA catalog due date)",
+        "product": "Acronis Backup for cPanel",
+        "note": "US federal civilian agencies determine the deadline for each system.",
+        "expected": false,
+        "url": "/acronis-cpanel-escalation/",
+        "source": "",
+        "match": "acronis privileges acronis backup for cpanel cve-2026-152070 cve-2026-152079 acronis backup cpanel whm local privilege escalation sec-12765 sec-12778 hf5 hf6 1.9.3.1039 1.9.3.1040 1.9.4 cve-2026-152070 cve-2026-152079"
+      },
+      {
+        "date": "2027-01-05",
+        "kind": "release",
+        "title": "Chrome 160 stable",
+        "product": "Chrome",
+        "note": "Google's scheduled stable release day. Chrome updates itself; relaunch it to finish.",
+        "expected": false,
+        "url": "https://chromiumdash.appspot.com/schedule",
+        "source": "Chromium: release schedule"
+      },
+      {
+        "date": "2027-01-12",
+        "kind": "patch-day",
+        "title": "Windows Patch Tuesday",
+        "product": "Microsoft Windows",
+        "note": "Windows monthly security updates come out on the second Tuesday of each month.",
+        "expected": false,
+        "url": "https://learn.microsoft.com/en-us/windows/deployment/update/release-cycle",
+        "source": "Microsoft: Windows monthly security update, second Tuesday of each month"
+      },
+      {
+        "date": "2027-01-19",
+        "kind": "patch-day",
+        "title": "Oracle Critical Patch Update",
+        "product": "Oracle",
+        "note": "Oracle's quarterly security update for its products, including Java and MySQL.",
+        "expected": false,
+        "url": "https://www.oracle.com/security-alerts/",
+        "source": "Oracle: Critical Patch Update dates"
+      },
+      {
+        "date": "2027-01-19",
+        "kind": "release",
+        "title": "Chrome 161 stable",
+        "product": "Chrome",
+        "note": "Google's scheduled stable release day. Chrome updates itself; relaunch it to finish.",
+        "expected": false,
+        "url": "https://chromiumdash.appspot.com/schedule",
+        "source": "Chromium: release schedule"
+      }
+    ]
   }
 }

@@ -1,0 +1,115 @@
+{
+  "id": "movable-type",
+  "name": "Movable Type",
+  "about": "The releases listed as safe include the wizard, Listing Framework and Data API fixes. Advanced editions follow the same versions. Premium 9 follows the 9.x lines. Six Apart says it updated all cloud installations.",
+  "feed": null,
+  "latest_from": [
+    "https://movabletype.org/news/",
+    "https://www.sixapart.jp/movabletype/news/2026/12/22-1100.html",
+    "https://www.movabletype.jp/release-notes/mtp/"
+  ],
+  "filter": "movable type",
+  "checked": "2026-12-25",
+  "lines": [
+    {
+      "line": "9.3",
+      "key": "9.3",
+      "latest": "9.3.3",
+      "released": "2026-12-22"
+    },
+    {
+      "line": "9.0",
+      "key": "9.0",
+      "latest": "9.0.13",
+      "released": "2026-12-22"
+    },
+    {
+      "line": "8.8",
+      "key": "8.8",
+      "latest": "8.8.9",
+      "released": "2026-12-22"
+    },
+    {
+      "line": "Premium 2",
+      "key": "premium-2",
+      "latest": "2.21",
+      "released": "2026-12-22"
+    }
+  ],
+  "older": "Keep access restricted on Premium 2, including 2.21. On other branches, the 1 Dec 2026 wizard update alone leaves two exploited flaws open. Migrate unsupported installations.",
+  "sources": [
+    {
+      "title": "Six Apart, attacks, affected editions and recovery steps, updated 24 Dec 2026 (Japanese)",
+      "url": "https://www.sixapart.jp/movabletype/news/2026/12/22-1100.html"
+    },
+    {
+      "title": "Six Apart, 22 Dec 2026 fixes and temporary access restrictions",
+      "url": "https://movabletype.org/news/2026/12/mt-933-released.html"
+    },
+    {
+      "title": "Japan Vulnerability Notes, affected versions, attacks and login requirements",
+      "url": "https://jvn.jp/en/jp/JVN87281170/"
+    },
+    {
+      "title": "Japan Vulnerability Notes, wizard attacks and first fixed versions",
+      "url": "https://jvn.jp/en/jp/JVN73624238/"
+    },
+    {
+      "title": "Six Apart, product support policy",
+      "url": "https://movabletype.org/product-life-cycle-policy.html"
+    },
+    {
+      "title": "Six Apart, 9.3.3 release notes",
+      "url": "https://movabletype.org/documentation/appendices/release-notes/9.3.3.html"
+    },
+    {
+      "title": "Six Apart, 9.0.13 release notes",
+      "url": "https://movabletype.org/documentation/appendices/release-notes/9.0.13.html"
+    },
+    {
+      "title": "Six Apart, 8.8.9 release notes",
+      "url": "https://movabletype.org/documentation/appendices/release-notes/8.8.9.html"
+    },
+    {
+      "title": "CVE-2026-139968, including CISA’s 23 Dec 2026 assessment",
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-139968"
+    },
+    {
+      "title": "Six Apart, Premium 2.21 release notes and package names (Japanese)",
+      "url": "https://www.movabletype.jp/release-notes/mtp/2.21.html"
+    },
+    {
+      "title": "CVE-2026-144980, conflicting Premium version record",
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-144980"
+    },
+    {
+      "title": "CVE-2026-150519, affected editions",
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-150519"
+    },
+    {
+      "title": "CVE-2026-154040, affected editions",
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-154040"
+    },
+    {
+      "title": "Six Apart, Premium 9.3.3 release notes (Japanese)",
+      "url": "https://www.movabletype.jp/release-notes/mtp/9.3.3.html"
+    },
+    {
+      "title": "Six Apart, Premium 9.0.13 release notes (Japanese)",
+      "url": "https://www.movabletype.jp/release-notes/mtp/9.0.13.html"
+    }
+  ],
+  "unfixed": [
+    {
+      "line": "Premium 2",
+      "keys": [
+        "premium-2"
+      ],
+      "pages": [
+        "movable-type"
+      ],
+      "unconfirmed": true,
+      "note": "Six Apart recommends 2.21, but the CVE records mark it affected. Keep access restricted and confirm the fix with Six Apart."
+    }
+  ]
+}

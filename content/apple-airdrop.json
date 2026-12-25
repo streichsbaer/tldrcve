@@ -1,0 +1,237 @@
+{
+  "slug": "apple-airdrop",
+  "name": "Apple AirDrop",
+  "product": "Apple",
+  "aliases": [
+    "airdrop",
+    "contacts only",
+    "receiving off",
+    "iphone",
+    "ipad",
+    "ios",
+    "ipados",
+    "macos",
+    "certificate validation",
+    "zero click",
+    "calif"
+  ],
+  "cves": [
+    "CVE-2026-114015"
+  ],
+  "disclosed": "2026-12-21",
+  "news": "2026-12-24",
+  "updated": "2026-12-25",
+  "verdict": "if",
+  "changes": [
+    {
+      "date": "2026-12-25",
+      "text": "Published."
+    }
+  ],
+  "tile_line": "In a test, Contacts Only let a PDF open on its own.",
+  "tldr": "In a test, an iPhone opened a nearby sender’s PDF without a tap, even with Contacts Only on. We found no confirmed attacks using this flaw. Update every device even with AirDrop off, and disable receiving if you can’t update or suspect device key theft.",
+  "summary": "Calif showed automatic opening on an iPhone 18 Pro running iOS 27.3 and an iPhone 15 Pro on 27.2.1. The sender needed identity information from the target’s Apple Account to appear to be another device on it. Full control of the 18 Pro required three additional flaws that Calif hasn’t disclosed.",
+  "status": {
+    "exploit": "demonstrated",
+    "code_availability_unknown": true,
+    "attacks": "none",
+    "kev": null,
+    "scare": 2.7
+  },
+  "status_cite": {
+    "exploit": [
+      1
+    ],
+    "attacks": [
+      1,
+      2,
+      3,
+      13
+    ],
+    "kev": [
+      13
+    ]
+  },
+  "affected": [
+    {
+      "label": "Your device lacks the certificate fix",
+      "text": "On iPhone or iPad, check Settings > General > About. On Mac, choose About This Mac from the Apple menu. Compare with the fixes below. Apple warns that someone with special network access could intercept traffic. Turning off AirDrop doesn’t fix that risk. For the AirDrop test, the phone also had to be nearby and able to receive transfers.",
+      "cite": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        7,
+        15
+      ]
+    }
+  ],
+  "do": [
+    {
+      "label": "Update your iPhone and iPad",
+      "text": "Open Settings > General > Software Update. Install 27.3.1 if offered, or the latest compatible release. Apple also fixed this certificate issue in iPadOS 26.7.5, iOS and iPadOS 18.7.13, and iPadOS 17.7.12. The versions below fix the certificate flaw. Only 27.3.1 also has a confirmed [MobileBackup](/apple-mobilebackup/) fix.",
+      "cite": [
+        2,
+        3,
+        4,
+        6,
+        8,
+        9,
+        10
+      ],
+      "versions": [
+        "ios"
+      ]
+    },
+    {
+      "label": "Check Macs and other Apple devices",
+      "text": "Use Software Update on each Mac. Apple lists the certificate fix in Golden Gate 27.3.1, Tahoe 26.7.5, Sequoia 15.8.5 and Sonoma 14.8.10. Check Apple’s release list for Safari and your other devices too. These builds fix the certificate flaw. Of the branches we track, only Golden Gate has a confirmed fix for the separate [System Keychain issue](/macos-system-keychain/).",
+      "cite": [
+        3,
+        4,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19
+      ],
+      "versions": [
+        "macos"
+      ]
+    },
+    {
+      "label": "Turn off receiving if you need to wait",
+      "text": "On iPhone or iPad, open Control Center, press and hold the connectivity controls, tap AirDrop and select Receiving Off. Contacts Only didn’t stop the test. Calif says Lockdown Mode prompted before opening the file, but the sender could look familiar. Decline unexpected transfers.",
+      "cite": [
+        1,
+        7
+      ]
+    },
+    {
+      "label": "If a device key may have been stolen",
+      "text": "Keep receiving off even after updating if you suspect someone copied a device’s credentials. With a stolen device key and matching account records, Calif got a phone on 27.3.1 to open a PDF and run code. Get help securing affected devices. Review your Apple Account, remove unfamiliar devices and change your password if you suspect account access.",
+      "cite": [
+        1,
+        11,
+        12
+      ]
+    },
+    {
+      "label": "What 27.3.1 stopped",
+      "text": "The patched phone rejected the forged identity used in the first test. AirDrop normally accepts files from your own devices automatically. Calif also reports a separate issue on 27.3.1 that can expose identity information to a nearby stranger. That information could put an unpatched phone on the same account at risk.",
+      "cite": [
+        1,
+        2,
+        7
+      ]
+    },
+    {
+      "label": "What’s known about attacks",
+      "text": "Calif demonstrated these risks in tests. We haven’t confirmed public code for the full demonstration or attacks using CVE-2026-114015. CISA’s 23 Dec 2026 catalog predates Calif’s report. The Apple flaw it listed on 22 Dec was MobileBackup.",
+      "cite": [
+        1,
+        2,
+        3,
+        13
+      ]
+    }
+  ],
+  "related": [
+    "apple-mobilebackup",
+    "macos-system-keychain"
+  ],
+  "fixed_in": {
+    "ios": {
+      "27": "27.3.1",
+      "26": "26.7.5",
+      "18": "18.7.13",
+      "17": "17.7.12"
+    },
+    "macos": {
+      "27": "27.3.1",
+      "26": "26.7.5",
+      "15": "15.8.5"
+    }
+  },
+  "sources": [
+    {
+      "title": "Calif, iPhone test, patched result and limits of the fix, 24 Dec 2026",
+      "url": "https://calif.io/research/airdrop"
+    },
+    {
+      "title": "Apple, iOS and iPadOS 27.3.1, certificate validation and MobileBackup",
+      "url": "https://support.apple.com/en-us/150281"
+    },
+    {
+      "title": "Apple CVE record, certificate fix across products",
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-114015"
+    },
+    {
+      "title": "Apple, security releases and compatible devices",
+      "url": "https://support.apple.com/en-us/100100"
+    },
+    {
+      "title": "Apple, check the installed iOS or iPadOS version",
+      "url": "https://support.apple.com/en-us/109065"
+    },
+    {
+      "title": "Apple, update your iPhone or iPad",
+      "url": "https://support.apple.com/en-us/118575"
+    },
+    {
+      "title": "Apple, AirDrop range, automatic transfers and Control Center",
+      "url": "https://support.apple.com/guide/iphone/use-airdrop-to-send-items-to-nearby-devices-iphcd8b9f0af/ios"
+    },
+    {
+      "title": "Apple, iPadOS 26.7.5",
+      "url": "https://support.apple.com/en-us/150282"
+    },
+    {
+      "title": "Apple, iOS and iPadOS 18.7.13",
+      "url": "https://support.apple.com/en-us/150283"
+    },
+    {
+      "title": "Apple, iPadOS 17.7.12",
+      "url": "https://support.apple.com/en-us/150284"
+    },
+    {
+      "title": "Apple, review devices signed in to your account",
+      "url": "https://support.apple.com/en-us/102649"
+    },
+    {
+      "title": "Apple, steps for a suspected account compromise",
+      "url": "https://support.apple.com/en-us/102560"
+    },
+    {
+      "title": "CISA Known Exploited Vulnerabilities catalog, 23 Dec 2026",
+      "url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json"
+    },
+    {
+      "title": "Apple, update macOS",
+      "url": "https://support.apple.com/en-us/108382"
+    },
+    {
+      "title": "Apple, check your macOS version",
+      "url": "https://support.apple.com/en-us/109033"
+    },
+    {
+      "title": "Apple, macOS Golden Gate 27.3.1",
+      "url": "https://support.apple.com/en-us/150285"
+    },
+    {
+      "title": "Apple, macOS Tahoe 26.7.5",
+      "url": "https://support.apple.com/en-us/150286"
+    },
+    {
+      "title": "Apple, macOS Sequoia 15.8.5",
+      "url": "https://support.apple.com/en-us/150287"
+    },
+    {
+      "title": "Nicolas Seriot, System Keychain fix in macOS 27.3",
+      "url": "https://seriot.ch/security/macos_securityd_system.html"
+    }
+  ],
+  "recheck": "2026-12-28"
+}

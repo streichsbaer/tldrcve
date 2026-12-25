@@ -517,6 +517,28 @@ class EvidenceLabels(unittest.TestCase):
         self.assertIn(("attacks", "Attacks seen in the wild"), tags)
         self.assertTrue(build.index_row(self.page)["exploit_search_limited"])
 
+    def test_anacron_feed_label_distinguishes_delivery_from_use(self):
+        page = json.loads((build.ROOT / "content/anacron.json").read_text())
+        page["status"]["attacks"] = "none"
+        label = "Backdoor shipped, use on affected systems unconfirmed"
+        with tempfile.TemporaryDirectory() as tmp, patch.object(build, "OUT", Path(tmp)):
+            for channel in ("incidents", "all"):
+                build.write_feed([page], "/" + channel, channel, "Reports", weeks=False)
+                feed = Path(tmp) / channel
+                rss = (feed / "feed.xml").read_text()
+                item = json.loads((feed / "feed.json").read_text())["items"][0]
+                self.assertIn(f'<category domain="attacks">{label}</category>', rss)
+                self.assertIn(label, item["tags"])
+                self.assertNotIn("No attacks seen yet", rss)
+                self.assertNotIn("No attacks seen yet", item["tags"])
+                self.assertEqual(item["_tldrcve"]["attacks"], "none")
+        other = {**page, "slug": "other-incident"}
+        self.assertIn(("attacks", "No attacks seen yet"), build.feed_entries([other], weeks=False)[0]["tags"])
+        page["status"]["attacks"] = "seen"
+        tags = build.feed_entries([page], weeks=False)[0]["tags"]
+        self.assertIn(("attacks", "Attacks seen in the wild"), tags)
+        self.assertNotIn(("attacks", label), tags)
+
     def test_campaign_exploits_are_scoped_to_incident_feeds(self):
         self.page["kind"] = "incident"
         self.assertIn(("exploit", "No public exploit"), build.feed_entries([self.page], weeks=False)[0]["tags"])

@@ -1,0 +1,52 @@
+{
+  "id": "forgejo",
+  "name": "Forgejo",
+  "about": "These builds let you resume Actions. Upgrade even if Actions is off. They also close a route to running code during repository creation. Review earlier jobs for exposed secrets. If you use Bleve, Elasticsearch or Meilisearch, rebuild the issue index.",
+  "feed": null,
+  "latest_from": [
+    "https://forgejo.org/releases/"
+  ],
+  "filter": "forgejo",
+  "checked": "2026-12-25",
+  "lines": [
+    {
+      "line": "17",
+      "key": "17",
+      "latest": "17.0.5",
+      "released": "2026-12-23"
+    },
+    {
+      "line": "15 LTS",
+      "key": "15",
+      "latest": "15.0.15",
+      "released": "2026-12-23"
+    }
+  ],
+  "older": "On 16, move to 17.0.5. Keep Actions off until you upgrade. Back up and check the upgrade guide for your starting version.",
+  "sources": [
+    {
+      "title": "Forgejo, stable and long-term support releases",
+      "url": "https://forgejo.org/releases/"
+    },
+    {
+      "title": "Forgejo, job permissions, temporary pause and when to resume Actions",
+      "url": "https://codeberg.org/forgejo/security-announcements/issues/66"
+    },
+    {
+      "title": "Forgejo 15.0.15 release notes, workflow and search fixes",
+      "url": "https://codeberg.org/forgejo/forgejo/raw/branch/forgejo/release-notes-published/15.0.15.md"
+    },
+    {
+      "title": "Forgejo 17.0.5 release notes, workflow and search fixes",
+      "url": "https://codeberg.org/forgejo/forgejo/raw/branch/forgejo/release-notes-published/17.0.5.md"
+    },
+    {
+      "title": "MITRE, affected versions, repository secrets and exploitation",
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-159194"
+    },
+    {
+      "title": "Forgejo, backup and upgrade instructions",
+      "url": "https://forgejo.org/docs/latest/admin/upgrade/"
+    }
+  ]
+}

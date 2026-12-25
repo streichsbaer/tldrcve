@@ -1,13 +1,13 @@
 {
   "id": "ios",
   "name": "iOS and iPadOS",
-  "about": "Apple lists iOS and iPadOS versions before 27.3.1 as affected. Only 27.3.1 has a confirmed MobileBackup fix in the releases we checked. Check Settings > General > Software Update.",
+  "about": "Version 27.3.1 fixes both the certificate flaw demonstrated over AirDrop and the separate MobileBackup flaw. Check Settings > General > Software Update on each iPhone and iPad.",
   "feed": null,
   "latest_from": [
     "https://support.apple.com/en-us/100100"
   ],
-  "filter": "mobilebackup",
-  "checked": "2026-12-23",
+  "filter": "ipados",
+  "checked": "2026-12-25",
   "lines": [
     {
       "line": "iOS and iPadOS 27",
@@ -48,7 +48,7 @@
       ]
     }
   ],
-  "older": "If 27.3.1 is unavailable, install the latest update your device supports. Apple lists no MobileBackup fix for these older releases.",
+  "older": "Install the latest update your device supports. The older builds fix the certificate issue. We couldn’t confirm a MobileBackup fix on those branches.",
   "sources": [
     {
       "title": "Apple, security releases and device compatibility",
@@ -81,6 +81,14 @@
     {
       "title": "Apple, how to check and update an iPhone or iPad",
       "url": "https://support.apple.com/en-us/118575"
+    },
+    {
+      "title": "Apple CVE record, certificate fix across products",
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-114015"
+    },
+    {
+      "title": "Calif, iPhone test, patched result and limits of the fix, 24 Dec 2026",
+      "url": "https://calif.io/research/airdrop"
     }
   ]
 }

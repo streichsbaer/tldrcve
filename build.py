@@ -2697,7 +2697,10 @@ def feed_entries(all_c: list, weeks: bool = True) -> list:
         if labels:
             tags += [(key, labels[key + "_label"]) for key in ("exploit", "attacks")]
         elif not is_topic(c):  # topics have no exploit or attack status
-            tags += [("exploit", exploit_label(c)[1]), ("attacks", attack_label(s)[1])]
+            attack_tag = attack_label(s)[1]
+            if is_incident(c) and c["slug"] == "anacron" and attack_tag == ATTACK_LABELS["none"][1]:
+                attack_tag = "Backdoor shipped, use on affected systems unconfirmed"
+            tags += [("exploit", exploit_label(c)[1]), ("attacks", attack_tag)]
         if s.get("kev"):
             tags.append(("kev", kev_label(s["kev"])))
         tags += [("product", c["product"])] + [("cve", x) for x in c["cves"]]

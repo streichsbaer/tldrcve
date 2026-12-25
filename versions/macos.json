@@ -1,32 +1,32 @@
 {
   "id": "macos",
   "name": "macOS",
-  "about": "Nicolas Seriot reports that macOS Golden Gate 27.3 fixes the System Keychain bug. Choose About This Mac from the Apple menu to check your version.",
+  "about": "Golden Gate 27.3.1 includes Apple’s certificate fix. Nicolas Seriot reports that 27.3 fixed the System Keychain bug. Choose About This Mac from the Apple menu to check your version.",
   "feed": null,
   "latest_from": [
     "https://support.apple.com/en-us/109033",
     "https://support.apple.com/en-us/100100"
   ],
   "filter": "macos",
-  "checked": "2026-12-18",
+  "checked": "2026-12-25",
   "lines": [
     {
       "line": "Golden Gate 27",
       "key": "27",
-      "latest": "27.3",
-      "released": "2026-12-14"
+      "latest": "27.3.1",
+      "released": "2026-12-21"
     },
     {
       "line": "Tahoe 26",
       "key": "26",
-      "latest": "26.7.4",
-      "released": "2026-12-14"
+      "latest": "26.7.5",
+      "released": "2026-12-21"
     },
     {
       "line": "Sequoia 15",
       "key": "15",
-      "latest": "15.8.4",
-      "released": "2026-12-14"
+      "latest": "15.8.5",
+      "released": "2026-12-21"
     }
   ],
   "unfixed": [
@@ -37,13 +37,13 @@
         "15"
       ],
       "unconfirmed": true,
-      "note": "Apple’s release notes leave this fix unconfirmed on both versions.",
+      "note": "Apple lists a certificate fix in Tahoe 26.7.5 and Sequoia 15.8.5. We couldn’t confirm the System Keychain fix on those branches.",
       "pages": [
         "macos-system-keychain"
       ]
     }
   ],
-  "older": "We could not confirm this fix in Tahoe 26.7.4 or Sequoia 15.8.4. Software Update only offers releases compatible with your Mac.",
+  "older": "Install the latest compatible release in Software Update. Apple also lists the certificate fix in Sonoma 14.8.10. We haven’t confirmed the System Keychain fix on Sonoma, Sequoia or Tahoe.",
   "sources": [
     {
       "title": "Apple, About This Mac and latest macOS versions",
@@ -76,6 +76,22 @@
     {
       "title": "Apple, security coverage on older systems",
       "url": "https://support.apple.com/guide/deployment/about-software-updates-depc4c80847a/web"
+    },
+    {
+      "title": "Apple, macOS Golden Gate 27.3.1",
+      "url": "https://support.apple.com/en-us/150285"
+    },
+    {
+      "title": "Apple, macOS Tahoe 26.7.5",
+      "url": "https://support.apple.com/en-us/150286"
+    },
+    {
+      "title": "Apple, macOS Sequoia 15.8.5",
+      "url": "https://support.apple.com/en-us/150287"
+    },
+    {
+      "title": "Apple CVE record, certificate fix across products",
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-114015"
     }
   ]
 }
