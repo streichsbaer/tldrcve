@@ -1,0 +1,213 @@
+{
+  "slug": "adminer",
+  "name": "Adminer",
+  "product": "Adminer",
+  "aliases": [
+    "adminer",
+    "adminer.php",
+    "phpminadmin",
+    "database management",
+    "docker adminer",
+    "pdo_pgsql",
+    "postgresql",
+    "sslkey",
+    "nul byte",
+    "rce",
+    "remote code execution",
+    "ghsa-ppcf-545x-q33p",
+    "ghsa-g58q-jvwr-x3pg"
+  ],
+  "cves": [],
+  "ghsa": [
+    "GHSA-ppcf-545x-q33p"
+  ],
+  "disclosed": "2026-12-25",
+  "updated": "2026-12-26",
+  "recheck": "2026-12-27",
+  "verdict": "now",
+  "tile_line": "Before 6.3.4, the login page can let strangers run code.",
+  "tldr": "Anyone who can open the login page of Adminer 6.3.3 or earlier may be able to run code on its server. Attack code is public, with no reported attacks. Update to 6.3.4, but block access to Docker’s official images for now because they still lack the fix.",
+  "summary": "Adminer is a database tool that often runs as a single PHP file. It connects to the server a visitor names before checking the password. The flaw is in its PostgreSQL code, so you can be exposed even if you only use MySQL. No CVE has been assigned yet.",
+  "status": {
+    "exploit": "public",
+    "attacks": "none",
+    "kev": null,
+    "no_login": true,
+    "scare": 3.2
+  },
+  "status_cite": {
+    "exploit": [
+      1
+    ],
+    "attacks": [
+      1,
+      8,
+      10
+    ],
+    "kev": [
+      10
+    ],
+    "no_login": [
+      1
+    ]
+  },
+  "affected": [
+    {
+      "label": "You run Adminer 6.3.3 or earlier",
+      "text": "The advisory covers every version through 6.3.3, including the 5.x line. Look for forgotten copies under other file names. For the single-file download, run the command below with your own file name. In Docker’s official image, run `printenv ADMINER_VERSION` inside the container.",
+      "cmd": "grep -m1 '@version' adminer.php",
+      "cite": [
+        1,
+        2,
+        6,
+        12
+      ]
+    },
+    {
+      "label": "PHP has the PostgreSQL PDO driver",
+      "text": "Look for `pdo_pgsql` in the PHP setup your web server uses. The PHP command line can load different modules. Docker’s official images include it, and it can be installed even if you never use PostgreSQL. The published attack also needs an outbound connection to the attacker’s host, a temporary folder that allows programs to run, and OpenSSL 3.x with engine support. We wouldn’t rely on those to rule yourself out. Versions 5.4.2 and earlier also have a separate flaw that can let strangers run code through the SQL Server driver, `pdo_sqlsrv`.",
+      "cite": [
+        1,
+        8,
+        12,
+        13
+      ]
+    },
+    {
+      "label": "Someone you don’t trust can open the login page",
+      "text": "Include people on your internal network. A strong database password doesn’t help, because Adminer checks it after connecting.",
+      "cite": [
+        1
+      ]
+    }
+  ],
+  "do": [
+    {
+      "label": "Update to 6.3.4",
+      "text": "Replace the Adminer PHP file with 6.3.4 and delete old copies. Debian lists the fix in unstable (6.3.4-1). Its tracker still marks the packages in Debian 12, Debian 13 and testing as vulnerable.",
+      "cite": [
+        1,
+        2,
+        7
+      ],
+      "versions": [
+        "adminer"
+      ]
+    },
+    {
+      "label": "If you use Docker, don’t rely on a fresh pull",
+      "text": "On 26 Dec, Docker’s `latest` and `6` tags still gave you 6.3.2, and `5` gave you 5.5.1. All are affected. The image’s source now has 6.3.4, but the request to publish it is still open and doesn’t cover the `5` tags. Until then, stop the container or block access to it. Once 6.3.4 is available, use `6`, or `6-fastcgi` if you run the FastCGI version. Pull the image and recreate the container. Check the version inside before you allow access again.",
+      "cite": [
+        1,
+        3,
+        4,
+        5,
+        6
+      ]
+    },
+    {
+      "label": "If you can’t update yet",
+      "text": "Block the login page at your network or web server so only trusted people can reach it. Adminer’s `login-ip` plugin doesn’t stop this attack. The advisory suggests HTTP authentication in front of Adminer, or refusing requests with `%00` in the query string, but says neither was tested.",
+      "cite": [
+        1
+      ]
+    },
+    {
+      "label": "Check your access logs",
+      "text": "The advisory says an attack shows up as `db=` with `%00` and `sslkey` in the `username` value. If you find that, take Adminer offline and investigate the server. Finding nothing doesn’t rule out an attack, because logs can miss or encode these values differently.",
+      "cite": [
+        1
+      ]
+    },
+    {
+      "label": "If someone got in",
+      "text": "In Docker’s image, an attacker could change Adminer itself, collect the database logins people type into it and reach databases on the same network. We’d keep the logs, reinstall from a clean copy, and change every database password used through that Adminer.",
+      "cite": [
+        1,
+        8
+      ]
+    },
+    {
+      "label": "Update before importing database dumps",
+      "text": "6.3.4 also fixes a separate flaw in 4.8.1 through 6.3.3. When an administrator uses Adminer to import a MySQL or MariaDB dump, text stored in a table can run as database commands with that administrator’s rights. The attacker needs a database account that can create tables and add rows.",
+      "cite": [
+        2,
+        9
+      ]
+    },
+    {
+      "label": "What’s been shown so far",
+      "text": "The advisory includes a working test. It ran code in Docker’s official images and on Debian 13 with Apache or nginx. The code ran as the account that runs PHP, not as root. We found no confirmed attacks on this flaw. CISA’s 23 Dec catalog doesn’t list it, but does list an older Adminer flaw, CVE-2021-21311.",
+      "cite": [
+        1,
+        8,
+        10
+      ]
+    }
+  ],
+  "fixed_in": {
+    "adminer": {
+      "6": "6.3.4"
+    }
+  },
+  "sources": [
+    {
+      "title": "Adminer security advisory, affected versions, conditions and proof of concept",
+      "url": "https://github.com/vrana/adminer/security/advisories/GHSA-ppcf-545x-q33p"
+    },
+    {
+      "title": "Adminer 6.3.4 release",
+      "url": "https://github.com/vrana/adminer/releases/tag/v6.3.4"
+    },
+    {
+      "title": "Docker, official Adminer image tags and versions",
+      "url": "https://hub.docker.com/_/adminer"
+    },
+    {
+      "title": "Docker Official Images, versions behind the Adminer tags",
+      "url": "https://github.com/docker-library/official-images/blob/master/library/adminer"
+    },
+    {
+      "title": "Docker Official Images, open request to publish Adminer 6.3.4",
+      "url": "https://github.com/docker-library/official-images/pull/23108"
+    },
+    {
+      "title": "Adminer Docker image source, update to 6.3.4",
+      "url": "https://github.com/TimWolla/docker-adminer/commit/950dac9afc6c251fae6f2f3e7657f3e10a180f5f"
+    },
+    {
+      "title": "Debian security tracker, Adminer package status",
+      "url": "https://security-tracker.debian.org/tracker/source-package/adminer"
+    },
+    {
+      "title": "The Hacker News, Docker status, checks and no reported attacks, 25 Dec 2026",
+      "url": "https://thehackernews.com/2026/12/adminer-fixes-critical-pre-auth-rce.html"
+    },
+    {
+      "title": "Adminer security advisory, importing a database dump",
+      "url": "https://github.com/vrana/adminer/security/advisories/GHSA-g58q-jvwr-x3pg"
+    },
+    {
+      "title": "CISA, Known Exploited Vulnerabilities catalog, 23 Dec 2026",
+      "url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json"
+    },
+    {
+      "title": "Adminer 6.3.4, the fix in the shared database connection code",
+      "url": "https://github.com/vrana/adminer/commit/70adce6813806c20c6e2b73f64e0745c8e27cc9a"
+    },
+    {
+      "title": "Adminer image source for 5.5.1, PostgreSQL driver included",
+      "url": "https://github.com/TimWolla/docker-adminer/blob/5f14885ec2f8ad8b2a5b94b42017cced5cae3e45/5/Dockerfile"
+    },
+    {
+      "title": "Adminer security advisory, separate SQL Server flaw in 5.4.2 and earlier",
+      "url": "https://github.com/vrana/adminer/security/advisories/GHSA-r4x9-5m63-3vxw"
+    }
+  ],
+  "changes": [
+    {
+      "date": "2026-12-26",
+      "text": "Published."
+    }
+  ]
+}

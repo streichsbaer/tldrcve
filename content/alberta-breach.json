@@ -19,12 +19,12 @@
     }
   ],
   "disclosed": "2026-12-16",
-  "updated": "2026-12-19",
-  "recheck": "2026-12-20",
+  "updated": "2026-12-26",
+  "recheck": "2027-01-05",
   "verdict": "now",
   "tile_line": "An intruder posted Albertans’ personal data online.",
-  "tldr": "An intruder published personal data from Alberta government systems. The records include social insurance and health care numbers for some people. Watch your accounts and refuse requests for payment or personal details about the breach.",
-  "summary": "A provincial official said the test system held real, fictional and duplicate records. Alberta was still checking who was affected. The official said the province believed detailed medical records were outside the breach.",
+  "tldr": "An intruder published personal data from Alberta government systems. About 350,000 people may be affected, some with social insurance and health care numbers exposed. Watch your accounts and refuse requests for payment or personal details about the breach.",
+  "summary": "A provincial official said the test system held real, fictional and duplicate records. Alberta says its estimate could rise or fall. The official said the province believed detailed medical records were outside the breach.",
   "incident": {
     "checks": {
       "confirmed": {
@@ -131,26 +131,36 @@
       "cite": [
         3
       ]
+    },
+    {
+      "date": "2026-12-19",
+      "who": "record",
+      "text": "Alberta estimated that about 350,000 people could be affected and said it would offer credit monitoring to those it confirms.",
+      "cite": [
+        6
+      ]
     }
   ],
   "affected": [
     {
       "label": "Could the province hold your information?",
-      "text": "Alberta says it will notify affected people as required by law. If you get a notice, read it for the details that apply to you and keep a copy. The province hasn’t published a way to check individual records on its incident page.",
+      "text": "Alberta says about 350,000 people could be affected, and that number could rise or fall. If it confirms you’re one of them, it will contact you directly and offer credit monitoring through Equifax. It says it won’t call, text or email to ask for your social insurance number, bank details, password or a payment. It also plans to explain how to identify genuine messages. Keep a copy of any notice. The province hasn’t published a way to check individual records on its incident page.",
       "cite": [
         1,
         2,
-        4
+        4,
+        6
       ]
     }
   ],
   "do": [
     {
       "label": "Don’t give details to someone who contacts you",
-      "text": "Alberta says it won’t call, text or email for your social insurance number, bank details, password or payment over this incident. Skip suspicious links and attachments.",
+      "text": "Be wary of unexpected offers of credit protection. Alberta says it won’t call, text or email for your social insurance number, bank details, password or payment over this incident. Skip suspicious links and attachments.",
       "cite": [
         1,
-        2
+        2,
+        6
       ]
     },
     {
@@ -192,9 +202,18 @@
     {
       "title": "CISA, Known Exploited Vulnerabilities catalog",
       "url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json"
+    },
+    {
+      "title": "Government of Alberta, 19 Dec 2026, estimate and credit monitoring offer",
+      "url": "https://www.alberta.ca/release.cfm?xID=983219E2E41AF-C6D1-5EB0-D06F692D6E24277F"
     }
   ],
   "changes": [
+    {
+      "date": "2026-12-26",
+      "minor": true,
+      "text": "Alberta says about 350,000 people could be affected, and that number could rise or fall. If it confirms you’re one of them, it will contact you directly and offer credit monitoring through Equifax. It says it won’t call, text or email to ask for your social insurance number, bank details, password or a payment. Be wary of unexpected offers of credit protection."
+    },
     {
       "date": "2026-12-19",
       "text": "Published."

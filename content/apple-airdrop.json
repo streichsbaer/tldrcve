@@ -20,27 +20,32 @@
   ],
   "disclosed": "2026-12-21",
   "news": "2026-12-24",
-  "updated": "2026-12-25",
+  "updated": "2026-12-26",
   "verdict": "if",
   "changes": [
+    {
+      "date": "2026-12-26",
+      "text": "Public code can use this flaw to intercept traffic from Apple devices that haven’t been updated. The attacker needs to get into the path of your connection, for example on shared Wi-Fi. Turning off AirDrop doesn’t stop this. Install the update."
+    },
     {
       "date": "2026-12-25",
       "text": "Published."
     }
   ],
   "tile_line": "In a test, Contacts Only let a PDF open on its own.",
-  "tldr": "In a test, an iPhone opened a nearby sender’s PDF without a tap, even with Contacts Only on. We found no confirmed attacks using this flaw. Update every device even with AirDrop off, and disable receiving if you can’t update or suspect device key theft.",
+  "tldr": "In a test, an iPhone opened a nearby sender’s PDF without a tap. Separately, public code can intercept traffic from devices without the fix, but we found no confirmed attacks. Update every device, because turning off AirDrop only helps with the PDF attack.",
   "summary": "Calif showed automatic opening on an iPhone 18 Pro running iOS 27.3 and an iPhone 15 Pro on 27.2.1. The sender needed identity information from the target’s Apple Account to appear to be another device on it. Full control of the 18 Pro required three additional flaws that Calif hasn’t disclosed.",
   "status": {
-    "exploit": "demonstrated",
-    "code_availability_unknown": true,
+    "exploit": "public",
     "attacks": "none",
     "kev": null,
     "scare": 2.7
   },
   "status_cite": {
     "exploit": [
-      1
+      1,
+      20,
+      21
     ],
     "attacks": [
       1,
@@ -55,7 +60,7 @@
   "affected": [
     {
       "label": "Your device lacks the certificate fix",
-      "text": "On iPhone or iPad, check Settings > General > About. On Mac, choose About This Mac from the Apple menu. Compare with the fixes below. Apple warns that someone with special network access could intercept traffic. Turning off AirDrop doesn’t fix that risk. For the AirDrop test, the phone also had to be nearby and able to receive transfers.",
+      "text": "On iPhone or iPad, check Settings > General > About. On Mac, choose About This Mac from the Apple menu. Compare with the fixes below. Apple warns that someone in a privileged position on the network could intercept traffic. That could be another person on shared Wi-Fi or whoever runs the hotspot. Public code can do this. Turning off AirDrop doesn’t fix that risk. For the AirDrop test, the phone also had to be nearby and able to receive transfers.",
       "cite": [
         1,
         2,
@@ -63,7 +68,10 @@
         4,
         5,
         7,
-        15
+        15,
+        20,
+        21,
+        22
       ]
     }
   ],
@@ -103,9 +111,10 @@
     },
     {
       "label": "Turn off receiving if you need to wait",
-      "text": "On iPhone or iPad, open Control Center, press and hold the connectivity controls, tap AirDrop and select Receiving Off. Contacts Only didn’t stop the test. Calif says Lockdown Mode prompted before opening the file, but the sender could look familiar. Decline unexpected transfers.",
+      "text": "On iPhone or iPad, open Control Center, press and hold the connectivity controls, tap AirDrop and select Receiving Off. Contacts Only didn’t stop the test. Calif says Lockdown Mode prompted before opening the file, but the sender could look familiar. Decline unexpected transfers. Turning receiving off helps with the PDF attack, but doesn’t stop someone from intercepting your traffic.",
       "cite": [
         1,
+        2,
         7
       ]
     },
@@ -129,12 +138,14 @@
     },
     {
       "label": "What’s known about attacks",
-      "text": "Calif demonstrated these risks in tests. We haven’t confirmed public code for the full demonstration or attacks using CVE-2026-114015. CISA’s 23 Dec 2026 catalog predates Calif’s report. The Apple flaw it listed on 22 Dec was MobileBackup.",
+      "text": "Public code can use the certificate flaw to intercept network traffic. bettercap, a network testing tool, added it on 24 Dec but hasn’t put it in a release. A proposed change to mitmproxy reports a successful test on macOS 26.6.2. Neither repeats the AirDrop test, and Calif hasn’t published its other exploits. We found no confirmed attacks using CVE-2026-114015. CISA’s 23 Dec 2026 catalog doesn’t list it. It does list the separate [MobileBackup](/apple-mobilebackup/) flaw as exploited, which 27.3.1 also fixes.",
       "cite": [
         1,
         2,
         3,
-        13
+        13,
+        20,
+        21
       ]
     }
   ],
@@ -231,6 +242,18 @@
     {
       "title": "Nicolas Seriot, System Keychain fix in macOS 27.3",
       "url": "https://seriot.ch/security/macos_securityd_system.html"
+    },
+    {
+      "title": "bettercap, public code for the Apple certificate flaw, 24 Dec 2026",
+      "url": "https://github.com/bettercap/bettercap/commit/85c83759ae0aed57e18bb48f84c99ec57195e8bd"
+    },
+    {
+      "title": "mitmproxy, proposed code for the Apple certificate flaw and test on macOS 26.6.2",
+      "url": "https://github.com/mitmproxy/mitmproxy/pull/8731"
+    },
+    {
+      "title": "bettercap, intercepting traffic from other devices on a shared network",
+      "url": "https://www.bettercap.org/how-to/network/arp-spoofing-mitm/"
     }
   ],
   "recheck": "2026-12-28"
