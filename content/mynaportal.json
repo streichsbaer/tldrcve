@@ -1,0 +1,162 @@
+{
+  "slug": "mynaportal",
+  "kind": "incident",
+  "name": "Mynaportal forms",
+  "product": "Japan’s Digital Agency",
+  "orgs": [
+    {
+      "name": "Japan’s Digital Agency",
+      "url": "https://www.digital.go.jp/"
+    }
+  ],
+  "aliases": [
+    "my number",
+    "mynaportal japan",
+    "company registration",
+    "corporate incorporation",
+    "マイナポータル",
+    "マイナンバー",
+    "デジタル庁"
+  ],
+  "cves": [],
+  "disclosed": "2026-12-25",
+  "updated": "2026-12-26",
+  "recheck": "2026-12-28",
+  "verdict": "if",
+  "changes": [
+    {
+      "date": "2026-12-26",
+      "text": "Published."
+    }
+  ],
+  "tile_line": "Data from unfinished forms may have leaked.",
+  "tldr": "A break-in at two services linked to Japan’s Mynaportal may have exposed about 300,000 people’s details. The agency points to unfinished forms. If someone calls unexpectedly about your application, hang up and call the office directly.",
+  "summary": "Japan’s Digital Agency says the data at risk includes national ID numbers (My Number) for 9,000 people and bank account numbers for 11,000. Both groups are part of the 300,000 estimate, and the counts may change. The agency says the intruder did not access the main portal or compromise the My Number card system.",
+  "status": {
+    "exploit": "none",
+    "attacks": "seen",
+    "kev": null,
+    "scare": 2.5
+  },
+  "status_cite": {
+    "exploit": [1, 2],
+    "attacks": [1, 2],
+    "kev": [6]
+  },
+  "incident": {
+    "checks": {
+      "confirmed": {
+        "state": "yes",
+        "cite": [1, 2]
+      },
+      "taken": {
+        "state": "possible",
+        "cite": [1, 2]
+      },
+      "reach": {
+        "state": "part",
+        "cite": [1, 2]
+      },
+      "entry": {
+        "state": "no",
+        "cite": [2]
+      },
+      "contained": {
+        "state": "reported",
+        "cite": [2, 8]
+      }
+    }
+  },
+  "root_cause": {
+    "tags": ["unknown"],
+    "text": "The Digital Agency detected errors in an application system and found that someone had gained access from outside. The agency says it blocked that access on 19 Dec 2026. It was still investigating how the intruder got in when it issued its warning.",
+    "cite": [1, 2, 7, 8]
+  },
+  "timeline": [
+    {
+      "date": "2026-12-19",
+      "who": "record",
+      "text": "The Digital Agency detected the intrusion and suspended the electronic application service and the one-stop service for setting up a company. It did not say when the intrusion began.",
+      "cite": [1, 2]
+    },
+    {
+      "date": "2026-12-25",
+      "who": "record",
+      "text": "The agency warned of a possible leak. It had found no confirmed misuse of personal information. It aimed to restore the suspended services as early as possible in January 2027, with no firm date.",
+      "cite": [1, 2, 7]
+    }
+  ],
+  "affected": [
+    {
+      "label": "Your details were on an application",
+      "text": "The agency points mainly to applications to local governments through Mynaportal and forms for setting up a company. It describes data left behind when people stopped before finishing. It hasn’t said whether completed applications are involved, so don’t rule yourself out if you submitted yours. Using your My Number card for health insurance alone does not put you in this group.",
+      "cite": [1, 2, 8]
+    }
+  ],
+  "do": [
+    {
+      "label": "Verify any notice independently",
+      "text": "The Digital Agency plans to notify people as it identifies them. It has given no date, so a missing notice cannot rule out exposure. Avoid links and attachments in unexpected emails and texts. Never enter your PIN on a site linked from an unexpected message. The agency says it won’t ask for passwords or card details by phone or email.",
+      "cite": [1, 2, 4, 7]
+    },
+    {
+      "label": "Call the official help line",
+      "text": "In Japan, call 0120-95-0178 and select 4 for Mynaportal. If that number won’t connect from an internet phone, call 050-3816-9405, which charges for the call. For English and other languages, call 0120-0178-26. Both services close for New Year. The Japanese line lists 29 Dec to 3 Jan. If you gave a suspicious caller banking details, we recommend calling your bank immediately using its official number.",
+      "cite": [1, 3, 5, 9]
+    },
+    {
+      "label": "Check which details could be involved",
+      "text": "The agency lists names, addresses, email addresses and phone numbers. It was still counting how many email addresses and phone numbers were involved. The bank account numbers at risk came from entries on forms. The agency says balances did not leak and the separate registration of an account for government payments was unaffected. If you wrote the same account number on a form, it could still be at risk.",
+      "cite": [1, 2, 7, 8]
+    },
+    {
+      "label": "You can still use your My Number card",
+      "text": "The agency says you can keep using the card for identification and health insurance. The number alone cannot give someone access to your tax or pension records. You can still view your own tax and medical expense information on Mynaportal.",
+      "cite": [2, 8]
+    },
+    {
+      "label": "If an application deadline is close",
+      "text": "While online applications are suspended, call the office handling your application to check its status. If you still need to apply, use the municipal counter or mail for local government procedures. For passports, go to the passport office. A suspended service alone does not mean your data leaked.",
+      "cite": [1, 2, 8]
+    }
+  ],
+  "versions_skip": "The Digital Agency operates the affected services. Applicants have no software to patch.",
+  "sources": [
+    {
+      "title": "Digital Agency, 25 Dec disclosure, preliminary counts and service suspensions (Japanese)",
+      "url": "https://www.digital.go.jp/press/20261225_01"
+    },
+    {
+      "title": "Digital Agency, incident FAQ on blocked access, unfinished forms and unaffected systems (Japanese)",
+      "url": "https://www.digital.go.jp/press/20261225_01/FAQ"
+    },
+    {
+      "title": "Digital Agency, My Number support lines and holiday closures (Japanese)",
+      "url": "https://www.digital.go.jp/policies/mynumber_contact"
+    },
+    {
+      "title": "Digital Agency, 30 Nov warning about fake Mynaportal messages and requests for a PIN (Japanese)",
+      "url": "https://services.digital.go.jp/mynaportal/news/88492d419c2a902c4f27f"
+    },
+    {
+      "title": "Council of Anti-Phishing Japan, how to handle calls asking for personal information (Japanese)",
+      "url": "https://www.antiphishing.jp/consumer/antiphishing-for-users.html"
+    },
+    {
+      "title": "CISA, Known Exploited Vulnerabilities catalog, 23 Dec snapshot",
+      "url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json"
+    },
+    {
+      "title": "Digital Agency, 25 Dec disclosure (English machine translation)",
+      "url": "https://www.digital.go.jp/en/press/20261225_01"
+    },
+    {
+      "title": "Digital Agency, incident FAQ and how to apply while services are suspended (English machine translation)",
+      "url": "https://www.digital.go.jp/en/press/20261225_01/FAQ"
+    },
+    {
+      "title": "Digital Agency, telephone support in English and other languages (English machine translation)",
+      "url": "https://www.digital.go.jp/en/policies/mynumber_contact"
+    }
+  ]
+}

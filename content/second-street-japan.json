@@ -1,0 +1,193 @@
+{
+  "slug": "second-street-japan",
+  "kind": "incident",
+  "name": "2nd STREET Japan",
+  "product": "Online checkout",
+  "orgs": [
+    {
+      "name": "2nd RETAILING",
+      "url": "https://2nd-rtl.com/"
+    }
+  ],
+  "aliases": [
+    "2nd street",
+    "second street japan",
+    "2nd retailing",
+    "geo id",
+    "セカンドストリート",
+    "セカンドリテイリング"
+  ],
+  "cves": [],
+  "disclosed": "2026-12-25",
+  "updated": "2026-12-26",
+  "recheck": "2026-12-28",
+  "verdict": "if",
+  "changes": [
+    {
+      "date": "2026-12-26",
+      "text": "Published."
+    }
+  ],
+  "tile_line": "Online shoppers’ card numbers and security codes leaked.",
+  "tldr": "An intruder took 54,059 checkout records from 2nd STREET Japan, including full card numbers and security codes. If you entered a card online from 22 Jun through 09:10 on 21 Dec 2026 Japan time, call your issuer for a replacement.",
+  "summary": "The retailer says it will cover the replacement fee. The count is for records, so we don’t know how many people were affected. The leaked data also includes cardholder names, expiry dates, email addresses and delivery details.",
+  "status": {
+    "exploit": "none",
+    "attacks": "seen",
+    "kev": null,
+    "scare": 3.2
+  },
+  "status_cite": {
+    "exploit": [
+      1
+    ],
+    "attacks": [
+      1
+    ],
+    "kev": [
+      4
+    ]
+  },
+  "incident": {
+    "checks": {
+      "confirmed": {
+        "state": "yes",
+        "cite": [
+          1
+        ]
+      },
+      "taken": {
+        "state": "yes",
+        "cite": [
+          1
+        ]
+      },
+      "reach": {
+        "state": "yes",
+        "cite": [
+          1
+        ]
+      },
+      "entry": {
+        "state": "no",
+        "cite": [
+          1
+        ]
+      },
+      "contained": {
+        "state": "unknown",
+        "cite": [
+          1
+        ]
+      }
+    }
+  },
+  "root_cause": {
+    "tags": [
+      "unknown"
+    ],
+    "text": "2nd RETAILING masked its GEO ID member data, but the online shop kept what customers typed at checkout in system logs for six months, including card details. The company confirmed that an intruder extracted the data and sent it outside the company. On 25 Dec, the company was still investigating how the intruder got in.",
+    "cite": [
+      1,
+      6
+    ]
+  },
+  "timeline": [
+    {
+      "date": "2026-12-21",
+      "who": "record",
+      "text": "2nd RETAILING confirmed unauthorized access around 08:00 in Japan. It began shutting down apps and websites across the group at 09:10. The six months of records reflect when customers entered their details. The company did not say when the intrusion began.",
+      "cite": [
+        1
+      ]
+    },
+    {
+      "date": "2026-12-23",
+      "who": "press",
+      "text": "Japan Cyber Watch reports that the company announced a second intrusion, through a different route from the one it found on 18 Dec.",
+      "cite": [
+        2
+      ]
+    },
+    {
+      "date": "2026-12-25",
+      "who": "record",
+      "text": "The company confirmed the leak and put the count at 54,059 records as of 10:00 in Japan. It said it had notified police and would email affected customers individually. It gave no reopening date for the suspended services.",
+      "cite": [
+        1,
+        5
+      ]
+    }
+  ],
+  "affected": [
+    {
+      "label": "Your details were in an online checkout record",
+      "text": "Check whether you entered a card at checkout on 2nd STREET’s Japanese online store from 00:00 on 22 Jun through 09:10 on 21 Dec 2026, Japan time. The notice covers details entered during checkout, so don’t rule yourself out because you never finished an order. If someone sent you an order, your delivery name, postal code, address and phone number could be in their record. As of 25 Dec, the retailer had not confirmed a card leak from physical stores or other services.",
+      "cite": [
+        1,
+        2,
+        5
+      ]
+    }
+  ],
+  "do": [
+    {
+      "label": "Call the number on the back of your card",
+      "text": "2nd RETAILING asks affected shoppers to request a replacement. Tell your issuer about the 2nd STREET leak and ask for a new card. If you’re unsure which card you used, we recommend checking your receipts and statements. For questions about the leak, the retailer lists 2ndstreet-cs@geo-reply.com.",
+      "cite": [
+        1,
+        6
+      ]
+    },
+    {
+      "label": "Check charges while you wait",
+      "text": "Check your statements until the replacement is complete. If you see a charge you don’t recognize, report it to the issuer using the number on your card.",
+      "cite": [
+        1
+      ]
+    },
+    {
+      "label": "Watch for messages posing as the store",
+      "text": "The retailer plans to offer a separate payment to affected shoppers and email them the details. Someone who knows your address or phone number could pose as the store or your card issuer by text, email or post. Avoid suspicious links and never give personal details, card information or passwords in response to an unexpected request.",
+      "cite": [
+        1,
+        3
+      ]
+    },
+    {
+      "label": "Check the separate login leak",
+      "text": "Japan Cyber Watch reports that an earlier intrusion exposed 253 customers’ login IDs, passwords and registered details. If you signed in on the site or app between the evening of 18 Dec and the morning of 19 Dec in Japan, change that password wherever you reused it. We also recommend changing it through the official app or site once you can sign in.",
+      "cite": [
+        2,
+        3
+      ]
+    }
+  ],
+  "versions_skip": "An online retailer lost checkout data. Shoppers have no software to patch.",
+  "sources": [
+    {
+      "title": "2nd RETAILING, 25 Dec stock exchange filing on the checkout records, card replacement and customer support (Japanese PDF)",
+      "url": "https://www.release.tdnet.info/inbs/140120261225503545.pdf"
+    },
+    {
+      "title": "Japan Cyber Watch, 25 Dec report on the two intrusions and earlier password exposure",
+      "url": "https://japancyberwatch.com/articles/2nd-street-online-store-card-data-system-logs-2026"
+    },
+    {
+      "title": "Council of Anti-Phishing Japan, password reuse and how to check unexpected requests (Japanese)",
+      "url": "https://www.antiphishing.jp/consumer/antiphishing-for-users.html"
+    },
+    {
+      "title": "CISA, Known Exploited Vulnerabilities catalog",
+      "url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json"
+    },
+    {
+      "title": "ITmedia NEWS, 25 Dec report on affected shoppers and the company’s response (Japanese)",
+      "url": "https://www.itmedia.co.jp/news/article/2612/25/2000004406/"
+    },
+    {
+      "title": "Kabutan archive, copy of 2nd RETAILING’s 25 Dec filing (Japanese PDF)",
+      "url": "https://tdnet-pdf.kabutan.jp/20261225/140120261225503545.pdf"
+    }
+  ]
+}

@@ -102,6 +102,18 @@ class IncidentEvidence(unittest.TestCase):
         checks["reach"]["state"] = "reported"
         self.assertTrue(any("incident.checks.reach" in w for w in build.editor_checks([page])))
 
+    def test_mynaportal_containment_names_the_agency(self):
+        page = json.loads((build.ROOT / "content/mynaportal.json").read_text())
+        page["incident"]["checks"]["contained"]["state"] = "reported"
+        rendered = build.checklist(page)
+        self.assertIn("Reported: </span><span>Agency reports containment", rendered)
+        self.assertNotIn("Company reports containment", rendered)
+        other = build.checklist({**page, "slug": "other-incident"})
+        self.assertIn("Company reports containment", other)
+        self.assertNotIn("Agency reports containment", other)
+        page["incident"]["checks"]["contained"]["state"] = "unknown"
+        self.assertIn("Containment unconfirmed", build.checklist(page))
+
     def test_unknown_and_reported_states_require_evidence(self):
         page = json.loads((build.ROOT / "content/abbott-cancer-breach.json").read_text())
         for key, state in (("reach", "unknown"), ("contained", "reported")):
@@ -516,6 +528,30 @@ class EvidenceLabels(unittest.TestCase):
         self.assertNotIn(("exploit", "No public exploit"), tags)
         self.assertIn(("attacks", "Attacks seen in the wild"), tags)
         self.assertTrue(build.index_row(self.page)["exploit_search_limited"])
+
+    def test_temurin_label_keeps_the_link_change_and_open_question(self):
+        page = json.loads((build.ROOT / "content/temurin-marketplace.json").read_text())
+        label = "Download link changed, hostile use unconfirmed"
+        with tempfile.TemporaryDirectory() as tmp, patch.object(build, "OUT", Path(tmp)):
+            for channel in ("incidents", "all"):
+                build.write_feed([page], "/" + channel, channel, "Reports", weeks=False)
+                feed = Path(tmp) / channel
+                rss = (feed / "feed.xml").read_text()
+                item = json.loads((feed / "feed.json").read_text())["items"][0]
+                self.assertIn(f'<category domain="attacks">{label}</category>', rss)
+                self.assertIn(label, item["tags"])
+                self.assertNotIn("No attacks seen yet", rss)
+                self.assertNotIn("No attacks seen yet", item["tags"])
+                self.assertEqual(item["_tldrcve"]["attacks_label"], label)
+        for row in (build.page_data(page), build.index_row(page)):
+            self.assertEqual(row["attacks_label"], label)
+        self.assertEqual(build.index_row(page)["attacks"], "none")
+        other = {**page, "slug": "other-incident"}
+        self.assertNotIn("attacks_label", build.index_row(other))
+        self.assertIn(("attacks", "No attacks seen yet"), build.feed_entries([other], weeks=False)[0]["tags"])
+        page["status"]["attacks"] = "seen"
+        self.assertNotIn("attacks_label", build.index_row(page))
+        self.assertIn(("attacks", "Attacks seen in the wild"), build.feed_entries([page], weeks=False)[0]["tags"])
 
     def test_anacron_feed_label_distinguishes_delivery_from_use(self):
         page = json.loads((build.ROOT / "content/anacron.json").read_text())
