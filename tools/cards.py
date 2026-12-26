@@ -50,6 +50,7 @@ INCIDENT_TYPES = {
     "ghostbroker": "Mobile malware",
     "hmrc-breach": "Customer data breach",
     "hostelworld-breach": "Booking data breach",
+    "ivanti-itsm-breach": "Customer credential theft",
     "keenadu-android": "Supply chain attack",
     "keychron-downloads": "Download risk reported",
     "konami-style-breach": "Online store breach",
