@@ -106,7 +106,7 @@
     },
     {
       "label": "Check which details could be involved",
-      "text": "The agency lists names, addresses, email addresses and phone numbers. It was still counting how many email addresses and phone numbers were involved. The bank account numbers at risk came from entries on forms. The agency says balances did not leak and the separate registration of an account for government payments was unaffected. If you wrote the same account number on a form, it could still be at risk.",
+      "text": "The agency lists names, addresses, email addresses and phone numbers. It was still counting how many email addresses and phone numbers were involved. The bank account numbers at risk came from entries on forms. The agency says balances did not leak and accounts already registered to receive government payments were not affected. If you wrote that account number on one of the affected forms, it could still be at risk.",
       "cite": [1, 2, 7, 8]
     },
     {

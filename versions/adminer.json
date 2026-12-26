@@ -1,0 +1,62 @@
+{
+  "id": "adminer",
+  "name": "Adminer",
+  "about": "6.3.4 fixes a flaw that can let anyone who opens the login page run code on the server. Docker’s official images still ship older versions.",
+  "feed": "github:vrana/adminer:major",
+  "latest_from": [
+    "https://github.com/vrana/adminer/releases"
+  ],
+  "filter": "adminer",
+  "checked": "2026-12-26",
+  "lines": [
+    {
+      "line": "6",
+      "key": "6",
+      "latest": "6.3.4",
+      "released": "2026-12-25",
+      "note": "Fixes the login page flaw and a separate import flaw."
+    }
+  ],
+  "unfixed": [
+    {
+      "line": "Docker official images",
+      "note": "On 26 Dec, latest and 6 were 6.3.2 and 5 was 5.5.1. All are affected. Block access until you’ve recreated your container from an image with 6.3.4 and checked the version inside. If you use a 5 tag, move to the matching 6 tag.",
+      "pages": [
+        "adminer"
+      ]
+    },
+    {
+      "line": "5.x and older",
+      "note": "No fixed release listed. Move to 6.3.4.",
+      "pages": [
+        "adminer"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "Adminer security advisory, affected versions, conditions and proof of concept",
+      "url": "https://github.com/vrana/adminer/security/advisories/GHSA-ppcf-545x-q33p"
+    },
+    {
+      "title": "Adminer 6.3.4 release",
+      "url": "https://github.com/vrana/adminer/releases/tag/v6.3.4"
+    },
+    {
+      "title": "Docker, official Adminer image tags and versions",
+      "url": "https://hub.docker.com/_/adminer"
+    },
+    {
+      "title": "Docker Official Images, versions behind the Adminer tags",
+      "url": "https://github.com/docker-library/official-images/blob/master/library/adminer"
+    },
+    {
+      "title": "Docker Official Images, open request to publish Adminer 6.3.4",
+      "url": "https://github.com/docker-library/official-images/pull/23108"
+    },
+    {
+      "title": "Adminer security advisory, importing a database dump",
+      "url": "https://github.com/vrana/adminer/security/advisories/GHSA-g58q-jvwr-x3pg"
+    }
+  ]
+}

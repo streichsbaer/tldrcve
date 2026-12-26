@@ -28,7 +28,7 @@
   "updated": "2026-12-26",
   "recheck": "2026-12-28",
   "verdict": "if",
-  "tile_line": "A signed download link was briefly changed on GitHub.",
+  "tile_line": "A signed Marketplace listing was briefly changed on GitHub.",
   "tldr": "A bot account that SafeDep says appears compromised briefly changed a Linux x64 link for Temurin 17 in Adoptium’s Marketplace data repository. The entry still had a valid signature. If your build used it, verify the Java archive before you run it.",
   "summary": "The key that signs listings leaked in public logs. SafeDep found the original Java Development Kit (JDK) file unchanged, but we couldn’t confirm whether the live Marketplace ever served the changed link. Some commits described a security test, and SafeDep couldn’t verify that claim or whether anyone followed the link.",
   "status": {
@@ -164,6 +164,7 @@
         1,
         2,
         3,
+        4,
         6,
         7,
         8
@@ -172,7 +173,7 @@
     },
     {
       "label": "Check the file’s own signature",
-      "text": "Adoptium publishes a separate GPG signature for the archive. Follow its verification guide and use a trusted copy of the Adoptium public key. SafeDep couldn’t confirm whether the key behind these signatures leaked, so compare the checksum above as well. We’d check cached copies too, even if your tool accepted the signature on the listing.",
+      "text": "Adoptium publishes a separate GPG signature for the archive. Follow its verification guide and use a trusted copy of the Adoptium public key. SafeDep couldn’t confirm whether the key behind these signatures leaked, so compare the release checksum as well. We’d check cached copies too, even if your tool accepted the signature on the listing.",
       "cite": [
         1,
         7,
