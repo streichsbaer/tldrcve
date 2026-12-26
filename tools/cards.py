@@ -67,6 +67,7 @@ INCIDENT_TYPES = {
     "pymilvus": "Supply chain attack",
     "q-dir-desktopok-trojan": "Supply chain attack",
     "quest-diagnostics-breach": "Patient data breach",
+    "react2keys": "Mass credential theft",
     "redis-cloud-breach": "Customer data breach",
     "sap-github-incident": "Suspicious activity",
     "scylladb-cloud": "Customer data breach",
