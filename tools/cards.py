@@ -44,6 +44,7 @@ INCIDENT_TYPES = {
     "deloitte-breach": "Payroll data breach",
     "dicker-data": "Unauthorised access",
     "entra-device-code-phishing": "Device code phishing",
+    "fidelity-uk-breach": "Customer data breach",
     "github-fake-fixes": "Malware in issue replies",
     "hashicorp-ci-hack": "Unauthorised access",
     "hexpm-break-in": "Unauthorised access",
