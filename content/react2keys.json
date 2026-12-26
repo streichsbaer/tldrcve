@@ -1,0 +1,308 @@
+{
+  "slug": "react2keys",
+  "kind": "incident",
+  "name": "React2Keys",
+  "product": "Next.js servers",
+  "orgs": [
+    {
+      "name": "CloudSEK, the security firm that reported it",
+      "url": "https://www.cloudsek.com/"
+    }
+  ],
+  "aliases": [
+    "react2keys",
+    "react2shell",
+    "react2steal",
+    "react",
+    "next.js",
+    "nextjs",
+    "vercel",
+    "react server components",
+    "rsc",
+    "server actions",
+    "cloudsek",
+    "credential theft",
+    "cve-2025-55182",
+    "cve-2025-66478",
+    "bluelocale-foothold"
+  ],
+  "cves": [
+    "CVE-2025-55182"
+  ],
+  "disclosed": "2026-11-30",
+  "updated": "2026-12-26",
+  "recheck": "2027-01-02",
+  "verdict": "if",
+  "changes": [
+    {
+      "date": "2026-12-26",
+      "text": "Published."
+    }
+  ],
+  "tile_line": "Over 50,000 credentials stolen from Next.js servers.",
+  "tldr": "Attackers used a known flaw, React2Shell, to steal over 50,000 credentials from unpatched Next.js servers, CloudSEK reports. If they could reach yours while it was vulnerable, updating isn’t enough. Replace every secret it held and look for their SSH key.",
+  "summary": "CloudSEK reports more than 19,000 victims, with 19,043 servers confirmed as vulnerable, and links the activity to over 400 organisations, but doesn’t explain how those figures fit together. The haul includes 7,777 cloud, 7,778 database and 2,989 AI service credentials, with no overall count of how many still worked. All of these figures come from files CloudSEK recovered from the attacker, and we found no independent count.",
+  "status": {
+    "exploit": "public",
+    "attacks": "seen",
+    "kev": {
+      "added": "2025-12-05",
+      "due": "2025-12-12"
+    },
+    "no_login": true,
+    "scare": 3.3
+  },
+  "status_cite": {
+    "exploit": [
+      4
+    ],
+    "attacks": [
+      1,
+      7
+    ],
+    "kev": [
+      5
+    ],
+    "no_login": [
+      1,
+      2
+    ]
+  },
+  "incident": {
+    "checks": {
+      "confirmed": {
+        "state": "yes",
+        "cite": [
+          1
+        ]
+      },
+      "taken": {
+        "state": "yes",
+        "cite": [
+          1
+        ]
+      },
+      "reach": {
+        "state": "yes",
+        "cite": [
+          1
+        ]
+      },
+      "entry": {
+        "state": "yes",
+        "cite": [
+          1,
+          2
+        ]
+      },
+      "contained": {
+        "state": "unknown",
+        "cite": [
+          1,
+          8
+        ]
+      }
+    }
+  },
+  "root_cause": {
+    "tags": [
+      "known-bug"
+    ],
+    "text": "React2Shell lets anyone who can reach a vulnerable server run code on it with a single web request. React fixed it on 3 Dec 2025, about 11 months before the first theft CloudSEK dates. The attacker watched public certificate logs every three minutes, so a new site could be targeted within minutes. Stolen AI keys were tested against about ten AI services. CloudSEK says the same toolkit could also attack Odoo and WordPress through other flaws. This page covers the Next.js attacks.",
+    "cite": [
+      1,
+      2
+    ]
+  },
+  "timeline": [
+    {
+      "date": "2025-12-03",
+      "who": "record",
+      "text": "React and Next.js published fixes for React2Shell. CISA added it to its list of exploited flaws two days later, and now marks it as used in ransomware attacks.",
+      "cite": [
+        2,
+        3,
+        5
+      ]
+    },
+    {
+      "date": "2026-11-09",
+      "who": "record",
+      "text": "CloudSEK dates the first stolen server data to 19:07 UTC, less than an hour after the scanning tool went live.",
+      "cite": [
+        1
+      ]
+    },
+    {
+      "date": "2026-11-19",
+      "who": "record",
+      "text": "The last file CloudSEK recovered was written at 06:39 UTC. That’s where its data ends. It doesn’t show that the attacks stopped.",
+      "cite": [
+        1
+      ]
+    },
+    {
+      "date": "2026-11-30",
+      "who": "record",
+      "text": "CloudSEK published its report. It names organisations it says were affected. We found no public confirmation from them, so we don’t list them.",
+      "cite": [
+        1
+      ]
+    },
+    {
+      "date": "2026-12-02",
+      "who": "press",
+      "text": "Risky Business wrote that the campaign is very likely still going and appears to be the same as React2Steal, which another research team described on 18 Nov. That team dates the first GitHub repositories used for React2Steal to 22 Oct. We haven’t seen either team confirm the link.",
+      "cite": [
+        8,
+        9
+      ]
+    }
+  ],
+  "affected": [
+    {
+      "label": "Your Next.js app ran a vulnerable version",
+      "text": "Only apps that use the App Router are affected, but you may be vulnerable even if you never wrote a Server Action. Each line from 15.0 to 15.5 has its own first fix: 15.0.5, 15.1.9, 15.2.6, 15.3.6, 15.4.8 or 15.5.7. For 16.0 it’s 16.0.7. For canary builds it’s 15.6.0-canary.58 or 16.1.0-canary.12. Anything older on those lines is vulnerable, and so are 14.3 canary builds from canary.77. Next.js 13, stable 14, the Pages Router and the Edge Runtime aren’t affected by React2Shell. The command shows what’s installed in the folder where you run it, so also check your deployment history. On a live site, run `next.version` in the browser console.",
+      "cmd": "npm ls next",
+      "cite": [
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "label": "Attackers could reach it while it was vulnerable",
+      "text": "You can rule this out if only people and systems you trust could send requests to every vulnerable copy. Count preview links and old deployments, which can stay vulnerable after you update the main site. Check back to at least December 2025, because attacks on this flaw began long before this campaign. A login screen inside the app or a web firewall doesn’t rule it out. No login was needed, the attacker looked for ways around Cloudflare, and Vercel says its own firewall rules can’t block every variant. If both checks apply, your secrets may have been stolen. That isn’t proof that they were.",
+      "cite": [
+        1,
+        4,
+        5
+      ]
+    }
+  ],
+  "do": [
+    {
+      "label": "Cancel powerful credentials and update",
+      "text": "If both checks above apply, cancel cloud keys, access tokens and other powerful credentials now. Don’t wait for the update. We’d also save logs and a copy of the server before changing it. Then install the Next.js release shown here for your major version, or a newer one, and redeploy. The first fixes listed above stop React2Shell, but later releases fix other flaws. Next.js 13 and 14 no longer get regular security fixes, and 15 only gets them until 31 Jan 2027, so we’d move to 16. If a 14.3 canary can’t move yet, go back to the latest stable 14 for now. If you use React Server Components without Next.js, versions 19.0.0, 19.1.0, 19.1.1 and 19.2.0 of the `react-server-dom` packages have the same flaw. Follow your framework’s upgrade instructions. Updating doesn’t cancel stolen credentials or remove the attacker’s access.",
+      "versions": [
+        "nextjs",
+        "react-server-components"
+      ],
+      "cite": [
+        1,
+        2,
+        3,
+        6,
+        7,
+        10
+      ]
+    },
+    {
+      "label": "Look for the attacker’s SSH key",
+      "text": "CloudSEK says the attacker added this key to servers to get back in. The command searches the home folder of every account the server lists. If it finds a file, open it. An active entry, not a comment, is strong evidence of a break-in. Cut the server off from the network and save the evidence before you remove the key. No result doesn’t clear you, because the attacker may have taken secrets without leaving the key. Check any other key files your SSH settings point to with `AuthorizedKeysFile`, then review scheduled tasks and SSH logins.",
+      "cmd": "sudo sh -c 'getent passwd | cut -d: -f6 | sort -u | while read -r h; do grep -lsF \"AAAAC3NzaC1lZDI1NTE5AAAAINiNfAw552VRo+E3mBu/MHaVsRDcN0BMGuVCjgIyHbb3\" \"$h\"/.ssh/authorized_keys*; done'",
+      "cite": [
+        1
+      ]
+    },
+    {
+      "label": "Replace every secret the app could read",
+      "text": "If both checks above apply, treat all of them as stolen. Replace the ones you cancelled in step 1 and everything else: environment variables, `.env` files, SSH keys, the secrets that sign logins and sessions, and database, AI, payment, messaging, domain registrar, GitHub, GitLab and npm credentials. Include the login for your secrets manager and everything it stores. If a crypto wallet key was exposed, we’d move the funds to a new wallet. Create the new secrets on a clean machine, and rebuild the server before you put them on it.",
+      "cite": [
+        1,
+        3
+      ]
+    },
+    {
+      "label": "Check your cloud and AI accounts",
+      "text": "Look back over the whole time the server was exposed for unusual calls, new users, servers you didn’t start and unexpected AI usage or charges. On AWS, check CloudTrail and changes to Bedrock model access. Having no stored cloud keys doesn’t clear you. The attacker also took temporary AWS credentials and Azure managed identity tokens, so review what those identities and your Kubernetes service accounts did. If Claude Code was signed in on the server, revoke that login too. The attacker used stolen ones.",
+      "cite": [
+        1
+      ]
+    },
+    {
+      "label": "Check all your code and databases",
+      "text": "The attacker copied private repositories with their history, used a stolen token to search whole GitHub organisations for secrets, and connected to victims’ databases. Cancel any GitHub or GitLab token the server held, then review access logs for your code and databases. Replace any secret that still works in any repository those tokens could read, including in old commits. Don’t stop at the app’s own code.",
+      "cite": [
+        1
+      ]
+    },
+    {
+      "label": "Search your web logs, even if you were patched",
+      "text": "CloudSEK says the attacker’s tool had a second way to go after cloud credentials. OpenSourceMalware saw React2Steal try two other routes when React2Shell failed, so having the React2Shell fix doesn’t rule them out. For the first, look for `/_next/image` requests containing `169.254.169.254`. The second is [CVE-2025-29927](/nextjs-middleware/), a login bypass on CISA’s exploited list. Look for outside requests with an `x-middleware-subrequest` header, especially if its value repeats the word `middleware`. Next.js uses that header internally too. A match shows an attempt, not proof of theft. OpenSourceMalware still advises replacing every secret that server could reach. If you find the header, also check whether anyone got into pages that need a login.",
+      "cite": [
+        1,
+        5,
+        9,
+        11
+      ]
+    },
+    {
+      "label": "Don’t rely on CloudSEK’s checker alone",
+      "text": "CloudSEK’s report links to a tool for checking a domain or work email. Its address didn’t load when we tried on 26 Dec 2026. Even if it works for you, we wouldn’t treat a clean result as proof, because it can only reflect the data CloudSEK recovered.",
+      "cite": [
+        1
+      ]
+    }
+  ],
+  "related": [
+    "nextjs-middleware"
+  ],
+  "fixed_in": {
+    "nextjs": {
+      "16": "16.0.7",
+      "15": "15.5.7"
+    },
+    "react-server-components": {
+      "19.2": "19.2.1",
+      "19.1": "19.1.2",
+      "19.0": "19.0.1"
+    }
+  },
+  "sources": [
+    {
+      "title": "CloudSEK, how the campaign worked, what was stolen and how to respond",
+      "url": "https://www.cloudsek.com/blog/react2keys-react2shell-ai-powered-credential-theft"
+    },
+    {
+      "title": "React, the React2Shell flaw, affected and fixed packages",
+      "url": "https://react.dev/blog/2025/12/03/critical-security-vulnerability-in-react-server-components"
+    },
+    {
+      "title": "Next.js, affected and fixed versions and replacing secrets",
+      "url": "https://nextjs.org/blog/CVE-2025-66478"
+    },
+    {
+      "title": "Vercel, public exploits, checking your version and limits of firewall rules",
+      "url": "https://vercel.com/kb/bulletin/react2shell"
+    },
+    {
+      "title": "CISA, Known Exploited Vulnerabilities catalog",
+      "url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json"
+    },
+    {
+      "title": "React, later fixes for other flaws in the same packages",
+      "url": "https://react.dev/blog/2025/12/11/denial-of-service-and-source-code-exposure-in-react-server-components"
+    },
+    {
+      "title": "BleepingComputer, campaign dates and access that survives patching",
+      "url": "https://www.bleepingcomputer.com/news/security/ai-powered-react2keys-campaign-steals-secrets-from-400-organizations/"
+    },
+    {
+      "title": "Risky Business, possible link to React2Steal and whether it’s still going",
+      "url": "https://news.risky.biz/risky-bulletin-ai-powered-campaign-steals-50k-secrets-from-400-orgs/"
+    },
+    {
+      "title": "OpenSourceMalware, the React2Steal campaign and the web requests to look for",
+      "url": "https://opensourcemalware.com/blog/react2steal-github-actions"
+    },
+    {
+      "title": "Next.js, which major versions still get security fixes",
+      "url": "https://nextjs.org/support-policy"
+    },
+    {
+      "title": "Datadog, what a CVE-2025-29927 request looks like",
+      "url": "https://securitylabs.datadoghq.com/articles/nextjs-middleware-auth-bypass/"
+    }
+  ]
+}
