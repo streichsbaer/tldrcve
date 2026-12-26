@@ -1,0 +1,249 @@
+{
+  "slug": "fidelity-uk-breach",
+  "kind": "incident",
+  "name": "Fidelity UK breach",
+  "product": "Fidelity International",
+  "orgs": [
+    {
+      "name": "Fidelity International",
+      "url": "https://www.fidelity.co.uk/"
+    }
+  ],
+  "aliases": [
+    "fidelity",
+    "fidelity international",
+    "fidelity uk",
+    "fidelity personal investing",
+    "fidelity data breach",
+    "fidelity hack",
+    "isa",
+    "sipp",
+    "investment platform",
+    "email platform"
+  ],
+  "cves": [],
+  "disclosed": "2026-12-23",
+  "updated": "2026-12-26",
+  "recheck": "2026-12-30",
+  "verdict": "if",
+  "changes": [
+    {
+      "date": "2026-12-26",
+      "text": "Published."
+    }
+  ],
+  "tile_line": "Names, email addresses, birth dates and postcodes stolen.",
+  "tldr": "An intruder stole names, email addresses, birth dates and postcodes of some of Fidelity International’s UK Personal Investing customers. It says their money is safe. If “Fidelity” contacts you, check through its official site before you act.",
+  "summary": "Fidelity hasn’t said how many people are affected, though one trade report says it’s believed to be in the tens of thousands. The Telegraph’s figure of about 830,000 counts accounts potentially at risk, not people confirmed as affected. The often quoted 1.7 million is Fidelity’s whole UK customer base, including parts it says weren’t affected.",
+  "status": {
+    "exploit": "none",
+    "attacks": "seen",
+    "kev": null,
+    "scare": 2.6
+  },
+  "status_cite": {
+    "exploit": [
+      1
+    ],
+    "attacks": [
+      1
+    ],
+    "kev": [
+      13
+    ]
+  },
+  "incident": {
+    "checks": {
+      "confirmed": {
+        "state": "yes",
+        "cite": [
+          1
+        ]
+      },
+      "taken": {
+        "state": "yes",
+        "cite": [
+          1
+        ]
+      },
+      "reach": {
+        "state": "unknown",
+        "cite": [
+          1
+        ]
+      },
+      "entry": {
+        "state": "no",
+        "cite": [
+          1
+        ]
+      },
+      "contained": {
+        "state": "reported",
+        "cite": [
+          1
+        ]
+      }
+    }
+  },
+  "root_cause": {
+    "tags": [
+      "unknown"
+    ],
+    "text": "The intruder got the data from a platform Fidelity uses to email customers. Fidelity says it is separate from the platforms that manage investments. It hasn’t named the email platform or explained how the intruder got in. Portfolio Adviser mentions a vulnerability and a Telegraph photo caption mentions a third-party platform, but Fidelity’s published statements confirm neither. Hargreaves Lansdown and AJ Bell also reported breaches in December, but no link between the three has been established.",
+    "cite": [
+      1,
+      8,
+      11
+    ]
+  },
+  "timeline": [
+    {
+      "date": "2026-12-22",
+      "who": "press",
+      "text": "Scottish Financial News reports that Fidelity contacted affected customers on this date. The Independent says Fidelity’s message went out on the morning of 23 Dec. The Telegraph’s wording could also mean the theft itself was on 22 Dec. Fidelity’s notice doesn’t date the break-in.",
+      "cite": [
+        1,
+        5,
+        8,
+        9
+      ]
+    },
+    {
+      "date": "2026-12-23",
+      "who": "record",
+      "text": "Fidelity confirmed the theft in a statement and said it removed the intruder’s access immediately. Its notice says it will contact more customers if it finds others affected.",
+      "cite": [
+        1,
+        6
+      ]
+    },
+    {
+      "date": "2026-12-23",
+      "who": "press",
+      "text": "A trade report says Fidelity described those affected as a minority of its direct customers, and that the number is believed to be in the tens of thousands. The Telegraph understood that about 830,000 accounts were potentially at risk. It says Fidelity refused to give a number.",
+      "cite": [
+        7,
+        8
+      ]
+    },
+    {
+      "date": "2026-12-23",
+      "who": "press",
+      "text": "The Guardian reported that security professionals had seen no sign of the data on leak sites. We’d stay alert anyway, because stolen data can be used privately or leaked later.",
+      "cite": [
+        10
+      ]
+    }
+  ],
+  "affected": [
+    {
+      "label": "You’re a UK Personal Investing customer",
+      "text": "This covers accounts such as individual savings accounts (ISAs), self-invested personal pensions (SIPPs) and general investment accounts. Only some of these customers are affected, and Fidelity is contacting them directly. It says workplace pensions and its platform for financial advisers weren’t affected. A trade report says advised clients aren’t believed to be affected, but doesn’t say whether that includes Fidelity’s own advice service. The notice doesn’t mention closed accounts.",
+      "cite": [
+        1,
+        5,
+        6,
+        7
+      ]
+    }
+  ],
+  "do": [
+    {
+      "label": "Check before you act on a call or message",
+      "text": "Knowing your birth date and postcode doesn’t prove a caller is from Fidelity. Hang up or close the message. Then type `fidelity.co.uk` yourself or call 0800 358 7712. For emails about this breach, use the site instead of the email’s links. You don’t need to call just because you got one. Fidelity says this breach needs no specific action from you, so check with it first if a message asks you to sign in, pay or move money.",
+      "cite": [
+        1,
+        2,
+        4,
+        7
+      ]
+    },
+    {
+      "label": "Know what Fidelity won’t ask for",
+      "text": "Fidelity says it will never ask for your full PIN, online password or a one-time code that opens your account. It won’t email you a link to a page that asks for your login details, ask for a test transaction or ask for remote access to your computer.",
+      "cite": [
+        2,
+        4
+      ]
+    },
+    {
+      "label": "Act now if you shared details or paid",
+      "text": "If you gave your details to someone who contacted you, or paid them, contact your bank immediately and call Fidelity. Change any password you shared. Otherwise, Fidelity says the breach alone doesn’t require a new password. Passwords and bank details aren’t on its list of stolen data. If you use the same password on other sites, we’d change it everywhere.",
+      "cite": [
+        1,
+        3
+      ]
+    },
+    {
+      "label": "Watch for signs of account fraud",
+      "text": "Call Fidelity if you get security codes you didn’t request, find yourself locked out because your password changed, or receive notice of account changes you didn’t authorise.",
+      "cite": [
+        3
+      ]
+    },
+    {
+      "label": "Report scams, even if you weren’t affected",
+      "text": "The UK’s National Cyber Security Centre warns that criminals also target people whose details weren’t stolen. Forward suspicious emails to `report@phishing.gov.uk` and texts to 7726. If you lost money, contact your bank immediately and report it to Report Fraud. In Scotland, call the police on 101.",
+      "cite": [
+        3,
+        12
+      ]
+    }
+  ],
+  "versions_skip": "The data came from a platform Fidelity uses to email customers. Customers have no software to patch.",
+  "sources": [
+    {
+      "title": "Fidelity International, what was taken, how customers are told and whether to act",
+      "url": "https://www.fidelity.co.uk/customer-communication/"
+    },
+    {
+      "title": "Fidelity International, things it will never do and its phone number",
+      "url": "https://www.fidelity.co.uk/staying-secure/"
+    },
+    {
+      "title": "Fidelity International, signs of fraud and when to call",
+      "url": "https://www.fidelity.co.uk/staying-secure/reporting-fraud/"
+    },
+    {
+      "title": "Fidelity International, impersonation scams and remote access",
+      "url": "https://www.fidelity.co.uk/staying-secure/impersonations/"
+    },
+    {
+      "title": "The Independent on Yahoo, accounts affected and the parts of the business that weren’t",
+      "url": "https://au.finance.yahoo.com/news/fidelity-becomes-latest-uk-firm-152331082.html"
+    },
+    {
+      "title": "City AM, Fidelity’s statement and unaffected businesses",
+      "url": "https://www.cityam.com/cyberattack-on-fidelity-breaches-customer-data-as-hacking-epidemic-deepens/"
+    },
+    {
+      "title": "Trade site financialplanningtoday.co.uk, the customer email and an estimate in the tens of thousands",
+      "url": "https://www.financialplanningtoday.co.uk/news/fidelity-is-latest-financial-firm-to-be-hit-by-cyber-attack"
+    },
+    {
+      "title": "The Telegraph on Yahoo, the figure of about 830,000 accounts",
+      "url": "https://finance.yahoo.com/technology/ai/articles/830-000-fidelity-customers-details-110510502.html"
+    },
+    {
+      "title": "Scottish Financial News, customers contacted on 22 Dec",
+      "url": "https://www.scottishfinancialnews.com/articles/fidelity-customers-targeted-in-latest-investment-platform-data-breach"
+    },
+    {
+      "title": "The Guardian on AOL, no sign of the data on leak sites",
+      "url": "https://www.aol.co.uk/articles/pension-provider-fidelity-says-customer-122700000.html"
+    },
+    {
+      "title": "Portfolio Adviser, no established link to the Hargreaves Lansdown and AJ Bell breaches",
+      "url": "https://portfolio-adviser.com/fidelity-becomes-latest-victim-of-cyberattack-spree/"
+    },
+    {
+      "title": "National Cyber Security Centre, scams after a breach and how to report them",
+      "url": "https://www.ncsc.gov.uk/guidance/data-breaches"
+    },
+    {
+      "title": "CISA, Known Exploited Vulnerabilities catalog",
+      "url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json"
+    }
+  ]
+}
