@@ -1,0 +1,287 @@
+{
+  "slug": "korea-customs-breach",
+  "kind": "incident",
+  "name": "Korea Customs hack",
+  "product": "Korea Customs Service",
+  "orgs": [
+    {
+      "name": "Korea Customs Service",
+      "url": "https://www.customs.go.kr/english/main.do"
+    }
+  ],
+  "aliases": [
+    "korea customs",
+    "korea customs service",
+    "south korea customs",
+    "kcs",
+    "traveler declaration",
+    "traveller declaration",
+    "customs declaration",
+    "korea customs hack",
+    "korea customs information service",
+    "unipass",
+    "uni-pass",
+    "관세청",
+    "한국관세정보원",
+    "여행자 세관신고"
+  ],
+  "cves": [],
+  "disclosed": "2026-12-25",
+  "updated": "2026-12-26",
+  "recheck": "2026-12-30",
+  "verdict": "if",
+  "changes": [
+    {
+      "date": "2026-12-26",
+      "text": "Published."
+    }
+  ],
+  "tile_line": "Travellers’ data leaked. About 860,000 may be affected.",
+  "tldr": "Travellers’ data, believed to include names, birth dates and partial passport numbers, leaked from South Korea’s customs declaration site. About 860,000 people may be affected. If you or a relative filed there, call customs to check any duty message.",
+  "summary": "Customs believes some declaration details, the number of accompanying family members and whether someone was crew were exposed too. The data seems to cover about five years, but a customs official told Newsroad that older records appear to have been carried over between systems and the exact period is still being checked. We found no reports of misuse.",
+  "status": {
+    "exploit": "none",
+    "attacks": "seen",
+    "kev": null,
+    "scare": 2.5
+  },
+  "status_cite": {
+    "exploit": [
+      1,
+      2
+    ],
+    "attacks": [
+      1,
+      2
+    ],
+    "kev": [
+      17
+    ]
+  },
+  "incident": {
+    "checks": {
+      "confirmed": {
+        "state": "yes",
+        "cite": [
+          1,
+          2
+        ]
+      },
+      "taken": {
+        "state": "yes",
+        "cite": [
+          1
+        ]
+      },
+      "reach": {
+        "state": "unknown",
+        "cite": [
+          2,
+          7
+        ]
+      },
+      "entry": {
+        "state": "no",
+        "cite": [
+          6,
+          7
+        ]
+      },
+      "contained": {
+        "state": "reported",
+        "cite": [
+          1
+        ]
+      }
+    }
+  },
+  "root_cause": {
+    "tags": [
+      "unknown"
+    ],
+    "text": "The Korea Customs Information Service, which runs the site for customs, noticed fast, automated access from outside. Both agencies believe the attacker used AI, but they haven’t explained why. ZDNet Korea reports that customs is withholding the method because others could misuse it. No attacker has been named. We found no report linking this to the attacks found on three Justice Ministry sites on 13 and 14 Dec. One of those is believed to have leaked data from about 12,000 foreigners’ K-ETA travel permit applications. The others are Visa Portal and HiKorea.",
+    "cite": [
+      4,
+      6,
+      10,
+      14
+    ]
+  },
+  "timeline": [
+    {
+      "date": "2026-12-20",
+      "who": "press",
+      "text": "ZDNet Korea gives this as the estimated date of the break-in. The site operator’s notice only says when it noticed.",
+      "cite": [
+        1,
+        6
+      ]
+    },
+    {
+      "date": "2026-12-22",
+      "who": "record",
+      "text": "The operator noticed the access at about 17:00 Korean time. It says it blocked it immediately, but found that some personal data had leaked. It has reported the breach to South Korea’s privacy regulator.",
+      "cite": [
+        1,
+        4
+      ]
+    },
+    {
+      "date": "2026-12-25",
+      "who": "record",
+      "text": "Customs announced the breach and its estimate of about 860,000 people. It was still investigating the exact number and how it happened.",
+      "cite": [
+        2
+      ]
+    },
+    {
+      "date": "2026-12-25",
+      "who": "press",
+      "text": "Yonhap reported that customs had finished sending notices to everyone it suspects is affected. Other reports the same day said they were still being sent or planned. The Dong-A Ilbo reported that customs doesn’t expect the number of people to grow.",
+      "cite": [
+        2,
+        3,
+        6,
+        9
+      ]
+    }
+  ],
+  "affected": [
+    {
+      "label": "You were on an online customs declaration",
+      "text": "This covers forms filed for entry to South Korea at `m.customs.go.kr/tms`, by you or by a relative for your family. It isn’t clear whether relatives’ own details were exposed. The app is part of the same online system, so we’d count it too. The site opened in 2021. Visit Korea says travellers could file online at Incheon Terminal 2 and Gimpo from August 2022, and nationwide from August 2023. Maeil Business Newspaper, citing customs, says those affected had declared goods such as purchases over the duty-free limit. Don’t rule yourself out if you had nothing to declare. Travellers in that position still had to file until May 2023, and customs’ statement quoted elsewhere doesn’t limit it that way.",
+      "cite": [
+        2,
+        3,
+        12,
+        15
+      ]
+    }
+  ],
+  "do": [
+    {
+      "label": "Verify messages about duty or refunds",
+      "text": "A scammer could use your name and birth date to sound convincing. The operator says neither it nor customs will use a link in a text or messaging app to ask you to install an app, enter personal information or transfer money. Don’t tap one. Customs can send a real duty bill after you arrive, so check instead of ignoring it. Call 125 in South Korea or +82-2-3438-5199 from abroad. The lines are open 9:00 to 18:00 Korean time on weekdays, except holidays.",
+      "cite": [
+        4,
+        5,
+        11,
+        13
+      ]
+    },
+    {
+      "label": "Ask whether you’re affected",
+      "text": "Not getting a notice doesn’t mean you’re in the clear. Notices went out through KakaoTalk, a messaging app, from the account 관세청유니패스 (customs’ UNI-PASS system). We found no word on how people without KakaoTalk are told, including foreign visitors. Call the operator’s help line on 1544-1285 to ask about your own data. If you can’t reach it from abroad, try customs’ overseas number above. That’s a general line, so it may not be able to check for you.",
+      "cite": [
+        1,
+        2,
+        4,
+        11,
+        16
+      ]
+    },
+    {
+      "label": "You probably don’t need a new passport",
+      "text": "Customs says only the first three characters of the passport number were visible and the other six were masked. Newsroad reports that customs still has to check whether full numbers or detailed declarations were exposed. We found no official advice to replace your passport, and we wouldn’t on what’s known so far.",
+      "cite": [
+        3,
+        4,
+        6,
+        7
+      ]
+    },
+    {
+      "label": "Consider blocking new accounts in your name",
+      "text": "The operator recommends two South Korean services against identity theft. Account Info (어카운트인포) can block new bank accounts and loans opened remotely. M-Safer (엠세이퍼) can block new mobile phone contracts. We haven’t confirmed whether foreign visitors can use them.",
+      "cite": [
+        4,
+        5
+      ]
+    },
+    {
+      "label": "If you already shared details or paid",
+      "text": "We’d call your bank straight away using the number on your card, then tell customs. A customs official told Tax and Finance News that phone numbers didn’t leak, but a scammer may have yours from somewhere else.",
+      "cite": [
+        8
+      ]
+    },
+    {
+      "label": "You can ask for compensation",
+      "text": "Digital Daily reports that people affected can claim damages under South Korea’s privacy law or apply to the Personal Information Dispute Mediation Committee on 1833-6972.",
+      "cite": [
+        5
+      ]
+    }
+  ],
+  "versions_skip": "South Korea’s customs authority runs the affected site. Travellers have no software to patch.",
+  "sources": [
+    {
+      "title": "Korea Customs Information Service, breach notice shown on the declaration site (Korean)",
+      "url": "https://m.customs.go.kr/tms/"
+    },
+    {
+      "title": "Yonhap on the Korean Center site, customs’ 25 Dec statement and the notices sent (Korean)",
+      "url": "https://www.koreancenter.or.kr/news/articleView.html?idxno=1459217"
+    },
+    {
+      "title": "The Korea Herald, what was exposed and how the site works",
+      "url": "https://www.koreaherald.com/article/10980360"
+    },
+    {
+      "title": "NBN TV, the notice sent to travellers and its advice (Korean)",
+      "url": "https://www.nbntv.co.kr/news/articleView.html?idxno=4029737"
+    },
+    {
+      "title": "Digital Daily, help line, fraud blocks and compensation (Korean)",
+      "url": "https://www.ddaily.co.kr/page/view/2026122517100466801"
+    },
+    {
+      "title": "ZDNet Korea, estimated date of the break-in and masked passport numbers (Korean)",
+      "url": "https://zdnet.co.kr/view/?no=20261225215652"
+    },
+    {
+      "title": "Newsroad, older data on the site and what still needs checking (Korean)",
+      "url": "http://www.newsroad.co.kr/news/articleView.html?idxno=70279"
+    },
+    {
+      "title": "Tax and Finance News, customs official on phone numbers (Korean)",
+      "url": "https://www.tfmedia.co.kr/news/article.html?no=210109"
+    },
+    {
+      "title": "The Dong-A Ilbo on Nate, customs doesn’t expect the estimate to grow (Korean)",
+      "url": "https://m.news.nate.com/view/20261225n09526"
+    },
+    {
+      "title": "Al Jazeera, no attacker named and no explanation of the AI claim",
+      "url": "https://www.aljazeera.com/news/2026/12/25/suspected-ai-hack-compromises-data-of-860000-travellers-to-south-korea"
+    },
+    {
+      "title": "Korea Customs Service, phone numbers and opening hours",
+      "url": "https://www.customs.go.kr/english/cm/cntnts/cntntsView.do?mi=8099&cntntsId=2768"
+    },
+    {
+      "title": "Visit Korea, who has to file a customs declaration and how",
+      "url": "https://english.visitkorea.or.kr/svc/contents/infoHtmlView.do?vcontsId=140627"
+    },
+    {
+      "title": "App Store, Korea Customs Service on duty bills sent after arrival (Korean)",
+      "url": "https://apps.apple.com/kr/app/id1596697323"
+    },
+    {
+      "title": "Kyunghyang Shinmun, the separate K-ETA breach (Korean)",
+      "url": "https://www.khan.co.kr/article/202612142018001/"
+    },
+    {
+      "title": "Maeil Business Newspaper on Nate, which travellers are affected (Korean)",
+      "url": "https://m.news.nate.com/view/20261225n10249"
+    },
+    {
+      "title": "Cox News, help line for checking whether you’re affected (Korean)",
+      "url": "https://www.coxnews.co.kr/news/articleView.html?idxno=7540"
+    },
+    {
+      "title": "CISA, Known Exploited Vulnerabilities catalog",
+      "url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json"
+    }
+  ]
+}

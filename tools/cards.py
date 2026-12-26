@@ -55,6 +55,7 @@ INCIDENT_TYPES = {
     "keenadu-android": "Supply chain attack",
     "keychron-downloads": "Download risk reported",
     "konami-style-breach": "Online store breach",
+    "korea-customs-breach": "Traveller data breach",
     "latitude-sh-incident": "Infrastructure compromise",
     "mailbird-malware": "Supply chain attack",
     "mcmaster": "Personal data breach",
