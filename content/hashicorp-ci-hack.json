@@ -34,11 +34,11 @@
     }
   ],
   "disclosed": "2026-12-07",
-  "updated": "2026-12-15",
+  "updated": "2026-12-27",
   "verdict": "if",
-  "tile_line": "HCP Terraform customers affected. Releases checked.",
-  "tldr": "Intruders accessed HCP Terraform. HashiCorp notified affected customers and found no evidence of tampering with its releases. Check for a notice, save audit logs if available and review plans before turning auto-apply back on.",
-  "summary": "HashiCorp says a small group of hosted customers was affected and self-managed products were spared. Separately, researchers traced the 5 Dec 2026 build system attack to two bot accounts and reported secrets leaving at least six repositories.",
+  "tile_line": "Build secrets stolen, customer tokens possibly misused.",
+  "tldr": "Attackers stole secrets from HashiCorp's build systems, and some HCP Terraform customers' API tokens may have been misused. HashiCorp found no evidence that a platform breach exposed customer data. Save your audit logs and replace any tokens it flagged.",
+  "summary": "HashiCorp said on 17 Dec 2026 that it had finished investigating customer data access. It says the flagged tokens were used within their existing permissions, which doesn't rule out someone using them to read data. It hasn't said how they were obtained, how many customers were involved or what the tokens could reach.",
   "incident": {
     "checks": {
       "confirmed": {
@@ -55,7 +55,7 @@
         ]
       },
       "reach": {
-        "state": "yes",
+        "state": "part",
         "cite": [
           1
         ]
@@ -68,7 +68,7 @@
         ]
       },
       "contained": {
-        "state": "part",
+        "state": "unknown",
         "cite": [
           1,
           3,
@@ -81,11 +81,11 @@
     "tags": [
       "unknown"
     ],
-    "text": "Researchers traced the CI incident to two bot accounts, `hc-github-team-secure-vault-core` and `hashibot-web`. HashiCorp's bulletin doesn't explain how the intruders entered HCP Terraform or link that access to a particular bot account.",
+    "text": "Researchers traced the build system attack to two bot accounts, `hc-github-team-secure-vault-core` and `hashibot-web`. HashiCorp hasn't explained how attackers got into them or where the customer tokens came from. It says the build system attack overlapped with the possible token misuse, and that it couldn't rule out a connection at first. It doesn't say what it concluded. HCP Terraform keeps one-way hashes of the tokens it issues, and HashiCorp says the originals can't be recovered from those hashes.",
     "cite": [
+      1,
       2,
-      3,
-      1
+      3
     ]
   },
   "timeline": [
@@ -118,7 +118,7 @@
     {
       "date": "2026-12-07",
       "who": "record",
-      "text": "Aikido and StepSecurity publish their findings. Aikido suspects release credentials were among the secrets taken.",
+      "text": "Aikido and StepSecurity publish their findings. Aikido reports secrets leaving at least six repositories and suspects release credentials were among them.",
       "cite": [
         2,
         3
@@ -143,7 +143,7 @@
     {
       "date": "2026-12-09",
       "who": "record",
-      "text": "HashiCorp reports unauthorised access to HCP Terraform and suspends the service. It says it verified its product releases, its own Terraform providers and its Vault plugins. Third-party providers were outside the review. StepSecurity reports that none of the affected projects has published a release since the compromise.",
+      "text": "HashiCorp reports unauthorised access to HCP Terraform and suspends the service. It says it verified its product releases, its own Terraform providers and its Vault plugins. Third-party providers were outside the review. StepSecurity reports that, as of 9 Dec, none of the affected projects had published a release since the compromise.",
       "cite": [
         1,
         3
@@ -165,13 +165,22 @@
         1,
         6
       ]
+    },
+    {
+      "date": "2026-12-17",
+      "who": "record",
+      "text": "At 20:22 UTC HashiCorp says its investigation into customer data access is complete. It found no evidence that customer data was accessed through a compromise of the HCP Terraform platform. It says it notified a small subset of customers about potential malicious use of their API tokens, and that the tokens were used within their existing permissions.",
+      "cite": [
+        1,
+        6
+      ]
     }
   ],
   "status": {
     "exploit": "none",
     "attacks": "seen",
     "kev": null,
-    "scare": 3.2
+    "scare": 2.9
   },
   "status_cite": {
     "exploit": [
@@ -190,7 +199,7 @@
   "affected": [
     {
       "label": "You use HCP Terraform",
-      "text": "HashiCorp says the hosted service was affected. It says self-managed and on-premises products were outside the scope of that access, including self-hosted Terraform and Vault. The separate software precautions below apply more widely.",
+      "text": "HashiCorp found possible misuse of API tokens at a small subset of HCP Terraform customers and told them directly. It found no evidence that anyone reached customer data by compromising the service itself. That doesn't rule out someone reading data the tokens already had access to. HashiCorp says self-managed and on-premises products, including self-hosted Terraform and Vault, weren't affected by that activity. The software precautions below apply more widely.",
       "cite": [
         1
       ]
@@ -199,14 +208,15 @@
   "do": [
     {
       "label": "Check for a notice from HashiCorp",
-      "text": "HashiCorp contacted affected customers directly. We'd follow any instructions in that notice. The public bulletin doesn't say what customer data the intruders accessed.",
+      "text": "If HashiCorp contacted you, check what the tokens it flagged did and what they could reach. We'd revoke them, create new ones and replace any secrets they could read. Terraform state can contain passwords and API tokens. HashiCorp's public bulletin doesn't tell customers to replace anything, but it hasn't said how the tokens were obtained.",
       "cite": [
-        1
+        1,
+        9
       ]
     },
     {
       "label": "Save audit logs before 28 Dec 2026",
-      "text": "On HCP Terraform Standard and Premium, use the Audit Trails API to save events dating back to 26 Nov 2026. On 28 Dec 2026 the usual 14-day limit returns. We'd keep a copy and check for changes to workspaces and runs that your team doesn't recognise.",
+      "text": "On HCP Terraform Standard and Premium, use the Audit Trails API to save events back to 26 Nov 2026. You need an organisation token or an audit trail token. HashiCorp says the extra history expires on 28 Dec 2026, without giving a time. After that, only the last 14 days are kept. We'd look for tokens being created, state being read, workspace changes and runs that your team doesn't recognise. The documented fields name the account behind an event, not the exact token, so finding nothing for a flagged token doesn't prove it wasn't used.",
       "cite": [
         1,
         6,
@@ -223,12 +233,13 @@
       ]
     },
     {
-      "label": "Pause automatic software upgrades during the investigation",
-      "text": "Auto-apply controls whether Terraform carries out planned changes. Software upgrades are separate. On 8 Dec 2026 HashiCorp advised pausing automatic upgrades of Terraform, providers and other HashiCorp software during its investigation. The 15 Dec 2026 restoration notice didn't withdraw that advice.",
+      "label": "Review updates before you install them",
+      "text": "On 7 Dec 2026 HashiCorp advised pausing automatic upgrades of Terraform, providers and other HashiCorp software during its investigation, and it repeated that on 8 Dec 2026. We haven't found a notice ending that advice. Don't let the pause hold back security fixes. Vault 2.2.3, released on 21 Dec 2026, includes several, listed in HashiCorp's online release notes. We'd keep automatic upgrades off, review each new version and install security updates by hand. Auto-apply is separate. It controls whether Terraform carries out planned changes.",
       "cite": [
         1,
         6,
-        8
+        8,
+        10
       ]
     },
     {
@@ -263,20 +274,12 @@
       "cite": [
         3
       ]
-    },
-    {
-      "label": "What we're watching",
-      "text": "We'll check again by 28 Dec 2026 for changes to audit log access and any further guidance for affected customers.",
-      "cite": [
-        1,
-        6
-      ]
     }
   ],
   "versions_skip": "HashiCorp found no evidence of a compromised release. The recovery steps concern the hosted service and customer accounts.",
   "sources": [
     {
-      "title": "HashiCorp HCSEC-2026-64 on the CI attack, customer notices, service restoration and release checks",
+      "title": "HashiCorp HCSEC-2026-64 on the CI attack, customer API tokens, investigation findings and release checks",
       "url": "https://discuss.hashicorp.com/t/hcsec-2026-64-security-update-regarding-hashicorp-ci-systems/78844"
     },
     {
@@ -285,7 +288,7 @@
       "date": "7 Dec"
     },
     {
-      "title": "StepSecurity: HashiCorp CI bot compromise timeline, no release since the compromise, recommendations",
+      "title": "StepSecurity: HashiCorp CI bot compromise timeline, no release as of 9 Dec, recommendations",
       "url": "https://www.stepsecurity.io/blog/hashicorp-ci-bot-compromise-timeline",
       "date": "7 Dec"
     },
@@ -298,9 +301,9 @@
       "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"
     },
     {
-      "title": "HashiCorp's restoration notice, auto-apply settings and extended log retention",
+      "title": "HashiCorp's status notice on its findings, restored service, auto-apply and audit log history",
       "url": "https://status.hashicorp.com/incidents/01M9W3KK98B4ENHPNQQ8FFCM7A",
-      "date": "15 Dec 2026"
+      "date": "17 Dec 2026"
     },
     {
       "title": "HashiCorp's Audit Trails API, available events and normal retention period",
@@ -309,16 +312,30 @@
     {
       "title": "HashiCorp's workspace settings for auto-apply, run triggers and command-line runs",
       "url": "https://developer.hashicorp.com/terraform/cloud-docs/workspaces/settings"
+    },
+    {
+      "title": "Aikido: what HCP Terraform users should check, including secrets in state",
+      "url": "https://www.aikido.dev/blog/hcp-terraform-unauthorized-access",
+      "date": "9 Dec"
+    },
+    {
+      "title": "HashiCorp's Vault release notes, 2.2.3 security patches",
+      "url": "https://developer.hashicorp.com/vault/docs/updates/release-notes",
+      "date": "21 Dec 2026"
     }
   ],
   "changes": [
+    {
+      "date": "2026-12-27",
+      "text": "If you use HCP Terraform Standard or Premium, save your older audit logs before 28 Dec 2026. HashiCorp has also revised its report of unauthorised access to HCP Terraform, and we've corrected our page. It found no evidence of customer data access through a platform breach, but some customers' API tokens may have been misused. We lowered the scare level because the evidence of wider customer impact is weaker."
+    },
     {
       "date": "2026-12-15",
       "text": "HCP Terraform is back. HashiCorp turned off auto-apply for all workspaces. Standard and Premium customers can save audit logs back to 26 Nov 2026 before the usual 14-day limit returns on 28 Dec 2026."
     },
     {
       "date": "2026-12-12",
-      "text": "HashiCorp confirmed HCP Terraform access and notified affected customers. It verified its releases and found no evidence its Signore1 signing key was taken. That finding doesn't settle what happened to the other CI credentials researchers listed.",
+      "text": "HashiCorp reported unauthorised access to HCP Terraform and notified affected customers. It verified its releases and found no evidence its Signore1 signing key was taken. That finding doesn't settle what happened to the other CI credentials researchers listed.",
       "minor": true
     },
     {
@@ -326,5 +343,5 @@
       "text": "Published."
     }
   ],
-  "recheck": "2026-12-28"
+  "recheck": "2026-12-29"
 }
