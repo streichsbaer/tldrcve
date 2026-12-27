@@ -1,0 +1,46 @@
+{
+  "id": "mongodb-ops-manager",
+  "name": "MongoDB Ops Manager",
+  "about": "8.0.29 and 9.0.3 fix a password reset flaw that can let a stranger take over the main admin account.",
+  "feed": null,
+  "latest_from": [
+    "https://www.mongodb.com/try/download/ops-manager",
+    "https://www.mongodb.com/docs/ops-manager/current/release-notes/application/"
+  ],
+  "filter": "ops manager",
+  "checked": "2026-12-26",
+  "lines": [
+    {
+      "line": "9.0",
+      "key": "9.0",
+      "latest": "9.0.3",
+      "released": "2026-12-03"
+    },
+    {
+      "line": "8.0",
+      "key": "8.0",
+      "latest": "8.0.29",
+      "released": "2026-12-03",
+      "note": "Supported until 31 Oct 2027."
+    }
+  ],
+  "older": "MongoDB ended support for 7.0 on 28 Feb 2026. Update it to its last release, then move to 8.0.",
+  "sources": [
+    {
+      "title": "MongoDB, Ops Manager downloads",
+      "url": "https://www.mongodb.com/try/download/ops-manager"
+    },
+    {
+      "title": "MongoDB, Ops Manager release notes",
+      "url": "https://www.mongodb.com/docs/ops-manager/current/release-notes/application/"
+    },
+    {
+      "title": "MongoDB, when support ends for each version",
+      "url": "https://www.mongodb.com/legal/support-policy/lifecycles"
+    },
+    {
+      "title": "MongoDB, upgrading Ops Manager",
+      "url": "https://www.mongodb.com/docs/ops-manager/current/tutorial/upgrade-ops-manager/"
+    }
+  ]
+}
