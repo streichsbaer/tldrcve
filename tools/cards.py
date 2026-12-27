@@ -41,6 +41,7 @@ INCIDENT_TYPES = {
     "azure-apim-secrets": "Secret exposure",
     "booking-id-breach": "Third-party data breach",
     "cia-odni-breach": "Reported intelligence system breach",
+    "coinbase-deposit-bug": "Company funds stolen",
     "deloitte-breach": "Payroll data breach",
     "dicker-data": "Unauthorised access",
     "entra-device-code-phishing": "Device code phishing",

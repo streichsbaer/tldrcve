@@ -1,0 +1,211 @@
+{
+  "slug": "coinbase-deposit-bug",
+  "kind": "incident",
+  "name": "Coinbase theft",
+  "product": "Crypto exchange",
+  "orgs": [
+    {
+      "name": "Coinbase",
+      "url": "https://www.coinbase.com/"
+    }
+  ],
+  "aliases": [
+    "coinbase",
+    "coinbase hack",
+    "coinbase hacked",
+    "coinbase exploit",
+    "deposit bug",
+    "crypto",
+    "cryptocurrency",
+    "usdc",
+    "cbbtc",
+    "christmas",
+    "au10tix"
+  ],
+  "cves": [],
+  "disclosed": "2026-12-25",
+  "updated": "2026-12-26",
+  "recheck": "2026-12-30",
+  "verdict": "watch",
+  "changes": [
+    {
+      "date": "2026-12-26",
+      "text": "Published."
+    }
+  ],
+  "tile_line": "Company money stolen. Customer funds safe, Coinbase says.",
+  "tldr": "Attackers used a bug in how Coinbase handles deposits to steal some of the company’s own money. Coinbase says it fixed the bug and no customer funds or accounts were touched. You don’t need to move your crypto, so ignore calls or messages that say you do.",
+  "summary": "Coinbase calls the loss “a small amount” of company cash and hasn’t given a figure. People who track crypto transfers flagged $80 million to $86 million in unusual withdrawals, but Coinbase hasn’t confirmed that those were the theft. It also hasn’t explained how the bug worked or how long it was open.",
+  "status": {
+    "exploit": "none",
+    "attacks": "seen",
+    "kev": null,
+    "scare": 1.8
+  },
+  "status_cite": {
+    "exploit": [
+      1
+    ],
+    "attacks": [
+      1,
+      2
+    ],
+    "kev": [
+      8
+    ]
+  },
+  "versions_skip": "Coinbase fixed its own service. There’s nothing for customers to update.",
+  "incident": {
+    "checks": {
+      "confirmed": {
+        "state": "yes",
+        "cite": [
+          1,
+          2
+        ]
+      },
+      "taken": {
+        "state": "yes",
+        "cite": [
+          1,
+          2
+        ]
+      },
+      "reach": {
+        "state": "no",
+        "cite": [
+          1,
+          2
+        ]
+      },
+      "entry": {
+        "state": "part",
+        "cite": [
+          1,
+          2
+        ]
+      },
+      "contained": {
+        "state": "reported",
+        "cite": [
+          1,
+          2
+        ]
+      }
+    }
+  },
+  "root_cause": {
+    "tags": [
+      "vendor-flaw"
+    ],
+    "text": "Coinbase’s security chief says attackers used a “deposit processing bug”. That’s the part of an exchange that decides when incoming money counts as received. Coinbase hasn’t said what went wrong. It says nobody got into its systems or customer accounts.",
+    "cite": [
+      1,
+      2
+    ]
+  },
+  "timeline": [
+    {
+      "date": "2026-12-25",
+      "who": "press",
+      "text": "Trackers noticed unusual withdrawals from Coinbase hours before it commented. They put them at about $80 million to $86 million, mostly in USDC, a digital dollar. It was then swapped for other digital coins.",
+      "cite": [
+        1,
+        3
+      ]
+    },
+    {
+      "date": "2026-12-25",
+      "who": "record",
+      "text": "At 12:10 UTC, Coinbase’s support account said a small amount of company cash was taken through a bug. It said the bug was fixed and that it was trying to recover the money. Its security chief confirmed this about an hour later.",
+      "cite": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "date": "2026-12-26",
+      "who": "press",
+      "text": "Security firm Salus said about 604,000 USDC that it links to the theft was frozen at another exchange, Bybit. Neither Bybit nor Coinbase had confirmed it.",
+      "cite": [
+        4
+      ]
+    }
+  ],
+  "do": [
+    {
+      "label": "You don’t need to move your crypto",
+      "text": "Coinbase says no customer funds were affected, and we found no request for customers to do anything. That’s the company’s own account. We found no independent check of it.",
+      "cite": [
+        1,
+        2
+      ]
+    },
+    {
+      "label": "Hang up on anyone who says you do",
+      "text": "Coinbase says it will never ask you to move funds to a new wallet or address, or to share your password, verification codes or recovery phrase. If someone calls out of the blue claiming to be Coinbase, hang up and call the number on its help page yourself, or use the chat there if your region has no phone line. We haven’t seen reports of scams using this theft, but we’d expect them.",
+      "cite": [
+        5,
+        6
+      ]
+    },
+    {
+      "label": "If something looks wrong in your account",
+      "text": "Open the Coinbase app or type the address yourself. Don’t use a link from a message. If you see a transfer you didn’t make, lock your account first, then contact Coinbase through its help page.",
+      "cite": [
+        5,
+        6
+      ]
+    },
+    {
+      "label": "This is separate from the Au10tix breach",
+      "text": "On 18 Dec 2026, Coinbase said a breach at Au10tix, a company that checked customers’ identities, exposed some customer data. It says it contacted the customers who may be affected directly. If you got that notice, follow it. We found nothing linking the two.",
+      "cite": [
+        3,
+        7
+      ]
+    },
+    {
+      "label": "What could change",
+      "text": "Coinbase could still publish a figure, explain the bug or report money recovered. We’d rate this higher if customer accounts or funds turn out to be affected.",
+      "cite": [
+        1
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "The Hacker News, Coinbase’s statements and the trackers’ estimates",
+      "url": "https://thehackernews.com/2026/12/hackers-exploit-coinbase-deposit.html"
+    },
+    {
+      "title": "Security Affairs, quotes from Coinbase’s two posts",
+      "url": "https://securityaffairs.com/206468/cyber-crime/attackers-exploit-coinbase-software-flaw-to-steal-85-million.html"
+    },
+    {
+      "title": "Altcoin Reporter, times of the posts and tracker reports",
+      "url": "https://altcoinreporter.com/coinbase-deposit-bug-exploit-corporate-cash-customer-funds-safe/"
+    },
+    {
+      "title": "Altcoin Reporter, Salus says some funds were frozen at Bybit",
+      "url": "https://altcoinreporter.com/salus-bybit-freeze-coinbase-exploit-usdc/"
+    },
+    {
+      "title": "Coinbase, official support numbers and what it will never ask",
+      "url": "https://help.coinbase.com/en/coinbase/managing-my-account/other/coinbase-support-phone-number"
+    },
+    {
+      "title": "Coinbase, support scams and locking your account",
+      "url": "https://help.coinbase.com/en/coinbase/privacy-and-security/avoid-scams/tech-support-scams"
+    },
+    {
+      "title": "Altcoin Reporter, Coinbase’s notice about the Au10tix breach",
+      "url": "https://altcoinreporter.com/coinbase-au10tix-security-incident-customer-data-drops-id-vendor/"
+    },
+    {
+      "title": "CISA, Known Exploited Vulnerabilities catalog",
+      "url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json"
+    }
+  ]
+}

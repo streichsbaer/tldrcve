@@ -40,7 +40,7 @@ INCIDENT_CHECKS = [
     ("confirmed", {"yes": "Confirmed on the record", "part": "Confirmed only by unnamed sources", "no": "Not confirmed"}),
     ("taken", {"yes": "Data, money or secrets taken", "part": "Data exposed; what was taken is unclear", "no": "Nothing reported taken",
                "possible": "Data exposure possible, theft unconfirmed"}),
-    ("reach", {"yes": "Reached other organisations or the public", "part": "May have reached others", "no": "Limited to one organisation",
+    ("reach", {"yes": "Reached other organisations or the public", "part": "May have reached others", "no": "No other organisations reported affected",
                "unknown": "Further impact unknown"}),
     ("entry", {"yes": "How they got in is known", "part": "Entry point named, details missing", "no": "How they got in is unknown",
                "reported": "Reported entry point remains unconfirmed"}),
