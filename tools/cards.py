@@ -80,6 +80,7 @@ INCIDENT_TYPES = {
     "turntag": "Controller tampering",
     "userway-widget": "Supply chain attack",
     "vimms-lair": "Malicious downloads",
+    "vodafone-uk-breach": "Customer data breach",
     "voya-financial": "Personal data breach",
     "yotpo-breach": "Third-party data breach",
 }
