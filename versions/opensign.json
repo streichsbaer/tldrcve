@@ -1,0 +1,41 @@
+{
+  "id": "opensign",
+  "name": "OpenSign",
+  "about": "A free tool for signing documents online. Version 3.3.3 still creates accounts for signers with their email address as the password. Keep your server off the public internet until there’s a fix and you’ve replaced the old passwords.",
+  "feed": "github:OpenSignLabs/OpenSign:major",
+  "latest_from": [
+    "https://github.com/OpenSignLabs/OpenSign/releases"
+  ],
+  "filter": "opensign",
+  "checked": "2026-12-28",
+  "lines": [
+    {
+      "line": "3.x",
+      "key": "3",
+      "latest": "3.3.3",
+      "released": "2026-12-21"
+    }
+  ],
+  "unfixed": [
+    {
+      "line": "3.x",
+      "keys": [
+        "3"
+      ],
+      "pages": [
+        "opensign"
+      ],
+      "note": "3.3.3 is the newest release and is still affected. OpenSign hasn’t announced a fix."
+    }
+  ],
+  "sources": [
+    {
+      "title": "OpenSign releases",
+      "url": "https://github.com/OpenSignLabs/OpenSign/releases"
+    },
+    {
+      "title": "CVE record, CVE-2026-160414",
+      "url": "https://www.cve.org/CVERecord?id=CVE-2026-160414"
+    }
+  ]
+}

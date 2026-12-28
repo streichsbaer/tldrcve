@@ -1,0 +1,216 @@
+{
+  "slug": "rogers-breach",
+  "kind": "incident",
+  "name": "Rogers breach",
+  "product": "Internet and TV",
+  "orgs": [
+    {
+      "name": "Rogers Communications",
+      "url": "https://about.rogers.com/"
+    }
+  ],
+  "aliases": [
+    "rogers",
+    "rogers communications",
+    "rogers internet",
+    "rogers tv",
+    "rogers canada"
+  ],
+  "cves": [],
+  "disclosed": "2026-12-26",
+  "updated": "2026-12-28",
+  "recheck": "2027-01-04",
+  "verdict": "if",
+  "changes": [
+    {
+      "date": "2026-12-28",
+      "text": "Published."
+    }
+  ],
+  "tile_line": "Contact details and account numbers may have been seen.",
+  "tldr": "Someone got into a Rogers system with internet and TV customers’ contact details and account numbers, in three Canadian provinces. Rogers says passwords and payment details weren’t in it. Be wary of calls and messages that claim to be from Rogers.",
+  "summary": "The system was used by staff serving customers in Ontario, New Brunswick, and Newfoundland and Labrador, both homes and businesses. Rogers found the break-in on 20 Dec 2026 and began emailing customers on 26 Dec. It hasn’t said how many people are affected or whether anything was copied.",
+  "status": {
+    "exploit": "none",
+    "attacks": "seen",
+    "kev": null,
+    "scare": 2.3
+  },
+  "status_cite": {
+    "exploit": [
+      1
+    ],
+    "attacks": [
+      1,
+      2
+    ],
+    "kev": [
+      8
+    ]
+  },
+  "incident": {
+    "checks": {
+      "confirmed": {
+        "state": "yes",
+        "cite": [
+          1,
+          2
+        ]
+      },
+      "taken": {
+        "state": "possible",
+        "cite": [
+          1,
+          2,
+          3
+        ]
+      },
+      "reach": {
+        "state": "part",
+        "cite": [
+          1,
+          2
+        ]
+      },
+      "entry": {
+        "state": "no",
+        "cite": [
+          1,
+          3
+        ]
+      },
+      "contained": {
+        "state": "reported",
+        "cite": [
+          1,
+          2
+        ]
+      }
+    }
+  },
+  "root_cause": {
+    "tags": [
+      "unknown"
+    ],
+    "text": "Rogers hasn’t said how the intruder got into the system or for how long. SecurityWeek reports that Rogers doesn’t know yet whether this is connected to a breach in March 2026, which exposed contact and account details of Rogers and Fido customers.",
+    "cite": [
+      2,
+      3
+    ]
+  },
+  "timeline": [
+    {
+      "date": "2026-12-20",
+      "who": "record",
+      "text": "Rogers found the break-in through its own monitoring, according to a spokesperson. It says it secured the system immediately and told the police.",
+      "cite": [
+        1
+      ]
+    },
+    {
+      "date": "2026-12-26",
+      "who": "record",
+      "text": "Rogers began emailing customers. The email lists names, addresses, email addresses, phone numbers and Rogers account numbers. It says financial information, dates of birth and passwords weren’t exposed.",
+      "cite": [
+        1,
+        2
+      ]
+    }
+  ],
+  "affected": [
+    {
+      "label": "You have or had Rogers internet or TV in one of three provinces",
+      "text": "They are Ontario, New Brunswick, and Newfoundland and Labrador. Both home and business customers are included. Rogers says it’s contacting anyone who may be affected, so look for an email with the subject “Important information about your Rogers account”, also in your spam folder. No email doesn’t mean you’re in the clear, because Rogers is still investigating. To check that an email is real, sign in to MyRogers yourself or contact Rogers, and don’t use links in the message. Rogers hasn’t said whether former customers are included, so be careful if you used to be one.",
+      "cite": [
+        1,
+        2,
+        3
+      ]
+    }
+  ],
+  "do": [
+    {
+      "label": "Don’t trust a caller just because they know your account number",
+      "text": "Someone could use your name, address and account number to sound like Rogers, for example with a better deal on your plan. Hang up and contact Rogers through MyRogers or the number on your bill. Rogers says it will never contact you to ask for personal information, including passwords and sign-in codes.",
+      "cite": [
+        2,
+        4
+      ]
+    },
+    {
+      "label": "Don’t click links in unexpected messages",
+      "text": "This includes messages about this breach, a refund or a problem with your bill. Rogers advises against giving out passwords, payment details or other sensitive information when someone contacts you out of the blue.",
+      "cite": [
+        1,
+        2,
+        7
+      ]
+    },
+    {
+      "label": "Watch your Rogers account",
+      "text": "If you see changes you didn’t make, we’d contact Rogers straight away. If your phone is with Rogers too, we’d do the same if it suddenly loses service for no clear reason. Criminals sometimes use personal details to move a phone number to their own SIM card. Rogers hasn’t reported this happening here.",
+      "cite": [
+        5
+      ]
+    },
+    {
+      "label": "You don’t need a new password because of this",
+      "text": "Rogers says passwords weren’t in the system. If you use your Rogers password anywhere else, we’d still change it, and turn on two-step sign-in where you can.",
+      "cite": [
+        1,
+        2
+      ]
+    },
+    {
+      "label": "If you gave someone details or money",
+      "text": "If you sent money or shared bank or card details, we’d call your bank first. If you shared a Rogers password or sign-in code, we’d contact Rogers straight away and change the password. Then report it to your local police and the Canadian Anti-Fraud Centre.",
+      "cite": [
+        6
+      ]
+    },
+    {
+      "label": "What we don’t know",
+      "text": "Rogers hasn’t said how many customers are affected, whether data was copied, or how the intruder got in. We found no reports of the data being used or offered for sale by 28 Dec 2026. We’d rate this higher if that changed, or if more sensitive data turned out to be involved.",
+      "cite": [
+        1,
+        2,
+        3
+      ]
+    }
+  ],
+  "versions_skip": "Customer details were in a Rogers system. Customers have no software to patch.",
+  "sources": [
+    {
+      "title": "The Canadian Press via Barrie 360, 26 Dec, statement from Rogers",
+      "url": "https://barrie360.com/rogers-cyber-security-customer-data/"
+    },
+    {
+      "title": "iPhone in Canada, 26 Dec, full text of the email to customers",
+      "url": "https://www.iphoneincanada.ca/2026/12/26/rogers-data-breach-internet-tv-customers-december-2026/"
+    },
+    {
+      "title": "SecurityWeek, homes and businesses affected, open questions and the March breach",
+      "url": "https://www.securityweek.com/canadian-telecom-giant-rogers-discloses-second-data-breach-of-2026/"
+    },
+    {
+      "title": "CTV News, what someone could do with an account number",
+      "url": "https://www.ctvnews.ca/sci-tech/article/rogers-warns-customers-of-cyberattack-what-could-hackers-do-with-your-account-number/"
+    },
+    {
+      "title": "Rogers, how to spot fraud, including SIM swaps",
+      "url": "https://www.rogers.com/support/cyber-security/fraud-scams"
+    },
+    {
+      "title": "Canadian Anti-Fraud Centre, how to report fraud",
+      "url": "https://antifraudcentre-centreantifraude.ca/report-signalez-eng.htm"
+    },
+    {
+      "title": "CTV News, 26 Dec, Rogers statement and advice from a security expert",
+      "url": "https://www.ctvnews.ca/canada/article/what-to-know-after-rogers-reports-recent-cybersecurity-incident/"
+    },
+    {
+      "title": "CISA, Known Exploited Vulnerabilities catalog",
+      "url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json"
+    }
+  ]
+}

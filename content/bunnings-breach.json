@@ -1,0 +1,226 @@
+{
+  "slug": "bunnings-breach",
+  "kind": "incident",
+  "name": "Bunnings breach",
+  "product": "Online shopping",
+  "orgs": [
+    {
+      "name": "Bunnings",
+      "url": "https://www.bunnings.com.au/"
+    },
+    {
+      "name": "Wesfarmers",
+      "url": "https://www.wesfarmers.com.au/"
+    }
+  ],
+  "aliases": [
+    "bunnings",
+    "bunnings warehouse",
+    "bunnings marketplace",
+    "powerpass",
+    "wesfarmers",
+    "flybuys"
+  ],
+  "cves": [],
+  "disclosed": "2026-12-10",
+  "news": "2026-12-27",
+  "updated": "2026-12-28",
+  "recheck": "2027-01-04",
+  "verdict": "if",
+  "changes": [
+    {
+      "date": "2026-12-28",
+      "text": "Published."
+    }
+  ],
+  "tile_line": "All online shoppers warned about their personal details.",
+  "tldr": "Bunnings has warned everyone who shopped online with it that an intruder may have seen their contact details, addresses and orders. It found no evidence that passwords or card details were accessed. Don’t trust a message just because it mentions an order.",
+  "summary": "Bunnings first counted about 70,000 customers and suppliers, then found that systems handling online orders in Australia and New Zealand had been accessed too. Some people who got the latest email had been told earlier in December that they weren’t affected. Bunnings can’t say how many people are.",
+  "status": {
+    "exploit": "none",
+    "attacks": "seen",
+    "kev": null,
+    "scare": 2.7
+  },
+  "status_cite": {
+    "exploit": [
+      1
+    ],
+    "attacks": [
+      1,
+      2
+    ],
+    "kev": [
+      8
+    ]
+  },
+  "incident": {
+    "checks": {
+      "confirmed": {
+        "state": "yes",
+        "cite": [
+          1,
+          2
+        ]
+      },
+      "taken": {
+        "state": "part",
+        "cite": [
+          1,
+          2
+        ]
+      },
+      "reach": {
+        "state": "yes",
+        "cite": [
+          1,
+          2
+        ]
+      },
+      "entry": {
+        "state": "no",
+        "cite": [
+          1
+        ]
+      },
+      "contained": {
+        "state": "reported",
+        "cite": [
+          1,
+          2
+        ]
+      }
+    }
+  },
+  "root_cause": {
+    "tags": [
+      "unknown"
+    ],
+    "text": "Bunnings says it knows how its systems were accessed and has taken steps to fix that, but it hasn’t said what the problem was. It says the two sets of systems were different, and that the same root cause appears to link them.",
+    "cite": [
+      1
+    ]
+  },
+  "timeline": [
+    {
+      "date": "2026-12-09",
+      "who": "record",
+      "text": "Bunnings found the first break-in. According to Bunnings the next day, names, email addresses and some phone numbers of about 70,000 customers and suppliers had been accessed. One ABC News report also lists addresses for this first break-in, but the Bunnings statements we could read first mention them on 14 Dec, for its order systems.",
+      "cite": [
+        2,
+        3,
+        9
+      ]
+    },
+    {
+      "date": "2026-12-14",
+      "who": "record",
+      "text": "Bunnings said the systems that handle online orders in Australia and New Zealand had been accessed too. That added addresses and order information.",
+      "cite": [
+        1
+      ]
+    },
+    {
+      "date": "2026-12-26",
+      "who": "record",
+      "text": "Over two days, Bunnings emailed everyone who has shopped online with it. It said it can’t confirm whether more customers were affected, and added Flybuys numbers to the list of details that may have been seen.",
+      "cite": [
+        2
+      ]
+    }
+  ],
+  "affected": [
+    {
+      "label": "Bunnings has your contact details",
+      "text": "If you’ve ever shopped online with Bunnings, in Australia or New Zealand, treat your details as exposed to be safe. That covers its websites, its apps and Bunnings Marketplace, even if Bunnings told you earlier in December that you weren’t affected. The first break-in involved website accounts, the Retail and PowerPass apps and some supplier systems, so trade customers and suppliers can be affected without ever ordering online. Bunnings hasn’t said that people who only shop in stores without an account are affected.",
+      "cite": [
+        1,
+        2,
+        3
+      ]
+    }
+  ],
+  "do": [
+    {
+      "label": "Don’t trust a message just because it mentions your order",
+      "text": "A scammer could know your name, address and what you bought. Be careful with messages about a delivery problem, a refund or a payment, whether they claim to be from Bunnings, a courier, Flybuys or your bank. Don’t use the links. Open the app or type the web address yourself.",
+      "cite": [
+        1,
+        2
+      ]
+    },
+    {
+      "label": "Check your Flybuys account",
+      "text": "Flybuys numbers may have been seen, but Bunnings hasn’t mentioned Flybuys passwords. Look for points you didn’t spend. According to The Bushletter, Flybuys says it never asks for passwords or personal details by email or text, and that points stolen through scams can’t be given back.",
+      "cite": [
+        2,
+        4
+      ]
+    },
+    {
+      "label": "Your password doesn’t seem to be affected",
+      "text": "Bunnings says it found no evidence that passwords, dates of birth or card details were accessed. If you use your Bunnings password anywhere else, we’d still change it. Change it straight away if you typed it into a site you reached from a suspicious message. Bunnings recommends two-step sign-in for your email, bank and shopping accounts.",
+      "cite": [
+        2,
+        3
+      ]
+    },
+    {
+      "label": "Where to get help",
+      "text": "Read updates at `bunnings.com.au/data-breach`, or write to databreach@bunnings.com.au. IDCARE offers free help if your details are misused, on 1800 595 160 in Australia or 0800 121 068 in New Zealand. If you’ve sent money or shared bank details, we’d call your bank first.",
+      "cite": [
+        1,
+        3,
+        5
+      ]
+    },
+    {
+      "label": "What we don’t know",
+      "text": "Bunnings hasn’t said how many people are affected, how the intruder got in or whether data was copied. A researcher told ABC News that working out which records were read can take a long time and may not always be possible. We found no reports of the data being used or offered for sale by 28 Dec 2026. We’d rate this higher if that changed.",
+      "cite": [
+        2,
+        6,
+        7
+      ]
+    }
+  ],
+  "versions_skip": "Customer details were in Bunnings’ own systems. Shoppers have no software to patch.",
+  "sources": [
+    {
+      "title": "Wesfarmers and Bunnings, 14 Dec stock exchange filing (PDF)",
+      "url": "https://announcements.asx.com.au/asxpdf/20261214/pdf/077tgskq4ffnhr.pdf"
+    },
+    {
+      "title": "ABC News, 27 Dec, the email to all online customers",
+      "url": "https://www.abc.net.au/news/2026-12-27/bunnings-data-breach-could-be-larger-than-first-thought-emails/107538944"
+    },
+    {
+      "title": "Sulat, 14 Dec, both Bunnings notices, New Zealand customers and advice",
+      "url": "https://news.sulat.com/2026/12/14/bunnings-further-access/"
+    },
+    {
+      "title": "The Bushletter, the latest emails and advice from Flybuys",
+      "url": "https://www.bushletter.com/bunnings-warns-all-online-shoppers-their-data-may-have-been-accessed/"
+    },
+    {
+      "title": "IDCARE, contact details in Australia",
+      "url": "https://www.idcare.org/contact/get-help"
+    },
+    {
+      "title": "ABC News, 28 Dec, why the full number may take a long time",
+      "url": "https://www.abc.net.au/news/2026-12-28/experts-left-unsurprised-by-bunnings-cyber-attack-update/107540342"
+    },
+    {
+      "title": "iTnews, more systems affected than first thought",
+      "url": "https://www.itnews.com.au/news/bunnings-hack-hit-more-systems-in-ecommerce-stack-631099"
+    },
+    {
+      "title": "CISA, Known Exploited Vulnerabilities catalog",
+      "url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json"
+    },
+    {
+      "title": "ABC News, 27 Dec, a different list of details for the first break-in",
+      "url": "https://www.abc.net.au/news/2026-12-27/bunnings-facial-recognition-privacy-commissioner-cybersecurity/107529558"
+    }
+  ]
+}
