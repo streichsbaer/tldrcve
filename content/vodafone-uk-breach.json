@@ -1,0 +1,236 @@
+{
+  "slug": "vodafone-uk-breach",
+  "kind": "incident",
+  "name": "Vodafone UK breach",
+  "product": "Vodafone UK",
+  "orgs": [
+    {
+      "name": "Vodafone UK",
+      "url": "https://www.vodafone.co.uk/"
+    }
+  ],
+  "aliases": [
+    "vodafone",
+    "vodafone uk",
+    "vodafone hack",
+    "vodafone data breach",
+    "vodafone cyber attack",
+    "vodafonethree"
+  ],
+  "cves": [],
+  "disclosed": "2026-12-27",
+  "updated": "2026-12-28",
+  "recheck": "2027-01-02",
+  "verdict": "if",
+  "changes": [
+    {
+      "date": "2026-12-28",
+      "text": "Published."
+    }
+  ],
+  "tile_line": "An intruder may have seen some customers’ bank details.",
+  "tldr": "An intruder accessed some Vodafone UK customers’ information, which may include contact details, bank account numbers and partial card details. Fewer than 25,000 are affected. Check your bank account, and be wary of callers who know your details.",
+  "summary": "Vodafone found the intrusion on 22 Dec 2026 and says it told affected customers directly, with emails reported on 27 Dec. What was accessed varies by customer, but a notice sent to customers says PINs, passwords and online banking logins weren’t included. Vodafone hasn’t said how the intruder got in or whether data was copied.",
+  "status": {
+    "exploit": "none",
+    "attacks": "seen",
+    "kev": null,
+    "scare": 2.6
+  },
+  "status_cite": {
+    "exploit": [
+      1
+    ],
+    "attacks": [
+      1,
+      2
+    ],
+    "kev": [
+      10
+    ]
+  },
+  "versions_skip": "The intruder got into Vodafone’s own systems. Customers have no software to patch.",
+  "incident": {
+    "checks": {
+      "confirmed": {
+        "state": "yes",
+        "cite": [
+          1,
+          2
+        ]
+      },
+      "taken": {
+        "state": "part",
+        "cite": [
+          1,
+          2
+        ]
+      },
+      "reach": {
+        "state": "yes",
+        "cite": [
+          1,
+          2
+        ]
+      },
+      "entry": {
+        "state": "no",
+        "cite": [
+          1
+        ]
+      },
+      "contained": {
+        "state": "unknown",
+        "cite": [
+          1,
+          2
+        ]
+      }
+    }
+  },
+  "root_cause": {
+    "tags": [
+      "unknown"
+    ],
+    "text": "Vodafone says someone got into “limited parts” of its digital systems. It hasn’t said how, which systems they were or when the access began. It took the affected systems offline and says it has seen no further suspicious activity, but it hasn’t said outright that the intruder is shut out.",
+    "cite": [
+      1,
+      2
+    ]
+  },
+  "timeline": [
+    {
+      "date": "2026-12-22",
+      "who": "record",
+      "text": "Vodafone found the unauthorised access and took the affected systems offline.",
+      "cite": [
+        1,
+        2
+      ]
+    },
+    {
+      "date": "2026-12-27",
+      "who": "record",
+      "text": "Vodafone confirmed the breach publicly. It told BleepingComputer that fewer than 25,000 customers were affected. It said it had told them directly and notified UK authorities, including the data protection regulator, the Information Commissioner’s Office. It said its communication services weren’t affected.",
+      "cite": [
+        1,
+        2
+      ]
+    },
+    {
+      "date": "2026-12-27",
+      "who": "press",
+      "text": "The Evening Standard reported that customers were told by email that day, five days after Vodafone found the intrusion.",
+      "cite": [
+        2
+      ]
+    }
+  ],
+  "affected": [
+    {
+      "label": "Vodafone has confirmed you were affected",
+      "text": "Being a customer doesn’t mean you were affected. Vodafone says it has contacted everyone who was, so look for an email from around 27 Dec 2026, including in your spam folder. To check that it’s real, or if you aren’t sure, contact Vodafone yourself and don’t use the links in it. The statements we read don’t say whether former customers or people on Three, VOXI or Talkmobile are included.",
+      "cite": [
+        1,
+        2,
+        9
+      ]
+    }
+  ],
+  "do": [
+    {
+      "label": "Check your bank account",
+      "text": "Look for payments and Direct Debits you don’t recognise, and keep checking over the coming months. If you find one, contact your bank straight away. You can cancel a Direct Debit through your bank. Ask it about a refund under the Direct Debit Guarantee too. We’d also turn on payment alerts if your bank offers them.",
+      "cite": [
+        6,
+        8
+      ]
+    },
+    {
+      "label": "Don’t trust a caller just because they know your details",
+      "text": "A scammer could use your account number, sort code or a recent phone purchase to sound like Vodafone or your bank. Hang up. Call your bank on the number on your card, or on 159 if your bank takes part. Call Vodafone on 0333 304 0191 (191 is free from a Vodafone mobile). Never share a password, PIN or one-time code with someone who contacted you.",
+      "cite": [
+        1,
+        3,
+        4,
+        5,
+        6,
+        7
+      ]
+    },
+    {
+      "label": "If you can’t get into your Vodafone account",
+      "text": "The Sun says some customers reported trouble signing in and changed PINs. Vodafone hasn’t explained this in the statements we read, and the notice says PINs weren’t accessed. If it happens to you, or you see changes you didn’t make, call Vodafone on 0333 304 0191.",
+      "cite": [
+        3,
+        6
+      ]
+    },
+    {
+      "label": "If you already shared details or paid someone",
+      "text": "Call your bank straight away. If you lost money, also report it to Report Fraud, or call the police on 101 in Scotland. If you shared security details for your Vodafone account, tell Vodafone and change them. If you use the same password anywhere else, change it there too.",
+      "cite": [
+        4,
+        9
+      ]
+    },
+    {
+      "label": "Report scam messages",
+      "text": "Forward suspicious texts to 7726, which is free, and suspicious emails to `report@phishing.gov.uk`. If an email claims to be from Vodafone, you can also forward it to `phishing@vodafone.co.uk`. Criminals also target people who weren’t affected by a breach, so stay alert even if Vodafone hasn’t contacted you.",
+      "cite": [
+        4,
+        5,
+        9
+      ]
+    },
+    {
+      "label": "What could change",
+      "text": "Vodafone could still say how the intruder got in, whether data was copied and whether other brands were involved. We’d rate this higher if the data turns up online or many more people are affected.",
+      "cite": [
+        1
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "BleepingComputer, Vodafone’s statement, the number affected and the customer notice",
+      "url": "https://www.bleepingcomputer.com/news/security/vodafone-data-breach-exposes-banking-details-of-some-uk-customers/"
+    },
+    {
+      "title": "Evening Standard on Yahoo, Vodafone’s full statement and when customers were told",
+      "url": "https://uk.news.yahoo.com/vodafone-data-breach-mobile-phone-160614342.html"
+    },
+    {
+      "title": "The Sun, wording of the customer email and reports of changed PINs",
+      "url": "https://www.thesun.co.uk/money/41526073/vodafone-cyber-attack-customer-data-stolen/"
+    },
+    {
+      "title": "Vodafone, how to spot and report scam messages",
+      "url": "https://www.vodafone.co.uk/privacy/protecting-you/phishing"
+    },
+    {
+      "title": "Vodafone, suspicious calls and texts",
+      "url": "https://www.vodafone.co.uk/privacy/protecting-you/nuisance-calls-and-texts"
+    },
+    {
+      "title": "Vodafone, what to do if someone gets into your account",
+      "url": "https://www.vodafone.co.uk/help/account/i-think-ive-been-a-victim-of-fraud"
+    },
+    {
+      "title": "Stop Scams UK, how the 159 number reaches your bank",
+      "url": "https://stopscamsuk.org.uk/our-programmes/159-phone-number/"
+    },
+    {
+      "title": "Direct Debit Guarantee, refunds and cancelling",
+      "url": "https://www.directdebit.co.uk/direct-debit-guarantee/"
+    },
+    {
+      "title": "National Cyber Security Centre, scams after a data breach",
+      "url": "https://www.ncsc.gov.uk/guidance/data-breaches"
+    },
+    {
+      "title": "CISA, Known Exploited Vulnerabilities catalog",
+      "url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json"
+    }
+  ]
+}
