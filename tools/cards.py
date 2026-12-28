@@ -53,6 +53,7 @@ INCIDENT_TYPES = {
     "ghostbroker": "Mobile malware",
     "hmrc-breach": "Customer data breach",
     "hostelworld-breach": "Booking data breach",
+    "india-bank-attacks": "Cyber incidents at banks",
     "ivanti-itsm-breach": "Customer credential theft",
     "keenadu-android": "Supply chain attack",
     "keychron-downloads": "Download risk reported",

@@ -1,0 +1,399 @@
+{
+  "slug": "india-bank-attacks",
+  "kind": "incident",
+  "name": "India bank attacks",
+  "product": "Banks in India",
+  "orgs": [
+    {
+      "name": "Bank of India",
+      "url": "https://bankofindia.bank.in/"
+    },
+    {
+      "name": "Saraswat Bank",
+      "url": "https://www.saraswat.bank.in/"
+    },
+    {
+      "name": "CSB Bank",
+      "url": "https://www.csb.bank.in/"
+    },
+    {
+      "name": "Bank of Maharashtra",
+      "url": "https://www.bankofmaharashtra.bank.in/"
+    }
+  ],
+  "aliases": [
+    "indian banks",
+    "india banks",
+    "bank of india",
+    "boi",
+    "saraswat bank",
+    "csb bank",
+    "bank of maharashtra",
+    "mahapay",
+    "axis bank",
+    "kotak mahindra bank",
+    "karur vysya bank",
+    "kvb",
+    "punjab & sind bank",
+    "indian bank",
+    "omni neo",
+    "sbi"
+  ],
+  "cves": [],
+  "disclosed": "2026-12-14",
+  "news": "2026-12-24",
+  "updated": "2026-12-28",
+  "recheck": "2026-12-29",
+  "verdict": "if",
+  "changes": [
+    {
+      "date": "2026-12-28",
+      "text": "Published."
+    }
+  ],
+  "tile_line": "Unauthorised payments at two of the nine banks affected.",
+  "tldr": "Nine Indian banks reported cyber incidents from 14 to 27 Dec 2026, with no evidence of a single attack. Money was taken at Bank of Maharashtra, and CSB Bank found unauthorised payments. Check your account and quickly report any payment you don’t recognise.",
+  "summary": "Bank of India suspects a few customers’ logins were stolen, and paused online transfers. Saraswat Bank took its apps, internet banking and website offline. Some of the nine reported only an attempt, and no bank has said how any attacker got in.",
+  "status": {
+    "exploit": "none",
+    "attacks": "seen",
+    "kev": null,
+    "scare": 2.7
+  },
+  "status_cite": {
+    "exploit": [
+      1,
+      7
+    ],
+    "attacks": [
+      7,
+      9
+    ],
+    "kev": [
+      20
+    ]
+  },
+  "versions_skip": "The incidents affected the banks’ own systems. Customers have no software to patch.",
+  "incident": {
+    "checks": {
+      "confirmed": {
+        "state": "yes",
+        "cite": [
+          1,
+          5,
+          7,
+          8
+        ]
+      },
+      "taken": {
+        "state": "yes",
+        "cite": [
+          9,
+          7
+        ]
+      },
+      "reach": {
+        "state": "yes",
+        "cite": [
+          9,
+          7,
+          1
+        ]
+      },
+      "entry": {
+        "state": "no",
+        "cite": [
+          1,
+          5,
+          7
+        ]
+      },
+      "contained": {
+        "state": "unknown",
+        "cite": [
+          1,
+          5
+        ]
+      }
+    }
+  },
+  "root_cause": {
+    "tags": [
+      "unknown"
+    ],
+    "text": "No bank has explained how an attacker got in. Bank of India says the attempt was in the “transaction flow” of its online banking, but not how the logins might have been stolen. Police allege that the Bank of Maharashtra thieves compromised the internal systems that approve payments. Outlook Money says no evidence links all the incidents to one coordinated attack.",
+    "cite": [
+      1,
+      3,
+      9,
+      16
+    ]
+  },
+  "timeline": [
+    {
+      "date": "2026-12-14",
+      "who": "record",
+      "text": "Kotak Mahindra Bank said it had found suspicious activity in parts of its cloud systems. It paused internet banking, its apps and UPI payments, then restored them. It said it had found no customer data compromise or financial loss.",
+      "cite": [
+        11
+      ]
+    },
+    {
+      "date": "2026-12-19",
+      "who": "record",
+      "text": "Bank of Maharashtra disclosed a cyber security incident. Police say ₹92.54 crore (925.4 million rupees) was taken from institutional accounts between 14 and 17 Dec, and arrested a couple on 27 Dec.",
+      "cite": [
+        8,
+        9
+      ]
+    },
+    {
+      "date": "2026-12-21",
+      "who": "record",
+      "text": "Bank of India reported attempts to get into the mobile app of its Ugandan subsidiary, two days after reporting the same about its app in Kenya. It suspended both.",
+      "cite": [
+        21,
+        22
+      ]
+    },
+    {
+      "date": "2026-12-22",
+      "who": "record",
+      "text": "Punjab & Sind Bank reported an attempted incident. It said it had found no financial loss to the bank or its customers so far.",
+      "cite": [
+        12
+      ]
+    },
+    {
+      "date": "2026-12-23",
+      "who": "record",
+      "text": "Indian Bank said its internet banking was back. It had switched it off after a flood of malicious automated traffic. Its mobile app kept working.",
+      "cite": [
+        14
+      ]
+    },
+    {
+      "date": "2026-12-24",
+      "who": "record",
+      "text": "CSB Bank reported unauthorised transactions in some customer accounts. It said the services it had paused were back.",
+      "cite": [
+        7
+      ]
+    },
+    {
+      "date": "2026-12-24",
+      "who": "record",
+      "text": "Bank of India said it suspected that a few customers’ logins had been compromised. It paused transfers and new payees in internet and mobile banking.",
+      "cite": [
+        1
+      ]
+    },
+    {
+      "date": "2026-12-26",
+      "who": "record",
+      "text": "Karur Vysya Bank said it had blocked a few suspicious internet addresses and briefly paused its DLite app, which was working again.",
+      "cite": [
+        13
+      ]
+    },
+    {
+      "date": "2026-12-27",
+      "who": "record",
+      "text": "Saraswat Bank put its mobile and internet banking and its website on hold, and said no customer account was affected.",
+      "cite": [
+        5
+      ]
+    },
+    {
+      "date": "2026-12-27",
+      "who": "record",
+      "text": "Axis Bank reported an incident. It said digital banking and payments were working without interruption.",
+      "cite": [
+        15
+      ]
+    }
+  ],
+  "affected": [
+    {
+      "label": "You have an account at one of the nine banks",
+      "text": "They are Axis Bank, Bank of India, Bank of Maharashtra, CSB Bank, Indian Bank, Karur Vysya Bank, Kotak Mahindra Bank, Punjab & Sind Bank and Saraswat Bank. Being a customer doesn’t mean your money or login was touched. Bank of India speaks of “a few customers” and CSB Bank of “certain customer accounts”, but neither gives a number. Indian Bank is the name of one bank, not a term for all of them. Some lists add State Bank of India, but its data leak dates from October.",
+      "cite": [
+        1,
+        7,
+        11,
+        8,
+        12,
+        13,
+        14,
+        5,
+        15,
+        19
+      ]
+    }
+  ],
+  "do": [
+    {
+      "label": "Check your account for payments you didn’t make",
+      "text": "Look at your recent transactions and your list of saved payees. If your bank’s app or website is down, use an ATM, a branch or the number on your card. We’d keep checking for a few weeks, and make sure text alerts for payments are switched on.",
+      "cite": [
+        17
+      ]
+    },
+    {
+      "label": "Report a payment you don’t recognise straight away",
+      "text": "Tell your bank and get a complaint number. Also call the national cybercrime helpline on 1930, or use the National Cyber Crime Reporting Portal, without waiting for the bank to reply. For payments made up to 31 Dec 2026, a commercial bank must cover the full loss if it was at fault. If neither of you was, you’re covered in full when you report within three working days of the bank’s alert. These rules are for commercial banks. Saraswat is a co-operative bank, so ask it which rules apply.",
+      "cite": [
+        17,
+        18,
+        6
+      ]
+    },
+    {
+      "label": "Ignore anyone offering to unlock your account",
+      "text": "Outages and news like this are useful to scammers. Bank of India says never to share a one-time code, PIN or password with anyone. Don’t follow links in messages about restoring your service or getting a refund. Open the app you already have, or call the number on your card.",
+      "cite": [
+        2
+      ]
+    },
+    {
+      "label": "Know that the deadline changes on 1 Jan 2027",
+      "text": "For payments made from that date, if neither you nor the bank was at fault, you have five calendar days from the payment itself, not from the alert. A security breach at the bank counts as the bank’s fault, and then you’re covered even if you report later. Under both sets of rules a commercial bank has to prove that you were at fault. Sharing a PIN, password or one-time code can leave you with the loss. Report it even so. For payments made from 1 Jan 2027, a commercial bank may pay back part of a loss of up to ₹50,000 to a person who was tricked, once in their life, if they tell both the bank and 1930 or the portal within five calendar days of the payment.",
+      "cite": [
+        17,
+        18
+      ]
+    },
+    {
+      "label": "If you bank with Bank of India",
+      "text": "On 25 Dec 2026 the bank said transfers and new payees were still paused in internet and mobile banking, and that all other services were working normally. An earlier message to customers said QR payments were paused too. Some reports say everything is back, but we found no confirmation from the bank by 28 Dec. Check in the app or with your branch before you rely on it for salaries, rent or bills. The bank hasn’t told everyone to change their password, or said how the logins may have been stolen. We’d change yours from the official app or website, and anywhere else you use the same one.",
+      "cite": [
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "label": "If you bank with Saraswat Bank",
+      "text": "Its mobile and internet banking and its website went offline. Its chief executive told the Free Press Journal that the app should be back on 28 Dec. We hadn’t seen confirmation when we published. Its notice doesn’t mention UPI, cards or ATMs. If a payment was pending, check with the bank or the person you paid before you send it again.",
+      "cite": [
+        5,
+        6
+      ]
+    },
+    {
+      "label": "If you bank with CSB Bank",
+      "text": "This is the bank that says payments were made from some customers’ accounts without permission, so check your statement now even if everything works. It says it has taken steps to protect those customers, but not whether they’ve all been paid back, how many there are or how much was taken.",
+      "cite": [
+        7
+      ]
+    },
+    {
+      "label": "If you bank with Bank of Maharashtra",
+      "text": "The known thefts were from institutional accounts, through MahaPay, a payment platform for companies. The state’s rural roads scheme and the Indian cricket board say their money has been returned. If you run a corporate account, review who can create and approve payments, and check every payment since 14 Dec 2026.",
+      "cite": [
+        9,
+        10
+      ]
+    },
+    {
+      "label": "What could change",
+      "text": "The banks could still say how the attackers got in, how many customers lost money, or that some of the incidents are linked. We’d rate this higher if many more customers lost money or a shared cause turned up. We’ll check again by 29 Dec 2026.",
+      "cite": [
+        1,
+        5,
+        7
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "Bank of India, stock exchange filing, suspected stolen logins and paused transfers",
+      "url": "https://www.bseindia.com/xml-data/corpfiling/AttachLive/a8aa1535-fd51-4fc2-9651-989ffd36f43d.pdf"
+    },
+    {
+      "title": "Bank of India on X, notice that transfers and new payees were still paused",
+      "url": "https://x.com/BankofIndia_IN/status/2136378840133890509"
+    },
+    {
+      "title": "Mint, Bank of India’s message to customers and statement",
+      "url": "https://www.livemint.com/industry/banking/bank-of-india-suspends-fund-transfers-qr-payments-after-cyber-threat-which-services-are-affected-11798128011427.html"
+    },
+    {
+      "title": "Cyber Press, report that Bank of India’s services were restored",
+      "url": "https://cyberpress.org/bank-of-india-suspends-digital-banking-services/"
+    },
+    {
+      "title": "Saraswat Bank on X, digital channels on hold",
+      "url": "https://x.com/SaraswatBank/status/2137081784768901266"
+    },
+    {
+      "title": "Free Press Journal, interview with Saraswat Bank’s chief executive",
+      "url": "https://www.freepressjournal.in/mumbai/after-bank-of-maharashtra-saraswat-bank-faces-suspected-cyberattack-temporarily-suspends-mobile-and-internet-banking-services"
+    },
+    {
+      "title": "CSB Bank, stock exchange filing, unauthorised transactions",
+      "url": "https://nsearchives.nseindia.in/corporate/CSBBANK_24122026173012_BSENSEReg30Intimation24122026f.pdf"
+    },
+    {
+      "title": "Bank of Maharashtra, stock exchange filing",
+      "url": "https://nsearchives.nseindia.in/corporate/MAHABANK_19122026140726_LettertoSE_Cyber_breach_incident_19122026.pdf"
+    },
+    {
+      "title": "Outlook India, police account of the Bank of Maharashtra fraud and arrests",
+      "url": "https://www.outlookindia.com/national/pune-couple-arrested-in-rs-9254-crore-bank-of-maharashtra-cyber-fraud"
+    },
+    {
+      "title": "Daily Jagran, account holders say Bank of Maharashtra returned the money",
+      "url": "https://www.thedailyjagran.com/india/news/bank-of-maharashtra-cyber-fraud-full-amount-of-rs-92-cr-recovered-6-who-received-rs-10-cr-arrested-from-pune-10340741"
+    },
+    {
+      "title": "Kotak Mahindra Bank, statement filed with the stock exchanges",
+      "url": "https://nsearchives.nseindia.in/corporate/KMBLOMKAR_14122026202711_KMBLSecurityInstance14122026.pdf"
+    },
+    {
+      "title": "Punjab & Sind Bank, stock exchange filing",
+      "url": "https://www.bseindia.com/xml-data/corpfiling/AttachLive/2f6802ad-6f8d-4824-8110-aec42109217e.pdf"
+    },
+    {
+      "title": "Karur Vysya Bank, stock exchange filing",
+      "url": "https://nsearchives.nseindia.in/corporate/KARURVYSYA_26122026093701_NSE_BSE_DSC.pdf"
+    },
+    {
+      "title": "Social News XYZ, Indian Bank’s statement on bot traffic",
+      "url": "https://www.socialnews.xyz/2026/12/23/indian-bank-restores-internet-banking-services-after-bot-based-cyberattacks/"
+    },
+    {
+      "title": "Elets BFSI, Axis Bank’s stock exchange filing",
+      "url": "https://bfsi.eletsonline.com/axis-bank-saraswat-cyber-incident/"
+    },
+    {
+      "title": "Outlook Money, no evidence of a single attack",
+      "url": "https://www.outlookmoney.com/banking/cyberattacks-hit-sbi-bank-of-india-and-six-other-banks-is-your-bank-among-them"
+    },
+    {
+      "title": "Reserve Bank of India, refund rules for payments made until 31 Dec 2026",
+      "url": "https://www.rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13140"
+    },
+    {
+      "title": "Reserve Bank of India, refund rules for payments made from 1 Jan 2027",
+      "url": "https://rbi.org.in/scripts/notificationuser.aspx?Id=13543"
+    },
+    {
+      "title": "Business Standard, State Bank of India’s October data leak and the December incidents",
+      "url": "https://www.business-standard.com/industry/banking/rising-cyber-incidents-put-banks-digital-defences-under-scrutiny-126122700409_1.html"
+    },
+    {
+      "title": "CISA, Known Exploited Vulnerabilities catalog",
+      "url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json"
+    },
+    {
+      "title": "Bank of India, stock exchange filing, app in Uganda",
+      "url": "https://www.bseindia.com/xml-data/corpfiling/AttachLive/43cd1eb3-a186-4624-981b-6337f8541149.pdf"
+    },
+    {
+      "title": "Bank of India, stock exchange filing, app in Kenya",
+      "url": "https://www.bseindia.com/xml-data/corpfiling/AttachLive/55017517-3381-45f5-af9d-226936727a59.pdf"
+    }
+  ]
+}

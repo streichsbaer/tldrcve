@@ -1,0 +1,304 @@
+{
+  "slug": "claude-desktop",
+  "kind": "topic",
+  "name": "Claude Desktop",
+  "product": "Device check",
+  "aliases": [
+    "anthropic",
+    "claude desktop",
+    "umber finch",
+    "umber-finch",
+    "device check",
+    "device fingerprinting",
+    "telemetry",
+    "19.39161.4",
+    "19.39161.8",
+    "20.3155.1",
+    "20.3155.2"
+  ],
+  "cves": [],
+  "disclosed": "2026-12-24",
+  "updated": "2026-12-28",
+  "tile_line": "Device data went to Anthropic in an account test.",
+  "tldr": "Claude Desktop sent device data to Anthropic in a test on some signed-in accounts. An Anthropic employee says the test is off. You can check your app version, or use Claude in a browser to avoid the desktop check.",
+  "summary": "In a live Windows capture on 25 Dec 2026, Anthropic requested 26 checks and accepted 20 readable fields, an encrypted report and proof from a hardware key. The 136 fields reported by researchers came from a separate offline test with some dummy inputs.",
+  "status": {
+    "scare": 1.6
+  },
+  "change_if": "We’d move to Plan now if Anthropic announces a restart or independent evidence shows the check was still enabled after Osmani’s 27 Dec 2026 statement, and to Act now if new uploads are verified or reports contain chat text. We’d move to Relax if independent checks confirm the test is off and the code is gone from supported builds, and Anthropic explains what it collected and keeps.",
+  "audiences": [
+    {
+      "who": "Claude Desktop users",
+      "level": 1.6,
+      "text": "You can compare your version with the builds researchers checked. We found no way to tell whether your account was in the test.",
+      "cite": [
+        3,
+        6,
+        15
+      ]
+    },
+    {
+      "who": "People on managed computers",
+      "level": 1.8,
+      "text": "You can ask your IT team which build they installed and whether the browser is approved for your work. Anthropic lets IT manage which builds get deployed.",
+      "cite": [
+        20,
+        21
+      ]
+    },
+    {
+      "who": "Browser-only users",
+      "level": 0.3,
+      "text": "This check is part of the desktop app. If you’ve only used the website, there’s no desktop build to check.",
+      "cite": [
+        1,
+        6,
+        20
+      ]
+    }
+  ],
+  "claims": [
+    {
+      "claim": "The Umber Finch device check ran on some accounts",
+      "state": "confirmed",
+      "text": "LiteLoaderCC captured one upload on Windows 20.3155.1. The path they audited needed an installed build with the check, a sign-in with an eligible Anthropic account, and Anthropic’s server to enable it. Finding the file tells you what came with the app. It can’t tell you whether your account was selected. We found no confirmed upload from a Mac or Linux device.",
+      "cite": [
+        1,
+        2,
+        3,
+        5,
+        6
+      ]
+    },
+    {
+      "claim": "Anthropic received all 136 fields",
+      "state": "unconfirmed",
+      "text": "The offline test made 153 system queries, including checks for device identifiers, local usernames, security settings and network details. Those results show what the tested code could collect. The researchers didn’t publish a field-by-field list of what the live report sent, and its encrypted contents are unknown. The code they inspected counted key and mouse actions in Claude’s window without recording what was typed or where the mouse moved. The tested path showed no sign of reading chat text.",
+      "cite": [
+        1,
+        2
+      ]
+    },
+    {
+      "claim": "Anthropic turned the test off for everyone",
+      "state": "unconfirmed",
+      "text": "At 19:55 UTC on 27 Dec 2026, Anthropic’s Addy Osmani said the test was off. A Mac user posted at 01:10 UTC on 28 Dec 2026, saying it had run 50 minutes earlier. Their screenshot shows an assistant reporting a saved setting marked on, with a configuration timestamp of 00:06 UTC on 28 Dec 2026, about four hours after Osmani’s post. The screenshot shows no record of a run or upload. We couldn’t verify the shutdown for all accounts.",
+      "cite": [
+        3,
+        4,
+        12,
+        13
+      ]
+    },
+    {
+      "claim": "Build 19.39161.8 leaves out the device-check file",
+      "state": "confirmed",
+      "text": "JP Caparas of Sulat found the file in 20.3155.1 on Windows, macOS and Linux, and didn’t find it in the 19.39161.8 copies he checked on those systems. LiteLoaderCC also found it in Windows 19.39161.4. On 28 Dec 2026, the Mac and Windows update lists showed 19.39161.8. The Linux package lists showed 19.39161.8, 20.3155.1 and 20.3155.2. An update from Anthropic’s Linux repository may bring 20.3155.2, whose contents remain unverified. Sulat also got 20.3155.1 from the Windows download page. Anthropic says switching from Latest to Stable on Mac or Windows keeps your version until Stable has a newer one.",
+      "cite": [
+        2,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        16
+      ]
+    },
+    {
+      "claim": "Anthropic’s privacy policy explains what this check collects",
+      "state": "false",
+      "text": "The policy lists device type, operating system and device identifiers, and says Anthropic uses data to investigate fraud and abuse. Sulat found no mention of keyboard, mouse, hardware, antivirus or fingerprinting. We found no public explanation from Anthropic of what the test collected, how many accounts it covered, when it ran, what it kept or for how long, or whether reports led to bans. We found no evidence linking this check to access by anyone outside Anthropic.",
+      "cite": [
+        1,
+        3,
+        6,
+        14,
+        15
+      ]
+    }
+  ],
+  "timeline": [
+    {
+      "date": "2026-12-15",
+      "who": "press",
+      "text": "The earliest Linux package in which Sulat found the device-check file is dated 15 Dec 2026.",
+      "cite": [
+        6
+      ]
+    },
+    {
+      "date": "2026-12-24",
+      "who": "record",
+      "text": "LiteLoaderCC publishes its analysis of the device-check code.",
+      "cite": [
+        22
+      ]
+    },
+    {
+      "date": "2026-12-27",
+      "who": "record",
+      "text": "Anthropic’s Addy Osmani says the test targeted account farms and resellers, didn’t read chats and was switched off. He says Anthropic will explain how it works if it makes the check part of its abuse prevention.",
+      "cite": [
+        3
+      ]
+    }
+  ],
+  "do": [
+    {
+      "label": "Use the browser to avoid the desktop check",
+      "who": "Desktop users",
+      "text": "To avoid the check, we’d quit Claude Desktop and use Claude in a browser. The macOS code audit found the app’s analytics opt-out doesn’t control this check. The website has its own device checks.",
+      "cite": [
+        1,
+        5,
+        6,
+        20
+      ]
+    },
+    {
+      "label": "Windows version check",
+      "who": "Windows",
+      "text": "If Claude Desktop is open, go to Help > About Claude. For an MSIX install, the PowerShell command below shows the package version without starting Claude.",
+      "cmd": "Get-AppxPackage -Name Claude",
+      "cite": [
+        16,
+        17,
+        23
+      ]
+    },
+    {
+      "label": "macOS version check",
+      "who": "macOS",
+      "text": "In Finder, select the Claude app in Applications and choose File > Get Info. Read the version in the information window.",
+      "cite": [
+        18
+      ]
+    },
+    {
+      "label": "Linux version check",
+      "who": "Linux",
+      "text": "For Anthropic’s Debian package, read the `Version` line if `Status` ends in `installed`. This reads the local package record without starting the app.",
+      "cmd": "dpkg-query -s claude-desktop",
+      "cite": [
+        16,
+        19
+      ]
+    },
+    {
+      "label": "Ask IT about a managed work computer",
+      "who": "Managed computers",
+      "text": "You can ask IT which version your computer got and have them check with Anthropic whether your organisation’s accounts were in the test, what was sent and what Anthropic still holds.",
+      "cite": [
+        6,
+        21
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "LiteLoaderCC, detailed Windows traffic capture and offline test (Chinese)",
+      "url": "https://github.com/LiteLoaderCC/LiteloaderCC/blob/c07c526dc26f552ebe30d244007f2c03a882c8c9/docs/device-check-umber-finch-conclusions.md"
+    },
+    {
+      "title": "LiteLoaderCC, what it inspected, ran offline and saw on the network",
+      "url": "https://github.com/LiteLoaderCC/claude-risk-control-report/blob/72b5ce7fb19d/README.en.md"
+    },
+    {
+      "title": "Anthropic’s Addy Osmani, the purpose of the test and his statement that it is off",
+      "url": "https://x.com/addyosmani/status/2137276318526148657",
+      "date": "27 Dec 2026"
+    },
+    {
+      "title": "Addy Osmani, his role at Anthropic",
+      "url": "https://addyosmani.com/"
+    },
+    {
+      "title": "B1anYu, macOS 20.3155.1 code and which settings apply (Chinese)",
+      "url": "https://github.com/B1anYu/claude-telemetry-audit/blob/c0e422cc45d986b1993545eab197e2fb09176716/telemetry/desktop.md"
+    },
+    {
+      "title": "Sulat, JP Caparas’s package checks and what he found about account bans",
+      "url": "https://news.sulat.com/2026/12/28/claude-desktop-device-check/",
+      "date": "28 Dec 2026"
+    },
+    {
+      "title": "Anthropic, macOS update list",
+      "url": "https://downloads.claude.ai/releases/darwin/universal/RELEASES.json"
+    },
+    {
+      "title": "Anthropic, Windows x64 update list",
+      "url": "https://downloads.claude.ai/releases/win32/x64/RELEASES"
+    },
+    {
+      "title": "Anthropic, Windows ARM64 update list",
+      "url": "https://downloads.claude.ai/releases/win32/arm64/RELEASES"
+    },
+    {
+      "title": "Anthropic, Linux amd64 package list",
+      "url": "https://downloads.claude.ai/claude-desktop/apt/stable/dists/stable/main/binary-amd64/Packages"
+    },
+    {
+      "title": "Anthropic, Linux arm64 package list",
+      "url": "https://downloads.claude.ai/claude-desktop/apt/stable/dists/stable/main/binary-arm64/Packages"
+    },
+    {
+      "title": "Mac user 32Vii23, claim that the check was active and screenshot of a saved setting",
+      "url": "https://x.com/32Vii23/status/2137355550241210416",
+      "date": "28 Dec 2026"
+    },
+    {
+      "title": "AI Footprint, what a saved feature setting can show",
+      "url": "https://github.com/mykalseceng/ai-footprint/pull/7"
+    },
+    {
+      "title": "Anthropic, privacy policy on device information, fraud and abuse",
+      "url": "https://www.anthropic.com/legal/privacy",
+      "date": "10 Dec 2026"
+    },
+    {
+      "title": "Anthropic, Claude release notes",
+      "url": "https://claude.com/changelog"
+    },
+    {
+      "title": "Anthropic, how Desktop is installed and updated by platform and release channel",
+      "url": "https://support.claude.com/en/articles/10065433-install-claude-desktop"
+    },
+    {
+      "title": "Anthropic, checking for a Windows MSIX install",
+      "url": "https://support.claude.com/en/articles/12622703-deploy-claude-desktop-for-windows"
+    },
+    {
+      "title": "Apple, viewing an app’s information in Finder",
+      "url": "https://support.apple.com/en-gb/guide/mac-help/mchlp1774/mac"
+    },
+    {
+      "title": "Debian, reading installed package information with dpkg-query",
+      "url": "https://manpages.debian.org/bookworm/dpkg/dpkg-query.1.en.html"
+    },
+    {
+      "title": "Anthropic, browser and desktop options",
+      "url": "https://claude.com/download"
+    },
+    {
+      "title": "Anthropic, how organisations can manage Desktop versions",
+      "url": "https://support.claude.com/en/articles/12622667-enterprise-configuration-for-claude-desktop"
+    },
+    {
+      "title": "LiteLoaderCC, first published device-check analysis (Chinese)",
+      "url": "https://github.com/LiteLoaderCC/LiteloaderCC/commit/9e252a2eb262284bcd5eb833b4788c7b44201064",
+      "date": "24 Dec 2026"
+    },
+    {
+      "title": "Claude Desktop user report, where to find About Claude",
+      "url": "https://github.com/anthropics/claude-code/issues/80589"
+    }
+  ],
+  "changes": [
+    {
+      "date": "2026-12-28",
+      "text": "Published.",
+      "level": 1.6
+    }
+  ]
+}
