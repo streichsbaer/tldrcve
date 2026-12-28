@@ -1,0 +1,47 @@
+{
+  "id": "activemq",
+  "name": "Apache ActiveMQ",
+  "about": "The newest fixed releases of ActiveMQ Classic. Both fix every ActiveMQ bug we cover.",
+  "feed": "github:apache/activemq",
+  "latest_from": [
+    "https://activemq.apache.org/components/classic/download/"
+  ],
+  "filter": "activemq",
+  "checked": "2026-12-28",
+  "lines": [
+    {
+      "line": "6.4",
+      "key": "6.4",
+      "latest": "6.4.1",
+      "released": "2026-12-25",
+      "note": "Needs Java 17 to 25."
+    },
+    {
+      "line": "5.19",
+      "key": "5.19",
+      "latest": "5.19.13",
+      "released": "2026-12-25",
+      "note": "Needs Java 11 to 22."
+    }
+  ],
+  "older": "ActiveMQ 6.3 had no fixed release on 28 Dec 2026. On 6.3 or older 6.x, move to 6.4.1. On 5.18 or older, move to 5.19.13.",
+  "unfixed": [
+    {
+      "line": "6.3 and older 6.x",
+      "note": "The newest 6.3 release, 6.3.3, is still affected. Move to 6.4.1.",
+      "pages": [
+        "activemq"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "Apache ActiveMQ, current releases and support status",
+      "url": "https://activemq.apache.org/components/classic/download/"
+    },
+    {
+      "title": "Apache, advisory for CVE-2026-149118",
+      "url": "https://activemq.apache.org/security-advisories.data/CVE-2026-149118-announcement.txt"
+    }
+  ]
+}

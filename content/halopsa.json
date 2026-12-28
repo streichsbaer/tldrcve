@@ -1,0 +1,198 @@
+{
+  "slug": "halopsa",
+  "name": "HaloPSA",
+  "product": "HaloPSA",
+  "aliases": [
+    "halopsa",
+    "halo psa",
+    "halo2shell",
+    "halo service solutions",
+    "usehalo",
+    "msp ticketing",
+    "psa software",
+    "rce"
+  ],
+  "cves": [],
+  "disclosed": "2026-12-27",
+  "updated": "2026-12-28",
+  "recheck": "2026-12-29",
+  "verdict": "now",
+  "changes": [
+    {
+      "date": "2026-12-28",
+      "text": "Published."
+    }
+  ],
+  "tile_line": "Strangers can get into self-hosted HaloPSA, no login.",
+  "tldr": "Public attack code lets strangers into self-hosted HaloPSA, software for IT companies, without a login. Stay offline until Halo’s 28 Dec fix is in and you’ve checked for a break-in. Then keep it off the internet until Halo confirms it fixes every flaw.",
+  "summary": "A researcher published the attack, called Halo2Shell, on 27 Dec 2026 before a fix existed. Halo took its hosted service offline that night, patched it and had it back at 06:25 UTC on 28 Dec. It uploaded a fixed version for self-hosted servers at the same time, without giving its number. Depending on the server’s settings, the attack can go on to take full control of the Windows server HaloPSA runs on. No CVE has been assigned. We found no reported attacks.",
+  "status": {
+    "exploit": "public",
+    "attacks": "none",
+    "kev": null,
+    "no_login": true,
+    "scare": 3.4
+  },
+  "status_cite": {
+    "exploit": [
+      2,
+      6
+    ],
+    "attacks": [
+      1,
+      2,
+      3
+    ],
+    "kev": [
+      8
+    ],
+    "no_login": [
+      2,
+      3
+    ]
+  },
+  "affected": [
+    {
+      "label": "You run HaloPSA on your own server",
+      "text": "The attack was shown on version 2.250.112. Halo hasn’t published a list of affected versions, so assume yours is one of them. Taking over the whole server also depends on its settings, but an attacker may get into HaloPSA itself even where that fails. Its notice covers the Halo core application without naming products, so ask Halo if you run another one, such as HaloITSM.",
+      "cite": [
+        1,
+        3,
+        7
+      ]
+    },
+    {
+      "label": "It doesn’t have the fixed version from 28 Dec 2026",
+      "text": "Halo uploaded it at about 06:25 UTC that day but hasn’t said publicly which version number it is. Ask Halo support if you’re not sure.",
+      "cite": [
+        1
+      ]
+    }
+  ],
+  "do": [
+    {
+      "label": "Keep the server offline until it’s fixed",
+      "text": "Include test servers, and block access from inside your network too. If you can’t take it offline, Halo says to block POST requests to `/api/tickets` and `/api/kbarticle/vote` with a web application firewall. That stops new tickets coming in that way. Make sure different upper and lower case doesn’t get around the rules, and that nobody can reach the server without going through the firewall. We’d only do this for a short time, because Halo confirmed more flaws after it published the rules.",
+      "cite": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "label": "Save the evidence before you update",
+      "text": "Take a snapshot of the server and copy the IIS logs before you restart, update or clean up. The published attack deletes its own files.",
+      "cite": [
+        2,
+        6
+      ]
+    },
+    {
+      "label": "Install the fixed version",
+      "text": "Download it from Halo’s customer portal and follow the upgrade guide. Back up first. Version 2.266 and later also need the ASP.NET Core 10 Hosting Bundle. Afterwards, check the version under “About” in the ? menu.",
+      "cite": [
+        1,
+        5
+      ]
+    },
+    {
+      "label": "Ask Halo whether that version fixes everything",
+      "text": "Halo confirmed more flaws after the first one. At 01:34 UTC on 28 Dec it was still working on some of the serious ones, and it hasn’t said whether the version for your own server covers them all. Until Halo confirms that, we’d only let people in from your own network or a VPN.",
+      "cite": [
+        1
+      ]
+    },
+    {
+      "label": "Check for a break-in before you go back online",
+      "text": "An update doesn’t remove someone who’s already inside. In HaloPSA, look for API applications you didn’t create, above all names starting with `HALOPSA-OP-`, and administrator passwords that changed. In the IIS logs, look for POST requests to `/api/tickets` followed by `/api/EmailTemplate/preview`, and for `Halo2Shell/1.0`. Search in any mix of upper and lower case, because the published attack writes `/api/Tickets`. On the server, look for programs started by `wkhtmltoimage.exe` and unknown files in `Attachments\\SentItems`. Antivirus can’t see the first steps, and attackers can change all these names, so finding nothing isn’t proof.",
+      "cite": [
+        2,
+        6
+      ]
+    },
+    {
+      "label": "If you find something",
+      "text": "Isolate the server and get help from an incident response team. HaloPSA can hold passwords and keys for Microsoft 365 and for tools that control customers’ computers. Replace all of them from a clean computer, check those systems too and warn your customers. If someone ran code on the server, rebuild it.",
+      "cite": [
+        2,
+        4
+      ]
+    },
+    {
+      "label": "If Halo hosts it for you",
+      "text": "Halo says every hosted system is patched and online. On 27 Dec 2026 it said its firewall logs showed no evidence of a break-in. It planned to switch off features that work without a login, so test your customer portal and web forms. Halo expects to publish what went wrong within seven days of 28 Dec 2026.",
+      "cite": [
+        1
+      ]
+    },
+    {
+      "label": "If your IT provider uses HaloPSA",
+      "text": "Ask whether it runs its own server, when it was fixed and whether it checked for a break-in. Until you know, confirm unusual requests, such as password resets or new bank details, by calling a number you already have.",
+      "cite": [
+        2
+      ]
+    },
+    {
+      "label": "Don’t test with the public attack code",
+      "text": "By default it changes an administrator password and leaves a powerful API key active for 30 minutes.",
+      "cite": [
+        6,
+        7
+      ]
+    },
+    {
+      "label": "What we know about attacks",
+      "text": "On 27 Dec 2026, Halo said its firewall logs for the hosted service showed no evidence of a break-in, and security company Huntress had seen no attacks on its customers. Neither can see every self-hosted server. We’d rate this higher if attacks were confirmed.",
+      "cite": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "label": "Why it’s Patch now",
+      "text": "Anyone can download the attack, it needs no login, and these servers can hold keys to many customers’ systems. You can’t rule yourself out, because Halo hasn’t said which versions are affected.",
+      "cite": [
+        1,
+        2,
+        3,
+        6
+      ]
+    }
+  ],
+  "versions_skip": "Halo hasn’t said publicly which version number contains the fixes.",
+  "sources": [
+    {
+      "title": "Halo, status page with the incident log",
+      "url": "https://status.haloservicesolutions.com/"
+    },
+    {
+      "title": "Huntress, how the attack works, what to look for and advice",
+      "url": "https://www.huntress.com/blog/halo2shell-halopsa"
+    },
+    {
+      "title": "Field Effect, who is exposed and limits of the attack",
+      "url": "https://fieldeffect.com/blog/halo2shell-could-compromise-windows-servers"
+    },
+    {
+      "title": "The Hacker News, what self-hosted customers should do",
+      "url": "https://thehackernews.com/2026/12/halo-takes-its-entire-hosted-psa.html"
+    },
+    {
+      "title": "Halo, upgrade guide for self-hosted servers",
+      "url": "https://www.usehalo.com/guides/732"
+    },
+    {
+      "title": "Sean Bales, the published attack code",
+      "url": "https://github.com/MSPNightmare/CVEs/tree/HEAD/0-Days/Halo/Halo2Shell"
+    },
+    {
+      "title": "Previdian, tested version and a warning about the attack code",
+      "url": "https://blog.previdian.com/halo2shell-halopsa/"
+    },
+    {
+      "title": "CISA, Known Exploited Vulnerabilities catalog, 23 Dec 2026",
+      "url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json"
+    }
+  ]
+}

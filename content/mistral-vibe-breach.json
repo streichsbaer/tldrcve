@@ -1,0 +1,240 @@
+{
+  "slug": "mistral-vibe-breach",
+  "kind": "incident",
+  "name": "Mistral Vibe hack",
+  "product": "Vibe",
+  "orgs": [
+    {
+      "name": "Mistral AI",
+      "url": "https://mistral.ai/"
+    }
+  ],
+  "aliases": [
+    "mistral",
+    "mistral ai",
+    "mistral vibe",
+    "vibe code",
+    "vibe work",
+    "le chat",
+    "sandbox",
+    "ai coding agent"
+  ],
+  "cves": [],
+  "disclosed": "2026-12-27",
+  "updated": "2026-12-28",
+  "recheck": "2027-01-04",
+  "verdict": "if",
+  "changes": [
+    {
+      "date": "2026-12-28",
+      "text": "Published."
+    }
+  ],
+  "tile_line": "Code and files in some workspaces may have been copied.",
+  "tldr": "Someone got into temporary online workspaces of Vibe, Mistral’s AI assistant. A limited number created on 3 and 4 Nov 2026 are affected, and code or files in them may have been copied. If yours is one, replace every password and key it held.",
+  "summary": "Vibe uses these workspaces, called sandboxes, to work on code and files. Mistral emailed affected customers on 24 Dec 2026, about seven weeks after the break-in. It says it can’t confirm what each workspace held or what was copied. It hasn’t said how many customers are affected or when it found out. Mistral says it stopped the access within hours, that these workspaces are a very small part of its systems, and that there was an independent investigation with the authorities.",
+  "status": {
+    "exploit": "none",
+    "attacks": "seen",
+    "kev": null,
+    "scare": 2.6
+  },
+  "status_cite": {
+    "exploit": [
+      1
+    ],
+    "attacks": [
+      1,
+      2
+    ],
+    "kev": [
+      8
+    ]
+  },
+  "incident": {
+    "checks": {
+      "confirmed": {
+        "state": "yes",
+        "cite": [
+          1,
+          4
+        ]
+      },
+      "taken": {
+        "state": "possible",
+        "cite": [
+          2,
+          3
+        ]
+      },
+      "reach": {
+        "state": "part",
+        "cite": [
+          1,
+          2
+        ]
+      },
+      "entry": {
+        "state": "no",
+        "cite": [
+          2,
+          3
+        ]
+      },
+      "contained": {
+        "state": "reported",
+        "cite": [
+          1,
+          4
+        ]
+      }
+    }
+  },
+  "root_cause": {
+    "tags": [
+      "unknown"
+    ],
+    "text": "Mistral hasn’t said how the intruder got in. It says stolen “system credentials” were cancelled, but not what they were for or how they were stolen.",
+    "cite": [
+      1,
+      3
+    ]
+  },
+  "timeline": [
+    {
+      "date": "2026-11-03",
+      "who": "record",
+      "text": "The affected workspaces were created on 3 and 4 Nov. Mistral says only those active during the attack could be reached, and that the access was contained within a few hours.",
+      "cite": [
+        1,
+        2
+      ]
+    },
+    {
+      "date": "2026-12-24",
+      "who": "record",
+      "text": "Mistral emailed affected customers. It said its investigation had just confirmed the break-in.",
+      "cite": [
+        2
+      ]
+    },
+    {
+      "date": "2026-12-27",
+      "who": "record",
+      "text": "French media reported the email. Mistral confirmed the incident to the news agency AFP and said it had shut down all affected workspaces.",
+      "cite": [
+        1,
+        4
+      ]
+    }
+  ],
+  "affected": [
+    {
+      "label": "You gave Vibe a coding or office task on 3 or 4 Nov 2026",
+      "text": "Some features of Vibe Code and Vibe Work use these workspaces. Mistral says it told affected customers directly, so look for an email from 24 Dec 2026, also in your spam folder. If you used Vibe on those days and can’t find one, we’d ask Mistral. It says workspaces created on other days, and anything shared with Vibe after 4 Nov, aren’t affected.",
+      "cite": [
+        1,
+        2,
+        3,
+        4
+      ]
+    }
+  ],
+  "do": [
+    {
+      "label": "Replace every password and key the workspace held",
+      "text": "Include those in your code, in uploaded files and in what you typed. Do this at each service that issued them. Shutting down the workspace doesn’t cancel them. Then check those services for activity you don’t recognise since 3 Nov 2026.",
+      "cite": [
+        2,
+        3
+      ]
+    },
+    {
+      "label": "Check your GitHub projects",
+      "text": "For coding tasks, the workspace holds a GitHub key that can read and change the projects you picked. Mistral hasn’t said whether the intruder reached any of those keys. Look for changes, branches and pull requests since 3 Nov 2026 that you don’t recognise.",
+      "cite": [
+        3,
+        5,
+        6
+      ]
+    },
+    {
+      "label": "Cut off Vibe’s access to GitHub if you don’t need it",
+      "text": "In your GitHub settings, open Applications and revoke Mistral. If you keep using it, only allow the projects it needs. In a company account, an owner may have to do this.",
+      "cite": [
+        6
+      ]
+    },
+    {
+      "label": "Save your GitHub logs soon",
+      "text": "Your personal security log shows what was done with your account in the last 90 days, so entries from 3 Nov disappear at the start of February 2027. Company logs go back 180 days. GitHub itself keeps records of copied and uploaded code for only seven days, so those from early November are gone there. If your company sends its GitHub logs to another system, look there for activity from 3 Nov 2026 onwards. A clean log isn’t proof, because reading the copy inside the workspace leaves no trace at GitHub.",
+      "cite": [
+        3,
+        7,
+        9
+      ]
+    },
+    {
+      "label": "Think about what else was in there",
+      "text": "Uploaded files and your conversations with Vibe may have been seen too. If they contained information about customers or colleagues, tell the person responsible for data protection in your company.",
+      "cite": [
+        2
+      ]
+    },
+    {
+      "label": "Keep real keys out of AI workspaces",
+      "text": "Mistral’s own guide says to use only test keys or keys with few rights, and never those for live systems.",
+      "cite": [
+        5
+      ]
+    },
+    {
+      "label": "What we don’t know",
+      "text": "Mistral hasn’t said how many customers are affected, when it noticed the break-in or how it happened. It had no public notice about it on 28 Dec 2026. We found no reports of the data being used or sold. We’d rate this higher if that changed, or if GitHub keys turned out to be stolen.",
+      "cite": [
+        1,
+        2,
+        3
+      ]
+    }
+  ],
+  "versions_skip": "The workspaces ran on Mistral’s own systems. Customers have no software to patch.",
+  "sources": [
+    {
+      "title": "AFP via Boursorama, 27 Dec, statement from Mistral (in French)",
+      "url": "https://www.boursorama.com/bourse/actualites/incident-de-securite-en-novembre-chez-mistral-qui-a-depuis-renforce-sa-plateforme-3cb48d08aac7649e670414318c8bbe56"
+    },
+    {
+      "title": "Fuites Infos, the email to customers (in French)",
+      "url": "https://fuitesinfos.fr/article/2026-12-24-mistral-ai"
+    },
+    {
+      "title": "The Hacker News, 28 Dec, open questions, GitHub logs and what to check",
+      "url": "https://thehackernews.com/2026/12/intruder-breached-mistral-ais-vibe.html"
+    },
+    {
+      "title": "Franceinfo, 27 Dec, Vibe Code and Vibe Work affected (in French)",
+      "url": "https://www.franceinfo.fr/internet/securite-sur-internet/cyberattaques/mistral-ai-confirme-avoir-ete-victime-d-une-cyberattaque-avec-des-intrusions-dans-certains-de-ses-espaces-de-travail_8346209.html"
+    },
+    {
+      "title": "Mistral, what a workspace contains",
+      "url": "https://docs.mistral.ai/vibe/code/web/sandbox-environment"
+    },
+    {
+      "title": "Mistral, GitHub access and how to revoke it",
+      "url": "https://docs.mistral.ai/vibe/code/web/github-repositories-permissions"
+    },
+    {
+      "title": "GitHub, your security log",
+      "url": "https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/reviewing-your-security-log"
+    },
+    {
+      "title": "CISA, Known Exploited Vulnerabilities catalog, 23 Dec 2026",
+      "url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json"
+    },
+    {
+      "title": "GitHub, audit log for organisations",
+      "url": "https://docs.github.com/en/enterprise-cloud@latest/organizations/keeping-your-organization-secure/managing-security-settings-for-your-organization/reviewing-the-audit-log-for-your-organization"
+    }
+  ]
+}
