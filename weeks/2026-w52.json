@@ -1,0 +1,368 @@
+{
+  "week": "2026-W52",
+  "tldr": "CISA listed six exploited flaws, down from 37 in Week 51, and none after 23 Dec. PaperCut, Trellix HX and Ivanti’s service desk cloud aren’t among the six, but all three have confirmed attacks. If you use any of them, start there.",
+  "intro": "CISA’s list is a good start, but it can’t show you everything. It only takes flaws with a CVE ID, evidence of attacks and a clear way to address them. When PaperCut confirmed attacks on 24 Dec, it hadn’t published any CVE IDs or a fix. And patching can’t undo a theft like the one at Ivanti, where attackers used credentials that customers had stored there.",
+  "sources": [
+    {
+      "title": "CISA’s KEV catalog, 23 Dec 2026",
+      "url": "https://github.com/cisagov/kev-data/blob/2907ab2297f5f3350e92cc0e1359bcc703371a57/known_exploited_vulnerabilities.json"
+    },
+    {
+      "title": "How CISA decides what to list",
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog/reducing-significant-risk-known-exploited-vulnerabilities"
+    },
+    {
+      "title": "PaperCut’s notice",
+      "url": "https://www.papercut.com/kb/Main/advance-notice-papercut-ng-mf-security-update-scheduled-for-tuesday-29-december-2026/"
+    },
+    {
+      "title": "Trellix’s update, reproduced by CIRCL",
+      "url": "https://vulnerability.circl.lu/bundle/3fd2bf81-541a-4f1f-bfb5-30d9a88e1f7c"
+    },
+    {
+      "title": "Ivanti’s ITSM notice",
+      "url": "https://hub.ivanti.com/s/article/Ivanti-IT-Service-Management-Security-Incident?language=en_US"
+    },
+    {
+      "title": "Microsoft on the Ivanti attacks",
+      "url": "https://www.microsoft.com/en-us/security/blog/2026/12/22/storm-3429-aofs-targets-ivanti-integration-credentials-microsoft-graph-reconnaissance-mailbox-access/"
+    }
+  ],
+  "kev_review": {
+    "headline": "CISA went quiet. The bad news didn’t.",
+    "event": "23 Dec",
+    "after": "2026-12-23",
+    "caption": "Purple shows when CISA added a flaw, which can be long after attacks begin. Orange counts incidents we’ve covered, on the date shown where each was first announced, not the day it happened. Flaws such as PaperCut’s aren’t counted as incidents, and two of the incidents, Anacron and Temurin, have no confirmed use against anyone. The days after 23 Dec were Christmas Eve, Christmas Day and a weekend. We haven’t covered every incident, especially from 26 and 27 Dec. The latest CISA catalog we found on 28 Dec was dated 23 Dec.",
+    "comparison": "All six had catalog due dates three days after listing, on 25 or 26 Dec. [Our Christmas Insight](/insights/kev-deadlines/) looks at how short that notice is. The three [Trellix HX](/trellix-hx/) flaws have CVE IDs and fixes, but Trellix hasn’t said which one was attacked, and none is in the catalog. Nor is a third [Movable Type](/movable-type/) flaw, CVE-2026-139968, although Six Apart reported attacks on it on 24 Dec.",
+    "priorities": [
+      {
+        "label": "[PaperCut NG/MF](/papercut-ng-mf/)",
+        "text": "Attackers are targeting print servers that can be reached from the internet. Block all incoming internet access, including through a proxy, and look for signs of a break-in. PaperCut planned its fixes, 26.0.8 and 25.0.15, for 23:00 UTC on 28 Dec. Check its notice, and keep the block until you’ve installed one of them. You need it even if you installed the 10 Dec fixes. Internal servers need restricted access and the update too. Version 24 and earlier won’t get it, so plan a move to 26."
+      },
+      {
+        "label": "[Trellix HX](/trellix-hx/)",
+        "text": "Trellix confirmed attacks on 5 Dec. Disconnect HX-DMZ appliances now and apply HX-DMZ HF1. Bring every HX appliance up to the Security Content version Trellix requires for its role, software version and service plan. Look for an earlier break-in even on patched ones. Use Trellix’s check or offline disk images, because checks run on a compromised appliance can be unreliable. A clean result only counts after a reboot."
+      },
+      {
+        "label": "[Ivanti ITSM cloud](/ivanti-itsm-breach/)",
+        "text": "Treat every password, key and token you stored in Ivanti’s commercial ITSM or ITAM cloud as stolen. Disable the linked apps in Microsoft Entra, save your logs, then replace the credentials, including any in emails the intruders could read. Check every app in Entra and remove access you didn’t approve, because new credentials won’t remove it. Don’t give Ivanti new ones until you’ve confirmed the cause is fixed."
+      },
+      {
+        "label": "[Forgejo Actions](/forgejo-actions/)",
+        "text": "Install 15.0.15 or 17.0.5, even if Actions is off, because they also fix a way to run code when a repository is created. Pause jobs until you can update. If Actions was on and a runner was available, someone allowed to run jobs could have reached a repository’s secrets. Check past jobs and replace any secrets that were exposed. The CVE came out on 24 Dec, after CISA’s 23 Dec catalog."
+      },
+      {
+        "label": "The six on CISA’s list",
+        "text": "Take [CatDV Server](/catdv-server/) offline until you’ve installed 10.8.1. Update self-hosted [Movable Type](/movable-type/) to its 22 Dec release, but keep access restricted on Premium 2, because the sources disagree about that fix. On both, check for a break-in too. Update iPhones and iPads to [27.3.1](/apple-mobilebackup/) if your device supports it. If you host [ServiceNow](/servicenow-138442/) yourself, compare your full build number with its bulletin."
+      }
+    ],
+    "incidents": [
+      {
+        "slug": "dicker-data",
+        "public": "2026-12-21"
+      },
+      {
+        "slug": "ivanti-itsm-breach",
+        "public": "2026-12-21"
+      },
+      {
+        "slug": "vimms-lair",
+        "public": "2026-12-21"
+      },
+      {
+        "slug": "pymilvus",
+        "public": "2026-12-22"
+      },
+      {
+        "slug": "fidelity-uk-breach",
+        "public": "2026-12-23"
+      },
+      {
+        "slug": "second-street-japan",
+        "public": "2026-12-23"
+      },
+      {
+        "slug": "anacron",
+        "public": "2026-12-24"
+      },
+      {
+        "slug": "temurin-marketplace",
+        "public": "2026-12-24"
+      },
+      {
+        "slug": "coinbase-deposit-bug",
+        "public": "2026-12-25"
+      },
+      {
+        "slug": "korea-customs-breach",
+        "public": "2026-12-25"
+      },
+      {
+        "slug": "mynaportal",
+        "public": "2026-12-25"
+      },
+      {
+        "slug": "blackboard-outage",
+        "public": "2026-12-26"
+      },
+      {
+        "slug": "vodafone-uk-breach",
+        "public": "2026-12-27"
+      }
+    ],
+    "entries": [
+      {
+        "cve": "CVE-2026-145459",
+        "product": "Apple iOS and iPadOS",
+        "added": "2026-12-22",
+        "due": "2026-12-25"
+      },
+      {
+        "cve": "CVE-2026-138442",
+        "product": "ServiceNow AI Platform",
+        "added": "2026-12-22",
+        "due": "2026-12-25"
+      },
+      {
+        "cve": "CVE-2026-125615",
+        "product": "Movable Type",
+        "added": "2026-12-23",
+        "due": "2026-12-26"
+      },
+      {
+        "cve": "CVE-2026-144980",
+        "product": "Movable Type",
+        "added": "2026-12-23",
+        "due": "2026-12-26"
+      },
+      {
+        "cve": "CVE-2026-156441",
+        "product": "Quantum CatDV",
+        "added": "2026-12-23",
+        "due": "2026-12-26"
+      },
+      {
+        "cve": "CVE-2026-156442",
+        "product": "Quantum CatDV",
+        "added": "2026-12-23",
+        "due": "2026-12-26"
+      }
+    ]
+  },
+  "snapshot": {
+    "start": "2026-12-21",
+    "end": "2026-12-27",
+    "new": [
+      "movable-type",
+      "papercut-ng-mf",
+      "trellix-hx",
+      "catdv-server",
+      "vshell",
+      "ivanti-itsm-breach",
+      "forgejo-actions",
+      "react2keys",
+      "adminer",
+      "scylladb-cloud",
+      "second-street-japan",
+      "dlink-dir-868l",
+      "trendnet-tew-921dap",
+      "vimms-lair",
+      "7-zip-zs",
+      "anacron",
+      "apple-mobilebackup",
+      "dicker-data",
+      "facilemanager",
+      "floci",
+      "khoj",
+      "mongodb-ops-manager",
+      "sompo-japan",
+      "woo-email-reset",
+      "bricksforge",
+      "dlink-dir-882",
+      "headlessx",
+      "platypush",
+      "pymilvus",
+      "voya-financial",
+      "zone-wallet",
+      "apple-airdrop",
+      "mcmaster",
+      "fidelity-uk-breach",
+      "nasa-fprime",
+      "korea-customs-breach",
+      "mynaportal",
+      "temurin-marketplace",
+      "keychron-downloads",
+      "coinbase-deposit-bug"
+    ],
+    "changed": [
+      [
+        "2026-12-27",
+        "hashicorp-ci-hack",
+        "If you use HCP Terraform Standard or Premium, your extra audit history expires on 28 Dec 2026, and only the last 14 days are kept after that. Export it through the Audit Trails API while you still can. HashiCorp has also revised its report of unauthorised access to HCP Terraform, and we've corrected our page. It found no evidence of customer data access through a platform breach, but some customers' API tokens may have been misused. We lowered the scare level because the evidence of wider customer impact is weaker."
+      ],
+      [
+        "2026-12-26",
+        "apple-airdrop",
+        "Public code can use this flaw to intercept traffic from Apple devices that haven’t been updated. The attacker needs to get into the path of your connection, for example on shared Wi-Fi. Turning off AirDrop doesn’t stop this. Install the update."
+      ],
+      [
+        "2026-12-26",
+        "alberta-breach",
+        "Alberta says about 350,000 people could be affected, and that number could rise or fall. If it confirms you’re one of them, it will contact you directly and offer credit monitoring through Equifax. It says it won’t call, text or email to ask for your social insurance number, bank details, password or a payment. Be wary of unexpected offers of credit protection."
+      ],
+      [
+        "2026-12-25",
+        "forgejo-actions",
+        "You can resume Actions after installing 15.0.15 or 17.0.5. Pausing jobs alone leaves a separate code execution risk when creating repositories. Added CVE-2026-159194 and checks for exposed secrets."
+      ],
+      [
+        "2026-12-25",
+        "catdv-server",
+        "CISA listed both flaws on 23 Dec 2026 with a 26 Dec due date. Quantum says attackers wrote files on a customer’s server. We added its advice to check for unexpected programs and take unpatched servers offline."
+      ],
+      [
+        "2026-12-23",
+        "servicenow-138442",
+        "CISA listed this flaw on 22 Dec. ServiceNow’s bulletin now confirms limited attacks and gives more build details. Recheck the week and hotfix even if you matched a patch number earlier, especially for Australia Patch 9 and Brazil Patch 2m. Added federal guidance."
+      ],
+      [
+        "2026-12-21",
+        "keycloak-broker",
+        "BleepingComputer reports suspected use of the external sign-in flaw. Added checks for account links, missing audit records and tokens that survive logout. Investigators could not confirm the entry point."
+      ]
+    ],
+    "releases": [
+      [
+        "2026-12-25",
+        "adminer",
+        "Adminer",
+        "6",
+        "6.3.4"
+      ],
+      [
+        "2026-12-23",
+        "forgejo",
+        "Forgejo",
+        "17",
+        "17.0.5"
+      ],
+      [
+        "2026-12-23",
+        "forgejo",
+        "Forgejo",
+        "15 LTS",
+        "15.0.15"
+      ],
+      [
+        "2026-12-22",
+        "movable-type",
+        "Movable Type",
+        "9.3",
+        "9.3.3"
+      ],
+      [
+        "2026-12-22",
+        "movable-type",
+        "Movable Type",
+        "9.0",
+        "9.0.13"
+      ],
+      [
+        "2026-12-22",
+        "movable-type",
+        "Movable Type",
+        "8.8",
+        "8.8.9"
+      ],
+      [
+        "2026-12-21",
+        "macos",
+        "macOS",
+        "Golden Gate 27",
+        "27.3.1"
+      ],
+      [
+        "2026-12-21",
+        "ios",
+        "iOS and iPadOS",
+        "iOS and iPadOS 27",
+        "27.3.1"
+      ]
+    ],
+    "ahead": [
+      {
+        "date": "2026-12-28",
+        "kind": "pending",
+        "title": "PaperCut NG/MF: Install the fixes due at 23:00 UTC",
+        "product": "PaperCut NG/MF",
+        "note": "We'll check again by this date.",
+        "expected": true,
+        "url": "/papercut-ng-mf/",
+        "source": "",
+        "match": "papercut ng/mf papercut ng/mf papercut papercut ng papercut mf print server print management papercut application server"
+      },
+      {
+        "date": "2026-12-30",
+        "kind": "deadline",
+        "title": "Grafana link flaw (CISA catalog due date)",
+        "product": "Grafana",
+        "note": "US federal civilian agencies determine the deadline for each system.",
+        "expected": false,
+        "url": "/grafana-4123/",
+        "source": "",
+        "match": "grafana link flaw grafana cve-2025-4123 ghsa-q53q-gxq9-mgrj grafana oss grafana enterprise image renderer open redirect cross-site scripting xss ssrf grafana labs"
+      },
+      {
+        "date": "2027-01-01",
+        "kind": "deadline",
+        "title": "Acronis privileges (CISA catalog due date)",
+        "product": "Acronis Backup for cPanel",
+        "note": "US federal civilian agencies determine the deadline for each system.",
+        "expected": false,
+        "url": "/acronis-cpanel-escalation/",
+        "source": "",
+        "match": "acronis privileges acronis backup for cpanel cve-2026-152070 cve-2026-152079 acronis backup cpanel whm local privilege escalation sec-12765 sec-12778 hf5 hf6 1.9.3.1039 1.9.3.1040 1.9.4 cve-2026-152070 cve-2026-152079"
+      },
+      {
+        "date": "2027-01-05",
+        "kind": "release",
+        "title": "Chrome 160 stable",
+        "product": "Chrome",
+        "note": "Google's scheduled stable release day. Chrome updates itself; relaunch it to finish.",
+        "expected": false,
+        "url": "https://chromiumdash.appspot.com/schedule",
+        "source": "Chromium: release schedule"
+      },
+      {
+        "date": "2027-01-12",
+        "kind": "patch-day",
+        "title": "Windows Patch Tuesday",
+        "product": "Microsoft Windows",
+        "note": "Windows monthly security updates come out on the second Tuesday of each month.",
+        "expected": false,
+        "url": "https://learn.microsoft.com/en-us/windows/deployment/update/release-cycle",
+        "source": "Microsoft: Windows monthly security update, second Tuesday of each month"
+      },
+      {
+        "date": "2027-01-19",
+        "kind": "patch-day",
+        "title": "Oracle Critical Patch Update",
+        "product": "Oracle",
+        "note": "Oracle's quarterly security update for its products, including Java and MySQL.",
+        "expected": false,
+        "url": "https://www.oracle.com/security-alerts/",
+        "source": "Oracle: Critical Patch Update dates"
+      },
+      {
+        "date": "2027-01-19",
+        "kind": "release",
+        "title": "Chrome 161 stable",
+        "product": "Chrome",
+        "note": "Google's scheduled stable release day. Chrome updates itself; relaunch it to finish.",
+        "expected": false,
+        "url": "https://chromiumdash.appspot.com/schedule",
+        "source": "Chromium: release schedule"
+      }
+    ]
+  }
+}

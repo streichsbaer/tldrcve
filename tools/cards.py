@@ -255,14 +255,28 @@ h1{font-size:56px;letter-spacing:-.03em}
 """
 
 
+STACK_CSS = """
+.week-days div{height:176px}
+.week-days .listed,.week-key .listed{fill:#dbcdfa;background:#dbcdfa}
+.week-days .incident,.week-key .incident{fill:#ff9b73;background:#ff9b73}
+.week-days text{font:700 22px/1 var(--sans);text-anchor:middle;fill:#17150f}
+.week-key{display:flex;gap:26px;margin:0 0 26px;font:500 23px/1.2 var(--sans);color:var(--ink-2)}
+.week-key span{display:flex;align-items:center;gap:10px}
+.week-key i{width:20px;height:20px;border:2px solid var(--ink);border-radius:4px}
+"""
+
+
 def weekly_card(wk):
     review = wk["kev_review"]
     stat, bars = build.weekly_chart(wk, height=96)
+    css, blurb = WEEK_CSS, f'new CISA KEV entries came after {html.escape(review["event"])}.'
+    if review.get("incidents"):
+        css, blurb = WEEK_CSS + STACK_CSS, f'CISA listings vs incidents made public after {html.escape(review["event"])}.'
     return f"""{header(build.week_label(wk["week"]), center=build.week_title(wk["week"]).upper())}
-<style>{WEEK_CSS}</style>
+<style>{css}</style>
 <div class="main"><h1>{html.escape(review["headline"])}</h1>
 <div class="chart-row"><div><div class="stat">{stat}</div>
-<p class="blurb">new CISA KEV entries came after {html.escape(review["event"])}.</p></div>{bars}</div></div>"""
+<p class="blurb">{blurb}</p></div>{bars}</div></div>"""
 
 
 def kernel_card(v, n_bugs):
