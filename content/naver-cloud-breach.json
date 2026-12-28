@@ -1,0 +1,280 @@
+{
+  "slug": "naver-cloud-breach",
+  "kind": "incident",
+  "name": "Naver Cloud breach",
+  "product": "Naver Cloud",
+  "orgs": [
+    {
+      "name": "Naver Cloud",
+      "url": "https://www.ncloud.com/"
+    }
+  ],
+  "aliases": [
+    "naver",
+    "naver cloud",
+    "ncloud",
+    "ncloud kubernetes service",
+    "nks",
+    "mindlogic",
+    "네이버클라우드",
+    "네이버 클라우드"
+  ],
+  "cves": [],
+  "disclosed": "2026-12-25",
+  "updated": "2026-12-28",
+  "recheck": "2026-12-30",
+  "verdict": "if",
+  "changes": [
+    {
+      "date": "2026-12-28",
+      "text": "Published."
+    }
+  ],
+  "tile_line": "Some customers’ stored passwords and keys leaked.",
+  "tldr": "An intruder used stolen customer keys to get into a Naver Cloud service for South Korean public institutions. Logins that some customers stored there leaked. If you use this service, NKS, replace every password and key stored in it.",
+  "summary": "The affected service, Ncloud Kubernetes Service (NKS), runs customers’ applications. In public, Naver Cloud only speaks of administrators’ email addresses and phone numbers. Its notices to affected customers go further and say that logins stored in their systems leaked too. It says it switched off customers’ keys on 23 Dec 2026, but that doesn’t change passwords for other systems.",
+  "status": {
+    "exploit": "none",
+    "attacks": "seen",
+    "kev": null,
+    "scare": 3.1
+  },
+  "status_cite": {
+    "exploit": [
+      2
+    ],
+    "attacks": [
+      1,
+      2
+    ],
+    "kev": [
+      8
+    ]
+  },
+  "incident": {
+    "checks": {
+      "confirmed": {
+        "state": "yes",
+        "cite": [
+          2,
+          3
+        ]
+      },
+      "taken": {
+        "state": "yes",
+        "cite": [
+          1,
+          2
+        ]
+      },
+      "reach": {
+        "state": "yes",
+        "cite": [
+          2,
+          3
+        ]
+      },
+      "entry": {
+        "state": "part",
+        "cite": [
+          1,
+          2
+        ]
+      },
+      "contained": {
+        "state": "part",
+        "cite": [
+          2,
+          4
+        ]
+      }
+    }
+  },
+  "root_cause": {
+    "tags": [
+      "stolen-login"
+    ],
+    "text": "Naver Cloud says the intruder stole customers’ API keys, which programs use instead of a password, and used them to get in. It doesn’t know how the keys were stolen. The investigation is still going on.",
+    "cite": [
+      1,
+      2,
+      3
+    ]
+  },
+  "timeline": [
+    {
+      "date": "2026-12-22",
+      "who": "record",
+      "text": "The break-in happened at 03:26 Korean time, according to Naver Cloud’s notice to customers. Reports on 25 and 26 Dec gave 22 Dec or 23 Dec as the day Naver Cloud noticed. On 27 Dec it said the afternoon of 22 Dec, and that it then blocked outside access.",
+      "cite": [
+        2,
+        3,
+        7,
+        9
+      ]
+    },
+    {
+      "date": "2026-12-23",
+      "who": "record",
+      "text": "Naver Cloud switched off users’ keys between 04:30 and 10:00 Korean time, about 25 hours after the break-in. It reported the incident to the authorities.",
+      "cite": [
+        2,
+        3
+      ]
+    },
+    {
+      "date": "2026-12-24",
+      "who": "record",
+      "text": "Naver Cloud began telling affected customers. Its notice to Mindlogic, which supplies AI services to universities, says logins, email addresses and mobile numbers in its system leaked.",
+      "cite": [
+        2,
+        3
+      ]
+    },
+    {
+      "date": "2026-12-25",
+      "who": "record",
+      "text": "Korean media reported the breach. Naver Cloud cancelled all temporary keys, also for its business and finance customers, and limited some functions.",
+      "cite": [
+        1,
+        5,
+        7
+      ]
+    },
+    {
+      "date": "2026-12-27",
+      "who": "record",
+      "text": "Naver Cloud said about 200 customers are within the affected area. It hasn’t said how many of them lost data.",
+      "cite": [
+        3,
+        6
+      ]
+    }
+  ],
+  "affected": [
+    {
+      "label": "You use NKS in Naver Cloud’s cloud for public institutions",
+      "text": "These are mostly public bodies and the companies that work for them. Naver Cloud says it’s telling affected customers directly. Without a message, we’d still act, because it’s still working out how many are affected. It hasn’t reported a break-in at its business or finance clouds.",
+      "cite": [
+        2,
+        3,
+        6
+      ]
+    }
+  ],
+  "do": [
+    {
+      "label": "Replace every password and key stored in your cluster",
+      "text": "Kubernetes keeps most of them as Secrets, but check ConfigMaps and app settings too. Change each one first in the database or service it opens, then in the cluster. Turning off your Naver Cloud key doesn’t change them. We’d do this even if you haven’t been contacted.",
+      "cite": [
+        2,
+        4,
+        10
+      ]
+    },
+    {
+      "label": "Replace your Naver Cloud access keys",
+      "text": "Create new ones in the console, move your applications to them, then switch the old ones off. Naver Cloud says other existing keys still work, and tells customers to replace them if they suspect a leak. We’d do it straight away if you use NKS in the cloud for public institutions.",
+      "cite": [
+        4,
+        5
+      ]
+    },
+    {
+      "label": "Remove keys and accounts you don’t recognise",
+      "text": "Someone with a stolen key could have created new access keys or sub accounts, and these may still work. This is worth checking for customers of the other Naver clouds too.",
+      "cite": [
+        4
+      ]
+    },
+    {
+      "label": "Check your logs, also from before 22 Dec 2026",
+      "text": "The break-in was at 03:26 Korean time that day, but the keys were stolen earlier and nobody has said when. In the cluster’s audit log, look for many Secrets being read at once and for accounts you don’t know. NKS only keeps that log if you turned it on. If you don’t have it, assume that everything stored there was read. A clean log doesn’t prove nothing was taken, because the data may have been read directly from the cluster’s data store, etcd.",
+      "cite": [
+        1,
+        2,
+        4,
+        11
+      ]
+    },
+    {
+      "label": "If you use temporary keys in any Naver cloud",
+      "text": "Naver Cloud cancelled all temporary STS keys on 25 Dec 2026. If an application stopped working, get a new key or restart it. Creating access keys, changing sub accounts and resetting their passwords only works in the console for now.",
+      "cite": [
+        5
+      ]
+    },
+    {
+      "label": "If a supplier runs your service on Naver Cloud",
+      "text": "Ask whether it used NKS in the cloud for public institutions, which logins leaked and whether they’ve all been replaced. Universities can ask Mindlogic. No leak of university data has been confirmed.",
+      "cite": [
+        2,
+        4
+      ]
+    },
+    {
+      "label": "If your cluster held personal data",
+      "text": "In its notice to Mindlogic, Naver Cloud says customers may have to tell the people concerned, and the authorities if confidential material was stored there. Check this with your legal team.",
+      "cite": [
+        2
+      ]
+    },
+    {
+      "label": "What we don’t know",
+      "text": "Naver Cloud hasn’t explained why its public statement leaves out the leaked logins. It hasn’t named the customers or said whether the stolen passwords were used elsewhere. It says it found no harm to people who use these institutions’ services.",
+      "cite": [
+        1,
+        2,
+        3,
+        4
+      ]
+    }
+  ],
+  "versions_skip": "The affected service ran on Naver Cloud’s own systems. Customers have no software to patch.",
+  "sources": [
+    {
+      "title": "MBC, 25 Dec, the notice to a customer (in Korean)",
+      "url": "https://imnews.imbc.com/replay/2026/nwdesk/article/10003220_37004.html"
+    },
+    {
+      "title": "DailySecu, 28 Dec, the notice to Mindlogic (in Korean)",
+      "url": "https://www.dailysecu.com/news/articleView.html?idxno=210558"
+    },
+    {
+      "title": "Etoday, 27 Dec, about 200 customers and the timeline (in Korean)",
+      "url": "https://www.etoday.co.kr/news/view/2665503"
+    },
+    {
+      "title": "Scott Jarkoff, what customers should replace and check",
+      "url": "https://jark.me/blog/naver-cloud-told-only-customers-their-credentials-were-stolen/"
+    },
+    {
+      "title": "Naver Cloud, 25 Dec, notice to all customers (in Korean)",
+      "url": "https://www.gov-ncloud.com/support/notice/all/782"
+    },
+    {
+      "title": "BusinessKorea, the number of customers is still being checked",
+      "url": "https://www.businesskorea.co.kr/news/articleView.html?idxno=284770"
+    },
+    {
+      "title": "ZDNet Korea, 25 Dec, Naver Cloud’s public statement (in Korean)",
+      "url": "https://zdnet.co.kr/view/?no=20261225210458"
+    },
+    {
+      "title": "CISA, Known Exploited Vulnerabilities catalog",
+      "url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json"
+    },
+    {
+      "title": "The Elec, 26 Dec, Naver Cloud’s first account with the 23 Dec date (in Korean)",
+      "url": "https://www.thelec.kr/news/articleView.html?idxno=67409"
+    },
+    {
+      "title": "Kubernetes, ConfigMaps aren’t secret or encrypted",
+      "url": "https://kubernetes.io/docs/concepts/configuration/configmap/"
+    },
+    {
+      "title": "Naver Cloud, NKS guide, the audit log needs an optional service (in Korean)",
+      "url": "https://guide.ncloud-docs.com/docs/k8s-k8sprep"
+    }
+  ]
+}
