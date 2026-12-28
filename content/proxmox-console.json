@@ -1,0 +1,265 @@
+{
+  "slug": "proxmox-console",
+  "name": "Proxmox console",
+  "product": "Proxmox VE",
+  "aliases": [
+    "proxmox",
+    "proxmox ve",
+    "pve",
+    "spiceterm",
+    "vncterm",
+    "libvncserver",
+    "psa-2026-00144-1"
+  ],
+  "cves": [
+    "CVE-2026-157312",
+    "CVE-2026-157866",
+    "CVE-2026-157310",
+    "CVE-2026-157311",
+    "CVE-2026-157313"
+  ],
+  "ghsa": [
+    "GHSA-h6cx-vwvv-2xf4",
+    "GHSA-4g27-rjr6-c45v",
+    "GHSA-3c7h-xfmm-jj3c"
+  ],
+  "disclosed": "2026-12-22",
+  "updated": "2026-12-28",
+  "recheck": "2027-01-04",
+  "verdict": "if",
+  "changes": [
+    {
+      "date": "2026-12-28",
+      "text": "Published."
+    }
+  ],
+  "tile_line": "A console login for one guest can take over the server.",
+  "tldr": "Someone with console access to one container, or some virtual machines, can take over the whole Proxmox VE server. We found no reports of attacks. Update now if you share that access, run guests for others, or strangers can reach your login page.",
+  "summary": "The two worst flaws, CVE-2026-157312 and CVE-2026-157866, are in the programs behind noVNC and SPICE text consoles, which run as root, so a takeover reaches every guest on the server and the cluster’s configuration. The full update also fixes a login flaw that might let an attacker in as an admin, and flaws someone inside a guest can use against the server. If only you and trusted admins use the server and its guests, and strangers can’t reach the login page, your usual update is fine on Proxmox VE 9.",
+  "status": {
+    "exploit": "demonstrated",
+    "code_availability_unknown": true,
+    "attacks": "none",
+    "kev": null,
+    "scare": 2.9
+  },
+  "status_cite": {
+    "exploit": [
+      2,
+      3,
+      18
+    ],
+    "attacks": [
+      3,
+      9
+    ],
+    "kev": [
+      9
+    ]
+  },
+  "affected": [
+    {
+      "label": "At least one console package is old",
+      "text": "Run this on every server in the cluster. You need `spiceterm` 3.4.3 and `vncterm` 1.9.3, or later. If either is older, update. The old `spiceterm` opens the route through SPICE consoles, and the old `vncterm` the one through noVNC, which also reaches virtual machines. Checking the Proxmox VE version alone won’t tell you, because these packages update separately. A console opened before the update keeps the old code, see step 2 under “What to do”.",
+      "cmd": "dpkg-query -W spiceterm vncterm",
+      "cite": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "label": "Someone you wouldn’t trust with the server can open a console",
+      "text": "Think of hosting customers, students, other teams and shared lab users. The built-in PVEVMUser role is enough, and so is any role with `VM.Console` or `Sys.Console`. Containers are exposed as they are. A virtual machine is exposed if its display is set to a serial terminal, which is common with cloud images. Someone with the PVEVMAdmin role on a virtual machine can change that setting themselves and restart it. The xterm.js console isn’t affected, but making it the default doesn’t protect you, because a user can ask for another type directly. If nobody else has this access, you may still need to hurry. People with root inside a guest can use other flaws, see steps 4 and 6 under “What to do”.",
+      "cite": [
+        2,
+        3,
+        10
+      ]
+    }
+  ],
+  "do": [
+    {
+      "label": "Update every server",
+      "text": "On Proxmox VE 9, install `spiceterm` 3.4.3 and `vncterm` 1.9.3 or later. Use the Updates panel, or run the commands below as root. If no update shows up, check that the server can reach a Proxmox VE package repository. The enterprise one is on by default and needs a subscription. StepSecurity says these two packages don’t need a reboot or stopped guests, but other updates may.",
+      "cmd": "apt update\napt full-upgrade",
+      "cite": [
+        1,
+        2,
+        3,
+        11
+      ]
+    },
+    {
+      "label": "Close consoles that were already open",
+      "text": "A console opened before the update keeps running the old code. List them with this command, close any session that started before the update, then run it again to make sure they’re gone.",
+      "cmd": "ps -ef | grep -E '[s]piceterm|[v]ncterm'",
+      "cite": [
+        3
+      ]
+    },
+    {
+      "label": "Still on Proxmox VE 8 or older? Move to 9",
+      "text": "Support for 8 ended in August 2026. On 28 Dec 2026 its public no-subscription repository still had only `spiceterm` 3.3.1 and `vncterm` 1.8.2, without the fix. We couldn’t check the enterprise repository. Support for 7 ended in 2024, and StepSecurity found no fix for it either. Proxmox’s advisory doesn’t mention 7 or 8, but the researcher traced the flaws back many years, so treat both as affected. Limit console access as in the next step, back up your guests and follow Proxmox’s upgrade guide. It starts from 8.4, so from 7 you need to upgrade to 8 first.",
+      "cite": [
+        1,
+        2,
+        3,
+        12,
+        13,
+        14
+      ]
+    },
+    {
+      "label": "Can’t update yet? Take away console access",
+      "text": "These commands show which roles include console access and who has them. Access can also come through a group, a pool, a permission set higher up or an API token, so check those too. Until you’ve updated, keep `VM.Console` and `Sys.Console` for people you’d trust with the whole server, and only allow port 8006 from networks you trust. Blocking port 3128 stops SPICE consoles, but that isn’t enough. CVE-2026-157866 works through port 8006 alone. Someone with root inside a guest can also crash or corrupt a noVNC or SPICE text console when you open it, so use xterm.js for guests you don’t control. Proxmox says it isn’t affected.",
+      "cmd": "pveum role list\npveum acl list\npveum user list",
+      "cite": [
+        1,
+        2,
+        3,
+        6,
+        7,
+        10,
+        15
+      ]
+    },
+    {
+      "label": "Check for signs of an attack",
+      "text": "This is worth doing if untrusted people had console access. The command looks for one trace of CVE-2026-157312, a console resized to an impossible size. It won’t find attacks through CVE-2026-157866. Also look in the system log for `spiceterm` or `vncterm` crashes. A crash alone doesn’t prove a takeover. Finding nothing doesn’t prove nobody got in. An attacker with root can delete logs, a console task marked OK proves nothing, and the researcher’s own attacks left the installed packages unchanged. If you find signs of one, we’d disconnect the server, save its logs, treat every guest on it as compromised, and replace the passwords and keys for the cluster and its backups.",
+      "cmd": "grep -r 'spiceterm_resize:' /var/log/pve/tasks/ | awk -F'width=|height=' '$2 * $3 > 1000000000'",
+      "cite": [
+        2,
+        3
+      ]
+    },
+    {
+      "label": "Don’t skip the other December fixes",
+      "text": "The full update also brings fixes from the same week. A login flaw might give an attacker a session as any enabled user in the Linux system (PAM) realm, which normally includes `root@pam`. Proxmox doesn’t say what the attacker needs first, so update quickly if untrusted people can reach port 8006. The fix is in `libpve-access-control` 9.2.6. Two flaws could let a malicious container write files on the server, during a suspend mode backup or when the server handles the container’s DHCP. They’re fixed in `pve-container` 6.1.30 and `lxc-pve` 7.0.0-3. Another flaw, CVE-2026-137688, could let a virtual machine with a virtio network card run code on the server. Proxmox VE normally uses the affected vhost-net feature for those cards. It’s fixed in `pve-qemu-kvm` 11.1.3-5. Running virtual machines keep the old version until you stop and start them, or move them to an updated server.",
+      "cite": [
+        3,
+        10,
+        16,
+        19,
+        21
+      ]
+    },
+    {
+      "label": "What the researcher showed",
+      "text": "John Jean ran commands as root on two Proxmox VE 9.3 servers, using accounts limited to one guest’s console. CVE-2026-157312 needs a SPICE console, port 3128 and a shell inside the container. CVE-2026-157866 needs none of those. CVE-2026-157310 and CVE-2026-157311 let text printed inside a container corrupt the memory of a console running as root. The researcher stopped once it crashed. CVE-2026-157313 can leak some of the server’s memory. StepSecurity had found no reports of attacks with CVE-2026-157312 by 25 Dec. We found none for any of the five on 28 Dec, and none was in CISA’s 23 Dec catalog of exploited flaws. The researcher hasn’t published the attack code. Two GitHub projects have test code for CVE-2026-157312. By their own descriptions it shows the overflow or a crash in a lab, not a takeover of a real server.",
+      "cite": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        18
+      ]
+    },
+    {
+      "label": "If you use LibVNCServer elsewhere",
+      "text": "CVE-2026-157866 is a flaw in LibVNCServer, a library other remote desktop software uses too. The CVE record says versions up to 0.9.15 are affected. An attacker has to get past the VNC server’s login first, if it has one. The fix is in its source code, but on 28 Dec 2026 the newest release was still 0.9.15, and Debian 12 and 13 had no fix yet. Your supplier may add the fix without changing the version number, so check its security notices. Until then, only allow VNC connections from people you trust.",
+      "cite": [
+        2,
+        5,
+        17,
+        20,
+        22
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "Proxmox security advisory PSA-2026-00144-1, impact, unaffected consoles and fixed packages",
+      "url": "https://forum.proxmox.com/threads/proxmox-virtual-environment-security-advisories.149331/post-878896"
+    },
+    {
+      "title": "John Jean of Wargan, both routes to root, required access and tests",
+      "url": "https://johnjean.io/advisories/proxmox-ve-hypervisor-takeover-from-console/"
+    },
+    {
+      "title": "StepSecurity, Proxmox VE 8 packages, open consoles and log checks",
+      "url": "https://stepsecurity.io/blog/proxmox-cve-2026-157312-spiceterm-console-root"
+    },
+    {
+      "title": "CVE record, CVE-2026-157312",
+      "url": "https://www.cve.org/CVERecord?id=CVE-2026-157312"
+    },
+    {
+      "title": "CVE record, CVE-2026-157866",
+      "url": "https://www.cve.org/CVERecord?id=CVE-2026-157866"
+    },
+    {
+      "title": "CVE record, CVE-2026-157310",
+      "url": "https://www.cve.org/CVERecord?id=CVE-2026-157310"
+    },
+    {
+      "title": "CVE record, CVE-2026-157311",
+      "url": "https://www.cve.org/CVERecord?id=CVE-2026-157311"
+    },
+    {
+      "title": "CVE record, CVE-2026-157313",
+      "url": "https://www.cve.org/CVERecord?id=CVE-2026-157313"
+    },
+    {
+      "title": "CISA Known Exploited Vulnerabilities catalog, 23 Dec 2026",
+      "url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json"
+    },
+    {
+      "title": "Proxmox VE, users, roles and console privileges",
+      "url": "https://pve.proxmox.com/pve-docs/chapter-pveum.html"
+    },
+    {
+      "title": "Proxmox VE, how to install updates",
+      "url": "https://pve.proxmox.com/pve-docs/chapter-sysadmin.html"
+    },
+    {
+      "title": "Proxmox VE, support dates for each version",
+      "url": "https://pve.proxmox.com/pve-docs/chapter-pve-faq.html"
+    },
+    {
+      "title": "Proxmox VE 8 package list, no-subscription repository",
+      "url": "http://download.proxmox.com/debian/pve/dists/bookworm/pve-no-subscription/binary-amd64/Packages.gz"
+    },
+    {
+      "title": "Proxmox VE, upgrading from 8 to 9",
+      "url": "https://pve.proxmox.com/wiki/Upgrade_from_8_to_9"
+    },
+    {
+      "title": "Proxmox VE, network ports",
+      "url": "https://pve.proxmox.com/pve-docs/chapter-pve-firewall.html"
+    },
+    {
+      "title": "Proxmox security advisories of 22 and 23 Dec 2026, login and QEMU flaws",
+      "url": "https://forum.proxmox.com/threads/proxmox-virtual-environment-security-advisories.149331/page-7"
+    },
+    {
+      "title": "LibVNCServer advisory, affected and fixed code",
+      "url": "https://github.com/LibVNC/libvncserver/security/advisories/GHSA-h6cx-vwvv-2xf4"
+    },
+    {
+      "title": "GitHub search, pages claiming code for CVE-2026-157312",
+      "url": "https://github.com/search?q=CVE-2026-157312&type=repositories"
+    },
+    {
+      "title": "CVE record, CVE-2026-137688",
+      "url": "https://www.cve.org/CVERecord?id=CVE-2026-137688"
+    },
+    {
+      "title": "LibVNCServer releases",
+      "url": "https://github.com/LibVNC/libvncserver/releases"
+    },
+    {
+      "title": "Proxmox source, vhost-net on for virtio network cards",
+      "url": "https://git.proxmox.com/?p=qemu-server.git;a=blob;f=src/PVE/QemuServer.pm"
+    },
+    {
+      "title": "Debian security tracker, CVE-2026-157866 in LibVNCServer",
+      "url": "https://security-tracker.debian.org/tracker/CVE-2026-157866"
+    }
+  ],
+  "versions_skip": "Proxmox ships the fix as separate spiceterm and vncterm packages, not as a numbered Proxmox VE release."
+}
