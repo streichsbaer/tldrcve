@@ -1,0 +1,230 @@
+{
+  "slug": "nexi-breach",
+  "kind": "incident",
+  "name": "Nexi",
+  "product": "Card payments",
+  "orgs": [
+    {
+      "name": "Nexi Group",
+      "url": "https://www.nexigroup.com/"
+    }
+  ],
+  "aliases": [
+    "nexi",
+    "nexi group",
+    "nexi payments",
+    "card data",
+    "cvv",
+    "carte di pagamento",
+    "italy"
+  ],
+  "cves": [],
+  "disclosed": "2026-12-21",
+  "news": "2026-12-25",
+  "updated": "2026-12-28",
+  "recheck": "2027-01-04",
+  "verdict": "if",
+  "changes": [
+    {
+      "date": "2026-12-28",
+      "text": "Published."
+    }
+  ],
+  "tile_line": "Card data stolen. About 42,000 payments affected.",
+  "tldr": "Attackers stole card data from Nexi, a large European payments company. It says about 42,000 payments are affected, some with the card’s security code. Check your statements, and call your card issuer about any payment you don’t recognise.",
+  "summary": "Nexi found the break-in on 10 Dec 2026, posted a notice on 21 Dec and gave the number on 25 Dec. The 42,000 are payments, not people or cards, and one card can appear more than once. Nexi hasn’t said which shops, countries or dates are involved, or whether full card numbers were taken.",
+  "status": {
+    "exploit": "none",
+    "attacks": "seen",
+    "kev": null,
+    "scare": 2.8
+  },
+  "status_cite": {
+    "exploit": [
+      1
+    ],
+    "attacks": [
+      1,
+      2
+    ],
+    "kev": [
+      7
+    ]
+  },
+  "incident": {
+    "checks": {
+      "confirmed": {
+        "state": "yes",
+        "cite": [
+          1,
+          2
+        ]
+      },
+      "taken": {
+        "state": "yes",
+        "cite": [
+          1,
+          2
+        ]
+      },
+      "reach": {
+        "state": "yes",
+        "cite": [
+          1,
+          2
+        ]
+      },
+      "entry": {
+        "state": "no",
+        "cite": [
+          1,
+          4
+        ]
+      },
+      "contained": {
+        "state": "reported",
+        "cite": [
+          1
+        ]
+      }
+    }
+  },
+  "root_cause": {
+    "tags": [
+      "unknown"
+    ],
+    "text": "Nexi says someone got into one of its systems, but not which one, how, or for how long. It hasn’t explained why security codes were there to steal. Cybersecurity360 notes that they could have been caught while payments were being processed, so the theft alone doesn’t prove Nexi was storing them.",
+    "cite": [
+      1,
+      4
+    ]
+  },
+  "timeline": [
+    {
+      "date": "2026-12-10",
+      "who": "record",
+      "text": "Nexi detected the break-in and says it acted to contain it straight away.",
+      "cite": [
+        1
+      ]
+    },
+    {
+      "date": "2026-12-21",
+      "who": "record",
+      "text": "Nexi posted a notice on its Italian website. It said card data was stolen, with security codes in a limited number of cases and contact details in even fewer. It said it had told the Italian privacy regulator and the card networks.",
+      "cite": [
+        1
+      ]
+    },
+    {
+      "date": "2026-12-25",
+      "who": "record",
+      "text": "After press reports, Nexi said about 42,000 payments were affected, out of about 42 billion it handles a year. It said it had told all of its affected customers.",
+      "cite": [
+        2
+      ]
+    }
+  ],
+  "affected": [
+    {
+      "label": "Your card data was in one of the affected payments",
+      "text": "You can’t check this yourself yet. Nexi works behind the scenes for banks and shops, so you may have used it without seeing its name. It says it has told all its affected customers, but not whether that means every cardholder or also the banks and shops it works for. So we wouldn’t take silence as an all-clear. If you’re unsure, ask the bank that issued your card.",
+      "cite": [
+        1,
+        2,
+        4
+      ]
+    }
+  ],
+  "do": [
+    {
+      "label": "Check your card payments",
+      "text": "Look for payments you don’t recognise, including small ones, and keep checking for a few months. Turn on payment alerts in your bank’s app if it has them.",
+      "cite": [
+        1,
+        4
+      ]
+    },
+    {
+      "label": "If you’ve been told you’re affected, ask for a new card",
+      "text": "Nexi’s notice doesn’t tell people to replace their cards. We would, above all if your security code was taken, because once your bank has cancelled the old card, its details are much harder to misuse. Call the number on the back of your card.",
+      "cite": [
+        1
+      ]
+    },
+    {
+      "label": "Report a payment you didn’t make straight away",
+      "text": "Tell the bank that issued your card and ask it to block the card. If you’re a consumer in the EU, it normally has to refund an unauthorised payment straight away, and by the end of the next business day after it finds out at the latest. It can hold the refund back if it has good reason to suspect you of fraud and tells the authorities in writing. If it says you were seriously careless, it has to show evidence. And if your bank didn’t require strong authentication, meaning two separate checks such as your phone and your fingerprint, you don’t bear the loss unless you acted fraudulently. Report the payment as soon as you notice it. The limit is normally 13 months from the day the money left your account. It doesn’t apply if your bank failed to give you the details of the payment.",
+      "cite": [
+        1,
+        5
+      ]
+    },
+    {
+      "label": "Never approve a payment you didn’t start",
+      "text": "Nexi says stolen card data alone isn’t enough where a payment also needs approval in your app or by fingerprint or face. Some payments don’t need that step, such as certain small or repeat ones and some involving companies outside the European Economic Area. So reject any request you didn’t expect, and still check your statements.",
+      "cite": [
+        1,
+        4
+      ]
+    },
+    {
+      "label": "Watch for fake calls and messages",
+      "text": "Someone with your contact and card details can sound convincing. Don’t open links in unexpected messages, and don’t give out codes or card details, even if the caller says they’re stopping a fraud. Hang up and call the number on your card. You can forward fake Nexi messages to segnalazioni.phishing@nexi.it.",
+      "cite": [
+        1,
+        4
+      ]
+    },
+    {
+      "label": "If you run a shop that uses Nexi",
+      "text": "Nexi hasn’t named any affected shops. If it hasn’t contacted you, we’d ask your Nexi contact whether your customers’ payments are among the 42,000, and what you need to tell them.",
+      "cite": [
+        1,
+        2
+      ]
+    },
+    {
+      "label": "What we don’t know",
+      "text": "Nexi hasn’t said how many cards or people are affected, how many security codes were taken, or how old the payments are. We found no public evidence of fraud linked to this break-in by 28 Dec 2026. We’d rate this higher if fraud showed up, or if Nexi confirmed that full card numbers and security codes were taken for many cards.",
+      "cite": [
+        1,
+        2,
+        3,
+        4,
+        6
+      ]
+    }
+  ],
+  "versions_skip": "Data was stolen from a payment company. Cardholders have no software to patch.",
+  "sources": [
+    {
+      "title": "Nexi, 21 Dec notice on the break-in (Italian)",
+      "url": "https://www.nexi.it/it/news/2026/dicembre/informativa-protezione-dati-personali"
+    },
+    {
+      "title": "Nexi Group, 25 Dec statement on the number of payments (Italian PDF)",
+      "url": "https://www.nexigroup.com/content/dam/corp/downloads/media/press-release/2026/2026-12-25-nota-stampa.pdf"
+    },
+    {
+      "title": "Il Sole 24 Ore, both Nexi statements in English",
+      "url": "https://en.ilsole24ore.com/art/nexi-has-detected-unauthorised-access-to-one-of-our-systems-AJO0GvwC"
+    },
+    {
+      "title": "Cybersecurity360, what Nexi hasn’t said and when extra approval isn’t required (Italian)",
+      "url": "https://www.cybersecurity360.it/nuove-minacce/attacco-informatico-a-nexi-perche-il-furto-dei-cvv-e-rilevante/"
+    },
+    {
+      "title": "EU payment services directive, Articles 61 and 71 to 74 on refunds",
+      "url": "https://eur-lex.europa.eu/eli/dir/2015/2366/oj"
+    },
+    {
+      "title": "BusinessOnline, 28 Dec, open questions and no public evidence of fraud (Italian)",
+      "url": "https://www.businessonline.it/news/nexi-ha-scoperto-lattacco-alle-carte-il-10-dicembre-e-avvisato-i-clienti-il-21-i-tempi-e-cosa-non-torna-ancora_n90074.html"
+    },
+    {
+      "title": "CISA, Known Exploited Vulnerabilities catalog, 23 Dec 2026",
+      "url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json"
+    }
+  ]
+}

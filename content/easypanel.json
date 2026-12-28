@@ -1,0 +1,208 @@
+{
+  "slug": "easypanel",
+  "name": "Easypanel",
+  "product": "Easypanel",
+  "aliases": [
+    "easypanel",
+    "easy panel",
+    "server control panel",
+    "docker panel",
+    "container shell",
+    "rce"
+  ],
+  "cves": [
+    "CVE-2026-160307",
+    "CVE-2026-160309",
+    "CVE-2026-160308",
+    "CVE-2026-160310",
+    "CVE-2026-160325"
+  ],
+  "disclosed": "2026-06-26",
+  "news": "2026-12-27",
+  "updated": "2026-12-28",
+  "recheck": "2027-01-04",
+  "verdict": "if",
+  "changes": [
+    {
+      "date": "2026-12-28",
+      "text": "Published."
+    }
+  ],
+  "tile_line": "Any panel login can take over the whole server.",
+  "tldr": "In Easypanel 2.0 to 2.32.1, anyone with a login to the server panel can take over the whole server. Attack code is public, but we found no reported attacks. Update now if you share the panel with customers, colleagues or anyone else.",
+  "summary": "Easypanel checked whether a user belonged to a project, but didn’t wait for the answer, so everyone passed. That let any user run commands in any container, including Easypanel’s own, which controls the server. The attack code came out on 26 Jun 2026 and the fix on 8 Jul. The CVE records only followed on 27 Dec.",
+  "status": {
+    "exploit": "public",
+    "attacks": "none",
+    "kev": null,
+    "no_login": false,
+    "needs": "any login to the panel, even one with no access to a project",
+    "scare": 2.8
+  },
+  "status_cite": {
+    "exploit": [
+      3,
+      1
+    ],
+    "attacks": [
+      1,
+      2
+    ],
+    "kev": [
+      12
+    ],
+    "no_login": [
+      1,
+      2
+    ]
+  },
+  "affected": [
+    {
+      "label": "You run Easypanel 2.0 to 2.32.1 on your own server",
+      "text": "This command prints the version that’s running, such as `version:\"2.32.1\"`. The CVE records stop at 2.30.0 or 2.32.0, but 2.32.1 isn’t safe. Ostorlab found the broken check in it, and we found it in the published image too.",
+      "cmd": "docker exec \"$(docker ps -q --filter label=com.docker.swarm.service.name=easypanel | head -1)\" grep -oE 'releaseTag:[^,]*,version:\"[0-9.]+\"' /app/backend.js",
+      "cite": [
+        1,
+        2,
+        4,
+        5,
+        11
+      ]
+    },
+    {
+      "label": "Someone you wouldn’t trust with the server has a login",
+      "text": "Look under Settings, Server, then Users. Think of customers, colleagues with a narrow role and support staff. If you’re the only user, these flaws give nobody else a way in, and your usual update is fine. Someone who gets into any account can use them too, though.",
+      "cite": [
+        1,
+        2
+      ]
+    }
+  ],
+  "do": [
+    {
+      "label": "Update Easypanel",
+      "text": "Ostorlab says 2.32.2 and later fix all five flaws. The newest is 2.42.0. Easypanel shows new versions in its navigation bar. You can also run the commands below as root. They name the version, so they work even if your setup is pinned to an old one. Easypanel’s own guide gives a shorter command, but that can restart the old version on a pinned setup. Whichever you use, run the version check above again afterwards.",
+      "cmd": "docker image pull easypanel/easypanel:2.42.0\ndocker service update --image easypanel/easypanel:2.42.0 easypanel",
+      "versions": [
+        "easypanel"
+      ],
+      "cite": [
+        1,
+        2,
+        9,
+        10,
+        11
+      ]
+    },
+    {
+      "label": "Can’t update yet? Cut down who can log in",
+      "text": "Remove accounts that don’t need access, and only allow the panel from a trusted network or VPN. Anyone who still has a login can use the flaws, so this only buys time. Blocking single web addresses in front of the panel isn’t enough, because several of them had the same problem.",
+      "cite": [
+        1
+      ]
+    },
+    {
+      "label": "Check for signs of an attack",
+      "text": "This matters most if other people had logins at any time since 26 Jun 2026, when the attack code came out. Look for users, services and containers you didn’t create. The commands list what’s running. If you keep web access logs, search them for `/ws/containerShell`, `/ws/serviceLogs`, `projects.getDockerContainers`, `/api/upload-code`, `/api/wordpress-files`, `/api/wordpress-db` and `services.wordpress`. The panel uses the same addresses itself, so a match isn’t proof. Ostorlab says it isn’t documented that the panel logs these commands, so finding nothing doesn’t prove nobody got in. If you do find something, save the panel’s data folder and the Docker logs first. Then we’d rebuild the server and replace every password and key stored on it.",
+      "cmd": "docker service ls\ndocker ps --format '{{.Names}}\\t{{.Image}}' | sort",
+      "cite": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "label": "What each flaw does",
+      "text": "CVE-2026-160307 runs commands in any container. CVE-2026-160308 lists containers from other people’s projects. CVE-2026-160309 runs commands as root inside Easypanel’s own container, through the service logs. That container controls Docker, so this can also reach the whole server. CVE-2026-160310 writes files outside the upload folder. All four work with any login. CVE-2026-160325 runs commands through the WordPress tools, but only for someone who already belongs to the project with the WordPress site. The CVE records rate all five critical. The researcher rates the upload flaw high and the WordPress one medium.",
+      "cite": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ]
+    },
+    {
+      "label": "What the sources disagree on",
+      "text": "The records for the first four flaws name no fixed version and say Easypanel didn’t reply to the people who filed them. The record for the fifth names 2.32.2. Easypanel did ship security work in 2.32.2 on project access, uploads, logs and WordPress, but its notes name no CVE. Ostorlab compared the versions and says 2.32.2 fixes all five. In the published images, we saw the project check corrected in 2.32.2. We didn’t check the other fixes.",
+      "cite": [
+        1,
+        2,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        11
+      ]
+    },
+    {
+      "label": "What we know about attacks",
+      "text": "The researcher showed the flaws in a lab. Ostorlab knew of no real attacks, and we found no reports by 28 Dec 2026. None of the five was in CISA’s 23 Dec catalog of exploited flaws.",
+      "cite": [
+        1,
+        2,
+        12
+      ]
+    }
+  ],
+  "fixed_in": {
+    "easypanel": {
+      "2": "2.32.2"
+    }
+  },
+  "sources": [
+    {
+      "title": "Ostorlab, the container flaws, affected versions, fix and checks",
+      "url": "https://blog.ostorlab.co/easypanel-container-shell-rce-cve-2026-160307.html"
+    },
+    {
+      "title": "Ostorlab, the log, upload and WordPress flaws",
+      "url": "https://blog.ostorlab.co/easypanel-servicelogs-rce-path-traversal-cve-2026-160309.html"
+    },
+    {
+      "title": "Ev3rR3d, the researcher’s reports, ratings and test code",
+      "url": "https://github.com/javaxcf/easypanel_cve"
+    },
+    {
+      "title": "CVE record, CVE-2026-160307",
+      "url": "https://www.cve.org/CVERecord?id=CVE-2026-160307"
+    },
+    {
+      "title": "CVE record, CVE-2026-160308",
+      "url": "https://www.cve.org/CVERecord?id=CVE-2026-160308"
+    },
+    {
+      "title": "CVE record, CVE-2026-160309",
+      "url": "https://www.cve.org/CVERecord?id=CVE-2026-160309"
+    },
+    {
+      "title": "CVE record, CVE-2026-160310",
+      "url": "https://www.cve.org/CVERecord?id=CVE-2026-160310"
+    },
+    {
+      "title": "CVE record, CVE-2026-160325",
+      "url": "https://www.cve.org/CVERecord?id=CVE-2026-160325"
+    },
+    {
+      "title": "Easypanel 2.32.2 release notes, 8 Jul 2026",
+      "url": "https://easypanel.io/changelog/2-32-2"
+    },
+    {
+      "title": "Easypanel, how to update",
+      "url": "https://easypanel.io/docs/maintenance"
+    },
+    {
+      "title": "Docker Hub, published Easypanel versions and dates",
+      "url": "https://hub.docker.com/r/easypanel/easypanel/tags"
+    },
+    {
+      "title": "CISA, Known Exploited Vulnerabilities catalog, 23 Dec 2026",
+      "url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json"
+    }
+  ]
+}
