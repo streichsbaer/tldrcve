@@ -39,6 +39,7 @@ INCIDENT_TYPES = {
     "anacron": "Supply chain attack",
     "apexx-breach": "Third-party data breach",
     "azure-apim-secrets": "Secret exposure",
+    "blackboard-outage": "Unauthorised access",
     "booking-id-breach": "Third-party data breach",
     "cia-odni-breach": "Reported intelligence system breach",
     "coinbase-deposit-bug": "Company funds stolen",
