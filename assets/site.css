@@ -463,6 +463,13 @@ table.data td:nth-child(n+2):not(:last-child) { white-space: nowrap; }
 .week-days rect { stroke: var(--ink); stroke-width: 2; fill: #dbcdfa; }
 .week-days .post rect { fill: #ffe066; }
 .week-days span { display: block; margin-top: 6px; font-size: 14px; color: var(--ink-2); }
+.week-stack .week-days div { height: 132px; }
+.week-days .listed, .week-key .listed { fill: #dbcdfa; background: #dbcdfa; }
+.week-days .incident, .week-key .incident { fill: #ff9b73; background: #ff9b73; }
+.week-days text { font: 700 14px/1 var(--sans); text-anchor: middle; fill: #17150f; }
+.week-signal .week-key { display: flex; flex-wrap: wrap; gap: 4px 18px; margin: 0 0 14px; font-size: .88rem; }
+.week-key span { display: flex; align-items: center; gap: 7px; }
+.week-key i { width: 13px; height: 13px; border: 2px solid var(--ink); border-radius: 3px; }
 .week-feature .kicker { margin: 0 0 12px; display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
 .week-feature h1 { font-size: clamp(2.05rem, 5.1vw, 3rem); line-height: 1.08; letter-spacing: -.035em; text-wrap: balance; }
 .week-feature .lead { font-size: clamp(1.08rem, 2.5vw, 1.23rem); color: var(--ink-2); max-width: none; line-height: 1.5; margin: 16px 0 0; }
@@ -489,6 +496,7 @@ table.data td:nth-child(n+2):not(:last-child) { white-space: nowrap; }
   .week-signal .stat { font-size: clamp(2rem, 9vw, 3rem); white-space: nowrap; }
   .week-signal .answer p { margin: 0; font-size: .96rem; }
   .week-signal .week-days { margin-top: 4px; }
+  .week-signal .week-key { margin-top: 16px; }
   .week-signal .week-days b { font-size: 1rem; }
   .week-signal .week-days span { font-size: .79rem; }
   .week-tasks dl > div { grid-template-columns: 1fr; gap: 4px; }

@@ -872,6 +872,28 @@ class WeeklyReviews(unittest.TestCase):
             self.assertIn('<b>0</b><svg', output)
         self.assertNotIn('class="week-signal', build.week_page(build.WEEKS[0], pages))
 
+    def test_weekly_incidents_stack_on_the_page_and_card(self):
+        wk = next(w for w in build.WEEKS if w["week"] == "2026-W50")
+        rows = [{"slug": "posthog-breach", "public": "2026-12-08"}, {"slug": "hexpm-break-in", "public": "2026-12-11"}]
+        stacked = dict(wk, kev_review=dict(wk["kev_review"], incidents=rows))
+        with patch.object(build, "WEEKS", [stacked]):
+            page = build.week_page(stacked, [])
+        for output in (page, cards.weekly_card(stacked)):
+            self.assertIn("11 vs 1", output)
+            self.assertIn("Fri: 1 added by CISA, 1 incident", output)
+            self.assertIn("Incidents we covered", output)
+        busy = dict(stacked["kev_review"], entries=[dict(wk["kev_review"]["entries"][0], cve=f"CVE-2026-{10000 + i}") for i in range(65)])
+        bars = build.weekly_chart(dict(stacked, kev_review=busy), 72)[1]
+        self.assertNotIn('height="0"', bars.replace('<svg width="100%" height="0">', ""))
+        self.assertNotIn('>1</text>', bars)  # too short for a number, still in the label and table
+        self.assertIn("Fri: 0 added by CISA, 1 incident", bars)
+        self.assertIn('href="/posthog-breach/"', page)
+        with patch.object(build, "PAGES", {p.stem: json.loads(p.read_text()) for p in build.CONTENT.glob("*.json")}):
+            self.assertEqual(build.weekly_review_checks(stacked), [])
+            for bad in ([rows[0], rows[0]], [dict(rows[0], public="2026-12-14")], [dict(rows[0], public="20261208")],
+                        [dict(rows[0], slug="nemesiis")], [dict(rows[0], slug="no-such-page")]):
+                self.assertTrue(build.weekly_review_checks(dict(wk, kev_review=dict(wk["kev_review"], incidents=bad))))
+
     def test_kev_entries_require_distinct_cves_in_the_right_week(self):
         wk = next(w for w in build.WEEKS if w["week"] == "2026-W50")
         review = wk["kev_review"]

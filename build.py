@@ -1272,6 +1272,8 @@ def weekly_chart(wk: dict, height: int) -> tuple:
     dates = [(start + timedelta(days=i)).isoformat() for i in range(7)]
     counts = [sum(e["added"] == d for e in review["entries"]) for d in dates]
     after = sum(n for d, n in zip(dates, counts) if d > review["after"])
+    if review.get("incidents"):
+        return weekly_stack(review, dates, counts, after, height)
     bars = []
     for day, n, label in zip(dates, counts, ("Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun")):
         h = round(height * n / max(counts)) if n else 0
@@ -1279,6 +1281,29 @@ def weekly_chart(wk: dict, height: int) -> tuple:
         bars.append(f'<li class="{period}"><div><b>{n}</b><svg width="100%" height="{h}" aria-hidden="true">'
                     f'<rect x="1" y="1" width="98%" height="{max(0, h-2)}" rx="3"/></svg></div><span>{label}</span></li>')
     return f"{after} of {sum(counts)}", '<ol class="week-days" aria-label="New CISA KEV entries by day">' + "".join(bars) + "</ol>"
+
+
+def weekly_stack(review: dict, dates: list, listed: list, after: int, height: int) -> tuple:
+    """CISA listings with incidents stacked on top, one bar a day. Both counts share one scale."""
+    height = round(height * 1.75)  # the numbers sit inside the bars, so each step needs room for one
+    incidents = [sum(e["public"] == d for e in review["incidents"]) for d in dates]
+    unit = height / max(a + b for a, b in zip(listed, incidents))
+    bars = []
+    for a, b, label in zip(listed, incidents, ("Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun")):
+        split = max(4, round(unit * b)) if b else 0  # SVG counts down from the top, where the incidents are
+        total = split + (max(4, round(unit * a)) if a else 0)
+        parts = [(n, kind, y, h) for n, kind, y, h in ((b, "incident", 0, split), (a, "listed", split, total - split)) if n]
+        rects = "".join(f'<rect class="{kind}" x="1" y="{y + 1 if y == 0 else y - 1}" width="98%" height="{h - 2 if y == 0 else h}" rx="3"/>'
+                        + (f'<text x="50%" y="{y + h / 2:g}" dy=".35em">{n}</text>' if h >= height * .14 else "")  # else see the table
+                        for n, kind, y, h in parts)
+        said = f"{label}: {a} added by CISA, {b} incident{'' if b == 1 else 's'}"
+        bars.append(f'<li aria-label="{said}"><div aria-hidden="true">{"" if parts else "<b>0</b>"}<svg width="100%" height="{total}">'
+                    f'<title>{said}</title>{rects}</svg></div><span aria-hidden="true">{label}</span></li>')
+    late = sum(n for d, n in zip(dates, incidents) if d > review["after"])
+    return (f"{after} vs {late}",
+            '<div class="week-stack"><p class="week-key"><span><i class="listed"></i>Added to CISA’s list</span>'
+            '<span><i class="incident"></i>Incidents we covered</span></p>'
+            '<ol class="week-days" aria-label="CISA KEV entries and incidents by day">' + "".join(bars) + "</ol></div>")
 
 
 def weekly_sources(wk: dict) -> str:
@@ -1297,6 +1322,20 @@ def weekly_feature(wk: dict, d: dict, all_c: list, n_upd: int) -> str:
         rows.append(f'<tr><th scope="row"><a href="{url}">{html.escape(entry["product"])}</a>'
                     f'<small>{html.escape(cve)}</small></th><td>{nice_date(entry["added"])}</td>'
                     f'<td>{nice_date(entry["due"])}</td></tr>')
+    meaning = f"new entries in CISA’s Known Exploited Vulnerabilities catalog came after {html.escape(review['event'])}."
+    incident_table, everything = "", f"See all {len(rows)} entries and sources"
+    if review.get("incidents"):
+        meaning = f"CISA listings vs incidents made public after {html.escape(review['event'])}."
+        everything = f"See all {len(rows)} CISA entries, {len(review['incidents'])} incidents and sources"
+        names = {c["slug"]: c["name"] for c in all_c}
+        incident_rows = "".join(f'<tr><th scope="row"><a href="/{e["slug"]}/">{html.escape(names.get(e["slug"], e["slug"]))}</a></th>'
+                                f'<td>{nice_date(e["public"])}</td></tr>' for e in review["incidents"])
+        incident_table = f"""
+        <table class="kev-table">
+          <caption class="visually-hidden">Incidents on the chart and the day each became public</caption>
+          <thead><tr><th scope="col">Incident</th><th scope="col">Made public</th></tr></thead>
+          <tbody>{incident_rows}</tbody>
+        </table>"""
     tasks = "".join(f'<div><dt>{text(t["label"])}</dt><dd>{text(t["text"])}</dd></div>' for t in review["priorities"])
     n_inc = sum(is_incident(c) for c in d["new"])
     n_topic = sum(is_topic(c) for c in d["new"])
@@ -1311,19 +1350,19 @@ def weekly_feature(wk: dict, d: dict, all_c: list, n_upd: int) -> str:
     <figure class="week-signal pane">
       <div class="numbers">
         <div class="answer"><div class="stat">{stat}</div>
-          <p>new entries in CISA’s Known Exploited Vulnerabilities catalog came after {html.escape(review["event"])}.</p>
+          <p>{meaning}</p>
         </div>
         {bars}
       </div>
       <figcaption>{text(review["caption"])}</figcaption>
       <details>
-        <summary>See all {len(rows)} entries and sources</summary>
+        <summary>{everything}</summary>
         <p>We counted each CVE once, on the day CISA added it to the catalog. US federal civilian agencies determine deadlines for each system based on exposure and other factors.</p>
         <table class="kev-table" id="kev-entries">
           <caption class="visually-hidden">CISA catalog additions for {week_label(wk["week"])} and due dates</caption>
           <thead><tr><th scope="col">Product</th><th scope="col">Added</th><th scope="col">Due</th></tr></thead>
           <tbody>{"".join(rows)}</tbody>
-        </table>
+        </table>{incident_table}
         <p>{text(review["comparison"])}</p>
         <p>{weekly_sources(wk)}</p>
       </details>
@@ -1405,8 +1444,9 @@ def week_page(wk: dict, all_c: list) -> str:
     empty = 'Nothing this week matches. Try <a href="/cves/">all CVEs</a>.'
     if wk.get("kev_review"):
         search_label = search_hint = "Search site coverage"
+        lists = "full list of CISA additions" + (" and incidents" if wk["kev_review"].get("incidents") else "")
         empty = ('No matches in this week’s site coverage. '
-                 'Check the <a href="#kev-entries">full list of CISA additions</a> or <a href="/cves/">all CVEs</a>.')
+                 f'Check the <a href="#kev-entries">{lists}</a> or <a href="/cves/">all CVEs</a>.')
     body = f"""  <main class="wrap prose-page">
 {week_toolbar(wk)}
 {intro}
@@ -2406,6 +2446,12 @@ def weekly_review_checks(wk: dict) -> list:
             if not e["product"] or not re.fullmatch(r"CVE-\d{4}-\d{4,}", e["cve"]) or e["cve"] in seen:
                 return [f"{path} each KEV row needs a product and a unique CVE"]
             seen.add(e["cve"])
+        slugs = [e["slug"] for e in review.get("incidents", [])]
+        days = {(start + timedelta(days=i)).isoformat() for i in range(7)}
+        if len(slugs) != len(set(slugs)) or not all(e["public"] in days for e in review.get("incidents", [])):
+            return [f"{path} each incident needs a unique page and a date in the week"]
+        if any(not is_incident(PAGES.get(s, {})) for s in slugs):
+            return [f"{path} each incident on the chart needs an incident page"]
     except (KeyError, TypeError, ValueError):
         return [f"{path} incomplete KEV entry or invalid date"]
     if any(not t.get("label") or not t.get("text") for t in review["priorities"]):
