@@ -41,6 +41,7 @@ INCIDENT_TYPES = {
     "azure-apim-secrets": "Secret exposure",
     "blackboard-outage": "Unauthorised access",
     "booking-id-breach": "Third-party data breach",
+    "china-payment-hack": "Business payment theft",
     "cia-odni-breach": "Reported intelligence system breach",
     "coinbase-deposit-bug": "Company funds stolen",
     "deloitte-breach": "Payroll data breach",
