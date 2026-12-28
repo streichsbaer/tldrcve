@@ -1,0 +1,79 @@
+{
+  "id": "vim",
+  "name": "Vim",
+  "about": "The newest Vim version. It fixes every Vim bug we cover.",
+  "feed": null,
+  "latest_from": [
+    "https://github.com/vim/vim/tags",
+    "https://archlinux.org/packages/?name=vim",
+    "https://formulae.brew.sh/formula/vim",
+    "https://github.com/macvim-dev/macvim/releases"
+  ],
+  "filter": "vim",
+  "checked": "2026-12-28",
+  "lines": [
+    {
+      "line": "Upstream",
+      "key": "upstream",
+      "latest": "9.2.1611",
+      "released": "2026-12-27"
+    },
+    {
+      "line": "Arch Linux",
+      "key": "arch",
+      "latest": "9.2.1611",
+      "released": "2026-12-27"
+    },
+    {
+      "line": "Homebrew",
+      "key": "homebrew",
+      "latest": "9.2.1600"
+    },
+    {
+      "line": "MacVim",
+      "key": "macvim",
+      "latest": "9.2.1252",
+      "released": "2026-11-01"
+    }
+  ],
+  "unfixed": [
+    {
+      "line": "Homebrew",
+      "keys": [
+        "homebrew"
+      ],
+      "note": "9.2.1600 on 28 Dec 2026, from before the fix. Turn modelines off as partial protection until it moves to 9.2.1611.",
+      "pages": [
+        "vim-modeline"
+      ]
+    },
+    {
+      "line": "MacVim",
+      "keys": [
+        "macvim"
+      ],
+      "note": "Release 184 uses 9.2.1252, from before the fix. The windowed app isn’t affected by the main flaw. Treat its terminal version as affected. Turn modelines off as partial protection until it moves to 9.2.1611.",
+      "pages": [
+        "vim-modeline"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "Vim: release tags",
+      "url": "https://github.com/vim/vim/tags"
+    },
+    {
+      "title": "Arch Linux: Vim package",
+      "url": "https://archlinux.org/packages/?name=vim"
+    },
+    {
+      "title": "Homebrew: Vim formula",
+      "url": "https://formulae.brew.sh/formula/vim"
+    },
+    {
+      "title": "MacVim: release 184",
+      "url": "https://github.com/macvim-dev/macvim/releases/tag/release-184"
+    }
+  ]
+}
