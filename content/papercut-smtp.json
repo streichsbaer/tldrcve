@@ -1,0 +1,217 @@
+{
+  "slug": "papercut-smtp",
+  "name": "Papercut SMTP",
+  "product": "Papercut SMTP",
+  "aliases": [
+    "papercut smtp",
+    "papercut-smtp",
+    "papercut",
+    "changemaker studios",
+    "test mail server",
+    "invoke process",
+    "rce"
+  ],
+  "cves": [
+    "CVE-2026-160657"
+  ],
+  "ghsa": [
+    "GHSA-p66m-wwm8-j346"
+  ],
+  "disclosed": "2026-11-26",
+  "news": "2026-12-28",
+  "updated": "2026-12-28",
+  "recheck": "2027-01-04",
+  "verdict": "if",
+  "changes": [
+    {
+      "date": "2026-12-28",
+      "text": "Published."
+    }
+  ],
+  "tile_line": "Anyone who can reach its web page can run programs.",
+  "tldr": "Papercut SMTP, a test mail server for developers, can let anyone who reaches its web page run programs on it. Attack code is public, but we found no reported attacks. Update to 8.2.1, above all where it runs in Docker or as a service.",
+  "summary": "This isn’t PaperCut NG/MF, the print software. The flaw is in versions 8.0.0 to 8.1.0. Papercut SMTP has no login, so a stranger could add a rule that starts a program, then send one email to set it off. The program gets the same access as Papercut SMTP itself, which is full control of the machine for a standard Windows service install. The fix came out on 26 Nov 2026, a month before the CVE record.",
+  "status": {
+    "exploit": "public",
+    "attacks": "none",
+    "kev": null,
+    "no_login": true,
+    "scare": 2.9
+  },
+  "status_cite": {
+    "exploit": [
+      1
+    ],
+    "attacks": [
+      1,
+      3
+    ],
+    "kev": [
+      9
+    ],
+    "no_login": [
+      1,
+      3
+    ]
+  },
+  "affected": [
+    {
+      "label": "You run Papercut SMTP 8.0.0 to 8.1.0",
+      "text": "This command shows the version inside each running Papercut SMTP container. It only finds containers with “papercut” in their name or image name, so an empty result or a missing version isn’t proof that you’re safe. For the Windows service, look at the name of the zip file you last installed from. The flaw arrived in 8.0.0, and test builds from that time may have it too.",
+      "cmd": "docker inspect --format '{{.Name}} {{.Config.Image}} {{index .Config.Labels \"org.opencontainers.image.version\"}}' $(docker ps -q) | grep -i papercut",
+      "cite": [
+        1,
+        2,
+        8,
+        12
+      ]
+    },
+    {
+      "label": "Someone you don’t trust can reach its web page",
+      "text": "That’s usually port 8080. In Docker or as a service, assume yes. The settings that ship with both accept connections from any machine, and the project’s own Docker command opens the port. Other people on your network count, and so do other containers. A firewall or a login in front of it helps only if it really keeps them out. The desktop app on its own is less exposed, because its web page only answers on your computer. Other people and programs on that computer can still reach it, so update the app too. If you also run the service or a container there, the app uses that one instead.",
+      "cite": [
+        1,
+        2,
+        4,
+        5,
+        6,
+        7
+      ]
+    }
+  ],
+  "do": [
+    {
+      "label": "Update to 8.2.1",
+      "text": "8.1.1 fixes this flaw. We’d go straight to 8.2.1, because later versions fix more security problems, including saved mail passwords showing up in the log and emails that could run scripts in the web page. In Docker, download the new image with this command, then recreate the container. Restarting the old container keeps the old version. If your setup names a fixed version, such as `8.1.0`, change it to `8.2.1` first. Then run the check above again. For the Windows service, get the new version from the project’s releases page.",
+      "cmd": "docker pull changemakerstudiosus/papercut-smtp:latest",
+      "versions": [
+        "papercut-smtp"
+      ],
+      "cite": [
+        2,
+        5,
+        8,
+        12
+      ]
+    },
+    {
+      "label": "Keep it private, even after the update",
+      "text": "Papercut SMTP still has no login. Anyone who reaches the page can read and delete the mail it caught and change its rules and settings. If you’re the only user, put `127.0.0.1:` in front of both published ports in Docker, for example `-p 127.0.0.1:8080:8080`. On Docker 28 or later with its normal network settings, that keeps other machines out. On older versions, machines on the same local network can still get in, and custom Docker routing can open it up too. If either applies to you, use a firewall as well, and check from another machine that the page doesn’t load. Other containers on the same Docker network can reach it either way. If your team shares one, use a firewall or put a login in front of it. Do this now if you can’t update yet.",
+      "cite": [
+        4,
+        10,
+        13
+      ]
+    },
+    {
+      "label": "Look for rules you didn’t add",
+      "text": "Open Rules in the web page and look for any “Invoke Process” rule, and for Forward or Relay rules that send mail somewhere you don’t know. If you find one, we’d save the logs, rebuild the container or machine, and replace any passwords or keys it could reach. An attacker can delete a rule afterwards, so an empty list doesn’t prove nobody got in.",
+      "cite": [
+        1,
+        2
+      ]
+    },
+    {
+      "label": "Change mail passwords saved in rules",
+      "text": "Before 8.1.1, the rules list also gave out the passwords saved in Forward and Relay rules. From 8.0.2 to 8.1.1, a failed send could also put them in the log, which the web page shows. Postmark tokens used in rules stayed visible until 8.2.1. If strangers could reach yours and you had saved a password or token, we’d change it.",
+      "cite": [
+        2,
+        8
+      ]
+    },
+    {
+      "label": "If you use Invoke Process rules yourself",
+      "text": "They stop working after the update until you set `EnableInvokeProcessRule=true` and restart. Only turn them back on in 8.2.0 or later, because before that a crafted email subject could add its own commands on Linux. The project says to do that only if the web page can be reached from your machine alone or has a login in front of it.",
+      "cite": [
+        2,
+        8
+      ]
+    },
+    {
+      "label": "If you were looking for PaperCut the print software",
+      "text": "PaperCut NG and MF are made by a different company and have their own flaws, which attackers are using. See [PaperCut NG/MF](/papercut-ng-mf/).",
+      "cite": [
+        1,
+        11
+      ]
+    },
+    {
+      "label": "What we know about attacks",
+      "text": "EZO Labs Security found the flaw and tested it on the project’s own Docker image. Its test script is part of the public advisory, so attackers can copy it. In Docker, the program runs as a limited user inside the container. The Windows install script doesn’t pick an account, so Windows runs the service as LocalSystem, which has full control of the machine. We found no reports of attacks by 28 Dec 2026, and the flaw wasn’t in CISA’s 23 Dec catalog of exploited flaws.",
+      "cite": [
+        1,
+        3,
+        9,
+        14,
+        15
+      ]
+    }
+  ],
+  "fixed_in": {
+    "papercut-smtp": {
+      "8": "8.1.1"
+    }
+  },
+  "sources": [
+    {
+      "title": "Papercut SMTP, security advisory with affected versions, default settings and test script",
+      "url": "https://github.com/ChangemakerStudios/Papercut-SMTP/security/advisories/GHSA-p66m-wwm8-j346"
+    },
+    {
+      "title": "Papercut SMTP 8.1.1 release notes, the fix and what changes",
+      "url": "https://github.com/ChangemakerStudios/Papercut-SMTP/releases/tag/8.1.1"
+    },
+    {
+      "title": "CVE record, CVE-2026-160657",
+      "url": "https://www.cve.org/CVERecord?id=CVE-2026-160657"
+    },
+    {
+      "title": "Papercut SMTP 8.1.1, service guide, no login and how the desktop app starts the service",
+      "url": "https://github.com/ChangemakerStudios/Papercut-SMTP/blob/8.1.1/docs/service.md"
+    },
+    {
+      "title": "Papercut SMTP 8.1.1, Docker guide, ports and image tags",
+      "url": "https://github.com/ChangemakerStudios/Papercut-SMTP/blob/8.1.1/docs/docker.md"
+    },
+    {
+      "title": "Papercut SMTP 8.1.0, desktop app guide, when it uses a service you already run",
+      "url": "https://github.com/ChangemakerStudios/Papercut-SMTP/blob/8.1.0/docs/desktop.md"
+    },
+    {
+      "title": "Papercut SMTP 8.1.0 source, the desktop app’s local-only address",
+      "url": "https://github.com/ChangemakerStudios/Papercut-SMTP/blob/8.1.0/src/Papercut.Desktop/Services/DesktopServiceHost.cs"
+    },
+    {
+      "title": "Papercut SMTP 8.2.1 release notes, later security fixes",
+      "url": "https://github.com/ChangemakerStudios/Papercut-SMTP/releases/tag/8.2.1"
+    },
+    {
+      "title": "CISA, Known Exploited Vulnerabilities catalog, 23 Dec 2026",
+      "url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json"
+    },
+    {
+      "title": "Docker, publishing ports to your own machine only",
+      "url": "https://docs.docker.com/engine/network/port-publishing/"
+    },
+    {
+      "title": "PaperCut, 24 Dec warning about attacks on NG and MF",
+      "url": "https://www.papercut.com/kb/Main/advance-notice-papercut-ng-mf-security-update-scheduled-for-tuesday-29-december-2026/"
+    },
+    {
+      "title": "Docker Hub, published Papercut SMTP versions",
+      "url": "https://hub.docker.com/r/changemakerstudiosus/papercut-smtp/tags"
+    },
+    {
+      "title": "Papercut SMTP, the fix, and what stays open without a login",
+      "url": "https://github.com/ChangemakerStudios/Papercut-SMTP/commit/d5436cc09368276dbc7a0ee1edb2af97179bbf9a"
+    },
+    {
+      "title": "Papercut SMTP 8.1.0, Windows service install script",
+      "url": "https://github.com/ChangemakerStudios/Papercut-SMTP/blob/8.1.0/installation/service/install-papercut-service.ps1"
+    },
+    {
+      "title": "Microsoft, the account a Windows service uses by default",
+      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/sc-create"
+    }
+  ]
+}

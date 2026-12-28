@@ -1,0 +1,29 @@
+{
+  "id": "papercut-smtp",
+  "name": "Papercut SMTP",
+  "about": "A test mail server for developers. It isn’t PaperCut NG/MF, the print software. It has no login, so keep its web page private even on the latest version.",
+  "feed": "github:ChangemakerStudios/Papercut-SMTP:major",
+  "latest_from": [
+    "https://github.com/ChangemakerStudios/Papercut-SMTP/releases"
+  ],
+  "filter": "papercut smtp",
+  "checked": "2026-12-28",
+  "lines": [
+    {
+      "line": "8.x",
+      "key": "8",
+      "latest": "8.2.1",
+      "released": "2026-12-16"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Papercut SMTP 8.2.1 release notes",
+      "url": "https://github.com/ChangemakerStudios/Papercut-SMTP/releases/tag/8.2.1"
+    },
+    {
+      "title": "Papercut SMTP security advisories",
+      "url": "https://github.com/ChangemakerStudios/Papercut-SMTP/security/advisories"
+    }
+  ]
+}

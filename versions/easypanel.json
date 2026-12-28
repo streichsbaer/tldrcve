@@ -1,0 +1,30 @@
+{
+  "id": "easypanel",
+  "name": "Easypanel",
+  "about": "A control panel for running apps on your own server. After updating, check the version that’s actually running, because a pinned setup stays on its old version.",
+  "feed": null,
+  "latest_from": [
+    "https://easypanel.io/changelog",
+    "https://hub.docker.com/r/easypanel/easypanel/tags"
+  ],
+  "filter": "easypanel",
+  "checked": "2026-12-28",
+  "lines": [
+    {
+      "line": "2.x",
+      "key": "2",
+      "latest": "2.42.0",
+      "released": "2026-12-17"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Easypanel changelog",
+      "url": "https://easypanel.io/changelog"
+    },
+    {
+      "title": "Easypanel, how to update",
+      "url": "https://easypanel.io/docs/maintenance"
+    }
+  ]
+}

@@ -63,6 +63,7 @@ INCIDENT_TYPES = {
     "mailbird-malware": "Supply chain attack",
     "mcmaster": "Personal data breach",
     "mynaportal": "Government application breach",
+    "nexi-breach": "Payment card breach",
     "onepassword-breach": "Customer data breach",
     "optimizely-malware": "Supply chain attack",
     "popup-maker": "Supply chain attack",
