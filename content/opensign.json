@@ -1,0 +1,225 @@
+{
+  "slug": "opensign",
+  "name": "OpenSign",
+  "product": "OpenSign",
+  "aliases": [
+    "opensign",
+    "opensignlabs",
+    "open sign",
+    "e-signature",
+    "docusign alternative"
+  ],
+  "cves": [
+    "CVE-2026-160414"
+  ],
+  "disclosed": "2026-12-21",
+  "news": "2026-12-26",
+  "updated": "2026-12-28",
+  "recheck": "2026-12-30",
+  "verdict": "now",
+  "changes": [
+    {
+      "date": "2026-12-28",
+      "text": "Published."
+    }
+  ],
+  "tile_line": "New signer accounts use the email address as password.",
+  "tldr": "OpenSign, a tool for signing documents online, creates accounts for signers with their email address as the password. Until it’s changed, anyone who knows the address can open their documents. There’s no fix yet, so take the server off the public internet.",
+  "summary": "The flaw affects every version up to 3.3.3, the newest on 28 Dec 2026. No attack code is needed, only the address and a way to log in. People who already had their own account, or have since changed the password, aren’t exposed this way. A public comment on GitHub described the flaw on 21 Dec, and the CVE record followed on 26 Dec. We found no reported attacks.",
+  "status": {
+    "exploit": "none",
+    "attacks": "none",
+    "kev": null,
+    "no_login": true,
+    "mitigation_only": true,
+    "scare": 2.9
+  },
+  "status_cite": {
+    "exploit": [
+      1,
+      2
+    ],
+    "attacks": [
+      1,
+      2,
+      9
+    ],
+    "kev": [
+      10
+    ],
+    "no_login": [
+      1,
+      2
+    ]
+  },
+  "affected": [
+    {
+      "label": "You run your own OpenSign server",
+      "text": "Every version up to 3.3.3 is affected. On 28 Dec 2026 there was no newer release, and the newest code still set the same password. The CVE record doesn’t say whether OpenSign’s own hosted service is affected. If you use that, ask OpenSign.",
+      "cite": [
+        1,
+        2,
+        3,
+        4,
+        9
+      ]
+    },
+    {
+      "label": "It has signer accounts that still have the first password",
+      "text": "Assume so unless you’ve replaced them all. OpenSign creates an account with this weak password when you save a contact, import contacts, change a contact’s email address or add a signer who has no account yet. The person may not know they have one.",
+      "cite": [
+        4,
+        5,
+        6,
+        9,
+        11
+      ]
+    },
+    {
+      "label": "Someone you don’t trust can reach the server",
+      "text": "An attacker only needs its web address and the email address of someone with one of these accounts. The public internet is the biggest risk. If only people on your own network or VPN can reach it, the flaw is still there, but only they can use it. Hiding the login page isn’t enough, because logins also go through `/app/login` and the `loginuser` function.",
+      "cite": [
+        1,
+        2
+      ]
+    }
+  ],
+  "do": [
+    {
+      "label": "Take the server off the public internet for now",
+      "text": "Only allow access from your own network, a VPN or addresses you know. People outside won’t be able to sign until you open it again, so plan for that. Block the whole server, not just the login page. The page logs people in through a function called `loginuser`, and `/app/login` is a second way in. OpenSign’s Docker guide also warns that its database has no password by default, so make sure port 27017 isn’t open to the internet. Keep it closed until three things are true. You run a version that no longer creates these passwords, you’ve replaced the old ones, and you’ve ended the open sessions.",
+      "cite": [
+        1,
+        2,
+        9,
+        12,
+        15
+      ]
+    },
+    {
+      "label": "Replace the passwords of contacts",
+      "text": "Back up the database and your logs first, so you keep any traces of an attack. Then set a long random password for every account that OpenSign created for a contact or signer, and end their open sessions. OpenSign’s own admin reset only covers registered users in your organisation. For every other contact, including those who later finished signing up, you’ll need someone who can work on the database. Do it again for any contact you add later.",
+      "cite": [
+        4,
+        7,
+        9,
+        14
+      ]
+    },
+    {
+      "label": "Stop adding or changing contacts and signers",
+      "text": "Until there’s a fix, anyone new gets the same weak password. So does a contact whose email address you change to one without an account.",
+      "cite": [
+        4,
+        6,
+        9,
+        11
+      ]
+    },
+    {
+      "label": "Check for signs of an attack",
+      "text": "Go back as far as your logs do, because the weak password is older than the first report on 21 Dec 2026. Look for one IP address logging in to many different accounts, through `/app/login` or `loginuser`. Web logs may not show which account was used, so also check the `_Session` records that are still in the database for contacts who shouldn’t have logged in. Then look for `contracts_Users` or `partners_Tenant` records with a contact’s email address. They can mean someone signed up as that person. Compare signed documents with the copies you or the signers saved. An attacker can read and change a signer’s documents, and change the password to keep the account. If you find something, we’d save the logs and tell the signers whose documents were open.",
+      "cite": [
+        1,
+        2,
+        8,
+        9,
+        14,
+        15
+      ]
+    },
+    {
+      "label": "If you signed something through someone’s OpenSign",
+      "text": "Ask the company that sent it whether it runs its own OpenSign server and has replaced the passwords. Someone who knows your email address may have been able to open the documents you were sent.",
+      "cite": [
+        1,
+        4
+      ]
+    },
+    {
+      "label": "Watch for a fix, and don’t rely on 3.3.3",
+      "text": "The CVE record labels a link to pull request 2375 as a patch, but it points to the comment that describes the flaw. That change is already in 3.3.3, which is still affected. It also removed an email check, so someone who gets into one of these accounts can finish signing up as that person. The site CVEFeed tells people to update to 3.3.4, but we found no such release on 28 Dec 2026. It also lists a public exploit, but the project it links to is unrelated. When a new version comes out, check that its notes mention this flaw. Even then, replace the old passwords yourself unless OpenSign says the update does it.",
+      "versions": [
+        "opensign"
+      ],
+      "cite": [
+        1,
+        3,
+        8,
+        13
+      ]
+    },
+    {
+      "label": "Why it’s Harden now",
+      "text": "Nobody needs a login or special tools, contracts are at stake, and there’s no fix. We found no reports of attacks by 28 Dec 2026, and the flaw wasn’t in CISA’s 23 Dec catalog of exploited flaws.",
+      "cite": [
+        1,
+        2,
+        9,
+        10
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "CVE record, CVE-2026-160414",
+      "url": "https://www.cve.org/CVERecord?id=CVE-2026-160414"
+    },
+    {
+      "title": "VulnCheck, how the flaw works and affected versions",
+      "url": "https://www.vulncheck.com/advisories/opensign-through-3.3.3-account-takeover-via-email-address-default-password"
+    },
+    {
+      "title": "OpenSign releases, 3.3.3 is the newest",
+      "url": "https://github.com/OpenSignLabs/OpenSign/releases"
+    },
+    {
+      "title": "OpenSign 3.3.3 source, saving a new contact sets the password",
+      "url": "https://github.com/OpenSignLabs/OpenSign/blob/v3.3.3/apps/OpenSignServer/cloud/parsefunction/savecontact.js"
+    },
+    {
+      "title": "OpenSign 3.3.3 source, accounts created after a contact is saved",
+      "url": "https://github.com/OpenSignLabs/OpenSign/blob/v3.3.3/apps/OpenSignServer/cloud/parsefunction/ContactBookAftersave.js"
+    },
+    {
+      "title": "OpenSign 3.3.3 source, adding a signer to a document",
+      "url": "https://github.com/OpenSignLabs/OpenSign/blob/v3.3.3/apps/OpenSignServer/cloud/parsefunction/linkContactToDoc.js"
+    },
+    {
+      "title": "OpenSign 3.3.3 source, who an admin can reset",
+      "url": "https://github.com/OpenSignLabs/OpenSign/blob/v3.3.3/apps/OpenSignServer/cloud/parsefunction/resetPassword.js"
+    },
+    {
+      "title": "OpenSign pull request 2375, merged before 3.3.3",
+      "url": "https://github.com/OpenSignLabs/OpenSign/pull/2375"
+    },
+    {
+      "title": "Cloud News, 27 Dec, no fixed release and how to limit the risk",
+      "url": "https://cloudnews.tech/opensign-cve-2026-160414-email-default-password-signers-no-fix/"
+    },
+    {
+      "title": "CISA, Known Exploited Vulnerabilities catalog, 23 Dec 2026",
+      "url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json"
+    },
+    {
+      "title": "OpenSign 3.3.3 source, changing a contact’s email address",
+      "url": "https://github.com/OpenSignLabs/OpenSign/blob/v3.3.3/apps/OpenSignServer/cloud/parsefunction/editContact.js"
+    },
+    {
+      "title": "OpenSign, Docker guide, database warning",
+      "url": "https://docs.opensignlabs.com/docs/self-host/docker/run-locally/"
+    },
+    {
+      "title": "CVEFeed, names 3.3.4 as the version to update to",
+      "url": "https://cvefeed.io/vuln/detail/CVE-2026-160414"
+    },
+    {
+      "title": "OpenSign 3.3.3 source, what happens when someone signs up",
+      "url": "https://github.com/OpenSignLabs/OpenSign/blob/v3.3.3/apps/OpenSignServer/cloud/parsefunction/usersignup.js"
+    },
+    {
+      "title": "OpenSign 3.3.3 source, how the login page logs people in",
+      "url": "https://github.com/OpenSignLabs/OpenSign/blob/v3.3.3/apps/OpenSign/src/pages/Login.jsx"
+    }
+  ]
+}
