@@ -1,0 +1,237 @@
+{
+  "slug": "zurich-life-japan",
+  "kind": "incident",
+  "name": "Zurich Life Japan",
+  "product": "Life insurance",
+  "orgs": [
+    {
+      "name": "Zurich Life Insurance Japan",
+      "url": "https://www.zurichlife.co.jp/"
+    }
+  ],
+  "aliases": [
+    "zurich",
+    "zurich life",
+    "zurich life japan",
+    "チューリッヒ生命",
+    "z-life",
+    "z-navi"
+  ],
+  "cves": [],
+  "disclosed": "2026-12-22",
+  "news": "2026-12-25",
+  "updated": "2026-12-28",
+  "recheck": "2027-01-04",
+  "verdict": "if",
+  "changes": [
+    {
+      "date": "2026-12-28",
+      "text": "Published."
+    }
+  ],
+  "tile_line": "Up to 1.5 million customer and agent records leaked.",
+  "tldr": "Up to 1.5 million records leaked from Zurich Life’s customer and agent websites in Japan, including names, addresses, birth dates and policy numbers. It says it found no leaked bank or card details. Be wary of calls and emails that claim to be from Zurich.",
+  "summary": "The intruder had access from 19:00 on 21 Dec to 15:00 on 22 Dec 2026, Japan time. The leak also covers former customers and people who only asked for a brochure. Zurich Life is still finding out who is affected and will contact them. Its customer website stays offline for now, but it says claims are still being paid.",
+  "status": {
+    "exploit": "none",
+    "attacks": "seen",
+    "kev": null,
+    "scare": 2.6
+  },
+  "status_cite": {
+    "exploit": [
+      1
+    ],
+    "attacks": [
+      1,
+      2
+    ],
+    "kev": [
+      4
+    ]
+  },
+  "incident": {
+    "checks": {
+      "confirmed": {
+        "state": "yes",
+        "cite": [
+          1,
+          2
+        ]
+      },
+      "taken": {
+        "state": "yes",
+        "cite": [
+          1,
+          2
+        ]
+      },
+      "reach": {
+        "state": "yes",
+        "cite": [
+          1
+        ]
+      },
+      "entry": {
+        "state": "no",
+        "cite": [
+          2
+        ]
+      },
+      "contained": {
+        "state": "reported",
+        "cite": [
+          1,
+          2
+        ]
+      }
+    }
+  },
+  "root_cause": {
+    "tags": [
+      "unknown"
+    ],
+    "text": "Zurich Life says it’s still investigating how the intruder got into the two websites.",
+    "cite": [
+      2
+    ]
+  },
+  "timeline": [
+    {
+      "date": "2026-12-22",
+      "who": "record",
+      "text": "Zurich Life found the break-in and took its customer website, My Page/Z-Life, and its agent website, Z-Navi, offline. It said services had stopped from 11:30 Japan time, but later said the intruder had access until 15:00.",
+      "cite": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "date": "2026-12-25",
+      "who": "record",
+      "text": "It confirmed that personal data had leaked and gave the figure of up to 1.5 million records, counted at 20:00 on 24 Dec. It has told the police.",
+      "cite": [
+        1,
+        2
+      ]
+    }
+  ],
+  "affected": [
+    {
+      "label": "Zurich Life in Japan has your details",
+      "text": "This includes current and former customers, insured people, beneficiaries, people who applied or asked for a brochure, and insurance agents. The 1.5 million are records, not people. Zurich Life can’t say yet whose details leaked. The notices are only about the life insurer in Japan. Zurich’s car and home insurer there is a separate company and says its systems weren’t affected. It announced a different leak, at a former roadside assistance supplier, on 22 Dec 2026.",
+      "cite": [
+        1,
+        2,
+        7
+      ]
+    }
+  ],
+  "do": [
+    {
+      "label": "Don’t trust a caller just because they know your policy number",
+      "text": "The leak includes names, birth dates, phone numbers, addresses, email addresses, policy numbers and customer numbers. Someone could use them to sound like Zurich Life or your agent. Hang up and call the number on your policy documents or on Zurich Life’s website.",
+      "cite": [
+        1,
+        2
+      ]
+    },
+    {
+      "label": "Don’t open links or files in unexpected messages",
+      "text": "Be extra careful with messages about a refund, a payout or a new login. Zurich Life warns about fake calls and emails.",
+      "cite": [
+        1,
+        2
+      ]
+    },
+    {
+      "label": "Never share a My Page login code",
+      "text": "My Page has no password. It checks you through your phone, for example with a code in a text message. Anyone who gets in can change your address, bank account or beneficiary. Once it’s back online, don’t give a code to anyone who calls or writes to you. If a code arrives that you didn’t ask for, we’d call Zurich Life.",
+      "cite": [
+        6
+      ]
+    },
+    {
+      "label": "If you’re an agent",
+      "text": "Agent codes and registration numbers leaked too. Zurich Life doesn’t say whether passwords for its agent website did. If you use that password anywhere else, we’d change it there.",
+      "cite": [
+        1,
+        2
+      ]
+    },
+    {
+      "label": "Questions about the leak",
+      "text": "In Japan, call 0120-552-342 for free, Monday to Friday, 09:00 to 17:00. The line is closed on public holidays and over New Year. Zurich Life will contact affected people one by one when it has finished its checks. If it can’t reach you, it treats its public notice as the message.",
+      "cite": [
+        1,
+        2
+      ]
+    },
+    {
+      "label": "If you need to claim or change your policy",
+      "text": "Do it by phone, because the online services are offline. Call 0120-236-523, Monday to Saturday, 09:00 to 17:00, except on public holidays. That line closes at 17:00 Japan time on 29 Dec 2026 and reopens at 09:00 on 5 Jan 2027. If you had started a claim online, call 0120-286-660, Monday to Friday, except on public holidays and over New Year.",
+      "cite": [
+        2,
+        8
+      ]
+    },
+    {
+      "label": "Your payment card doesn’t seem to be affected",
+      "text": "Zurich Life says it has found no sign that bank account details, card details, My Number or health information leaked. We don’t think you need a new card because of this. The investigation isn’t finished, so we’d still check your bank statements.",
+      "cite": [
+        1,
+        2
+      ]
+    },
+    {
+      "label": "If you already shared details or paid",
+      "text": "We’d call your bank first, then the police, and tell Zurich Life. In Japan, #9110 is the police advice line if you’re not sure whether it was fraud.",
+      "cite": [
+        5
+      ]
+    },
+    {
+      "label": "What we don’t know",
+      "text": "Zurich Life hasn’t said how the intruder got in, how many people are affected or when its websites will be back. It had no reports of misuse on 25 Dec 2026. We’d rate this higher if that changed.",
+      "cite": [
+        2
+      ]
+    }
+  ],
+  "versions_skip": "The data was on Zurich Life’s own websites. Customers have no software to patch.",
+  "sources": [
+    {
+      "title": "Zurich Life Japan, 25 Dec, first report (in Japanese)",
+      "url": "https://www.zurichlife.co.jp/aboutus/pressrelease/2026/20261225"
+    },
+    {
+      "title": "Zurich Life Japan, 25 Dec, questions and answers (in Japanese)",
+      "url": "https://www.zurichlife.co.jp/notice/info-20261225"
+    },
+    {
+      "title": "Zurich Life Japan, 22 Dec, services offline (in Japanese)",
+      "url": "https://www.zurichlife.co.jp/received/2026/20261222"
+    },
+    {
+      "title": "CISA, Known Exploited Vulnerabilities catalog",
+      "url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json"
+    },
+    {
+      "title": "Japan’s National Police Agency, fraud advice and the #9110 line (in Japanese)",
+      "url": "https://www.npa.go.jp/bureau/safetylife/sos47/"
+    },
+    {
+      "title": "Zurich Life Japan, how My Page login works (in Japanese)",
+      "url": "https://www.zurichlife.co.jp/customer/z-life"
+    },
+    {
+      "title": "DX Portal, the separate car and home insurer’s statement (in Japanese)",
+      "url": "https://www.dx-portal.biz/zurich-life-data-breach/"
+    },
+    {
+      "title": "Zurich Life Japan, opening hours over New Year (in Japanese)",
+      "url": "https://www.zurichlife.co.jp/received/2026/20261207"
+    }
+  ]
+}

@@ -66,6 +66,7 @@ INCIDENT_TYPES = {
     "mcmaster": "Personal data breach",
     "mistral-vibe-breach": "Cloud workspace breach",
     "mynaportal": "Government application breach",
+    "naver-cloud-breach": "Cloud provider breach",
     "nexi-breach": "Payment card breach",
     "onepassword-breach": "Customer data breach",
     "optimizely-malware": "Supply chain attack",
@@ -77,6 +78,7 @@ INCIDENT_TYPES = {
     "react2keys": "Mass credential theft",
     "redis-cloud-breach": "Customer data breach",
     "rogers-breach": "Customer data breach",
+    "runa-gift-cards": "Gift card supplier breach",
     "sap-github-incident": "Suspicious activity",
     "scylladb-cloud": "Customer data breach",
     "second-street-japan": "Payment card breach",
@@ -89,6 +91,7 @@ INCIDENT_TYPES = {
     "vodafone-uk-breach": "Customer data breach",
     "voya-financial": "Personal data breach",
     "yotpo-breach": "Third-party data breach",
+    "zurich-life-japan": "Customer data breach",
 }
 
 CSS = """

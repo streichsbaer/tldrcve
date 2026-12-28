@@ -37,7 +37,7 @@
   "claude-desktop": "919e580c6d7327cd",
   "coinbase-deposit-bug": "004005c2fb27f6a0",
   "cves": "26aa055bc5e5b322",
-  "default": "adc4425a6f3a1467",
+  "default": "297e1b4b127d9848",
   "deloitte-breach": "de7924b6444dd9c0",
   "dicker-data": "a71af75665e43310",
   "dirty-wrap": "b64751a3226ece33",
@@ -76,7 +76,7 @@
   "how-we-rate": "ddd51bc57fe6c95a",
   "iis-access-bypass": "34e971476830bb51",
   "iis2bleed": "d7728bf488f972c2",
-  "incidents": "704145185fa47ead",
+  "incidents": "68a00a00f4d6d895",
   "india-bank-attacks": "1fb8ffcdc9debf14",
   "insights": "673f9a8cce041c64",
   "insights/kev-deadlines": "ccdb0c64d6c54abf",
@@ -112,6 +112,7 @@
   "mysql-client": "f52a44d981d0e06d",
   "mysql2-escaping": "c9faec1cb7030c3a",
   "nasa-fprime": "ea73d2aaec10f6e4",
+  "naver-cloud-breach": "999556bd53dea576",
   "nemesiis": "a882e247ff2dd3b4",
   "nexi-breach": "8835a13e78882634",
   "nextjs-image-rce": "b66c77e22c8f7bb7",
@@ -161,6 +162,7 @@
   "rogers-breach": "2efea0b192f53a46",
   "roller-xmlrpc": "880c210ae87492c3",
   "ruby2shell": "fe951a4754695711",
+  "runa-gift-cards": "0b5783d7fa9a0857",
   "sap-github-incident": "f8a435f385c5c86f",
   "sap-icm2shell": "b0fd55ec21f05abf",
   "sap-portal-jndi": "10f468bdf55c55f4",
@@ -317,5 +319,6 @@
   "wordpress-7-1-5": "2c56b882cb4c7b0b",
   "wp-rocket-rce": "65814462fbe63b9f",
   "yotpo-breach": "e144fc139ab0eb66",
-  "zone-wallet": "5004ded575c9132e"
+  "zone-wallet": "5004ded575c9132e",
+  "zurich-life-japan": "2b50c283d398d83f"
 }

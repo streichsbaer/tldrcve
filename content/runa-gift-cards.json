@@ -1,0 +1,299 @@
+{
+  "slug": "runa-gift-cards",
+  "kind": "incident",
+  "name": "Runa gift cards",
+  "product": "Gift cards",
+  "orgs": [
+    {
+      "name": "Runa",
+      "url": "https://runa.io/"
+    }
+  ],
+  "aliases": [
+    "runa",
+    "gift card",
+    "gift cards",
+    "voucher",
+    "marks and spencer",
+    "m&s",
+    "john lewis",
+    "sainsbury's",
+    "vivup",
+    "topcashback",
+    "employee benefits"
+  ],
+  "cves": [],
+  "disclosed": "2026-11-04",
+  "news": "2026-12-11",
+  "updated": "2026-12-28",
+  "recheck": "2027-01-04",
+  "verdict": "if",
+  "changes": [
+    {
+      "date": "2026-12-28",
+      "text": "Published."
+    }
+  ],
+  "tile_line": "Shoppers say money vanished from their gift cards.",
+  "tldr": "Shoppers say money has vanished from gift cards since a break-in at Runa, which supplies staff benefit and cashback schemes. Runa hasn’t confirmed a link. Check your balance on the shop’s website, and report missing money to the shop and scheme.",
+  "summary": "Runa noticed suspicious activity on 4 Nov 2026 and stopped several services. It told business partners that encrypted gift card details had been accessed. People have since reported losses on Marks & Spencer, John Lewis and Sainsbury’s cards. We found no public notice from Runa that says which cards are affected or who pays people back.",
+  "status": {
+    "exploit": "none",
+    "attacks": "seen",
+    "kev": null,
+    "scare": 2.6
+  },
+  "status_cite": {
+    "exploit": [
+      1
+    ],
+    "attacks": [
+      1,
+      2
+    ],
+    "kev": [
+      7
+    ]
+  },
+  "incident": {
+    "checks": {
+      "confirmed": {
+        "state": "yes",
+        "cite": [
+          1,
+          2
+        ]
+      },
+      "taken": {
+        "state": "part",
+        "cite": [
+          1,
+          3
+        ]
+      },
+      "reach": {
+        "state": "yes",
+        "cite": [
+          1
+        ]
+      },
+      "entry": {
+        "state": "no",
+        "cite": [
+          1,
+          2
+        ]
+      },
+      "contained": {
+        "state": "reported",
+        "cite": [
+          2
+        ]
+      }
+    }
+  },
+  "root_cause": {
+    "tags": [
+      "unknown"
+    ],
+    "text": "Runa hasn’t said how anyone got in. Its chief executive described a wave of attacks on gift card companies in which attackers used AI to test systems. Runa has since tightened the rules for the keys its business customers use.",
+    "cite": [
+      1,
+      5
+    ]
+  },
+  "timeline": [
+    {
+      "date": "2026-11-04",
+      "who": "record",
+      "text": "Runa said it had detected suspicious activity and switched off some services. The next day it called this “an ongoing critical fraud incident”.",
+      "cite": [
+        2
+      ]
+    },
+    {
+      "date": "2026-11-06",
+      "who": "press",
+      "text": "The blog Miles Earn and Burn reported what Runa had told partners. Encrypted gift card details had been accessed, and unused cards might be replaced.",
+      "cite": [
+        3
+      ]
+    },
+    {
+      "date": "2026-11-06",
+      "who": "record",
+      "text": "Runa allowed new orders again that evening.",
+      "cite": [
+        2
+      ]
+    },
+    {
+      "date": "2026-11-24",
+      "who": "record",
+      "text": "Steven Murdoch, a security professor at University College London, lost about £500 from his vouchers between 24 and 30 Nov. He’s disputing the payments with Runa.",
+      "cite": [
+        1
+      ]
+    },
+    {
+      "date": "2026-12-01",
+      "who": "record",
+      "text": "Runa marked the incident as resolved.",
+      "cite": [
+        2
+      ]
+    },
+    {
+      "date": "2026-12-11",
+      "who": "record",
+      "text": "The Record reported the missing balances. Britain’s data protection regulator, the ICO, said it had received reports from Runa and several of its business customers.",
+      "cite": [
+        1
+      ]
+    },
+    {
+      "date": "2026-12-18",
+      "who": "press",
+      "text": "In a later article, The Record wrote that the break-in had wiped balances on Marks & Spencer, John Lewis and Sainsbury’s cards. We found no confirmation from Runa.",
+      "cite": [
+        10
+      ]
+    }
+  ],
+  "affected": [
+    {
+      "label": "You have a digital gift card from a staff benefit, cashback or rewards scheme",
+      "text": "You may never have heard of Runa, because it works in the background. The order email or the scheme can tell you who supplied the card. Many cards issued from about 1 to 4 Nov 2026 reportedly stopped working. Runa hasn’t said which cards are affected, so check yours whatever its date. Most reports come from the UK, and some US schemes use Runa too.",
+      "cite": [
+        1,
+        3,
+        4
+      ]
+    }
+  ],
+  "do": [
+    {
+      "label": "Check your balance now",
+      "text": "Use the website or app of the shop named on the card. Type the address yourself, because fake balance checkers steal card codes. We’d take a screenshot of the balance and use the card soon.",
+      "cite": [
+        6,
+        11
+      ]
+    },
+    {
+      "label": "If money is missing, tell the shop and the scheme",
+      "text": "Do both in writing, on the same day if you can. Give the order number and the balance you expected. Ask when and where the money was spent. We’d also ask the shop to block the card. Some shoppers say Marks & Spencer restored their balance and blamed a system error. Others were sent from one company to the next.",
+      "cite": [
+        1,
+        6
+      ]
+    },
+    {
+      "label": "If they send you to Runa",
+      "text": "Use the help pages linked from Runa’s contact page. Ask the shop or scheme for a case number first, so you can show who sent you. Runa hasn’t announced a general way to get money back.",
+      "cite": [
+        1,
+        6,
+        8
+      ]
+    },
+    {
+      "label": "If you paid for the card yourself",
+      "text": "Ask the scheme or website that sold it first. We’d also ask your bank or card company soon whether it can get your money back, but it may not be able to.",
+      "cite": [
+        6
+      ]
+    },
+    {
+      "label": "If you got a replacement card",
+      "text": "Check that one too. One customer said a new voucher arrived with the money already spent, and some replacements reportedly didn’t work.",
+      "cite": [
+        1,
+        4
+      ]
+    },
+    {
+      "label": "Don’t share a card code with anyone who contacts you",
+      "text": "We’d be wary of anyone who offers to help you get a refund. Contact the shop or scheme yourself, and don’t send card codes in reply to a message.",
+      "cite": [
+        9
+      ]
+    },
+    {
+      "label": "If your card came from another supplier",
+      "text": "Check that balance too, because other gift card companies had incidents of their own. PayPoint says it contained one that hit some Love2shop digital services. On 3 Dec 2026, Runa said one of its own suppliers had a cybersecurity incident, which stopped cards for HEMA, bol and others, mostly Dutch, from being sold or used. Runa still listed that as unresolved on 28 Dec 2026.",
+      "cite": [
+        12,
+        14
+      ]
+    },
+    {
+      "label": "What we don’t know",
+      "text": "Runa didn’t answer The Record’s questions. It isn’t known how many cards are affected or how much money is gone. The Record later blamed the break-in for the losses, but Runa hasn’t confirmed that. A supplier outage from 30 Nov to 4 Dec 2026 also affected Marks & Spencer cards, so some problems may have another cause. We’d rate this higher if Runa confirmed a link to large losses.",
+      "cite": [
+        1,
+        10,
+        13
+      ]
+    }
+  ],
+  "versions_skip": "The gift cards were handled on Runa’s own systems. Shoppers have no software to patch.",
+  "sources": [
+    {
+      "title": "The Record, 11 Dec, missing balances and Runa’s response",
+      "url": "https://therecord.media/runa-britain-gift-card-cyberattacks"
+    },
+    {
+      "title": "Runa status page, 4 Nov to 1 Dec, archived copy",
+      "url": "https://web.archive.org/web/20261207023332/https://status.runa.io/incidents/2hbb1kdn2g63"
+    },
+    {
+      "title": "Miles Earn and Burn, 6 Nov, what Runa told partners",
+      "url": "https://milesearnandburn.com/index.php/2026/11/06/weekend-attack-of-the-95-annual-fee-cards-a-wyndham-bump-and-a-gift-card-platform-psa/"
+    },
+    {
+      "title": "Miles Earn and Burn, 23 Nov, cards that no longer worked",
+      "url": "https://milesearnandburn.com/index.php/2026/11/23/monday-more-on-runa-gift-cards-bilts-lame-promotion-and-quick-hits/"
+    },
+    {
+      "title": "Runa, 4 Nov, attacks on gift card companies",
+      "url": "https://runa.io/blog/ai-payout-fraud"
+    },
+    {
+      "title": "HARD, how to check a balance and dispute missing money",
+      "url": "https://hard.fyi/situations/2026-12-12-runa-gift-card-breach/"
+    },
+    {
+      "title": "CISA, Known Exploited Vulnerabilities catalog",
+      "url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json"
+    },
+    {
+      "title": "Runa, contact page with a link to its help pages",
+      "url": "https://runa.io/contact"
+    },
+    {
+      "title": "Tech Help Canada, don’t share gift card codes",
+      "url": "https://techhelp.ca/uk-retail-gift-card-cyberattacks/"
+    },
+    {
+      "title": "The Record, 18 Dec, says the break-in wiped balances",
+      "url": "https://therecord.media/british-brands-report-wave-of-christmas-breaches"
+    },
+    {
+      "title": "TechRadar, 24 Dec, fake gift card balance checkers",
+      "url": "https://www.techradar.com/pro/security/buying-last-minute-gift-cards-as-christmas-presents-watch-out-for-this-devious-scam-spoofing-some-big-retailers"
+    },
+    {
+      "title": "Runa status page, 3 Dec, a supplier’s cybersecurity incident",
+      "url": "https://status.runa.io/incidents/yd7145wg36tx"
+    },
+    {
+      "title": "Runa status page, 30 Nov to 4 Dec, a supplier outage",
+      "url": "https://status.runa.io/incidents/pmbrbhp90flp"
+    },
+    {
+      "title": "PayPoint, half-year results with the Love2shop incident",
+      "url": "https://data.fca.org.uk/artefacts/NSM/GNW/cc6a19e2-973d-44cb-a901-a1904857d5b9.html"
+    }
+  ]
+}
