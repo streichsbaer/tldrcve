@@ -1032,3 +1032,23 @@ class Insights(unittest.TestCase):
         self.assertTrue(build.insight_checks([{**article, "sources": []}]))
         section = {**article["sections"][0], "charts": [{"title": "Test", "rows": [["Example", -1]]}]}
         self.assertTrue(build.insight_checks([{**article, "sections": [section]}]))
+
+
+class Redirects(unittest.TestCase):
+    def rules(self, pages):
+        with tempfile.TemporaryDirectory() as tmp, patch.object(build, "OUT", Path(tmp)):
+            build.write_redirects(pages)
+            return (Path(tmp) / "_redirects").read_text().splitlines()
+
+    def test_each_id_redirects_and_patterns_come_last(self):
+        rules = self.rules([{"slug": "a", "cves": ["CVE-2026-1"], "ghsa": ["GHSA-aaaa-bbbb-cccc"]}])
+        self.assertEqual(rules[:4], ["/CVE-2026-1 /a/ 301", "/cve-2026-1 /a/ 301",
+                                     "/GHSA-aaaa-bbbb-cccc /a/ 301", "/ghsa-aaaa-bbbb-cccc /a/ 301"])
+        self.assertEqual(rules[4], "/CVE-:id/ /CVE-:id 301")
+        self.assertEqual(len(rules), 8)
+
+    def test_build_stops_above_the_cloudflare_limit(self):
+        at_limit = [{"slug": "a", "cves": [f"CVE-2026-{n}" for n in range(build.MAX_STATIC_REDIRECTS // 2)]}]
+        self.assertEqual(len(self.rules(at_limit)), build.MAX_STATIC_REDIRECTS + 4)
+        with self.assertRaises(SystemExit):
+            self.rules(at_limit + [{"slug": "b", "cves": ["CVE-2027-1"]}])
