@@ -68,9 +68,9 @@
   ],
   "disclosed": "2026-11-30",
   "news": "2026-12-02",
-  "updated": "2026-12-07",
+  "updated": "2026-12-28",
   "tile_line": "Unnamed AI crypto finds; lattice attack is impractical.",
-  "tldr": "US agencies say AI firms found unnamed weaknesses in some cryptography, but see no immediate, widespread threat. Browsers already use post-quantum key exchange. Chrome plans to distrust P-256 CA keys from 15 Mar 2027: site owners, check your chain.",
+  "tldr": "US agencies say AI firms found unnamed weaknesses in some cryptography but see no immediate, widespread threat. Browsers already use post-quantum key exchange. Chrome plans to distrust public CAs' P-256 keys from 15 Mar 2027: site owners, check your chain.",
   "summary": "NSA tells national security systems to move to post-quantum cryptography \"immediately\", and NIST's final IR 8547 deprecates RSA and elliptic-curve cryptography after 2030 and disallows it after 2035; NIST says a revised, more aggressive timeline is coming, with no date given. NSA's advisory lists elliptic curves other than P-384 and P-521, and EdDSA, as not approved for national security systems; cryptographer Filippo Valsorda reads that as a sign that 256-bit curves like X25519 are weaker than thought, which NSA hasn't said.",
   "status": {
     "scare": 0.9
@@ -104,9 +104,10 @@
     {
       "who": "Website operators",
       "level": 2.4,
-      "text": "Chrome intends to stop trusting certificate authority (CA) keys on ECDSA P-256 from 15 Mar 2027, and to show a full-page warning on sites whose certificate chain includes one. Check your chain and, if needed, get a replacement certificate from your CA or host before then. Google says it has contacted every CA with an affected key. Let's Encrypt says its ECDSA roots and intermediates use 384-bit keys.",
+      "text": "From 15 Mar 2027, Chrome plans to block a site with a full-page warning if any certificate authority (CA) in its certificate chain uses an ECDSA P-256 key and the chain leads to a root Chrome trusts by default. An affected certificate stops working in Chrome then, even if it was issued earlier and hasn't expired. Check your chain and, if needed, get a replacement whose whole chain is free of P-256 CA keys. This change doesn't cover private CAs that your organisation has set its own devices to trust. Google says it may have to move the date earlier. It has contacted every CA with an affected key. Let's Encrypt says its ECDSA roots and intermediates use 384-bit keys.",
       "cite": [
         42,
+        57,
         43
       ]
     },
@@ -245,12 +246,13 @@
     {
       "claim": "P-256 is broken",
       "state": "unconfirmed",
-      "text": "Cryptographer Bruce Schneier added to his 3 Dec post that he'd heard \"from a reliable source that ECC P-256 was broken\", reminding readers that cryptographers have a different definition of \"broken\", and that he doesn't know the details but \"other things are safe (for now)\". Earlier in the post, reading NSA's advisory as implying a break to elliptic-curve systems, he wrote: \"Almost certainly not a break that exposes operational systems, but one that significantly weakens the current parameters.\" His source is unnamed. No agency or vendor has said P-256 is broken: NIST's 3 Dec statement names no algorithm, Chrome's distrust of P-256 CA keys gives no reason, and Mozilla calls P-256 \"weaker\".",
+      "text": "Cryptographer Bruce Schneier added to his 3 Dec post that he'd heard \"from a reliable source that ECC P-256 was broken\", reminding readers that cryptographers have a different definition of \"broken\", and that he doesn't know the details but \"other things are safe (for now)\". Earlier in the post, reading NSA's advisory as implying a break to elliptic-curve systems, he wrote: \"Almost certainly not a break that exposes operational systems, but one that significantly weakens the current parameters.\" His source is unnamed. We found no agency or vendor saying P-256 is broken: NIST's 3 Dec statement names no algorithm, Google gives only general reasons for Chrome's distrust of P-256 CA keys, and Mozilla calls P-256 \"weaker\".",
       "cite": [
         48,
         42,
         44,
-        49
+        49,
+        57
       ]
     },
     {
@@ -267,9 +269,10 @@
     {
       "claim": "Chrome is dropping P-256 because it's broken",
       "state": "unconfirmed",
-      "text": "Google doesn't say why it picked P-256 or what changed; it says it is moving \"at a further accelerated pace to reflect increased urgency\", and links NSA's advisory only to explain CNSA 1.0. Mozilla calls P-256 one of the \"weaker cryptosystems\" it is evaluating ways to move the web away from, but sets no date and doesn't say broken. The distrust covers CA keys only; for server keys Google strongly encourages moving off P-256.",
+      "text": "Google doesn't say what changed or that P-256 is broken. It cites \"the increasing urgency to move to post-quantum cryptography and, in the meantime, stronger classical algorithms\", and isn't changing the P-256 keys that sign certificate transparency logs, because a forged log signature can't produce a certificate Chrome trusts, while a forged CA signature can. Its blog post links NSA's advisory only to explain CNSA 1.0. Mozilla calls P-256 one of the \"weaker cryptosystems\" it is evaluating ways to move the web away from, but sets no date and doesn't say broken. The change covers only CA keys in chains that lead to a root Chrome trusts by default; for server keys Google strongly encourages moving off P-256.",
       "cite": [
         42,
+        57,
         44
       ]
     },
@@ -503,6 +506,14 @@
       "cite": [
         56
       ]
+    },
+    {
+      "date": "2026-12-11",
+      "who": "record",
+      "text": "Google clarifies that Chrome's P-256 change affects only certificates that chain to a root in the Chrome Root Store. Chrome won't block P-256 CAs in locally trusted private certificate systems as part of it.",
+      "cite": [
+        42
+      ]
     }
   ],
   "do": [
@@ -571,10 +582,11 @@
     {
       "label": "Check your certificate chain for a P-256 CA",
       "who": "Website operators",
-      "text": "Chrome's planned cutoff on 15 Mar 2027 is about the CA keys in your chain, not your own server's key, though Google \"strongly\" encourages moving server keys off P-256 and adopting X25519MLKEM768. A replacement must come from a CA without a P-256 key, \"ideally one that is CNSA 1.0 compliant\". Our command lists the certificates your server sends (use your host in place of example.com). Ignore certificate 0, your own; each later one is a CA. By our checks, a P-256 CA key shows as `prime256v1` on its `a:PKEY` line in OpenSSL 3.5 and later, or as `id-ecPublicKey, 256 (bit)` in OpenSSL 3.0 to 3.4; OpenSSL 1.1.1 and macOS's built-in LibreSSL don't print that line. Many servers don't send the root: if the last issuer (`i:`) isn't listed, look up its key by name. Our advice: if your certificates renew automatically, watch for your CA or host moving you to a new chain; check certificates bought and installed by hand first.",
+      "text": "Chrome's planned cutoff on 15 Mar 2027 affects you if your chain leads to a root Chrome trusts by default and any CA in it uses a P-256 key. It isn't about your own server's key, though Google \"strongly\" encourages moving server keys off P-256 and adopting X25519MLKEM768. It doesn't cover certificates from a private CA that your organisation has set its own devices to trust, but include those in your inventory below. Our command is a first check. It lists the certificates your server sends (use your host in place of example.com), which may not be the exact chain Chrome uses. Ignore certificate 0, your own. The later ones are normally CAs, but a server can send extra ones. By our checks, a P-256 CA key shows as `prime256v1` on its `a:PKEY` line in OpenSSL 3.5 and later. OpenSSL 3.0 to 3.4 shows `id-ecPublicKey, 256 (bit)`, which can also be another curve. OpenSSL 1.1.1 and macOS's built-in LibreSSL don't print that line. Many servers don't send the root. If the output is empty, a certificate is missing or the result isn't clear, ask your CA or host to confirm the full chain Chrome will use. If you're affected, get a replacement with no P-256 CA key anywhere in its chain. Google recommends P-384, or RSA keys of at least 3072 bits. Install it, then check again. Our advice: start with certificates bought and installed by hand, and if yours renew automatically, check again after the next renewal. Don't leave it until March. Google says it may move the date earlier or restrict more algorithms and key sizes, including for server certificates, with less notice than usual.",
       "cmd": "openssl s_client -connect example.com:443 -servername example.com -showcerts </dev/null 2>/dev/null | grep -E ' s:| i:|PKEY'",
       "cite": [
         42,
+        57,
         45,
         46,
         47
@@ -822,7 +834,7 @@
     {
       "title": "Google Chrome Security Team: Chrome intends to stop trusting ECDSA P-256 CA keys from 15 Mar 2027",
       "url": "https://blog.google/security/keeping-https-connections-safe-in-chrome/",
-      "date": "3 Dec"
+      "date": "3 Dec, updated 11 Dec"
     },
     {
       "title": "Let's Encrypt: its ECDSA roots and intermediates use 384-bit keys",
@@ -890,9 +902,23 @@
       "title": "CNBC: Reuters report, NSA weighing restrictions on AI cryptography research; labs paused at NSA's request, per two anonymous sources",
       "url": "https://www.cnbc.com/2026/12/06/nsa-ai-restrictions-cryptography.html",
       "date": "6 Dec"
+    },
+    {
+      "title": "Chrome Root Program: which certificates Chrome will block, from when, and what may change",
+      "url": "https://groups.google.com/a/ccadb.org/g/public/c/E4M_IG6VT_o",
+      "date": "4 Dec"
+    },
+    {
+      "title": "Chrome Root Store FAQ: which platforms use it, and why iOS can't",
+      "url": "https://chromium.googlesource.com/chromium/src/+/main/net/data/ssl/chrome_root_store/faq.md"
     }
   ],
   "changes": [
+    {
+      "date": "2026-12-28",
+      "minor": true,
+      "text": "Google clarified on 11 Dec that Chrome's P-256 change covers only certificates that lead to a root Chrome trusts by default, so it doesn't cover your organisation's private CAs. Also added: affected certificates issued before 15 Mar 2027 stop working in Chrome too, a replacement's whole chain must be free of P-256 CA keys, enforcement is expected from Chrome 164 but probably not on iPhone and iPad, and Google may move the date earlier or restrict server keys too. Our command is now described as a first check, and two claims include Google's general reasons. The levels haven't changed, and \"P-256 is broken\" is still unconfirmed."
+    },
     {
       "date": "2026-12-07",
       "text": "Upstream OpenSSH switched ssh-keygen's default key type from Ed25519 to ECDSA P-384 on 3 Dec 2026 (not yet released, no reason given); added to the SSH step. Anthropic and OpenAI say their researchers separately found the weaknesses the government referred to on 2 Dec, that they are unrelated to Anthropic's lattice papers (our claim \"The lattice paper is what the government warned about\" is now False), and that they'll move their own systems to post-quantum by the first half of 2027; added to claims, timeline and deadlines. Two anonymous sources told Reuters that Google, OpenAI and Anthropic paused AI cryptography research at NSA's request and that NSA is weighing limits on it; new claim, \"NSA asked AI labs to pause cryptography research\" (unconfirmed), and timeline line."
@@ -942,9 +968,11 @@
     {
       "when": "15 Mar 2027",
       "who": "Website operators",
-      "text": "Chrome intends to stop trusting CA keys on ECDSA P-256; sites whose chain includes one would get a full-page warning.",
+      "text": "From 00:00 UTC, Chrome 164 and later are expected to block certificates if any CA in the chain uses an ECDSA P-256 key and the chain leads to a root Chrome trusts by default. When the certificate was issued doesn't matter. Chrome on iPhone and iPad can't use Google's own list of trusted roots, so we don't expect the block there, but site owners still need to act for everyone else. Google says the date may move earlier.",
       "cite": [
-        42
+        42,
+        57,
+        58
       ]
     },
     {
