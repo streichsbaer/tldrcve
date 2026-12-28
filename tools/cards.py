@@ -64,6 +64,7 @@ INCIDENT_TYPES = {
     "latitude-sh-incident": "Infrastructure compromise",
     "mailbird-malware": "Supply chain attack",
     "mcmaster": "Personal data breach",
+    "mistral-vibe-breach": "Cloud workspace breach",
     "mynaportal": "Government application breach",
     "nexi-breach": "Payment card breach",
     "onepassword-breach": "Customer data breach",

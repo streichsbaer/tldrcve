@@ -1,0 +1,249 @@
+{
+  "slug": "activemq",
+  "name": "Apache ActiveMQ",
+  "product": "Apache ActiveMQ",
+  "aliases": [
+    "activemq",
+    "apache activemq",
+    "activemq classic",
+    "message broker",
+    "websocket",
+    "61614",
+    "rce"
+  ],
+  "cves": [
+    "CVE-2026-149118"
+  ],
+  "disclosed": "2026-12-26",
+  "news": "2026-12-28",
+  "updated": "2026-12-28",
+  "recheck": "2026-12-30",
+  "verdict": "if",
+  "changes": [
+    {
+      "date": "2026-12-28",
+      "text": "Published."
+    }
+  ],
+  "tile_line": "No login needed where its WebSocket port is open.",
+  "tldr": "Attackers may be able to run code on Apache ActiveMQ servers without a login if they can reach its WebSocket port. Older versions opened that port by default, and attack code is public. Update to 5.19.13 or 6.4.1, or turn WebSocket off now.",
+  "summary": "ActiveMQ passes messages between business systems. A crafted request makes it load settings from an attacker before it checks who’s asking, so passwords don’t help. Apache’s advisory calls WebSocket off by default, but that’s only true since 5.19.7 and 6.2.6. Updating ActiveMQ can keep your old settings, so check them. We found no reported attacks.",
+  "status": {
+    "exploit": "public",
+    "attacks": "none",
+    "kev": null,
+    "no_login": true,
+    "scare": 2.9
+  },
+  "status_cite": {
+    "exploit": [
+      7
+    ],
+    "attacks": [
+      4,
+      11
+    ],
+    "kev": [
+      12
+    ],
+    "no_login": [
+      1
+    ]
+  },
+  "fixed_in": {
+    "activemq": {
+      "5.19": "5.19.13",
+      "6.4": "6.4.1"
+    }
+  },
+  "affected": [
+    {
+      "label": "You run ActiveMQ 5.14.0 to 5.19.12, or 6.0.0 to 6.4.0",
+      "text": "This is ActiveMQ Classic. It can also be built into other software, so check with your suppliers. ActiveMQ Artemis is a different product, and the advisory doesn’t list it.",
+      "cite": [
+        1,
+        2,
+        11
+      ]
+    },
+    {
+      "label": "A WebSocket connector is switched on",
+      "text": "Run the command below in the ActiveMQ folder. A line that isn’t inside a `<!-- -->` comment means it’s on. Also check any other settings files you use. The settings that came with every version we checked from 5.14.0 to 5.19.6, and from 6.0.0 to 6.2.5, had it on.",
+      "cmd": "grep -nE 'wss?://' conf/activemq.xml",
+      "cite": [
+        1,
+        4,
+        5,
+        6,
+        9,
+        10
+      ]
+    },
+    {
+      "label": "Someone you don’t trust can reach that port",
+      "text": "The usual port is 61614. The old settings accept connections from any address, not just the same computer. Include people and devices on your internal network. Encryption (WSS) doesn’t help.",
+      "cite": [
+        1,
+        5,
+        9
+      ]
+    }
+  ],
+  "do": [
+    {
+      "label": "Update to 5.19.13 or 6.4.1",
+      "text": "Both came out in December 2026. On 28 Dec there was no fixed 6.3 release, so 6.3 users need to move to 6.4.1. Version 6.4.1 needs Java 17 to 25, and 5.19.13 needs Java 11 to 22. If ActiveMQ is part of your own application, update the library and rebuild it.",
+      "versions": [
+        "activemq"
+      ],
+      "cite": [
+        1,
+        3
+      ]
+    },
+    {
+      "label": "Can’t update yet? Turn WebSocket off",
+      "text": "Remove or comment out the `ws://` and `wss://` lines in `conf/activemq.xml`, restart ActiveMQ and check that the port is closed. Apps that connect through WebSocket will stop working. If you need them, only let trusted addresses reach the port until you’ve updated.",
+      "cite": [
+        4,
+        11
+      ]
+    },
+    {
+      "label": "Check your settings even after the update",
+      "text": "The fixed versions are safe from this flaw whatever your settings say. But if WebSocket is still on from an old version and nobody uses it, we’d switch it off. The old settings also opened AMQP, STOMP and MQTT.",
+      "cite": [
+        4,
+        5,
+        6
+      ]
+    },
+    {
+      "label": "If you use Docker",
+      "text": "`apache/activemq` has images for 5.19.13 and 6.4.1. Switch to one of those and recreate the container. The older `apache/activemq-classic` had neither on 28 Dec 2026, so pulling it again doesn’t fix this.",
+      "cite": [
+        8,
+        11,
+        13
+      ]
+    },
+    {
+      "label": "Check for signs of an attack",
+      "text": "If the port was open to people you don’t trust, look for connections from ActiveMQ to web addresses you don’t know, new programs started by it, and new open ports. The published attack makes ActiveMQ fetch a file called `broker.xml` or `broker.properties`, but attackers can use other names. We’d keep the logs, and rebuild the server if you find something.",
+      "cite": [
+        7
+      ]
+    },
+    {
+      "label": "Later versions without the fix are still at risk",
+      "text": "The author of the attack code says it runs commands on 5.14.0 to 5.19.5 and 6.0.0 to 6.2.4. On later versions up to 5.19.12 and 6.4.0, they say, it only loads the attacker’s settings and can open new connections. We read the code but didn’t run it. Apache’s test for the fix recreates the settings step, but we found no independent test that the public code runs commands. Apache says the flaw may let attackers run code on every affected version.",
+      "cite": [
+        1,
+        7,
+        17,
+        18
+      ]
+    },
+    {
+      "label": "If you use Amazon MQ",
+      "text": "We found no statement from AWS about this flaw. Ask AWS support, and check who can reach your broker.",
+      "cite": [
+        11
+      ]
+    },
+    {
+      "label": "What we know about attacks",
+      "text": "We found no reports of attacks by 28 Dec 2026. The attack code was posted at 07:58 UTC that morning, so some reports still say there is none. CISA lists three older ActiveMQ flaws that were used in attacks. One of them, CVE-2026-34197, also made ActiveMQ load an attacker’s settings.",
+      "cite": [
+        4,
+        7,
+        11,
+        12,
+        14,
+        18
+      ]
+    },
+    {
+      "label": "The update fixes other flaws too",
+      "text": "One of them can let people in without a valid password (CVE-2026-149112). It only affects servers that use LDAP for logins and where the `userSearchMatching` setting is missing or empty. If you limit who can read which topics, also read Apache’s advisory for CVE-2026-149146. For that one, you may have to change a setting after the update.",
+      "cite": [
+        15,
+        16
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "Apache, advisory for CVE-2026-149118",
+      "url": "https://activemq.apache.org/security-advisories.data/CVE-2026-149118-announcement.txt"
+    },
+    {
+      "title": "CVE record, CVE-2026-149118",
+      "url": "https://www.cve.org/CVERecord?id=CVE-2026-149118"
+    },
+    {
+      "title": "Apache ActiveMQ, current releases and support status",
+      "url": "https://activemq.apache.org/components/classic/download/"
+    },
+    {
+      "title": "The Hacker News, how the default settings changed",
+      "url": "https://thehackernews.com/2026/12/critical-apache-activemq-flaw-allows.html"
+    },
+    {
+      "title": "ActiveMQ 6.2.5 settings, WebSocket on",
+      "url": "https://github.com/apache/activemq/blob/activemq-6.2.5/assembly/src/release/conf/activemq.xml"
+    },
+    {
+      "title": "ActiveMQ 6.2.6 settings, WebSocket off",
+      "url": "https://github.com/apache/activemq/blob/activemq-6.2.6/assembly/src/release/conf/activemq.xml"
+    },
+    {
+      "title": "Christbowel, the published attack code",
+      "url": "https://github.com/Christbowel/CVE-2026-149118-POC"
+    },
+    {
+      "title": "Docker Hub, apache/activemq versions",
+      "url": "https://hub.docker.com/r/apache/activemq/tags"
+    },
+    {
+      "title": "ActiveMQ 5.19.6 settings, WebSocket on",
+      "url": "https://github.com/apache/activemq/blob/activemq-5.19.6/assembly/src/release/conf/activemq.xml"
+    },
+    {
+      "title": "ActiveMQ 5.19.7 settings, WebSocket off",
+      "url": "https://github.com/apache/activemq/blob/activemq-5.19.7/assembly/src/release/conf/activemq.xml"
+    },
+    {
+      "title": "Cloud News, how to check your settings, Artemis and Amazon MQ",
+      "url": "https://cloudnews.tech/activemq-cve-2026-149118-websocket-disabled-by-default-shipped-configs/"
+    },
+    {
+      "title": "CISA, Known Exploited Vulnerabilities catalog, 23 Dec 2026",
+      "url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json"
+    },
+    {
+      "title": "Docker Hub, apache/activemq-classic versions",
+      "url": "https://hub.docker.com/r/apache/activemq-classic/tags"
+    },
+    {
+      "title": "Apache, advisory for CVE-2026-34197",
+      "url": "https://activemq.apache.org/security-advisories.data/CVE-2026-34197-announcement.txt"
+    },
+    {
+      "title": "Apache, advisory for CVE-2026-149112",
+      "url": "https://activemq.apache.org/security-advisories.data/CVE-2026-149112-announcement.txt"
+    },
+    {
+      "title": "Apache, advisory for CVE-2026-149146",
+      "url": "https://activemq.apache.org/security-advisories.data/CVE-2026-149146-announcement.txt"
+    },
+    {
+      "title": "Apache, the code change that fixes the flaw, with tests",
+      "url": "https://github.com/apache/activemq/commit/795489eb9eb5c782cfc2d6954793baa83c8407fe"
+    },
+    {
+      "title": "Ostorlab, analysis that lists no public attack code",
+      "url": "https://blog.ostorlab.co/activemq-websocket-flaw-rce-cve-2026-149118.html"
+    }
+  ]
+}
