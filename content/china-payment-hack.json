@@ -1,0 +1,349 @@
+{
+  "slug": "china-payment-hack",
+  "kind": "incident",
+  "name": "China payment hack",
+  "product": "Company bank links",
+  "aliases": [
+    "kingdee",
+    "yonyou",
+    "金蝶",
+    "用友",
+    "银企直连",
+    "银企直联",
+    "erp",
+    "kingdee xingkong",
+    "金蝶云星空",
+    "星空",
+    "china payment firms",
+    "bank-enterprise direct connection",
+    "host-to-host payments",
+    "treasury",
+    "kdpsirt-2026-00132",
+    "kdpsirt-2026-00133"
+  ],
+  "cves": [],
+  "disclosed": "2026-12-26",
+  "updated": "2026-12-28",
+  "recheck": "2026-12-30",
+  "verdict": "if",
+  "changes": [
+    {
+      "date": "2026-12-28",
+      "text": "Published."
+    }
+  ],
+  "tile_line": "Fake payments sent from company accounts in China.",
+  "tldr": "Attackers sent fake payments from company bank accounts in China, reportedly by hacking finance systems. In mainland China, turn off direct bank payments until your bank requires a separate approval for each. Elsewhere, check that your bank requires one.",
+  "summary": "A fake payment can carry a valid signature, so the bank may not notice anything wrong. Police in Urumqi describe one case and pass on bank warnings of losses around the ten-million-yuan level. Other figures come from unnamed sources. Caixin’s sources say accounts tied to the bank links of more than 50 payment firms were broken into, which doesn’t mean 50 companies lost money. Nobody has shown publicly how the attackers got in.",
+  "status": {
+    "exploit": "none",
+    "attacks": "seen",
+    "kev": null,
+    "scare": 2.9
+  },
+  "status_cite": {
+    "exploit": [
+      1,
+      9
+    ],
+    "attacks": [
+      1,
+      2,
+      3
+    ],
+    "kev": [
+      14
+    ]
+  },
+  "incident": {
+    "checks": {
+      "confirmed": {
+        "state": "yes",
+        "cite": [
+          2
+        ]
+      },
+      "taken": {
+        "state": "yes",
+        "cite": [
+          1,
+          2
+        ]
+      },
+      "reach": {
+        "state": "yes",
+        "cite": [
+          1,
+          2,
+          3
+        ]
+      },
+      "entry": {
+        "state": "reported",
+        "cite": [
+          1,
+          9
+        ]
+      },
+      "contained": {
+        "state": "unknown",
+        "cite": [
+          3,
+          8
+        ]
+      }
+    }
+  },
+  "root_cause": {
+    "tags": [
+      "unknown"
+    ],
+    "text": "Most reports describe the same weak spot. A company’s finance system could send signed payments to the bank with no separate check there. They disagree on how the attackers got that far. Caixin’s sources blame flaws in finance and office software. Caijing’s sources disagree on whether it was that software or the link to the bank. 21st Century Business Herald says several incidents trace back to NemesIIS, a flaw in Microsoft’s .NET Framework, but doesn’t say which. It says this while reporting on the bank-link break-ins, but the cases it describes in detail are ransomware that locked accounting data.",
+    "cite": [
+      1,
+      8,
+      9
+    ]
+  },
+  "timeline": [
+    {
+      "date": "2026-12-18",
+      "who": "record",
+      "text": "Kingdee published a notice about a critical flaw in its Xingkong (星空) finance software that could let attackers take over the server. It had published one about a similar flaw on 11 Dec. Neither notice mentions attacks.",
+      "cite": [
+        5,
+        6
+      ]
+    },
+    {
+      "date": "2026-12-22",
+      "who": "press",
+      "text": "One company’s account sent out hundreds of abnormal payments between 18:00 on 22 Dec and 11:00 on 23 Dec. That’s from a 27 Dec post by police in Urumqi, quoted by China Newsweek. Police said they suspected an attack on its direct bank link.",
+      "cite": [
+        2
+      ]
+    },
+    {
+      "date": "2026-12-24",
+      "who": "anonymous",
+      "text": "The latest wave of attacks came that night, Caixin’s sources say. They also say one company lost several million yuan, without giving a date. Its bank link came from an agent of a Shanghai payment firm.",
+      "cite": [
+        1
+      ]
+    },
+    {
+      "date": "2026-12-25",
+      "who": "press",
+      "text": "Kingdee told customers to turn off direct bank payments until their bank requires a second approval. Yonyou had sent similar advice the day before. The same day, one large state bank told branches to have customers unplug their USB signing keys.",
+      "cite": [
+        2,
+        3,
+        4,
+        7,
+        9
+      ]
+    },
+    {
+      "date": "2026-12-27",
+      "who": "anonymous",
+      "text": "Several payment firms, not named, told National Business Daily they had been attacked. One said its checks kept money and data safe.",
+      "cite": [
+        3
+      ]
+    },
+    {
+      "date": "2026-12-28",
+      "who": "record",
+      "text": "Security company 360 said it had traced an attacker’s server and found an AI tool with more than 100 tasks aimed at over 700 company web domains. It published this while launching a product against such attacks.",
+      "cite": [
+        10
+      ]
+    }
+  ],
+  "affected": [
+    {
+      "label": "Your bank shows payments nobody in your company approved",
+      "text": "Get the list of waiting and completed payments from your bank, not from your finance system, and compare it with what people really approved. Look at every account that your finance or treasury system can pay from, starting on 1 Dec 2026. Watch for many small payments and for payments at night, at weekends or on holidays. If you find one, go straight to the first step under “Clean up”. If you find none, you may still have been broken into. If your bank link runs through a payment firm or its agent, ask them whether they were attacked. One payment firm says attackers stole business data and signing keys from it, but couldn’t move money.",
+      "cite": [
+        1,
+        2,
+        3,
+        7,
+        8
+      ]
+    }
+  ],
+  "do": [
+    {
+      "label": "If you see a payment you didn’t approve, call your bank first",
+      "text": "Ask it to stop the payment, whether it’s waiting or already sent, to suspend the direct link, and to block the certificates and signing keys used for it. Do this too if you think keys were stolen but no money has moved. Disconnect the finance system and the computer that connects to the bank from the network, but leave them switched on. Then report it to the police. Save the payment records and system logs at the same time, and don’t wipe the server before that’s done. Attackers can delete logs in your finance system. Set up new keys, certificates and passwords only on systems you’ve rebuilt or had checked. A clean antivirus scan isn’t enough, because some of this malware is reported to run only in memory.",
+      "cite": [
+        3,
+        4,
+        7,
+        13
+      ]
+    },
+    {
+      "label": "In mainland China, turn off direct payments until your bank requires a separate approval",
+      "text": "In China this link is called 银企直连 or 银企直联. Kingdee and Yonyou told customers to switch it off and have someone make payments by hand in online banking for now. Then ask your bank to hold every payment from the link until a second person confirms it in online banking. Check that this covers all payments, not only large ones. If you can’t switch the link off at once, some banks suggest setting its payment limit to zero. Before you send a payment again by hand, check with the bank that the first one didn’t go through, so you don’t pay twice.",
+      "cite": [
+        4,
+        7,
+        8
+      ]
+    },
+    {
+      "label": "Keep that approval out of the attackers’ reach",
+      "text": "The person who confirms a payment should use a different computer and a different login from your finance system. If they use the same hacked computer, the attacker can confirm it too. An approval inside the finance system isn’t enough, because whoever controls that system can fake it.",
+      "cite": [
+        3,
+        7
+      ]
+    },
+    {
+      "label": "Outside China, check your setup before you change it",
+      "text": "We found no reports of these thefts outside mainland China. The same weak spot can exist wherever finance software pays through a bank link, often called host-to-host payments. Ask your bank whether a payment can go out without someone approving it there. If it can, we’d add that approval and the limits below. You don’t need to switch the link off just because of these reports.",
+      "cite": [
+        1,
+        7
+      ]
+    },
+    {
+      "label": "Set limits at the bank, not only in your software",
+      "text": "Ask your bank for a list of approved payees, limits per payment and per day, and no direct payments at night, at weekends or on holidays. Ask for a delay on large payments and on payments to anyone not on the list. Send payment alerts to at least two people, including your head of finance, and check the account every day. Limits set only in your own software won’t help if attackers control it.",
+      "cite": [
+        3,
+        4
+      ]
+    },
+    {
+      "label": "Unplug USB signing keys when you aren’t paying",
+      "text": "Take the key out of the computer that connects to the bank and lock it away. Kingdee reportedly tells customers to secure that computer before they plug the key back in or reconnect it. This only helps if your payments are signed with a USB key. Some setups sign with software, a server card or a cloud service, so rely on the bank’s approval step and limits there.",
+      "cite": [
+        4,
+        7,
+        13
+      ]
+    },
+    {
+      "label": "Kingdee Xingkong on a private cloud or your own server? Update it",
+      "text": "The 18 Dec notice covers versions 6.2 to 9.2 of three products: 企业版私有云, 企业版私有云（订阅） and 标准版私有云（订阅）. First move to the newest build of your version, which Kingdee lists in its collection of notices. Versions below 7.2 have to be upgraded first. Then install the platform patch, and after it the business patch, each dated 15 Dec 2026 or later. Tick 允许重复导入 and 允许重复执行 when you install, then check the result with Kingdee’s tool, 星空安全卫士. It also finds other missing fixes. Kingdee has a separate set of patches against duplicate and abnormal payments, notice KD-20250919. It needs version 8 or 9, and from 8.1 on an extra patch for the cash ledger (资金台账补丁). Don’t wait with this. 360 says it has reproduced the flaw, and Securities Times reports mass scanning for flaws of this kind in Kingdee and Yonyou products since mid-December. Nobody has shown that it was used in the thefts. We found no Yonyou notice that names a flaw.",
+      "cite": [
+        4,
+        5,
+        11,
+        13,
+        15
+      ]
+    },
+    {
+      "label": "Fix Windows and take the systems off the internet",
+      "text": "You need two separate updates if your finance system runs on a Windows server with IIS. One is Microsoft’s 8 Dec .NET Framework security update, or a later one that includes it. It fixes [NemesIIS](/nemesiis/), which affects ASP.NET apps on .NET Framework that allow runtime compilation, and which a worm is using to break into servers. The other is the 10 Dec Windows update for the [IIS access bypass](/iis-access-bypass/), which Kingdee also tells Xingkong customers to fix. Restart the server afterwards. Windows Server 2008 and 2012 are out of support. If there’s no update for yours, take it off the internet and plan a move. Don’t leave the finance system, the bank link or its database open to the internet, and use a VPN between a cloud finance system and a bank link in your office.",
+      "cite": [
+        2,
+        8,
+        11,
+        12,
+        13,
+        16,
+        17
+      ]
+    },
+    {
+      "label": "How much was AI?",
+      "text": "Caixin’s sources say the attackers used AI tools, and 360 describes one that scans for weak systems and tries attacks by itself. A security expert at Qi’anxin told Yicai that, in their view, people still made the key decisions and moved the money. Either way, the steps above are the same.",
+      "cite": [
+        1,
+        10,
+        13
+      ]
+    },
+    {
+      "label": "What the reports disagree on",
+      "text": "There’s no official count of victims or losses. Caixin’s sources know of one company that lost several million yuan. Caijing’s sources put losses through one hacked bank link above ten million. Police in Urumqi, quoting warnings from the central bank and several banks, speak of losses at the ten-million level, while 21st Century Business Herald says bank warnings mention losses in the millions. A Kingdee insider told Yicai that several larger customers lost between millions and tens of millions, which Kingdee hasn’t confirmed. A Caijing source says it was mostly small and medium-sized companies. We’d rate this higher if an official count showed many victims, or if one flaw turned out to be behind the thefts.",
+      "cite": [
+        1,
+        2,
+        8,
+        9,
+        13
+      ]
+    }
+  ],
+  "related": [
+    "nemesiis",
+    "iis-access-bypass"
+  ],
+  "versions_skip": "How the attackers got in isn’t confirmed, and no single product update is known to stop these thefts.",
+  "sources": [
+    {
+      "title": "Caixin, 26 Dec, first report on the attacks (Chinese)",
+      "url": "https://finance.caixin.com/2026-12-26/102519369.html"
+    },
+    {
+      "title": "China Newsweek via Sina, police post, bank warnings and USB keys (Chinese)",
+      "url": "https://news.sina.com.cn/c/2026-12-28/doc-inkfshhf4617103.shtml"
+    },
+    {
+      "title": "National Business Daily, 27 Dec, payment firms confirm attacks (Chinese)",
+      "url": "https://www.mrjjxw.com/articles/2026-12-27/4688388.html"
+    },
+    {
+      "title": "Securities Times, what the Kingdee and Yonyou notices say (Chinese)",
+      "url": "https://www.stcn.com/article/detail/4397462.html"
+    },
+    {
+      "title": "Kingdee, 18 Dec security notice KDPSIRT-2026-00133 (Chinese)",
+      "url": "https://vip.kingdee.com/knowledge/921345731192465408?lang=zh-CN"
+    },
+    {
+      "title": "Kingdee, 11 Dec security notice KDPSIRT-2026-00132 (Chinese)",
+      "url": "https://vip.kingdee.com/knowledge/919179484996782848?lang=zh-CN"
+    },
+    {
+      "title": "CN-SEC, how signed payments get through and how to keep the approval separate (Chinese)",
+      "url": "http://cn-sec.com/archives/5711596.html"
+    },
+    {
+      "title": "21st Century Business Herald, 27 Dec, link to NemesIIS and bank advice (Chinese)",
+      "url": "https://m.21jingji.com/article/20261227/herald/bacd3361f0dd072e6789feb3a86f4c42.html"
+    },
+    {
+      "title": "Caijing, 28 Dec, sources disagree on the entry point (Chinese)",
+      "url": "https://www.163.com/dy/article/LF83KGGF0519DDOA.html"
+    },
+    {
+      "title": "QbitAI, 360’s findings on the attack tool (Chinese)",
+      "url": "https://www.qbitai.com/2026/12/519893.html"
+    },
+    {
+      "title": "Kingdee, collection of Xingkong security notices and upgrade steps (Chinese)",
+      "url": "https://vip.kingdee.com/knowledge/576323658743011584?lang=zh-CN"
+    },
+    {
+      "title": "China’s National Computer Virus Emergency Response Center, 25 Dec worm warning (Chinese)",
+      "url": "https://www.cverc.org.cn/head/zhaiyao/news20261225-NemesIIS.htm"
+    },
+    {
+      "title": "Yicai via NetEase, 28 Dec, expert on AI and a Kingdee insider on losses (Chinese)",
+      "url": "https://www.163.com/dy/article/LF864EG00519DDQ2.html"
+    },
+    {
+      "title": "CISA, Known Exploited Vulnerabilities catalog",
+      "url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json"
+    },
+    {
+      "title": "Kingdee, payment security patches, notice KD-20250919 (Chinese)",
+      "url": "https://vip.kingdee.com/knowledge/756566995927233280?productLineId=1&isKnowledge=2&lang=zh-CN"
+    },
+    {
+      "title": "Microsoft, CVE-2026-142748, affected apps and updates",
+      "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-142748"
+    },
+    {
+      "title": "Microsoft MSRC blog, 10 Dec, customer guidance for the out-of-band IIS update",
+      "url": "https://www.microsoft.com/en-us/msrc/blog/2026/12/customer-guidance-for-the-out-of-band-iis-security-update-cve-2026-105519"
+    }
+  ]
+}
