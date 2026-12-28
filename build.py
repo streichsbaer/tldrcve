@@ -2858,6 +2858,9 @@ def write_feed(pages: list, prefix: str, title: str, about: str, weeks: bool) ->
     (out_dir / "feed.json").write_text(json.dumps(feed, indent=2, ensure_ascii=False) + "\n")
 
 
+MAX_STATIC_REDIRECTS = 2000  # Cloudflare's limit for rules without a pattern
+
+
 def write_redirects(all_c: list) -> None:
     """tldrcve.com/CVE-2026-114938 or /GHSA-xxxx-xxxx-xxxx goes straight to the page (Cloudflare reads _redirects)."""
     lines, seen = [], {}
@@ -2866,8 +2869,13 @@ def write_redirects(all_c: list) -> None:
             for form in (ident.upper() if ident.upper().startswith("CVE") else "GHSA-" + ident[5:].lower(), ident.lower()):
                 if seen.setdefault(form, c["slug"]) != c["slug"]:
                     raise SystemExit(f"{form} is claimed by both {seen[form]} and {c['slug']}")
-                lines += [f"/{form} /{c['slug']}/ 301", f"/{form}/ /{c['slug']}/ 301"]
-    (OUT / "_redirects").write_text("\n".join(dict.fromkeys(lines)) + "\n")
+                lines.append(f"/{form} /{c['slug']}/ 301")
+    lines = list(dict.fromkeys(lines))
+    if len(lines) > MAX_STATIC_REDIRECTS:
+        raise SystemExit(f"_redirects: {len(lines)} rules, Cloudflare allows {MAX_STATIC_REDIRECTS} and would refuse to deploy")
+    # A trailing slash is dropped by four pattern rules, instead of doubling the list. Patterns go last.
+    lines += [f"/{prefix}-:id/ /{prefix}-:id 301" for prefix in ("CVE", "cve", "GHSA", "ghsa")]
+    (OUT / "_redirects").write_text("\n".join(lines) + "\n")
 
 
 # ---------- Data for agents: /llms.txt, /<slug>.json, /versions/<id>.json, /api/cves.json ----------
