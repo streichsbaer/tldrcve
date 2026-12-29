@@ -192,6 +192,9 @@ def zones_of(c: dict) -> list:
         if c.get("slug") == "opensign" and status.get("attacks") == "none":
             limit, label, _ = zones[-2]
             zones[-2] = (limit, label, "No fix yet. Take the server off the public internet.")
+        if c.get("slug") == "ui-tars":
+            limit, label, _ = zones[-2]
+            zones[-2] = (limit, label, "No fix on npm. Switch to local mode or remove it.")
         return zones
     if status.get("attacks") == "none" and status.get("exploit") == "public" and not (is_incident(c) or is_topic(c)):
         return [*ZONES[:-1], (ZONES[-1][0], ZONES[-1][1], "Working exploit code is public. Patch now.")]
