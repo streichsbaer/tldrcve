@@ -10,15 +10,27 @@
     "print management",
     "PaperCut Application Server"
   ],
-  "cves": [],
+  "cves": [
+    "CVE-2026-160619",
+    "CVE-2026-160620",
+    "CVE-2026-160621",
+    "CVE-2026-160616",
+    "CVE-2026-160617",
+    "CVE-2026-150054",
+    "CVE-2026-160618"
+  ],
   "disclosed": "2026-12-24",
-  "updated": "2026-12-24",
-  "recheck": "2026-12-28",
+  "updated": "2026-12-29",
+  "recheck": "2026-12-30",
   "verdict": "now",
   "tile_line": "Targeted attacks on internet-facing print servers.",
-  "tldr": "PaperCut confirms targeted attacks on internet-facing NG and MF print servers. Block public access now, including through reverse proxies, and check for signs of a break-in. Even if you applied the 10 Dec fixes, you’ll need to update again.",
-  "summary": "PaperCut plans to release fixes at 23:00 UTC on 28 Dec 2026. Internal servers are at lower risk, but still need access restrictions, checks and updates. If you run version 24 or earlier, plan a move to 26 now.",
+  "tldr": "Attackers are targeting PaperCut NG and MF print servers that are open to the internet. Fixes are now out, and every version before 26.0.8 and 25.0.15 is affected. Update now, even on internal networks, and check for signs of a break-in.",
+  "summary": "PaperCut fixed seven flaws at 23:00 UTC on 28 Dec 2026 (29 Dec in Australia). It says attackers combined up to four flaws to run their own code on the server. The 10 Dec updates don’t fix these seven flaws. The new versions can stop Release Stations and custom card scripts from working until you set them up again.",
   "changes": [
+    {
+      "date": "2026-12-29",
+      "text": "PaperCut released the fixes, 26.0.8 and 25.0.15. Install 26.0.8 now, or 25.0.15 if every Print Provider runs on Windows, even if you applied the 10 Dec updates. Added the seven flaws, new signs of a break-in to look for and the settings that can stop working after the update."
+    },
     {
       "date": "2026-12-24",
       "text": "Published."
@@ -28,151 +40,179 @@
     "exploit": "demonstrated",
     "code_availability_unknown": true,
     "potential_exploits_reproduced": true,
-    "kev_unconfirmed": true,
     "attacks": "seen",
-    "mitigation_only": true,
     "kev": null,
     "scare": 3.7
   },
   "status_cite": {
     "exploit": [
       1,
-      5
+      6
     ],
     "attacks": [
       1,
-      5
+      6
     ],
     "kev": [
-      1,
-      6
+      9
     ]
   },
   "affected": [
     {
-      "label": "You run PaperCut NG or MF",
-      "text": "Check the About tab in the admin interface for your edition and open Version info for the Application Server version. PaperCut says Hive, Pocket, Mobility Print and Print Deploy are unaffected by this attack. If you also run NG or MF, check your NG or MF Application Server. Even 26.0.7 and 25.0.14 need another update. PaperCut hasn’t published the full affected range and says leaving features unused won’t protect you.",
+      "label": "You run PaperCut NG or MF without the 28 Dec fixes",
+      "text": "In the admin interface, open About, then Version info. Only 26.0.8 and 25.0.15 fix these seven flaws. Every earlier version on Windows, Linux and macOS is affected, including 26.0.7, 25.0.14 and all of version 24 and earlier. PaperCut says to update even if you don’t use every feature involved. PaperCut Hive, Pocket, Mobility Print and Print Deploy aren’t affected by these flaws. If you also run NG or MF, check that server.",
       "cite": [
         1,
-        2,
-        5,
-        7
+        8
       ]
     }
   ],
   "do": [
     {
-      "label": "Block incoming connections from the internet now",
-      "text": "Ask your network team to check firewall rules, port forwarding, reverse proxies, load balancers and published services. Block all incoming internet connections to the server at the firewall, including access through a proxy. Keep that block in place until you install the new fixes, even if it interrupts a payment gateway. Use a virtual private network (VPN) for remote access. Changing the port or hiding the address won’t protect the server.",
+      "label": "Install 26.0.8 or 25.0.15 now",
+      "text": "If you already see signs of a break-in, follow the break-in step below before you change the server. Otherwise start with servers that are, or were, open to the internet, and keep public access blocked while you update. On 26.x, install 26.0.8. On 25.x, install 25.0.15 only if every Print Provider runs on Windows. That’s the PaperCut software on print servers, and on computers with a Direct Print Monitor. If any run on Linux or macOS, move to 26.0.8, because 25.0.15 leaves older flaws open there. Version 24 and earlier won’t get fixes. PaperCut’s bulletin says to move to 26.0.8, while its checklist also allows version 25. We’d choose 26.0.8. Check the license and system requirements and take a full backup first. Get the update from PaperCut’s download page, or open About, then Version info, and select Check for updates. On MF, tell your reseller too.",
       "cite": [
-        1
+        1,
+        2,
+        4,
+        5,
+        7
+      ],
+      "versions": [
+        "papercut"
       ]
     },
     {
-      "label": "Limit access on internal networks too",
-      "text": "Have your network team confirm the server really is private. Limit access to people and devices that need it. PaperCut says the risk is lower on an internal network, but anyone who can reach the server from inside could still target it. Give priority to networks shared with students, guests or unmanaged devices.",
+      "label": "Get Release Stations and card scripts ready",
+      "text": "Release Stations are computers where people sign in to release print jobs. After the update they can’t connect unless they have the server’s shared secret file and their addresses are on the allowed list. If that list still allows any address, the update changes it to `127.0.0.1`, so add your stations’ addresses. If you turned legacy mode on in 26.0.7 or 25.0.14, set `security.release-station.legacy-authentication-enabled=N` in `[app path]/server/security.properties` and restart the Application Server. Custom card number scripts only run if they’re on the approved list. The Application Log names any script the update blocks. Add it only if your team set it up, and don’t allow all scripts with `*` again. We’d treat a script nobody recognises as a possible sign of a break-in. By default only the built-in admin account can change settings in the Config Editor. Releasing jobs at a copier or on a phone isn’t affected.",
       "cite": [
-        1
+        2,
+        3
+      ]
+    },
+    {
+      "label": "Update the other PaperCut servers too",
+      "text": "Update Site Servers at the same time as the Application Server. Until the versions match, they run in offline mode with fewer functions. Update secondary print servers and Direct Print Monitors as well and stay on the same release branch. Then check the version number on the About page. Activation normally needs an outgoing connection, so ask your reseller about offline activation if the server has none. If you skipped the 10 Dec update, follow its Print Deploy steps too. If your license has expired or you can’t reach your PaperCut partner, contact PaperCut Support.",
+      "cite": [
+        1,
+        4,
+        7
+      ]
+    },
+    {
+      "label": "If you can’t update yet, block access",
+      "text": "Block all incoming connections from the internet at the firewall, including through reverse proxies, even if that interrupts a payment gateway. Changing the port or hiding the address won’t protect the server. Let only trusted people and devices reach it on your internal network, because an attacker who is already inside could use some of these flaws. Start with networks shared with students, guests or unmanaged devices. In the admin interface, review the address limits under Options > Advanced > Security. Under Options > General > Hold/Release Queues, set Allowed release station IP addresses to your stations’ addresses, or to `127.0.0.1` if you have none. Use a VPN for remote access and make sure someone watches security alerts.",
+      "cite": [
+        1,
+        6,
+        7
       ]
     },
     {
       "label": "Check every server for signs of a break-in",
-      "text": "Look for unfamiliar users or administrators. Check the application log for accounts created and then deleted, or unexpected changes to administrator rights. Review changes to scan actions, Site Servers and settings. Look for plugins you didn’t install in `[install dir]/server/lib-ext/` and check whether `server.log` is missing, unusually short or edited.",
+      "text": "Do this even if you’ve already updated, because the update doesn’t remove an attacker. Look for unfamiliar accounts, names that imitate an administrator’s, accounts created and quickly deleted, and changed administrator rights. Check for scan actions, Site Servers or settings your team didn’t add. Look for unexpected plugins in `[install dir]/server/lib-ext/`, which usually has no `.jar` files, and for a `server.log` that’s missing, shortened or edited.",
       "cite": [
         1
       ]
     },
     {
-      "label": "Review network activity and security alerts",
-      "text": "Investigate unexplained service restarts and connections from the Application Server to unfamiliar addresses. Check that your endpoint protection and network monitoring tools are up to date and review their alerts. We recommend keeping the logs for investigation. Don’t assume the server is safe if you find no signs of a break-in.",
+      "label": "Search the logs for these messages",
+      "text": "PaperCut lists three: `created a new scan action: \"Scan to Archive\"`, `server \"pcsite\" (pcsite.local)` and `New internal user account created via card self-registration`. Check network logs for connections from the server to `89.124.117.240` or other unfamiliar addresses. Look into unexplained restarts and security alerts too. We’d keep the logs, and we wouldn’t treat a clean search as proof that nobody got in.",
       "cite": [
         1
       ]
     },
     {
       "label": "If you suspect a break-in, start incident response",
-      "text": "Activate your organisation’s incident response plan and secure existing backups. PaperCut recommends completely wiping and rebuilding the Application Server, then restoring a clean backup from before the suspicious activity. We recommend keeping public access blocked throughout recovery and until you install the fixes.",
+      "text": "Follow your organisation’s incident response plan and secure your current backups. PaperCut recommends completely wiping and rebuilding the Application Server, then restoring a clean backup from before the suspicious activity. We’d then install 26.0.8, or 25.0.15 if every Print Provider runs on Windows, and check the version before anyone can reach the server again.",
       "cite": [
         1
       ]
     },
     {
-      "label": "Prepare the upgrade, especially on version 24 or earlier",
-      "text": "PaperCut can’t provide these fixes for version 24 or earlier. Move those systems to version 26 as soon as possible and apply the security update once available. Check licensing and system requirements and test a full backup of the Application Server. MF customers should contact their reseller. Upgrade Site Servers to the same version in the same maintenance window as the Application Server. Until the versions match, Site Servers run in offline mode. Activation normally needs an outbound connection. If your network blocks outbound connections, ask your reseller about offline activation. We recommend keeping incoming internet access blocked.",
+      "label": "Keep the server off the internet",
+      "text": "PaperCut recommends that the server isn’t open to the internet at all. If it has to be, do four things before you reconnect it: update, confirm the version, check for signs of a break-in and follow PaperCut’s hardening guide.",
       "cite": [
         1,
-        2,
-        3
+        10
       ]
     },
     {
-      "label": "Install the fixes due at 23:00 UTC",
-      "text": "PaperCut plans to release 26.0.8 and 25.0.15 at 23:00 UTC on 28 Dec 2026 (10:00 Australian Eastern Daylight Time on 29 Dec). Reserve a maintenance window and check the notice for timing changes. In the admin interface, open About and select Check for updates. Read the security bulletin and install the fixes promptly, even on internal servers. PaperCut warns that automated tools can turn details from a patch into an attack within 24 to 48 hours.",
+      "label": "If a Print Provider runs on Linux or macOS, use 26.0.8",
+      "text": "25.0.15 fixes the seven new flaws but not three older ones in the Print Provider for Linux and macOS (CVE-2026-12368, CVE-2026-12369 and CVE-2026-11955). Someone who can submit print jobs could use them to run commands. PaperCut recommends 26.0.8 or later there. What counts is the system each Print Provider runs on, not the Application Server’s. Those three don’t affect Windows.",
       "cite": [
         1,
-        3
-      ],
-      "pending": {
-        "expected": "2026-12-28"
-      },
-      "versions": [
-        "papercut"
+        7
       ]
     },
     {
-      "label": "Check the 10 Dec fixes too",
-      "text": "PaperCut hasn’t said whether any flaws in the 10 Dec bulletin are part of these attacks. Follow its Release Station configuration steps even if you don’t use Release Stations. If you do, coordinate the upgrade and settings change to avoid losing connections. Check the Print Deploy server and client instructions too.",
+      "label": "What the seven flaws allow",
+      "text": "PaperCut rates two as critical, and neither needs a login. With CVE-2026-160620, someone could register a name that PaperCut treats as an administrator’s. With CVE-2026-160619, an attacker who can also write a crafted file to a sensitive location could run code. The others can change or reveal settings, write files through scan jobs, run unapproved card scripts, or let someone without a login see, redirect or cancel held print jobs. That last one, CVE-2026-150054, can also let them create an account if internal user accounts are turned on. Some flaws depend on certain settings. PaperCut’s bulletin names only MF for four of the seven, but the product list in the record for one of those, CVE-2026-160619, includes NG too. Update either product.",
       "cite": [
         1,
-        4
+        11
       ]
     },
     {
-      "label": "Check Print Providers on Linux and macOS",
-      "text": "The 10 Dec bulletin lists three flaws in Linux and macOS Print Providers before 111.3.5. One requires a custom print command template. Those three flaws don’t affect Windows Print Providers. Version 25.0.14 leaves them open. PaperCut says 26.0.6 includes the component fix but recommends 26.0.7 or later. Follow that recommendation and plan to install the upcoming update too.",
+      "label": "What we know about the attacks",
+      "text": "PaperCut knows of a small number of attacks on servers open to the internet. It hasn’t said which flaws were used, and it hasn’t established that all seven were. We found no public attack code on 29 Dec 2026, but our search was limited. Anthropic reproduced potential attacks in a lab. PaperCut warns that attackers can turn a fix into an attack within 24 to 48 hours. CISA’s list from 28 Dec was published before PaperCut named the flaws and doesn’t include them. It has five older PaperCut flaws.",
       "cite": [
         1,
-        4
-      ]
-    },
-    {
-      "label": "Check PaperCut’s notice for the list of flaws",
-      "text": "PaperCut says attackers are using AI to combine several flaws. It says Anthropic reproduced potential attacks in a lab. We couldn’t verify whether working code is public. PaperCut hasn’t said whether attackers need a login or what they gained. It plans to identify the flaws when the fixes arrive, alongside other issues found during its review. CISA lists five older PaperCut flaws as exploited. Until PaperCut names the flaws in these attacks, we can’t confirm a match.",
-      "cite": [
-        1,
-        5,
-        6
+        6,
+        9
       ]
     }
   ],
   "sources": [
     {
-      "url": "https://www.papercut.com/kb/Main/advance-notice-papercut-ng-mf-security-update-scheduled-for-tuesday-29-december-2026/",
-      "title": "PaperCut, 24 Dec warning, attacks, affected products, checks and planned fixes"
+      "title": "PaperCut, 29 Dec bulletin, fixes, seven flaws, attacks and signs of a break-in",
+      "url": "https://www.papercut.com/kb/Main/papercut-ng-mf-security-bulletin-29-dec-2026/"
     },
     {
-      "url": "https://www.papercut.com/products/upgrade/",
-      "title": "PaperCut, current NG and MF downloads and edition check"
+      "title": "PaperCut, 26.0.8 and 25.0.15 upgrade checklist",
+      "url": "https://www.papercut.com/kb/Main/26-0-8-upgrade-checklist/"
     },
     {
-      "url": "https://www.papercut.com/help/manuals/ng-mf/common/upgrade/",
-      "title": "PaperCut, upgrade checklist, backups, activation and Site Servers"
+      "title": "PaperCut, setting up Release Stations with the shared secret",
+      "url": "https://www.papercut.com/help/manuals/ng-mf/releasestation/securing-your-release-station-setup/"
     },
     {
-      "url": "https://www.papercut.com/kb/Main/security-bulletin-dec-2026/",
-      "title": "PaperCut, 10 Dec security bulletin and configuration steps"
+      "title": "PaperCut, upgrade guide, backups, activation and Site Servers",
+      "url": "https://www.papercut.com/help/manuals/ng-mf/common/upgrade/"
     },
     {
-      "url": "https://www.bleepingcomputer.com/news/security/papercut-ng-mf-servers-targeted-in-ai-assisted-zero-day-attacks/",
-      "title": "BleepingComputer, targeted attacks against PaperCut NG and MF"
+      "title": "PaperCut, NG and MF downloads",
+      "url": "https://www.papercut.com/products/upgrade/"
     },
     {
-      "url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
-      "title": "CISA, Known Exploited Vulnerabilities catalog checked on 24 Dec 2026"
+      "title": "PaperCut, 24 Dec warning and how the attacks came to light",
+      "url": "https://www.papercut.com/kb/Main/advance-notice-papercut-ng-mf-security-update-scheduled-for-tuesday-29-december-2026/"
     },
     {
-      "title": "PaperCut, finding Application Server and Site Server versions",
+      "title": "PaperCut, 10 Dec bulletin, Linux and macOS Print Provider flaws",
+      "url": "https://www.papercut.com/kb/Main/security-bulletin-dec-2026/"
+    },
+    {
+      "title": "PaperCut, finding your version",
       "url": "https://www.papercut.com/kb/Main/how-to-check-version-numbers/"
+    },
+    {
+      "title": "CISA, Known Exploited Vulnerabilities catalog, 28 Dec 2026",
+      "url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json"
+    },
+    {
+      "title": "PaperCut, hardening the Application Server",
+      "url": "https://www.papercut.com/kb/Main/AppServerSecurityHardening/"
+    },
+    {
+      "title": "CVE record, CVE-2026-160619, which lists NG and MF",
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-160619"
     }
-  ]
+  ],
+  "fixed_in": {
+    "papercut": {
+      "26": "26.0.8",
+      "25": "25.0.15"
+    }
+  }
 }
