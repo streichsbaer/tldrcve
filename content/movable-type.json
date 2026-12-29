@@ -18,20 +18,24 @@
   ],
   "disclosed": "2026-12-01",
   "news": "2026-12-24",
-  "updated": "2026-12-25",
+  "updated": "2026-12-29",
   "verdict": "now",
   "changes": [
+    {
+      "date": "2026-12-29",
+      "text": "Correction: on 25 Dec we said we couldn’t confirm public attack code. Code for the wizard flaw had been on GitHub since 3 Dec, and there’s now code for all three. CISA lists all three as exploited. Turning the Data API off in a site’s settings doesn’t stop the attack. Update. Until you have, limit `mt-data-api.cgi` to trusted addresses, or delete it if you don’t use it.",
+      "minor": true
+    },
     {
       "date": "2026-12-25",
       "text": "Published."
     }
   ],
   "tile_line": "Three flaws exploited, no login needed.",
-  "tldr": "Attackers exploited three Movable Type flaws that allow code execution or data access without a login. Update self-hosted sites even if you applied the 1 Dec 2026 fixes. On Premium 2, keep access restricted because the sources disagree about the fix.",
-  "summary": "On 24 Dec 2026 Six Apart reported attacks on the Listing Framework behind the admin panel and Data API. It had already seen attacks on the Data API itself and the installation wizard. CISA lists two of the three flaws.",
+  "tldr": "Attackers are using three Movable Type flaws that need no login, and attack code is public. Update self-hosted sites even if you installed the 1 Dec 2026 fixes. On Premium 2, keep access restricted because the sources disagree about the fix.",
+  "summary": "Two of the flaws let strangers run code, one through the installation wizard and one through the Listing Framework behind the admin panel and Data API. The third exposes hidden data through the Data API. CISA lists all three as exploited.",
   "status": {
-    "exploit": "none",
-    "exploit_search_limited": true,
+    "exploit": "public",
     "attacks": "seen",
     "no_login": true,
     "kev": {
@@ -39,25 +43,29 @@
       "due": "2026-12-26",
       "cves": [
         "CVE-2026-125615",
-        "CVE-2026-144980"
-      ]
+        "CVE-2026-144980",
+        "CVE-2026-139968"
+      ],
+      "due_by_cve": {
+        "CVE-2026-125615": "2026-12-26",
+        "CVE-2026-144980": "2026-12-26",
+        "CVE-2026-139968": "2026-12-31"
+      }
     },
     "scare": 3.7
   },
   "status_cite": {
     "exploit": [
-      1,
-      2,
-      3,
-      4,
-      5
+      21,
+      22,
+      26,
+      27
     ],
     "attacks": [
       1,
       3,
       5,
-      6,
-      9
+      6
     ],
     "no_login": [
       3,
@@ -136,22 +144,27 @@
     },
     {
       "label": "Restrict access and remove the wizard",
-      "text": "While you update, limit the admin panel (`mt.cgi`) and Data API (`mt-data-api.cgi`) to trusted IP addresses. Disable the Data API if unused. On existing installations remove `mt-wizard.cgi` now. It’s only needed for initial setup. Check that old directories are no longer reachable.",
+      "text": "While you update, limit the admin panel (`mt.cgi`) and Data API (`mt-data-api.cgi`) to trusted IP addresses. If you don’t use the Data API, delete `mt-data-api.cgi` or remove its execute permission. Turning the Data API off in a site’s settings isn’t enough. In a published lab test on 9.3.2, the attack still worked with it off. On existing installations remove `mt-wizard.cgi` now. It’s only needed for initial setup. Check that old directories are no longer reachable.",
       "cite": [
         1,
         2,
         4,
-        5
+        5,
+        21,
+        23
       ]
     },
     {
       "label": "Review logs even after patching",
-      "text": "Six Apart advises checking access logs for suspicious requests to `mt-data-api.cgi`. We recommend including the admin panel and installer too. Preserve logs and investigate unexpected changes to files, accounts or published content. A clean log alone can’t rule out earlier access.",
+      "text": "Six Apart advises checking access logs for suspicious requests to `mt-data-api.cgi`. For CVE-2026-139968, the public code sends requests there that contain `__legacy`. For CVE-2026-144980, it sends requests to `/v2/users` with `items=` in the address. One researcher reports that the first attack also works as a POST request, and normal access logs don’t record what’s in those. So a clean log can’t rule out a break-in. We recommend including the admin panel and installer too. Preserve logs and investigate unexpected changes to files, accounts or published content.",
       "cite": [
         1,
         2,
         4,
-        8
+        8,
+        21,
+        24,
+        27
       ]
     },
     {
@@ -167,15 +180,24 @@
       ]
     },
     {
-      "label": "Which flaws did CISA list?",
-      "text": "CISA listed the wizard and data disclosure flaws on 23 Dec 2026 with a 26 Dec due date. CVE-2026-144980 can expose hidden data through the Data API. CVE-2026-139968 allows code execution through the Listing Framework. CISA recorded no exploitation of the latter on 23 Dec, before Six Apart reported attacks on 24 Dec. We couldn’t verify public exploit code for the three flaws.",
+      "label": "What the public attack code does",
+      "text": "Code for all three flaws is on GitHub. We read it but didn’t run it. For CVE-2026-139968, two researchers each show one request without a login running a command on 9.3.2, and 9.3.3 refusing it. For CVE-2026-125615, the code runs commands on 9.3.1 through the wizard, and 9.3.2 stops it. For CVE-2026-144980, it can confirm a guessed admin email address on 9.3.2 that the site doesn’t show.",
+      "cite": [
+        21,
+        22,
+        25,
+        26,
+        27
+      ]
+    },
+    {
+      "label": "Which flaws are on CISA’s list?",
+      "text": "All three. CISA added CVE-2026-125615 (the wizard) and CVE-2026-144980 (hidden data through the Data API) on 23 Dec 2026, with a 26 Dec due date. It added CVE-2026-139968 (code execution through the Listing Framework) on 28 Dec, due 31 Dec. Six Apart had reported attacks on that one on 24 Dec. The dates bind US federal agencies.",
       "cite": [
         1,
         2,
         3,
-        6,
-        9,
-        12
+        6
       ]
     },
     {
@@ -226,7 +248,7 @@
       "url": "https://jvn.jp/en/jp/JVN73624238/"
     },
     {
-      "title": "CISA Known Exploited Vulnerabilities catalog, 23 Dec 2026",
+      "title": "CISA Known Exploited Vulnerabilities catalog, 28 Dec 2026 edition",
       "url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json"
     },
     {
@@ -238,7 +260,7 @@
       "url": "https://www.cisa.gov/stopransomware/ransomware-guide"
     },
     {
-      "title": "CVE-2026-139968, including CISA’s 23 Dec 2026 assessment",
+      "title": "CVE-2026-139968, affected versions",
       "url": "https://cveawg.mitre.org/api/cve/CVE-2026-139968"
     },
     {
@@ -284,7 +306,35 @@
     {
       "title": "Six Apart, Premium 9.0.13 release notes (Japanese)",
       "url": "https://www.movabletype.jp/release-notes/mtp/9.0.13.html"
+    },
+    {
+      "title": "al4n4n, attack code and lab test for CVE-2026-139968 on 9.3.2 and 9.3.3, 26 Dec 2026",
+      "url": "https://github.com/al4n4n/achilles-heel/tree/main/CVE-2026-139968"
+    },
+    {
+      "title": "Yxuan18, second lab test with attack code for CVE-2026-139968 (Chinese)",
+      "url": "https://github.com/Yxuan18/vul/blob/main/labs/movabletype_9.32/REPORT-CVE-2026-139968.md"
+    },
+    {
+      "title": "Movable Type 9.3.2 source code, where the site’s Data API setting is checked",
+      "url": "https://github.com/movabletype/movabletype/blob/mt9.3.2/lib/MT/App/DataAPI.pm"
+    },
+    {
+      "title": "al4n4n, how to detect the attack and what logs can miss",
+      "url": "https://github.com/al4n4n/achilles-heel/blob/main/CVE-2026-139968/detection/README.md"
+    },
+    {
+      "title": "Movable Type, code change that fixes CVE-2026-139968",
+      "url": "https://github.com/movabletype/movabletype/commit/2f2895c14fbe"
+    },
+    {
+      "title": "al4n4n, attack code and lab test for CVE-2026-125615 on 9.3.1 and 9.3.2, 3 Dec 2026",
+      "url": "https://github.com/al4n4n/achilles-heel/tree/main/CVE-2026-125615"
+    },
+    {
+      "title": "Yxuan18, lab test with attack code for CVE-2026-144980 (Chinese)",
+      "url": "https://github.com/Yxuan18/vul/blob/main/labs/movabletype_9.32/REPORT-CVE-2026-144980.md"
     }
   ],
-  "recheck": "2026-12-28"
+  "recheck": "2027-01-04"
 }

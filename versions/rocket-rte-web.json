@@ -1,0 +1,32 @@
+{
+  "id": "rocket-rte-web",
+  "name": "Rocket RTE Web",
+  "about": "RTE Web shows mainframe and IBM i screens in a browser. Web Deployment Manager (WDM) manages the desktop version. Both need the update. The desktop app itself doesn’t.",
+  "feed": null,
+  "latest_from": [
+    "https://community.rocketsoftware.com/rocket-host-access-24/cve-2026-155261-rocket-te-web-rte-web-and-rocket-web-deployment-manager-wdm-security-vulnerabilities-update-36712"
+  ],
+  "filter": "rocket rte web",
+  "checked": "2026-12-29",
+  "lines": [
+    {
+      "line": "RTE Web",
+      "key": "rte-web",
+      "latest": "10.3.1.5",
+      "released": "2026-12-22"
+    },
+    {
+      "line": "WDM",
+      "key": "wdm",
+      "latest": "10.3.1.5",
+      "released": "2026-12-22"
+    }
+  ],
+  "older": "Rocket says all RTE Web releases before the fix are affected. Change the mainframe passwords stored in RTE Web and WDM, whether or not you’ve updated.",
+  "sources": [
+    {
+      "title": "Rocket Software, notice of 16 Dec 2026, updated 22 Dec, RTE Web and WDM 10.3.1.5",
+      "url": "https://community.rocketsoftware.com/rocket-host-access-24/cve-2026-155261-rocket-te-web-rte-web-and-rocket-web-deployment-manager-wdm-security-vulnerabilities-update-36712"
+    }
+  ]
+}
