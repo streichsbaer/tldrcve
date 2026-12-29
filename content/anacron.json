@@ -33,10 +33,15 @@
     "CVE-2026-159651"
   ],
   "disclosed": "2026-12-24",
-  "updated": "2026-12-25",
-  "recheck": "2026-12-26",
+  "updated": "2026-12-29",
+  "recheck": "2027-01-05",
   "verdict": "if",
   "changes": [
+    {
+      "date": "2026-12-29",
+      "text": "Debian’s and Ubuntu’s trackers now both show the fix, so we removed two notes about them lagging behind. The advice hasn’t changed.",
+      "minor": true
+    },
     {
       "date": "2026-12-25",
       "text": "Published."
@@ -131,14 +136,9 @@
       "cite": [
         4,
         5,
-        7,
         8,
-        14,
-        18,
-        20,
         21,
-        24,
-        25
+        24
       ]
     }
   ],
@@ -183,7 +183,7 @@
   "do": [
     {
       "label": "On Debian testing, Sid and Kali rolling, update to 2.3-53.1",
-      "text": "On Debian testing (Forky), unstable (Sid) and Kali rolling, refresh package lists and update Anacron from your distribution. Verify 2.3-53.1 or later with the command above. Debian’s Package Tracker still showed 2.3-53 in one table. Its migration notice, the Security Tracker and the Forky package page confirm the fix reached testing.",
+      "text": "On Debian testing (Forky), unstable (Sid) and Kali rolling, refresh package lists and update Anacron from your distribution. Verify 2.3-53.1 or later with the command above.",
       "cite": [
         2,
         3,
@@ -199,7 +199,7 @@
     },
     {
       "label": "On Ubuntu 26.10, update to 2.3-50ubuntu1.1",
-      "text": "Install the standard security update and check the installed version. Ubuntu’s CVE page still marked the fix as work in progress when we checked. Its security notice names 2.3-50ubuntu1.1 and the security archive now carries that build. On Tenacious, Ubuntu’s development release, use 2.3-53.1ubuntu1 from its release archive. Both packages remove the backdoor.",
+      "text": "Install the standard security update and check the installed version. On Tenacious, Ubuntu’s development release, use 2.3-53.1ubuntu1 from its release archive. Both packages remove the backdoor.",
       "cite": [
         7,
         18,
@@ -292,7 +292,7 @@
       "url": "https://www.cisa.gov/stopransomware/ransomware-guide"
     },
     {
-      "title": "CISA Known Exploited Vulnerabilities catalog, 23 Dec 2026",
+      "title": "CISA Known Exploited Vulnerabilities catalog, 28 Dec 2026",
       "url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json"
     },
     {
@@ -316,7 +316,7 @@
       "url": "https://ubuntu.com/security/notices/USN-9926-1"
     },
     {
-      "title": "Canonical, status table for CVE-2026-159651, checked 25 Dec 2026",
+      "title": "Canonical, status table for CVE-2026-159651, checked 29 Dec 2026",
       "url": "https://ubuntu.com/security/CVE-2026-159651"
     },
     {

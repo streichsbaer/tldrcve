@@ -25,8 +25,8 @@
   ],
   "cves": [],
   "disclosed": "2026-12-24",
-  "updated": "2026-12-26",
-  "recheck": "2026-12-28",
+  "updated": "2026-12-29",
+  "recheck": "2027-01-05",
   "verdict": "if",
   "tile_line": "A signed Marketplace listing was briefly changed on GitHub.",
   "tldr": "A bot account that SafeDep says appears compromised briefly changed a Linux x64 link for Temurin 17 in Adoptium’s Marketplace data repository. The entry still had a valid signature. If your build used it, verify the Java archive before you run it.",
@@ -132,6 +132,14 @@
         1,
         4
       ]
+    },
+    {
+      "date": "2026-12-25",
+      "who": "record",
+      "text": "Adoptium said it had replaced the affected secrets and that its API was back after a short precautionary outage. It was still investigating what it called “the security incident affecting our build and release infrastructure”.",
+      "cite": [
+        11
+      ]
     }
   ],
   "affected": [
@@ -159,7 +167,7 @@
     },
     {
       "label": "Verify the exact archive",
-      "text": "On Linux, run the command below in the folder containing the archive. Compare the result with `0b0ac5eab6db6abaec68c9913bcddb31321e5da411c45073d520d9c125e6f7b4`. We checked this value against Adoptium’s release checksum and the original listing. The link changed but the checksum stayed the same. Use this value only for the file named below. For other files, take the checksum from the official GitHub release. We couldn’t confirm that Adoptium has replaced the leaked key, so a valid signature on a Marketplace listing isn’t enough on its own.",
+      "text": "On Linux, run the command below in the folder containing the archive. Compare the result with `0b0ac5eab6db6abaec68c9913bcddb31321e5da411c45073d520d9c125e6f7b4`. We checked this value against Adoptium’s release checksum and the original listing. The link changed but the checksum stayed the same. Use this value only for the file named below. For other files, take the checksum from the official GitHub release. Adoptium says it has replaced the affected secrets, but doesn’t name this key, so a valid signature on a Marketplace listing isn’t enough on its own.",
       "cite": [
         1,
         2,
@@ -167,7 +175,8 @@
         4,
         6,
         7,
-        8
+        8,
+        11
       ],
       "cmd": "sha256sum OpenJDK17U-jdk_x64_linux_hotspot_17.0.21.1_2.tar.gz"
     },
@@ -232,10 +241,19 @@
     {
       "title": "Adoptium, official Temurin 17.0.21.1+2 release and downloads",
       "url": "https://github.com/adoptium/temurin17-binaries/releases/tag/jdk-17.0.21.1%2B2"
+    },
+    {
+      "title": "Adoptium, website notice on replaced secrets and its restored API, 25 Dec 2026",
+      "url": "https://github.com/adoptium/adoptium.net/commit/f4a79773b5d8e70998cc247761f995c94502fada"
     }
   ],
   "versions_skip": "The change affected a download address. The version number alone cannot identify where the file came from.",
   "changes": [
+    {
+      "date": "2026-12-29",
+      "text": "Adoptium says it has replaced the affected secrets and restored its API. It’s still investigating. If your build used the changed listing, you still need to verify the archive.",
+      "minor": true
+    },
     {
       "date": "2026-12-26",
       "text": "Published."

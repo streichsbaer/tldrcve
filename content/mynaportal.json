@@ -20,10 +20,15 @@
   ],
   "cves": [],
   "disclosed": "2026-12-25",
-  "updated": "2026-12-26",
-  "recheck": "2026-12-28",
+  "updated": "2026-12-29",
+  "recheck": "2027-01-04",
   "verdict": "if",
   "changes": [
+    {
+      "date": "2026-12-29",
+      "text": "Mynaportal is closed for planned maintenance until about 08:30 on 4 Jan 2027, Japan time. Online applications stay suspended after that. Correction: the Japanese help line is open over New Year, from 09:30 to 17:30. We had said it was closed.",
+      "minor": true
+    },
     {
       "date": "2026-12-26",
       "text": "Published."
@@ -68,7 +73,9 @@
     }
   },
   "root_cause": {
-    "tags": ["unknown"],
+    "tags": [
+      "unknown"
+    ],
     "text": "The Digital Agency detected errors in an application system and found that someone had gained access from outside. The agency says it blocked that access on 19 Dec 2026. It was still investigating how the intruder got in when it issued its warning.",
     "cite": [1, 2, 7, 8]
   },
@@ -84,6 +91,12 @@
       "who": "record",
       "text": "The agency warned of a possible leak. It had found no confirmed misuse of personal information. It aimed to restore the suspended services as early as possible in January 2027, with no firm date.",
       "cite": [1, 2, 7]
+    },
+    {
+      "date": "2026-12-28",
+      "who": "record",
+      "text": "The agency announced that all of Mynaportal would close for planned maintenance from about 00:00 on 29 Dec to about 08:30 on 4 Jan 2027, Japan time. The services suspended after the break-in will stay offline after that.",
+      "cite": [10]
     }
   ],
   "affected": [
@@ -101,7 +114,7 @@
     },
     {
       "label": "Call the official help line",
-      "text": "In Japan, call 0120-95-0178 and select 4 for Mynaportal. If that number won’t connect from an internet phone, call 050-3816-9405, which charges for the call. For English and other languages, call 0120-0178-26. Both services close for New Year. The Japanese line lists 29 Dec to 3 Jan. If you gave a suspicious caller banking details, we recommend calling your bank immediately using its official number.",
+      "text": "In Japan, call 0120-95-0178 and select 4 for Mynaportal. If that number won’t connect from an internet phone, call 050-3816-9405, which charges for the call. For English and other languages, call 0120-0178-26. The Japanese line is open from 09:30 to 17:30 from 29 Dec to 3 Jan. The line for other languages closes for New Year. To block a lost or stolen card, call the Japanese line at any time and select 2. For English, Chinese, Korean, Spanish or Portuguese, call 0120-0178-27, also at any time. Speakers of Thai, Nepali, Indonesian, Vietnamese or Tagalog can call the same number from 09:00 to 18:00. If you gave a suspicious caller banking details, we recommend calling your bank immediately using its official number.",
       "cite": [1, 3, 5, 9]
     },
     {
@@ -111,13 +124,13 @@
     },
     {
       "label": "You can still use your My Number card",
-      "text": "The agency says you can keep using the card for identification and health insurance. The number alone cannot give someone access to your tax or pension records. You can still view your own tax and medical expense information on Mynaportal.",
-      "cite": [2, 8]
+      "text": "The agency says you can keep using the card for identification and health insurance. The number alone cannot give someone access to your tax or pension records. Mynaportal itself is closed for planned maintenance until about 08:30 on 4 Jan 2027, Japan time, so you can’t view your tax or medical expense information until then. Clinics and pharmacies can still accept a card you’ve already registered for health insurance, but you can’t register one there for the first time.",
+      "cite": [2, 8, 10]
     },
     {
       "label": "If an application deadline is close",
-      "text": "While online applications are suspended, call the office handling your application to check its status. If you still need to apply, use the municipal counter or mail for local government procedures. For passports, go to the passport office. A suspended service alone does not mean your data leaked.",
-      "cite": [1, 2, 8]
+      "text": "Online applications stay suspended after Mynaportal reopens on 4 Jan 2027, with no firm date for their return. Until then, call the office handling your application to check its status. If you still need to apply, use the municipal counter or mail for local government procedures. For passports, go to the passport office. A suspended service alone does not mean your data leaked.",
+      "cite": [1, 2, 8, 10]
     }
   ],
   "versions_skip": "The Digital Agency operates the affected services. Applicants have no software to patch.",
@@ -143,7 +156,7 @@
       "url": "https://www.antiphishing.jp/consumer/antiphishing-for-users.html"
     },
     {
-      "title": "CISA, Known Exploited Vulnerabilities catalog, 23 Dec snapshot",
+      "title": "CISA, Known Exploited Vulnerabilities catalog, 28 Dec 2026",
       "url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json"
     },
     {
@@ -157,6 +170,10 @@
     {
       "title": "Digital Agency, telephone support in English and other languages (English machine translation)",
       "url": "https://www.digital.go.jp/en/policies/mynumber_contact"
+    },
+    {
+      "title": "Digital Agency, Mynaportal closed for planned maintenance over New Year (Japanese)",
+      "url": "https://services.digital.go.jp/mynaportal/news/c5621388-33cd-4b25-9a81-9eeccc6774b1"
     }
   ]
 }

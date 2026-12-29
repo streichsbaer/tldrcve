@@ -24,18 +24,23 @@
   ],
   "cves": [],
   "disclosed": "2026-12-26",
-  "updated": "2026-12-28",
-  "recheck": "2026-12-29",
+  "updated": "2026-12-29",
+  "recheck": "2027-01-02",
   "verdict": "watch",
   "changes": [
+    {
+      "date": "2026-12-29",
+      "text": "Blackboard says the platform is back for everyone except the schools directly affected. Its status page still shows SafeAssign and some other tools as down. If you can’t sign in, ask your school. KU Leuven and the University of Antwerp say their data wasn’t involved.",
+      "minor": true
+    },
     {
       "date": "2026-12-28",
       "text": "Published."
     }
   ],
   "tile_line": "An intruder got into some schools’ Blackboard systems.",
-  "tldr": "Someone got into a limited number of schools’ Blackboard systems through a sign-in configuration problem. Blackboard took the platform offline worldwide on 26 Dec 2026 and is now restoring it. Ignore password links in messages about the outage.",
-  "summary": "Blackboard says it has contacted every institution it believes was directly affected, and that no data was accessed without permission at any others. It hasn’t said how many there are, which ones, what data was involved or whether anyone copied it. At 00:00 UTC on 28 Dec 2026 it expected to restore services over 24 to 36 hours, but some schools must change their sign-in settings first.",
+  "tldr": "Someone got into a limited number of schools’ Blackboard systems through a sign-in configuration problem. Blackboard says the platform has been back since 28 Dec 2026 for everyone except those schools. Ignore password links in messages about the outage.",
+  "summary": "Blackboard says it has contacted every institution it believes was directly affected, and that no data was accessed without permission at any others. It hasn’t said how many there are, which ones, what data was involved or whether anyone copied it. KU Leuven and the University of Antwerp say their data wasn’t involved.",
   "status": {
     "exploit": "none",
     "attacks": "seen",
@@ -96,7 +101,7 @@
     "tags": [
       "misconfig"
     ],
-    "text": "Blackboard blames a configuration issue in single sign-on, which lets people use their school account to sign in. It hasn’t said what was set up wrong, whether the mistake was its own or a school’s, or when the access began. It says it has tested security updates for the vulnerabilities involved and will put them in place before the platform returns. It says it limited further access by taking the platform offline, isolated affected systems and replaced credentials that may have been exposed, but hasn’t said outright that the intruder is shut out. An outside forensic investigation is still under way.",
+    "text": "Blackboard blames a configuration issue in single sign-on, which lets people use their school account to sign in. It hasn’t said what was set up wrong, whether the mistake was its own or a school’s, or when the access began. It says it tested security updates for the vulnerabilities involved, to be in place before the platform returned. It says it limited further access by taking the platform offline, isolated affected systems and replaced credentials that may have been exposed, but hasn’t said outright that the intruder is shut out. An outside forensic investigation is still under way.",
     "cite": [
       2
     ]
@@ -144,12 +149,23 @@
       "cite": [
         1
       ]
+    },
+    {
+      "date": "2026-12-28",
+      "who": "record",
+      "text": "At 13:35 UTC, Blackboard said its learning platform was back in every region, except for the small number of customers affected by the incident. KU Leuven and the University of Antwerp confirmed that theirs was working.",
+      "cite": [
+        1,
+        2,
+        4,
+        5
+      ]
     }
   ],
   "affected": [
     {
       "label": "Your school uses the platform Blackboard hosts",
-      "text": "You’ve probably lost access to your courses, even if your school’s portal still opens. Early on 28 Dec 2026, Blackboard’s status page still showed the platform down in every region, although it had started bringing it back. Your school may use another name for it. At KU Leuven it’s Toledo, and at the University of Liège it’s eCampus.",
+      "text": "Your courses should be back. If they aren’t, your school may be one of those directly affected, or may still need to change its sign-in settings. Some tools may still be missing. On 29 Dec 2026, Blackboard’s status page showed the main platform as working, but listed SafeAssign, BB Annotate, the course catalogue, the global mobile service, an authentication service and some other tools as down. Your school may use another name for the platform. At KU Leuven it’s Toledo, and at the University of Liège it’s eCampus.",
       "cite": [
         1,
         3,
@@ -159,7 +175,7 @@
     },
     {
       "label": "Your school is one of those directly affected",
-      "text": "Losing access doesn’t mean someone saw your data. Blackboard says unauthorised access to data was limited to the institutions it believes were directly affected, and that it has contacted all of them. It’s also contacting other schools that only need to change their sign-in settings, so a message from Blackboard doesn’t prove a school’s data was accessed. It hasn’t published any names. Ask your school whether it was directly affected and whether your own information was involved.",
+      "text": "Losing access doesn’t mean someone saw your data. Blackboard says unauthorised access to data was limited to the institutions it believes were directly affected, and that it has contacted all of them. It also contacted other schools that only need to change their sign-in settings, so a message from Blackboard doesn’t prove a school’s data was accessed. It hasn’t published any names. Ask your school whether it was directly affected and whether your own information was involved.",
       "cite": [
         1,
         2
@@ -168,8 +184,8 @@
   ],
   "do": [
     {
-      "label": "Get your course files another way",
-      "text": "Look on your school’s own website or status page first. KU Leuven and the University of Antwerp have both opened temporary platforms for course materials, and plan to keep them until the end of the exam period. Both also offer lecture recordings. Antwerp’s lecturers are still adding files, so check again if something is missing.",
+      "label": "If you still can’t get in",
+      "text": "Look on your school’s own website or status page first, then ask its help desk. Some schools have another way to get course files. KU Leuven and the University of Antwerp are keeping their temporary platforms and lecture recordings as a backup until the end of the exam period.",
       "cite": [
         4,
         5
@@ -177,9 +193,9 @@
     },
     {
       "label": "Don’t assume exams or deadlines have moved",
-      "text": "KU Leuven says nothing has changed. Antwerp’s exams are scheduled to start on 4 Jan 2027. Its rector said the university wants to avoid moving them but would look at the schedule if there were no other way. Check what your own school says. If you have work due, we’d keep a copy and ask how to hand it in.",
+      "text": "Check what your own school says. Antwerp’s exams are scheduled to start on 4 Jan 2027, and its rector wanted to avoid moving them. If you missed a deadline during the outage, or SafeAssign still doesn’t work, we’d ask how to hand your work in.",
       "cite": [
-        4,
+        3,
         6
       ]
     },
@@ -194,7 +210,7 @@
     },
     {
       "label": "If you manage Blackboard for a school",
-      "text": "Reply quickly if Blackboard contacts you, and check that it has the right contacts. If you aren’t sure a message is real, go through your usual support channel. Some schools must change their sign-in settings before access returns, even if they weren’t directly affected. Blackboard says your identity provider must sign both the SAML response and the SAML assertion. A related SAML update planned for 31 Dec 2026 is now part of the restoration. Keep your identity provider and single sign-on plugins up to date, and don’t loosen those settings to get around sign-in problems. For accounts that don’t use single sign-on, turn on multi-factor authentication wherever it’s available, starting with administrators.",
+      "text": "Reply quickly if Blackboard contacts you, and check that it has the right contacts. If you aren’t sure a message is real, go through your usual support channel. If single sign-on doesn’t work, you may need to change your settings, even if you weren’t directly affected. Blackboard says your identity provider must sign both the SAML response and the SAML assertion. A related SAML update planned for 31 Dec 2026 came with the restoration. Keep your identity provider and single sign-on plugins up to date, and don’t loosen those settings to get around sign-in problems. For accounts that don’t use single sign-on, turn on multi-factor authentication wherever it’s available, starting with administrators.",
       "cite": [
         1,
         2
@@ -209,7 +225,7 @@
     },
     {
       "label": "What could change",
-      "text": "Blackboard says it will share more about the incident once service is back. It could still say how many schools were affected, what data was involved and how long the intruder had access. We’d rate this higher if it confirms that sensitive personal data was taken.",
+      "text": "Blackboard said it would share more about the incident after restoring service, and an outside investigation is still under way. It could still say how many schools were affected, what data was involved and how long the intruder had access. We’d rate this higher if it confirms that sensitive personal data was taken.",
       "cite": [
         2
       ]
@@ -229,11 +245,11 @@
       "url": "https://status.blackboard.com/"
     },
     {
-      "title": "KU Leuven, temporary platform and warning about fake messages",
+      "title": "KU Leuven, platform back, data not involved, warning about fake messages",
       "url": "https://status.kuleuven.io/posts/01marspn0kj5hpyp4rvk5pf5zs?lang=en"
     },
     {
-      "title": "University of Antwerp, temporary platform and updates",
+      "title": "University of Antwerp, platform back, data not stolen",
       "url": "https://www.uantwerpen.be/nl/overuantwerpen/pers/persberichten-nieuws/2026/blackboard-update/"
     },
     {
