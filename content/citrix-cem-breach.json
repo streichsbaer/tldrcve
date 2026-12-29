@@ -1,0 +1,269 @@
+{
+  "slug": "citrix-cem-breach",
+  "kind": "incident",
+  "name": "Citrix CEM breach",
+  "product": "Citrix Endpoint Mgmt",
+  "aliases": [
+    "citrix",
+    "citrix endpoint management",
+    "cem",
+    "xenmobile",
+    "xenmobile server",
+    "cloud software group",
+    "mdm",
+    "mobile device management",
+    "apache axis",
+    "cve-2026-90436",
+    "ctx697472",
+    "apns",
+    "ldap",
+    "device enrollment"
+  ],
+  "orgs": [
+    {
+      "name": "Citrix",
+      "url": "https://www.citrix.com/"
+    }
+  ],
+  "cves": [],
+  "disclosed": "2026-12-28",
+  "updated": "2026-12-29",
+  "recheck": "2027-01-04",
+  "verdict": "if",
+  "changes": [
+    {
+      "date": "2026-12-29",
+      "text": "Published."
+    }
+  ],
+  "tile_line": "Some customers’ stored passwords and keys may be exposed.",
+  "tldr": "An intruder broke into Citrix Endpoint Management, a cloud service companies use to manage staff phones and laptops, and copied customer data. Citrix tells every cloud customer to replace the passwords, keys and certificates stored there.",
+  "summary": "The intruder used a known flaw, CVE-2026-90436. Citrix says some customers are affected but not how many. Depending on the customer, the data can include names, email addresses, mobile numbers and where devices have been. Citrix treats an affected customer’s stored passwords and keys as exposed even if they were encrypted.",
+  "status": {
+    "exploit": "public",
+    "attacks": "seen",
+    "kev": {
+      "added": "2026-11-18",
+      "due": "2026-11-21"
+    },
+    "scare": 3.3
+  },
+  "status_cite": {
+    "exploit": [
+      6
+    ],
+    "attacks": [
+      1,
+      2
+    ],
+    "kev": [
+      5
+    ]
+  },
+  "incident": {
+    "checks": {
+      "confirmed": {
+        "state": "yes",
+        "cite": [
+          1,
+          2,
+          3
+        ]
+      },
+      "taken": {
+        "state": "yes",
+        "cite": [
+          2,
+          3
+        ]
+      },
+      "reach": {
+        "state": "yes",
+        "cite": [
+          2,
+          3
+        ]
+      },
+      "entry": {
+        "state": "yes",
+        "cite": [
+          2,
+          3
+        ]
+      },
+      "contained": {
+        "state": "reported",
+        "cite": [
+          2,
+          3
+        ]
+      }
+    }
+  },
+  "root_cause": {
+    "tags": [
+      "known-bug"
+    ],
+    "text": "The intruder used CVE-2026-90436, a flaw in Apache Axis, an old software component that no longer gets releases. It was made public on 6 Nov 2026, and CISA listed it as exploited on 18 Nov. Through it they took over one cloud server, then reached customer databases, backups and service passwords. The reports we read don’t say why the flaw was still open on 24 Dec.",
+    "cite": [
+      2,
+      3,
+      4,
+      5
+    ]
+  },
+  "timeline": [
+    {
+      "date": "2026-11-06",
+      "who": "record",
+      "text": "Apache published the flaw and said it doesn’t expect to release a fixed Axis 1 version.",
+      "cite": [
+        4
+      ]
+    },
+    {
+      "date": "2026-11-18",
+      "who": "record",
+      "text": "CISA added it to its list of exploited vulnerabilities, with a 21 Nov deadline for US federal agencies.",
+      "cite": [
+        5
+      ]
+    },
+    {
+      "date": "2026-12-24",
+      "who": "record",
+      "text": "An intruder got into the live cloud service and copied customer data, according to Citrix’s notice.",
+      "cite": [
+        2,
+        3
+      ]
+    },
+    {
+      "date": "2026-12-28",
+      "who": "record",
+      "text": "Citrix published its notice, plus a bulletin with the fix for XenMobile Server, the version customers run themselves. It says it rebuilt the cloud service on new servers and told affected customers directly.",
+      "cite": [
+        1,
+        2,
+        3
+      ]
+    }
+  ],
+  "do": [
+    {
+      "label": "Reset the directory passwords it uses",
+      "text": "We’d start here, because these open systems outside Citrix. Change Active Directory and Microsoft Entra ID passwords set up through the service. Include the account in its LDAP settings, which it uses to look up your staff. Citrix recommends all these changes for every cloud customer, whether or not it has contacted you.",
+      "cite": [
+        2,
+        3
+      ]
+    },
+    {
+      "label": "Replace the keys and tokens stored in the service",
+      "text": "Include API keys, access tokens and the Apple tokens for buying apps and enrolling devices (VPP and DEP). Create the new one and switch over, then revoke the old one as soon as the new one works. Citrix’s security bulletin says cloud customers don’t need to do anything about the flaw. That’s about the update, not about passwords and keys that may have been copied.",
+      "cite": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "label": "Renew the certificates",
+      "text": "Include the Apple push certificate (APNs), which lets you manage Apple devices. Renew the existing one with the same Apple account and organisation name. Otherwise your devices will have to be enrolled again.",
+      "cite": [
+        2,
+        7,
+        8
+      ]
+    },
+    {
+      "label": "Change Wi-Fi, VPN and other passwords you send to devices",
+      "text": "Look through your device policies for every password they contain. Where you can, we’d send devices the new password before the old one stops working, so they don’t lose their connection.",
+      "cite": [
+        2,
+        3
+      ]
+    },
+    {
+      "label": "Look for devices and accounts you don’t recognise",
+      "text": "Citrix says to check devices enrolled and accounts created through the service since 24 Dec 2026. We’d also check sign-ins with the directory account from that day on. The reports we read say Citrix hasn’t published specific signs to look for.",
+      "cite": [
+        2,
+        3
+      ]
+    },
+    {
+      "label": "If you run XenMobile Server yourself",
+      "text": "Citrix says your servers weren’t part of this breach, but attackers are using the same flaw against them. Install the 10.15 Rolling Patch 15 Hotfix or the 10.16 Rolling Patch 10 Hotfix, or a later one. Check for the Hotfix itself. The bulletin names it as the fix but lists only versions before the plain Rolling Patch as affected, and the notes for those patches reportedly mention no security fix. Citrix doesn’t mention older branches, so don’t assume they’re safe. We’d keep the server off the internet until it’s fixed, then check it for a break-in. The public attack code we know of was made for N-able N-central, not XenMobile.",
+      "cite": [
+        1,
+        2,
+        6,
+        7
+      ]
+    },
+    {
+      "label": "If your employer manages your phone or laptop with it",
+      "text": "Your name, email address, mobile number and your device’s past locations may have been copied. Expect convincing fake messages. Don’t share codes or approve sign-ins you didn’t start, and call your IT team on a number you already have.",
+      "cite": [
+        2,
+        3
+      ]
+    },
+    {
+      "label": "Check whether you have to report it",
+      "text": "The copied data can include personal data about your staff. Ask your privacy or legal team whether you need to tell them or a regulator.",
+      "cite": [
+        2,
+        3
+      ]
+    },
+    {
+      "label": "What we don’t know",
+      "text": "Citrix hasn’t said how many customers are affected or who did it. It says it has no evidence that its other products were accessed. We couldn’t open Citrix’s own notice, so these details come from articles that quote it and from Citrix’s security bulletin. Affected customers should follow the message from Citrix.",
+      "cite": [
+        1,
+        2,
+        3
+      ]
+    }
+  ],
+  "related": [
+    "4everable2shell"
+  ],
+  "versions_skip": "The breach was in Citrix’s own cloud service. Fixed builds for XenMobile Server, which customers run themselves, are listed in the steps.",
+  "sources": [
+    {
+      "title": "Citrix, security bulletin CTX697472, 28 Dec 2026, XenMobile Server fixes and attacks",
+      "url": "https://support.citrix.com/external/article/CTX697472/citrix-security-advisory-for-impact-of-c.html"
+    },
+    {
+      "title": "ForeThreat, what Citrix’s notice says, with a link to it, 29 Dec 2026",
+      "url": "https://forethreat.com/news/citrix-endpoint-management-cloud-breach-xenmobile-cve-2026-90436-dec-2026/"
+    },
+    {
+      "title": "Nvdium, what Citrix’s notice says and leaves open, 29 Dec 2026",
+      "url": "https://nvdium.com/en/articles/959017014"
+    },
+    {
+      "title": "CVE-2026-90436, the Apache Axis flaw",
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-90436"
+    },
+    {
+      "title": "CISA, Known Exploited Vulnerabilities catalog, 28 Dec 2026 edition",
+      "url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json"
+    },
+    {
+      "title": "Our page on 4EverAble2Shell, public attack code for the same Axis flaw",
+      "url": "https://tldrcve.com/4everable2shell/"
+    },
+    {
+      "title": "Startup Fortune, renewing the Apple push certificate and checking for the Hotfix",
+      "url": "https://startupfortune.com/citrix-cloud-breach-came-36-days-after-the-flaw-hit-cisas-exploited-list/"
+    },
+    {
+      "title": "Apple, push certificates for device management",
+      "url": "https://support.apple.com/guide/deployment/dep2de55389a/web"
+    }
+  ]
+}

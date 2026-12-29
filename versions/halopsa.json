@@ -1,0 +1,37 @@
+{
+  "id": "halopsa",
+  "name": "HaloPSA",
+  "about": "Software IT companies use for tickets, billing and customers. These versions are for servers you host yourself. Halo updates its hosted service.",
+  "feed": null,
+  "latest_from": [
+    "https://www.usehalo.com/checking-for-a-halo2shell-exploit",
+    "https://status.haloservicesolutions.com/"
+  ],
+  "filter": "halopsa",
+  "checked": "2026-12-29",
+  "lines": [
+    {
+      "line": "2.250 (stable)",
+      "key": "stable",
+      "latest": "2.250.115",
+      "released": "2026-12-28"
+    },
+    {
+      "line": "2.251 to 2.264 (beta)",
+      "key": "beta",
+      "latest": "2.264.9",
+      "released": "2026-12-28"
+    }
+  ],
+  "older": "Everything before 2.250.115 is affected, and so is everything from 2.251 to 2.264.8, including Release Candidates. Check for a break-in even after updating.",
+  "sources": [
+    {
+      "title": "Halo, fixed versions and how to check for a break-in, 28 Dec 2026",
+      "url": "https://www.usehalo.com/checking-for-a-halo2shell-exploit"
+    },
+    {
+      "title": "Halo, status page, files for self-hosted servers published 28 Dec 2026",
+      "url": "https://status.haloservicesolutions.com/"
+    }
+  ]
+}
