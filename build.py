@@ -2765,7 +2765,7 @@ def feed_entries(all_c: list, weeks: bool = True) -> list:
         tags += [("product", c["product"])] + [("cve", x) for x in c["cves"]]
         out.append({
             "id": LEGACY_GUIDS.get(f'{c["slug"]}-{d}-{nth}', f'{c["slug"]}-{d}-{nth}'), "date": d, "url": f'{SITE_URL}/{c["slug"]}/', "page": c,
-            "title": f'{"" if new else "Update: "}{c["name"]}' + ("" if is_topic(c) else f' ({cve_list(c) or "no CVE yet"})'),
+            "title": f'{"" if new else "Update: "}{c["name"]}' + ("" if is_topic(c) or (is_incident(c) and not c["cves"]) else f' ({cve_list(c) or "no CVE yet"})'),
             # A new page: the TL;DR, then More details. An update: what changed, then where things stand now.
             "text": plain(f'{c["tldr"]}\n\n{c["summary"]}' if new else f'What changed: {t}\n\nNow: {c["tldr"]}'),
             "html": (f'<p>{html.escape(plain(c["tldr"]))}</p>\n<p>{html.escape(plain(c["summary"]))}</p>' if new else
