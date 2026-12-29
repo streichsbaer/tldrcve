@@ -1,46 +1,37 @@
 {
   "id": "papercut",
   "name": "PaperCut NG/MF",
-  "about": "Attackers are targeting internet-facing NG and MF servers. Block public access and check all servers for signs of compromise. PaperCut plans to release the updates at 23:00 UTC on 28 Dec 2026 (10:00 Australian Eastern Daylight Time on 29 Dec).",
+  "about": "Attackers are targeting NG and MF servers that are open to the internet. 26.0.8 and 25.0.15 fix the seven flaws from the 29 Dec 2026 bulletin. Check every server for signs of a break-in, even after updating.",
   "feed": null,
   "latest_from": [
     "https://www.papercut.com/products/upgrade/"
   ],
   "filter": "papercut",
-  "checked": "2026-12-24",
+  "checked": "2026-12-29",
   "lines": [
     {
       "line": "26.x",
       "key": "26",
-      "latest": "26.0.7",
-      "released": "2026-11-23"
+      "latest": "26.0.8",
+      "released": "2026-12-28"
     },
     {
-      "line": "25.x",
+      "line": "25.x (Windows)",
       "key": "25",
-      "latest": "25.0.14",
-      "released": "2026-12-08"
+      "latest": "25.0.15",
+      "released": "2026-12-28",
+      "note": "Leaves three older Print Provider flaws open on Linux and macOS. Use 26.0.8 there."
     }
   ],
-  "unfixed": [
-    {
-      "line": "26.x and 25.x",
-      "keys": [
-        "26",
-        "25"
-      ],
-      "pages": [
-        "papercut-ng-mf"
-      ],
-      "expected": "2026-12-28",
-      "note": "26.0.7 and 25.0.14 still need an update. PaperCut plans to ship 26.0.8 and 25.0.15 at 23:00 UTC. Check the notice for timing changes."
-    }
-  ],
-  "older": "No confirmed fix yet. On version 24 or earlier, move to 26 as soon as possible and apply the security update when available. Follow the 10 Dec configuration steps even if you don’t use Release Stations. Check that bulletin for Print Deploy and Linux or macOS Print Provider updates too.",
+  "older": "No fixes for version 24 or earlier. Move to 26.0.8. If any Print Provider runs on Linux or macOS, use 26.0.8 too, because 25.0.15 leaves older flaws open there. Release Stations need new settings after the update.",
   "sources": [
     {
-      "title": "24 Dec warning and release plan",
-      "url": "https://www.papercut.com/kb/Main/advance-notice-papercut-ng-mf-security-update-scheduled-for-tuesday-29-december-2026/"
+      "title": "29 Dec bulletin",
+      "url": "https://www.papercut.com/kb/Main/papercut-ng-mf-security-bulletin-29-dec-2026/"
+    },
+    {
+      "title": "26.0.8 and 25.0.15 upgrade checklist",
+      "url": "https://www.papercut.com/kb/Main/26-0-8-upgrade-checklist/"
     },
     {
       "title": "NG and MF downloads",
