@@ -1,0 +1,235 @@
+{
+  "slug": "windows-smb-signing",
+  "name": "Windows SMB flaw",
+  "product": "Windows file sharing",
+  "aliases": [
+    "windows",
+    "smb",
+    "smb signing",
+    "windows file sharing",
+    "shared folders",
+    "aes-gmac",
+    "adv260003",
+    "windows server 2025",
+    "windows server 2022",
+    "windows 11",
+    "samba",
+    "smb multichannel"
+  ],
+  "cves": [
+    "CVE-2026-126983"
+  ],
+  "disclosed": "2026-12-10",
+  "news": "2026-12-23",
+  "updated": "2026-12-28",
+  "recheck": "2027-01-04",
+  "verdict": "now",
+  "changes": [
+    {
+      "date": "2026-12-28",
+      "text": "Published."
+    }
+  ],
+  "tile_line": "Someone intercepting traffic could change shared files.",
+  "tldr": "A flaw in Windows file sharing (SMB) lets someone who can intercept your network traffic read, change or delete shared files as you. Attack code is public, but we found no attacks. There’s no Windows fix yet, so companies should require SMB encryption.",
+  "summary": "SMB signs messages so that nobody can change them on the way. With a signing method called AES-GMAC, Windows can use the same one-time number twice, and that lets an attacker fake signatures. Requiring signing doesn’t help. Samba, which shares files on Linux and many storage devices, had the same problem and fixed it on 10 Dec 2026. It says the problem and a proof of concept had been discussed in public before that. Microsoft confirmed the flaw in Windows on 23 Dec and rates it 7.4 out of 10.",
+  "status": {
+    "exploit": "public",
+    "attacks": "none",
+    "kev": null,
+    "no_login": true,
+    "mitigation_only": true,
+    "scare": 2.6
+  },
+  "status_cite": {
+    "exploit": [
+      3,
+      4
+    ],
+    "attacks": [
+      1,
+      5
+    ],
+    "kev": [
+      12
+    ],
+    "no_login": [
+      1
+    ]
+  },
+  "affected": [
+    {
+      "label": "Your connection uses AES-GMAC signing",
+      "text": "Windows picks this signing method by itself when both sides support it, and it doesn’t show you which method a connection uses. So go by the versions. Microsoft lists Windows 11 23H2, 24H2, 25H2, 26H1 and 26H2, Windows Server 2022 and Windows Server 2025. Windows 10 and Windows Server 2019 aren’t listed. Older Windows 11 versions aren’t either, and Microsoft doesn’t say whether they’re affected. Its documentation says AES-GMAC came with Windows 11, so we’d protect them too. The other end has to support AES-GMAC as well. That can be another Windows computer, or a computer or storage device with Samba 4.15.0 or later that hasn’t been fixed. Microsoft says other makers’ SMB products may have the same flaw, so ask the maker.",
+      "cite": [
+        1,
+        2,
+        5,
+        6
+      ]
+    },
+    {
+      "label": "Your connections aren’t encrypted",
+      "text": "SMB encryption is off unless someone turned it on. Run this command in PowerShell on a computer that has a shared folder open. If `Encrypted` says `False`, the connection isn’t protected against this flaw. If `Signed` says `True`, that doesn’t help, because this flaw is in the signing. If both say `False`, an attacker can change the traffic even without this flaw.",
+      "cmd": "Get-SmbConnection | Select-Object ServerName, ShareName, Dialect, Signed, Encrypted",
+      "cite": [
+        1,
+        3,
+        5,
+        6
+      ]
+    },
+    {
+      "label": "Someone can intercept the traffic",
+      "text": "The attacker has to sit between the computer and the file server, for example after breaking into something else on the same network. They don’t need an account on the server. That’s hard to rule out on a large or shared network.",
+      "cite": [
+        1,
+        3
+      ]
+    }
+  ],
+  "do": [
+    {
+      "label": "Require encryption on your file servers",
+      "text": "This is the option we’d choose, and the only one that’s safe on servers using SMB over RDMA, a fast type of network connection. The command covers every share on the server. To start with one share, use `Set-SmbShare -Name <sharename> -EncryptData $true` instead. Devices that can’t do SMB 3 encryption, such as some old scanners and storage devices, will lose access, so test first. On Windows Server 2025, `Set-SmbServerConfiguration -AuditClientDoesNotSupportEncryption $true` logs them before you switch. Microsoft recommends a restart afterwards, so that open connections are protected too. Leave `RejectUnencryptedAccess` on and turn off the old SMB 1.0.",
+      "cmd": "Set-SmbServerConfiguration -EncryptData $true -Force",
+      "cite": [
+        1,
+        6,
+        8
+      ]
+    },
+    {
+      "label": "Require it on computers too",
+      "text": "This protects them when they connect to servers you haven’t changed. It needs Windows 11 24H2 or later, or Windows Server 2025. The computer will then refuse to connect to any server or storage device without SMB encryption. For many computers, use the Group Policy setting “Require encryption” under Lanman Workstation.",
+      "cmd": "Set-SmbClientConfiguration -RequireEncryption $true -Force",
+      "cite": [
+        1,
+        9
+      ]
+    },
+    {
+      "label": "If you can’t use encryption, remove AES-GMAC",
+      "text": "Windows then signs with AES-CMAC, which doesn’t have this flaw but is a little slower. Don’t do this on systems that use SMB over RDMA, because Microsoft says it can crash them with error 0x27. To check, run `Get-NetAdapterRdma` first. The first command is for servers, the second for computers that connect to them. Restart afterwards.",
+      "cmd": "reg.exe add \"HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\LanmanServer\" /v SigningAlgorithmOrder /t REG_MULTI_SZ /d \"AES_CMAC\\0HMAC_SHA_256\" /f\nreg.exe add \"HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\LanmanWorkstation\" /v SigningAlgorithmOrder /t REG_MULTI_SZ /d \"AES_CMAC\\0HMAC_SHA_256\" /f",
+      "cite": [
+        1,
+        7
+      ]
+    },
+    {
+      "label": "The third option is turning off Multichannel",
+      "text": "SMB Multichannel lets one session use several connections, which is what this flaw needs between Windows computers. It’s on by default. Windows uses it when both sides have several network cards, or one with Receive Side Scaling (RSS), which Microsoft says most current ones have. Turning it off on one side is enough. The first command is for servers, the second for computers that connect to them. Microsoft recommends a restart afterwards. Servers with several network cards can become much slower, and SMB over RDMA stops working. It doesn’t protect Samba servers without the fix, which can be attacked without Multichannel. We’d only use this if the other two aren’t possible.",
+      "cmd": "Set-SmbServerConfiguration -EnableMultichannel $false -Force\nSet-SmbClientConfiguration -EnableMultichannel $false -Force",
+      "cite": [
+        1,
+        2,
+        7
+      ]
+    },
+    {
+      "label": "Update Samba and storage devices",
+      "text": "Samba fixed this in 4.25.3, 4.24.10 and 4.23.14. We’d go straight to 4.25.4, 4.24.11 or 4.23.15 from 17 Dec 2026, which fix 15 more flaws. Linux distributions often fix the version they already ship, so check their notices instead of only the number. For a storage device (NAS), ask the maker. Until you can update, Samba’s notice has a setting that turns AES-GMAC off.",
+      "cite": [
+        2,
+        10,
+        11
+      ]
+    },
+    {
+      "label": "Don’t turn signing off",
+      "text": "Without signing or encryption, an attacker in the same position can change traffic without needing this flaw. Limiting SMB (TCP port 445) to networks you trust makes interception harder, but Microsoft says it doesn’t remove the flaw.",
+      "cite": [
+        1,
+        5
+      ]
+    },
+    {
+      "label": "If you only use Windows at home",
+      "text": "You’re only exposed when you open shared folders on another computer or storage device. We’d avoid doing that on public Wi-Fi. Keep the software on your storage device up to date, and install the Windows update when it arrives. If you have Windows 11 Home or Pro in version 24H2 or older, move to a newer version, because Microsoft no longer supports yours.",
+      "cite": [
+        1,
+        14
+      ]
+    },
+    {
+      "label": "Watch for the Windows update",
+      "text": "Microsoft says it’s working on one, but gives no date. Its next regular update day is 12 Jan 2027, and it hasn’t said the fix will be part of that. Support has ended for Windows 11 23H2 and older, and for 24H2 Home and Pro. Microsoft doesn’t say whether those versions will get the fix, so we’d move to a newer one. Vulnerability scanners may miss Windows here, because the CVE record names only Samba and Red Hat products.",
+      "cite": [
+        1,
+        4,
+        5,
+        13,
+        14
+      ]
+    },
+    {
+      "label": "Why it’s Harden now",
+      "text": "The public attack code worked on default settings between Windows 11 24H2, Windows Server 2022 and Windows Server 2025, according to its author. It needs Multichannel, which is on by default and works with most current network cards. We haven’t run the code. We don’t rate it higher because an attacker must already be able to intercept your traffic. Microsoft says it hasn’t been exploited and that exploitation is less likely.",
+      "cite": [
+        1,
+        3,
+        7
+      ]
+    }
+  ],
+  "versions_skip": "Microsoft hasn’t released a Windows fix yet. Samba’s fixed releases are in the steps.",
+  "sources": [
+    {
+      "title": "Microsoft advisory ADV260003, affected versions, three options and their commands",
+      "url": "https://msrc.microsoft.com/update-guide/vulnerability/ADV260003"
+    },
+    {
+      "title": "Samba advisory, how the flaw works, fixed releases and a setting that avoids it",
+      "url": "https://www.samba.org/samba/security/CVE-2026-126983.html"
+    },
+    {
+      "title": "dinosn, public attack code for Windows and test results",
+      "url": "https://github.com/dinosn/CVE-2026-126983"
+    },
+    {
+      "title": "CVE record, CVE-2026-126983",
+      "url": "https://www.cve.org/CVERecord?id=CVE-2026-126983"
+    },
+    {
+      "title": "UK Cyber Defence, 27 Dec, no reported attacks, checks and next update day",
+      "url": "https://www.cyber-defence.io/insights/windows-smb-signing-flaw-cve-2026-126983-no-patch-mitigations"
+    },
+    {
+      "title": "Microsoft Learn, SMB encryption and signing methods",
+      "url": "https://learn.microsoft.com/en-us/windows-server/storage/file-server/smb-security"
+    },
+    {
+      "title": "Microsoft Learn, SMB Multichannel and network adapter checks",
+      "url": "https://learn.microsoft.com/en-us/windows-server/storage/storage-spaces/manage-smb-multichannel"
+    },
+    {
+      "title": "Microsoft Learn, logging devices without SMB encryption",
+      "url": "https://learn.microsoft.com/en-us/windows-server/storage/file-server/smb-signing-overview"
+    },
+    {
+      "title": "Microsoft Learn, requiring encryption on computers",
+      "url": "https://learn.microsoft.com/en-us/windows-server/storage/file-server/configure-smb-client-require-encryption"
+    },
+    {
+      "title": "Samba 4.25.4 release notes",
+      "url": "https://www.samba.org/samba/history/samba-4.25.4.html"
+    },
+    {
+      "title": "Samba news, releases of 10 and 17 Dec 2026",
+      "url": "https://www.samba.org/samba/latest_news.html"
+    },
+    {
+      "title": "CISA, Known Exploited Vulnerabilities catalog, 23 Dec 2026",
+      "url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json"
+    },
+    {
+      "title": "Microsoft, support dates for Windows 11 Enterprise and Education",
+      "url": "https://learn.microsoft.com/en-us/lifecycle/products/windows-11-enterprise-and-education"
+    },
+    {
+      "title": "Microsoft, support dates for Windows 11 Home and Pro",
+      "url": "https://learn.microsoft.com/en-us/lifecycle/products/windows-11-home-and-pro"
+    }
+  ]
+}

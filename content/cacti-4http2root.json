@@ -17,7 +17,7 @@
   ],
   "product": "Cacti",
   "disclosed": "2026-11-26",
-  "updated": "2026-11-30",
+  "updated": "2026-12-28",
   "verdict": "if",
   "tile_line": "Exploited. No login if guest access is turned on.",
   "tldr": "Cacti, a network monitoring tool, has a bug letting any user with default rights become admin and run commands, or anyone if guest access is turned on. It's exploited, with public exploit code. No release fixes it: apply Cacti's patch, turn guest off.",
@@ -111,6 +111,14 @@
         2,
         8
       ]
+    },
+    {
+      "label": "Check nginx for a second flaw",
+      "text": "If Cacti runs on nginx, a separate flaw published on 27 Dec 2026 can let strangers create an admin account. This page’s patch and turning guest access off don’t stop it. See [Cacti login bypass](/cacti-login-bypass/).",
+      "cite": [
+        10,
+        11
+      ]
     }
   ],
   "sources": [
@@ -160,9 +168,19 @@
       "title": "GitHub: Cacti commit 8910e2a, the 1.2.31 patch, adds cacti_graph_pagination to lib/functions.php",
       "url": "https://github.com/Cacti/cacti/commit/8910e2aa42bf30d313bdce91c562cb377f3442eb",
       "date": "28 Nov"
+    },
+    {
+      "title": "GitHub: Cacti advisory GHSA-qpc4-4j9q-wc9g, login bypass on some nginx setups",
+      "url": "https://github.com/Cacti/cacti/security/advisories/GHSA-qpc4-4j9q-wc9g",
+      "date": "27 Dec"
     }
   ],
   "changes": [
+    {
+      "date": "2026-12-28",
+      "text": "Added a link to a separate Cacti flaw on some nginx setups, which this page's patch doesn't fix.",
+      "minor": true
+    },
     {
       "date": "2026-11-30",
       "text": "Published."

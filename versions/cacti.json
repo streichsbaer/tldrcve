@@ -1,20 +1,21 @@
 {
   "id": "cacti",
   "name": "Cacti",
-  "about": "There is no fixed Cacti release yet. Apply Cacti's patch to 1.2.31 and follow the steps on each bug's page.",
+  "about": "There is no fixed Cacti release yet. Apply Cacti's patch to 1.2.31, check your nginx setup and follow the steps on each bug's page.",
   "feed": "github:Cacti/cacti",
   "latest_from": [
     "https://github.com/Cacti/cacti/releases"
   ],
   "filter": "cacti",
-  "checked": "2026-12-03",
+  "checked": "2026-12-28",
   "lines": [],
   "unfixed": [
     {
       "line": "All versions",
-      "note": "No release fixes 4HTTP2ROOT yet (newest is 1.2.31). The fix will be in 1.2.32, no date given; Cacti has a patch for 1.2.31.",
+      "note": "No release fixes 4HTTP2ROOT or the login bypass on some nginx setups yet (newest is 1.2.31). 4HTTP2ROOT will be fixed in 1.2.32, no date given; Cacti has a patch for 1.2.31. That patch doesn't fix the login bypass.",
       "pages": [
-        "cacti-4http2root"
+        "cacti-4http2root",
+        "cacti-login-bypass"
       ]
     }
   ],
@@ -22,6 +23,10 @@
     {
       "title": "GitHub: Cacti advisory GHSA-5x85-g4vc-gq53, patched in 1.2.32, patch for 1.2.31",
       "url": "https://github.com/Cacti/cacti/security/advisories/GHSA-5x85-g4vc-gq53"
+    },
+    {
+      "title": "GitHub: Cacti advisory GHSA-qpc4-4j9q-wc9g, no patched version listed",
+      "url": "https://github.com/Cacti/cacti/security/advisories/GHSA-qpc4-4j9q-wc9g"
     },
     {
       "title": "GitHub: Cacti releases",
