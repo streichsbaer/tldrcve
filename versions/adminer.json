@@ -1,13 +1,13 @@
 {
   "id": "adminer",
   "name": "Adminer",
-  "about": "6.3.4 fixes a flaw that can let anyone who opens the login page run code on the server. Docker’s official images still ship older versions.",
+  "about": "6.3.4 fixes a flaw that can let anyone who opens the login page run code on the server. In Docker, use the exact 6.3.4 tag. Images tagged 5 and those for ARM v6 devices lack the fix.",
   "feed": "github:vrana/adminer:major",
   "latest_from": [
     "https://github.com/vrana/adminer/releases"
   ],
   "filter": "adminer",
-  "checked": "2026-12-26",
+  "checked": "2026-12-29",
   "lines": [
     {
       "line": "6",
@@ -19,8 +19,15 @@
   ],
   "unfixed": [
     {
-      "line": "Docker official images",
-      "note": "On 26 Dec, latest and 6 were 6.3.2 and 5 was 5.5.1. All are affected. Block access until you’ve recreated your container from an image with 6.3.4 and checked the version inside. If you use a 5 tag, move to the matching 6 tag.",
+      "line": "Docker tag 5",
+      "note": "On 29 Dec it still gave you 5.5.1, which is affected. The same goes for 5-fastcgi. Move to 6.3.4 or 6.3.4-fastcgi, recreate your container and check the version inside.",
+      "pages": [
+        "adminer"
+      ]
+    },
+    {
+      "line": "Docker on ARM v6",
+      "note": "On 29 Dec, latest and 6 still gave these older devices 6.3.0, and 6.3.4 has no image for them. Stop the container or block access to it, or run the 6.3.4 PHP file without Docker’s image.",
       "pages": [
         "adminer"
       ]
@@ -51,7 +58,7 @@
       "url": "https://github.com/docker-library/official-images/blob/master/library/adminer"
     },
     {
-      "title": "Docker Official Images, open request to publish Adminer 6.3.4",
+      "title": "Docker Official Images, request to publish Adminer 6.3.4, merged 26 Dec 2026",
       "url": "https://github.com/docker-library/official-images/pull/23108"
     },
     {

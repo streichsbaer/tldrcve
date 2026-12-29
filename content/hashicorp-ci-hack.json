@@ -34,10 +34,10 @@
     }
   ],
   "disclosed": "2026-12-07",
-  "updated": "2026-12-27",
+  "updated": "2026-12-29",
   "verdict": "if",
   "tile_line": "Build secrets stolen, customer tokens possibly misused.",
-  "tldr": "Attackers stole secrets from HashiCorp's build systems, and some HCP Terraform customers' API tokens may have been misused. HashiCorp found no evidence that a platform breach exposed customer data. Save your audit logs and replace any tokens it flagged.",
+  "tldr": "Attackers stole secrets from HashiCorp's build systems, and some HCP Terraform customers' API tokens may have been misused. HashiCorp found no evidence of customer data access through a platform breach. Replace flagged tokens and review your audit logs.",
   "summary": "HashiCorp said on 17 Dec 2026 that it had finished investigating customer data access. It says the flagged tokens were used within their existing permissions, which doesn't rule out someone using them to read data. It hasn't said how they were obtained, how many customers were involved or what the tokens could reach.",
   "incident": {
     "checks": {
@@ -81,7 +81,7 @@
     "tags": [
       "unknown"
     ],
-    "text": "Researchers traced the build system attack to two bot accounts, `hc-github-team-secure-vault-core` and `hashibot-web`. HashiCorp hasn't explained how attackers got into them or where the customer tokens came from. It says the build system attack overlapped with the possible token misuse, and that it couldn't rule out a connection at first. It doesn't say what it concluded. HCP Terraform keeps one-way hashes of the tokens it issues, and HashiCorp says the originals can't be recovered from those hashes.",
+    "text": "Researchers traced the build system attack to two bot accounts, `hc-github-team-secure-vault-core` and `hashibot-web`. HashiCorp hasn't explained how attackers got into them or where the customer tokens came from. It says the build system attack overlapped in time with the possible token misuse, and that it couldn't rule out a connection at first. It doesn't say what it concluded. HCP Terraform keeps one-way hashes of the tokens it issues, and HashiCorp says the originals can't be recovered from those hashes.",
     "cite": [
       1,
       2,
@@ -215,8 +215,8 @@
       ]
     },
     {
-      "label": "Save audit logs before 28 Dec 2026",
-      "text": "On HCP Terraform Standard and Premium, use the Audit Trails API to save events back to 26 Nov 2026. You need an organisation token or an audit trail token. HashiCorp says the extra history expires on 28 Dec 2026, without giving a time. After that, only the last 14 days are kept. We'd look for tokens being created, state being read, workspace changes and runs that your team doesn't recognise. The documented fields name the account behind an event, not the exact token, so finding nothing for a flagged token doesn't prove it wasn't used.",
+      "label": "Review your audit logs",
+      "text": "HashiCorp kept HCP Terraform Standard and Premium logs back to 26 Nov 2026, but said that extra history would expire on 28 Dec 2026. Normally only the last 14 days are kept. That means events before about 15 Dec 2026, including the time of the possible token misuse, are probably gone. If you didn't save them, we'd still try the Audit Trails API and ask IBM Support. Look for tokens being created, state being read, workspace changes and runs that your team doesn't recognise. The documented fields name the account behind an event, not the exact token, so finding nothing for a flagged token doesn't prove it wasn't used.",
       "cite": [
         1,
         6,
@@ -290,7 +290,7 @@
     {
       "title": "StepSecurity: HashiCorp CI bot compromise timeline, no release as of 9 Dec, recommendations",
       "url": "https://www.stepsecurity.io/blog/hashicorp-ci-bot-compromise-timeline",
-      "date": "7 Dec"
+      "date": "7 Dec, updated 9 Dec"
     },
     {
       "title": "HashiCorp: Terraform dependency lock file, recorded checksums, init -upgrade",
@@ -326,8 +326,13 @@
   ],
   "changes": [
     {
+      "date": "2026-12-29",
+      "text": "HashiCorp said its extra audit log history would end on 28 Dec 2026, so we replaced the step to save it. If you did save your logs, review them for token use, state reads and runs your team doesn't recognise. We also made the wording of our 27 Dec note more exact.",
+      "minor": true
+    },
+    {
       "date": "2026-12-27",
-      "text": "If you use HCP Terraform Standard or Premium, save your older audit logs before 28 Dec 2026. HashiCorp has also revised its report of unauthorised access to HCP Terraform, and we've corrected our page. It found no evidence of customer data access through a platform breach, but some customers' API tokens may have been misused. We lowered the scare level because the evidence of wider customer impact is weaker."
+      "text": "If you use HCP Terraform Standard or Premium, save your older audit logs before 28 Dec 2026. HashiCorp has also given more detail on the unauthorised access to HCP Terraform, and we've corrected our page. HashiCorp found no evidence of customer data access through a platform breach, but some customers' API tokens may have been misused. We lowered the scare level because the evidence of wider customer impact is weaker."
     },
     {
       "date": "2026-12-15",
@@ -343,5 +348,5 @@
       "text": "Published."
     }
   ],
-  "recheck": "2026-12-29"
+  "recheck": "2027-01-05"
 }

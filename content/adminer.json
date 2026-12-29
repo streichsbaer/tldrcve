@@ -22,11 +22,11 @@
     "GHSA-ppcf-545x-q33p"
   ],
   "disclosed": "2026-12-25",
-  "updated": "2026-12-26",
-  "recheck": "2026-12-27",
+  "updated": "2026-12-29",
+  "recheck": "2027-01-05",
   "verdict": "now",
   "tile_line": "Before 6.3.4, the login page can let strangers run code.",
-  "tldr": "Anyone who can open the login page of Adminer 6.3.3 or earlier may be able to run code on its server. Attack code is public, with no reported attacks. Update to 6.3.4, but block access to Docker’s official images for now because they still lack the fix.",
+  "tldr": "Anyone who can open the login page of Adminer 6.3.3 or earlier may be able to run code on its server. Attack code is public, with no reported attacks. Update to 6.3.4. In Docker, use the exact 6.3.4 tag, because some others still lack the fix.",
   "summary": "Adminer is a database tool that often runs as a single PHP file. It connects to the server a visitor names before checking the password. The flaw is in its PostgreSQL code, so you can be exposed even if you only use MySQL. No CVE has been assigned yet.",
   "status": {
     "exploit": "public",
@@ -84,7 +84,7 @@
   "do": [
     {
       "label": "Update to 6.3.4",
-      "text": "Replace the Adminer PHP file with 6.3.4 and delete old copies. Debian lists the fix in unstable (6.3.4-1). Its tracker still marks the packages in Debian 12, Debian 13 and testing as vulnerable.",
+      "text": "Replace the Adminer PHP file with 6.3.4 and delete old copies. Debian has the fix in testing and unstable (6.3.4-1). Its tracker still marks the packages in Debian 12 and Debian 13 as vulnerable, so block access to those or use the download instead.",
       "cite": [
         1,
         2,
@@ -95,10 +95,11 @@
       ]
     },
     {
-      "label": "If you use Docker, don’t rely on a fresh pull",
-      "text": "On 26 Dec, Docker’s `latest` and `6` tags still gave you 6.3.2, and `5` gave you 5.5.1. All are affected. The image’s source now has 6.3.4, but the request to publish it is still open and doesn’t cover the `5` tags. Until then, stop the container or block access to it. Once 6.3.4 is available, use `6`, or `6-fastcgi` if you run the FastCGI version. Pull the image and recreate the container. Check the version inside before you allow access again.",
+      "label": "If you use Docker, pull the new image",
+      "text": "Use the exact `6.3.4` tag, or `6.3.4-fastcgi` if you run the FastCGI version. `latest` and `6` have the fix too, except on ARM v6 devices, where they still gave you 6.3.0 on 29 Dec. If `uname -m` shows `armv6l`, there’s no fixed image yet. Stop the container or block access to it, or run the 6.3.4 PHP file without Docker’s image. The `5` tags still gave you 5.5.1, which is affected. Pull the new image and recreate the container, because a running one stays on the old version. Check the version inside before you allow access again.",
       "cite": [
         1,
+        2,
         3,
         4,
         5,
@@ -137,7 +138,7 @@
     },
     {
       "label": "What’s been shown so far",
-      "text": "The advisory includes a working test. It ran code in Docker’s official images and on Debian 13 with Apache or nginx. The code ran as the account that runs PHP, not as root. We found no confirmed attacks on this flaw. CISA’s 23 Dec catalog doesn’t list it, but does list an older Adminer flaw, CVE-2021-21311.",
+      "text": "The advisory includes a working test. It ran code in Docker’s official images and on Debian 13 with Apache or nginx. The code ran as the account that runs PHP, not as root. We found no confirmed attacks on this flaw. CISA’s 28 Dec catalog doesn’t list it, but does list an older Adminer flaw, CVE-2021-21311.",
       "cite": [
         1,
         8,
@@ -168,7 +169,7 @@
       "url": "https://github.com/docker-library/official-images/blob/master/library/adminer"
     },
     {
-      "title": "Docker Official Images, open request to publish Adminer 6.3.4",
+      "title": "Docker Official Images, request to publish Adminer 6.3.4, merged 26 Dec 2026",
       "url": "https://github.com/docker-library/official-images/pull/23108"
     },
     {
@@ -188,7 +189,7 @@
       "url": "https://github.com/vrana/adminer/security/advisories/GHSA-g58q-jvwr-x3pg"
     },
     {
-      "title": "CISA, Known Exploited Vulnerabilities catalog, 23 Dec 2026",
+      "title": "CISA, Known Exploited Vulnerabilities catalog, 28 Dec 2026",
       "url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json"
     },
     {
@@ -205,6 +206,11 @@
     }
   ],
   "changes": [
+    {
+      "date": "2026-12-29",
+      "text": "Docker’s official images now have the fix. Pull the exact `6.3.4` tag and recreate your container. The `5` tags and all images for ARM v6 devices are still affected. Debian testing has the fix too.",
+      "minor": true
+    },
     {
       "date": "2026-12-26",
       "text": "Published."
