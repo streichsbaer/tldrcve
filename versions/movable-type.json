@@ -9,7 +9,7 @@
     "https://www.movabletype.jp/release-notes/mtp/"
   ],
   "filter": "movable type",
-  "checked": "2026-12-25",
+  "checked": "2026-12-29",
   "lines": [
     {
       "line": "9.3",
@@ -71,7 +71,7 @@
       "url": "https://movabletype.org/documentation/appendices/release-notes/8.8.9.html"
     },
     {
-      "title": "CVE-2026-139968, including CISA’s 23 Dec 2026 assessment",
+      "title": "CVE-2026-139968, affected versions",
       "url": "https://cveawg.mitre.org/api/cve/CVE-2026-139968"
     },
     {

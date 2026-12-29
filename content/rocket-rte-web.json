@@ -1,0 +1,196 @@
+{
+  "slug": "rocket-rte-web",
+  "name": "Rocket RTE Web",
+  "product": "Rocket Terminal Emulator",
+  "aliases": [
+    "rocket software",
+    "rocket terminal emulator web edition",
+    "rte web",
+    "rocket te web",
+    "rocket te",
+    "web deployment manager",
+    "wdm",
+    "bluezone",
+    "bluezone web",
+    "mainframe",
+    "tn3270",
+    "3270",
+    "5250",
+    "ibm i",
+    "as/400",
+    "websocket"
+  ],
+  "cves": [
+    "CVE-2026-155261"
+  ],
+  "disclosed": "2026-12-16",
+  "news": "2026-12-28",
+  "updated": "2026-12-29",
+  "recheck": "2027-01-04",
+  "verdict": "now",
+  "tile_line": "Exploited. A way into internal networks without a login.",
+  "tldr": "A flaw in Rocket RTE Web, which opens mainframe screens in a browser, lets strangers reach internal systems without a login. It’s being exploited. Update it and its Deployment Manager to 10.3.1.5, and change stored mainframe passwords before and after.",
+  "summary": "RTE Web passes on connections for anyone who asks, so an attacker can use it to look for and connect to systems that aren’t open to the internet. Rocket also reports attacks on other flaws in RTE Web and its Web Deployment Manager (WDM), but doesn’t describe them. The product was called BlueZone until version 10.1.",
+  "status": {
+    "exploit": "none",
+    "exploit_search_limited": true,
+    "attacks": "seen",
+    "kev": {
+      "added": "2026-12-28",
+      "due": "2026-12-31"
+    },
+    "no_login": true,
+    "scare": 3.3
+  },
+  "status_cite": {
+    "exploit": [
+      1,
+      2
+    ],
+    "attacks": [
+      1,
+      3,
+      4
+    ],
+    "kev": [
+      3
+    ],
+    "no_login": [
+      2,
+      3
+    ]
+  },
+  "affected": [
+    {
+      "label": "You run RTE Web or WDM on a server",
+      "text": "RTE Web (Rocket Terminal Emulator Web Edition) lets people use mainframe and IBM i screens in a browser. WDM manages the desktop version of the emulator for many computers. If you only have the desktop app and don’t manage it with WDM, Rocket’s notice doesn’t cover you.",
+      "cite": [
+        1,
+        5
+      ]
+    },
+    {
+      "label": "It’s older than 10.3.1.5",
+      "text": "Rocket says all RTE Web releases before the fix are affected. The CVE record still names every 10.x version, without mentioning the fix. Rocket doesn’t say which WDM versions are affected, so we’d treat anything before 10.3.1.5 as affected.",
+      "cite": [
+        1,
+        2
+      ]
+    },
+    {
+      "label": "Someone you don’t trust can reach the server",
+      "text": "The attack only needs a connection to the RTE Web server. In Rocket’s guide for 10.1.1, it uses port 8543 for HTTP and 8544 for HTTPS unless you change them. Check your firewall and any load balancer or proxy in front of it. The internet is the biggest risk, but someone on your own network could use it to reach systems they shouldn’t.",
+      "cite": [
+        2,
+        3,
+        5
+      ]
+    }
+  ],
+  "do": [
+    {
+      "label": "Update RTE Web and WDM to 10.3.1.5",
+      "text": "Update both if you run both. Rocket says the desktop app itself needs no update. The files are under Downloads in the Rocket Community Portal, which needs a login. We’d back up your settings and save the logs before you start, so you can check for a break-in later.",
+      "cite": [
+        1
+      ],
+      "versions": [
+        "rocket-rte-web"
+      ]
+    },
+    {
+      "label": "If you can’t update yet, block access",
+      "text": "Take the server off the internet and let only trusted networks or a VPN reach it. We’d also use a firewall to let the server connect only to the mainframes and other systems it needs, because the flaw lets attackers go wherever the server can. Do the same for a WDM server, since Rocket doesn’t say how its flaws are attacked. Rocket has its own temporary steps in a support article, but it needs a login and we couldn’t read it.",
+      "cite": [
+        1,
+        2
+      ]
+    },
+    {
+      "label": "Change the stored mainframe passwords",
+      "text": "Rocket says to change any mainframe credentials stored in RTE Web or WDM sessions, whether or not you’ve updated. The update alone doesn’t make a stolen password safe. Don’t wait for it. If you change them before updating, change them again afterwards, or keep the new ones out of RTE Web and WDM until they’re updated.",
+      "cite": [
+        1
+      ]
+    },
+    {
+      "label": "Check the logs",
+      "text": "Rocket recommends reviewing access and network logs for unusual activity, but gives no specific signs to look for. We’d look for connections from the server to internal addresses or ports that have nothing to do with your mainframes, and for many connection attempts in a short time. We’d also check the mainframe for sign-ins you can’t explain.",
+      "cite": [
+        1,
+        2
+      ]
+    },
+    {
+      "label": "Don’t rely on the RTE Web login",
+      "text": "RTE Web can ask people to log in. The CVE record says an attacker doesn’t need a login, and neither it nor Rocket’s notice says whether turning that on helps. We wouldn’t count on it.",
+      "cite": [
+        1,
+        2,
+        5
+      ]
+    },
+    {
+      "label": "What an attacker can do",
+      "text": "With CVE-2026-155261, they can find out which internal systems exist and connect to them through your server. The CVE record doesn’t mention running code on the server itself. But Rocket’s notice also covers other flaws in RTE Web and WDM, without saying what they allow. Its advice to change stored mainframe passwords suggests those may be exposed too.",
+      "cite": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "label": "What we know about the attacks",
+      "text": "Rocket’s first notice on 16 Dec 2026 already mentioned reported attacks, six days before the fix came out. CISA added the flaw to its list of exploited vulnerabilities on 28 Dec. Neither says who is behind the attacks, when they started or how many organisations were hit. An assessment CISA added to the CVE record that same day still says “none” for exploitation. We go by CISA’s catalog and Rocket’s notice. We found no public attack code on 29 Dec, but our search was limited.",
+      "cite": [
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "label": "Why it’s Patch now",
+      "text": "CISA lists the flaw as exploited, it needs no login and it affects every RTE Web version before the fix. We’d rate it higher if Rocket or CISA confirmed that attackers can take over the server itself. US federal agencies have until 31 Dec 2026 to fix it.",
+      "cite": [
+        1,
+        2,
+        3
+      ]
+    }
+  ],
+  "fixed_in": {
+    "rocket-rte-web": {
+      "rte-web": "10.3.1.5",
+      "wdm": "10.3.1.5"
+    }
+  },
+  "changes": [
+    {
+      "date": "2026-12-29",
+      "text": "Published."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Rocket Software, notice of 16 Dec 2026, updated 22 Dec, fixes, reported attacks and stored passwords",
+      "url": "https://community.rocketsoftware.com/rocket-host-access-24/cve-2026-155261-rocket-te-web-rte-web-and-rocket-web-deployment-manager-wdm-security-vulnerabilities-update-36712"
+    },
+    {
+      "title": "CVE-2026-155261, affected versions and what the flaw allows",
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-155261"
+    },
+    {
+      "title": "CISA Known Exploited Vulnerabilities catalog, 28 Dec 2026 edition",
+      "url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json"
+    },
+    {
+      "title": "CISA alert, three vulnerabilities added on 28 Dec 2026",
+      "url": "https://www.cisa.gov/news-events/alerts/2026/12/28/cisa-adds-three-known-exploited-vulnerabilities-catalog"
+    },
+    {
+      "title": "Rocket Software, administrator guide for RTE Web 10.1.1, ports, login options and the old name (PDF)",
+      "url": "https://docs-be.rocketsoftware.com/bundle/TerminalEmulatorWebEdition_AdministratorGuide_v10.1.0/raw/resource/enus/TerminalEmulatorWebEdition_AdministratorGuide_v10.1.0.pdf"
+    }
+  ]
+}
