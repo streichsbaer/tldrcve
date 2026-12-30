@@ -5,31 +5,34 @@
   "feed": null,
   "latest_from": [
     "https://www.citrix.com/downloads/citrix-adc/",
-    "https://support.citrix.com/external/article/CTX697191/"
+    "https://support.citrix.com/external/article/CTX697390/"
   ],
   "filter": "netscaler",
-  "checked": "2026-12-03",
+  "checked": "2026-12-30",
   "lines": [
     {
       "line": "14.1",
       "key": "14.1",
-      "latest": "14.1-73.58",
-      "released": "2026-11-12"
+      "latest": "14.1-73.66",
+      "released": "2026-12-10"
     },
     {
       "line": "13.1",
       "key": "13.1",
-      "latest": "13.1-64.39"
+      "latest": "13.1-64.43",
+      "released": "2026-12-10"
     },
     {
       "line": "14.1-FIPS",
       "key": "14.1-FIPS",
-      "latest": "14.1-73.58 FIPS"
+      "latest": "14.1-73.66 FIPS",
+      "released": "2026-12-10"
     },
     {
       "line": "13.1-FIPS / NDcPP",
       "key": "13.1-FIPS",
-      "latest": "13.1-37.293"
+      "latest": "13.1-37.296",
+      "released": "2026-12-10"
     }
   ],
   "older": "Citrix-managed cloud services and Adaptive Authentication are updated by Citrix's parent, Cloud Software Group.",
@@ -39,8 +42,8 @@
       "url": "https://www.citrix.com/downloads/citrix-adc/"
     },
     {
-      "title": "Citrix CTX697191: newest fixed builds \"and later releases\", cloud scope",
-      "url": "https://support.citrix.com/external/article/CTX697191/"
+      "title": "Citrix CTX697390: newest fixed builds \"and later releases\", cloud scope",
+      "url": "https://support.citrix.com/external/article/CTX697390/"
     }
   ]
 }

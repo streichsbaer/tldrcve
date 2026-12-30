@@ -21,7 +21,7 @@
   ],
   "product": "Citrix NetScaler",
   "disclosed": "2026-09-27",
-  "updated": "2026-11-22",
+  "updated": "2026-12-30",
   "verdict": "now",
   "tile_line": "Exploited since September; patching won't evict intruders.",
   "tldr": "Anyone who can reach a Citrix NetScaler ADC or Gateway can run commands on it, no login, and default setups are affected. Exploited since September, on CISA's exploited list. If you run your own, update now; if you were late, check for a break-in.",
@@ -65,16 +65,27 @@
   ],
   "do": [
     {
-      "label": "Update to 14.1-73.46 or later",
-      "text": "Go to 14.1-73.46, 13.1-64.29, 14.1-73.46 FIPS or 13.1.37.283, not just the first fix. These also fix CVE-2026-88779 (a crash bug, on CISA's exploited list since 4 Oct) and CVE-2026-107406 (SAML setups).",
+      "label": "Update to 14.1-73.64 or later",
+      "text": "Go to 14.1-73.64, 13.1-64.43, 14.1-73.64 FIPS, 13.1-37.296 or later, not just the first fix. They also fix newer flaws that Citrix announced on 10 Dec 2026, some of which may let attackers run code without a login, as well as CVE-2026-88779 (a crash bug, on CISA's exploited list since 4 Oct) and CVE-2026-107406 (SAML setups). On SDX hardware, update the management service (SVM) too. NetScaler Console has its own update, 14.1-74.36 or later.",
       "cite": [
         1,
         4,
         5,
-        3
+        3,
+        16,
+        17
       ],
       "versions": [
         "citrix-netscaler"
+      ]
+    },
+    {
+      "label": "Turn on one setting too",
+      "text": "The update alone doesn't fix CVE-2026-88778, another flaw from Citrix's September bulletin. It makes the numbers that protect TCP connections predictable. Citrix's fix is a setting called Enhanced ISN Generation, which is off by default. Run the first command. If it says DISABLED, run the second to turn it on, then save the configuration with the third.",
+      "cmd": "show ns tcpparam | grep \"Enhanced ISN Generation\"\nset ns tcpparam -enhancedISNgeneration ENABLED\nsave ns config",
+      "cite": [
+        1,
+        18
       ]
     },
     {
@@ -185,9 +196,27 @@
       "title": "CVE record: CVE-2026-88772, second exploited NetScaler bug, same fix",
       "url": "https://www.cve.org/CVERecord?id=CVE-2026-88772",
       "date": "27 Sep"
+    },
+    {
+      "title": "Citrix CTX697390: newer flaws and the builds that fix them",
+      "url": "https://support.citrix.com/external/article/CTX697390/",
+      "date": "10 Dec"
+    },
+    {
+      "title": "Citrix CTX697402: NetScaler Console flaws and fixed build",
+      "url": "https://support.citrix.com/external/article/CTX697402/"
+    },
+    {
+      "title": "NetScaler documentation: Enhanced ISN Generation",
+      "url": "https://docs.netscaler.com/en-us/citrix-adc/current-release/system/tcp-configurations.html#enhanced-isn-generation"
     }
   ],
   "changes": [
+    {
+      "date": "2026-12-30",
+      "text": "Raised the builds to install. Citrix fixed more flaws on 10 Dec 2026. Added the setting that fixes CVE-2026-88778. Linked our page on the separate login bypass, CVE-2026-19490.",
+      "minor": true
+    },
     {
       "date": "2026-11-22",
       "text": "Added Safe versions. Citrix has since released newer builds (14.1-73.58, 13.1-64.39)."
@@ -214,5 +243,8 @@
     "no_login": [
       2
     ]
-  }
+  },
+  "related": [
+    "netscaler-login-bypass"
+  ]
 }

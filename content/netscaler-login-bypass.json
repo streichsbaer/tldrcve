@@ -1,0 +1,209 @@
+{
+  "slug": "netscaler-login-bypass",
+  "name": "NetScaler bypass",
+  "aliases": [
+    "citrix",
+    "netscaler",
+    "netscaler adc",
+    "netscaler gateway",
+    "citrix adc",
+    "citrix gateway",
+    "saml",
+    "relaystate",
+    "samlauth",
+    "aaa virtual server",
+    "vpn",
+    "ctx696939",
+    "cve-2026-19490"
+  ],
+  "cves": [
+    "CVE-2026-19490"
+  ],
+  "product": "Citrix NetScaler",
+  "disclosed": "2026-08-19",
+  "news": "2026-12-29",
+  "updated": "2026-12-30",
+  "recheck": "2027-01-06",
+  "verdict": "now",
+  "tile_line": "94 gateways gave one attacker a session without login.",
+  "tldr": "Attackers can open a session on some Citrix NetScaler gateways without logging in. On 24 Dec 2026, one attacker did that on 94 of them within minutes, SOCRadar says. If you run your own, install the latest update, then end every open session.",
+  "summary": "This isn’t the [other NetScaler flaw](/citrix-netscaler/), CVE-2026-88771, so you need a build that fixes both. Bishop Fox, a security company, found that the session has no real user behind it, and that what it can reach depends on your settings. On any vulnerable NetScaler, the same flaw can also be used to interrupt all traffic, it says.",
+  "status": {
+    "exploit": "public",
+    "attacks": "seen",
+    "kev": {
+      "added": "2026-09-09",
+      "due": "2026-09-12"
+    },
+    "no_login": true,
+    "scare": 3.4
+  },
+  "status_cite": {
+    "exploit": [
+      2,
+      5
+    ],
+    "attacks": [
+      2,
+      3,
+      5
+    ],
+    "kev": [
+      3
+    ],
+    "no_login": [
+      1,
+      3
+    ]
+  },
+  "affected": [
+    {
+      "label": "You run the NetScaler yourself",
+      "text": "That includes Secure Private Access hybrid setups that use NetScaler. Citrix updates its own cloud services and Adaptive Authentication.",
+      "cite": [
+        1
+      ]
+    },
+    {
+      "label": "It’s older than the August fix",
+      "text": "That means 14.1 before 14.1-73.32, 13.1 before 13.1-63.21, 14.1-FIPS before 14.1-73.32 FIPS, or 13.1-FIPS and 13.1-NDcPP before 13.1-37.277. Versions 12.1 and 13.0 get no fix.",
+      "cmd": "show ns version",
+      "cite": [
+        1,
+        4
+      ]
+    },
+    {
+      "label": "People sign in through it",
+      "text": "It’s set up as a Gateway, for example for VPN or remote desktops, or as an AAA virtual server. From 14.1-43.56, 14.1-66.68 FIPS and 13.1-61.28 on, Citrix says it’s only vulnerable if it also has a SAML action, which means it uses single sign-on from another service. On older builds and on 13.1-FIPS, the Gateway or AAA server is enough. Bishop Fox adds that a NetScaler that provides the single sign-on itself (SAML IdP) also responds to its test, so don’t rule that one out. The two commands list these settings. Look for `add vpn vserver`, `add authentication vserver`, `samlAction` and `samlIdPProfile`. None of them there? You still need the update in the first step below, because it fixes other flaws that affect every NetScaler.",
+      "cmd": "show ns runningConfig | grep -i saml\nshow ns runningConfig | grep vserver",
+      "cite": [
+        1,
+        4,
+        6
+      ]
+    }
+  ],
+  "do": [
+    {
+      "label": "Install the latest update",
+      "text": "Go to 14.1-73.64, 13.1-64.43, 14.1-73.64 FIPS, 13.1-37.296 or later. The August builds stop this flaw, but not the ones Citrix fixed on 10 Dec 2026. One of those, CVE-2026-141111, affects the same Gateway and AAA setups and may let attackers run code without logging in. Update both devices of a high-availability pair. Two other parts have their own updates. On SDX hardware, update the management service (SVM) and keep its address away from the internet and normal users. It has a separate login bypass, and code said to exploit it is public. If untrusted networks could reach the SVM after 10 Dec 2026, assume a break-in, says the Cloud Security Alliance. Save the evidence before you update, then change the passwords and keys stored in it. If you use NetScaler Console, update it to 14.1-74.36 or later.",
+      "cite": [
+        1,
+        4,
+        6,
+        9,
+        10
+      ],
+      "versions": [
+        "citrix-netscaler"
+      ]
+    },
+    {
+      "label": "Then end every open session",
+      "text": "Updating doesn’t end a session an attacker already has. Do this after the update, or attackers could come straight back. It signs everyone out. These are the commands Citrix gave for an earlier session theft flaw in 2023.",
+      "cmd": "kill icaconnection -all\nkill rdp connection -all\nkill pcoipConnection -all\nkill aaa session -all\nclear lb persistentSessions",
+      "cite": [
+        2,
+        7
+      ]
+    },
+    {
+      "label": "Updated late? Look for a break-in",
+      "text": "Attacks have been seen since 3 Sep 2026. If your NetScaler was still vulnerable then or later, check your logs. If it still was on 24 Dec 2026, also assume others know. The attacker left the list of vulnerable gateways open on the internet, and at least 34 other addresses downloaded that list or the results. In your logs, look for VPN logins by the user `anonymous`, and for requests to `/cgi/samlauth` with a RelayState that starts with `Y3R4P`. The second sign is only a lead, so check for a matching login at your identity provider. Both signs come from the attack of 24 Dec. One public write-up describes another method, a GET request to `/cgi/samlauth` with a SAMLResponse. We don’t know if it works, but we’d look for that too. If something looks wrong, save the evidence first and follow Citrix’s steps for a suspected break-in. Also do the checks on our page about [CVE-2026-88771](/citrix-netscaler/), because the same attacker tried to use it on six gateways.",
+      "cite": [
+        2,
+        4,
+        5,
+        8,
+        11
+      ]
+    },
+    {
+      "label": "Can’t update yet?",
+      "text": "Citrix has no workaround. Bishop Fox says setting the global `defaultAuthorizationAction` to `DENY` limits what such a session can reach, but doesn’t fix the flaw or stop the interruptions. `DENY` is the default, but many companies change it. If yours did, test the change first. We’d expect some people to lose access until they get their own rule.",
+      "cite": [
+        1,
+        4
+      ]
+    },
+    {
+      "label": "What we don’t know",
+      "text": "Whether anyone lost data in the attack of 24 Dec. The figures come from the attacker’s own files, which SOCRadar found, and no victim has confirmed them. In 81 cases, the session reached a StoreFront page, the portal for company apps and desktops. The files show no sign that an app was opened or data was taken. 13 gateways refused access at first, but the attacker later switched nine of them to browser-based VPN. Two of those may have passed on requests to an outside website, which SOCRadar couldn’t verify.",
+      "cite": [
+        2
+      ]
+    }
+  ],
+  "fixed_in": {
+    "citrix-netscaler": {
+      "14.1": "14.1-73.32",
+      "13.1": "13.1-63.21",
+      "14.1-FIPS": "14.1-73.32 FIPS",
+      "13.1-FIPS": "13.1-37.277"
+    }
+  },
+  "related": [
+    "citrix-netscaler"
+  ],
+  "sources": [
+    {
+      "title": "Citrix CTX696939, affected builds, settings and first fixes",
+      "url": "https://support.citrix.com/external/article/CTX696939/",
+      "date": "19 Aug 2026"
+    },
+    {
+      "title": "SOCRadar, the attack of 24 Dec and what to look for",
+      "url": "https://socradar.io/blog/cve-2026-19490-netscaler-mass-exploitation/",
+      "date": "29 Dec 2026"
+    },
+    {
+      "title": "CISA, known exploited vulnerabilities catalog",
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+      "date": "30 Dec 2026"
+    },
+    {
+      "title": "Bishop Fox, how it works, what it can reach and a safe test",
+      "url": "https://bishopfox.com/blog/mind-the-config-detecting-and-weaponizing-netscaler-cve-2026-19490",
+      "date": "10 Sep 2026"
+    },
+    {
+      "title": "SecurityWeek, first attacks and public attack code",
+      "url": "https://www.securityweek.com/critical-netscaler-vulnerability-exploited-in-attacks/",
+      "date": "10 Sep 2026"
+    },
+    {
+      "title": "Citrix CTX697390, newer flaws and builds",
+      "url": "https://support.citrix.com/external/article/CTX697390/",
+      "date": "10 Dec 2026"
+    },
+    {
+      "title": "NetScaler, commands that end all sessions (written for a 2023 flaw)",
+      "url": "https://www.netscaler.com/blogs/2023-10/cve-2023-4966-critical-security-update-now-available-for-netscaler-adc-and-netscaler-gateway"
+    },
+    {
+      "title": "Citrix CTX694799, steps after a suspected break-in",
+      "url": "https://support.citrix.com/external/article/CTX694799/"
+    },
+    {
+      "title": "Cloud Security Alliance, the separate SVM flaw",
+      "url": "https://labs.cloudsecurityalliance.org/research/csa-research-note-netscaler-svm-cve-2026-141110-agentic-expl/",
+      "date": "16 Dec 2026"
+    },
+    {
+      "title": "Citrix CTX697402, NetScaler Console flaws and fixed build",
+      "url": "https://support.citrix.com/external/article/CTX697402/"
+    },
+    {
+      "title": "Marc-Frédéric Gomez, the other method and what to look for",
+      "url": "https://blog.marcfredericgomez.com/netscaler-cve-2026-19490-three-distinct-cves/",
+      "date": "27 Sep 2026"
+    }
+  ],
+  "changes": [
+    {
+      "date": "2026-12-30",
+      "text": "Published."
+    }
+  ]
+}

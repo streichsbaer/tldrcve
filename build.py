@@ -427,6 +427,8 @@ def checklist(c: dict) -> str:
                 label = "Agency reports containment"  # a government body runs this service
             if st == "possible" or (key == "entry" and st == "reported"):
                 st = "unknown"
+            if key == "contained" and st == "no":
+                st = "alert"  # attackers still active: the worst answer, so don't grey it out
             rows.append((key, st, label))
         kev = s.get("kev")
         if kev:
@@ -466,8 +468,8 @@ def checklist(c: dict) -> str:
 
 
 def checklist_html(rows: list, cites: dict) -> str:
-    marks = {"yes": "✓", "part": "~", "no": "", "unknown": "?", "reported": "?"}
-    words = {"yes": "Yes", "part": "Partly", "no": "No", "unknown": "Unknown", "reported": "Reported"}
+    marks = {"yes": "✓", "part": "~", "no": "", "alert": "!", "unknown": "?", "reported": "?"}
+    words = {"yes": "Yes", "part": "Partly", "no": "No", "alert": "Warning", "unknown": "Unknown", "reported": "Reported"}
     items = "\n".join(
         f'          <li class="check check--{st}"><span class="check__box" aria-hidden="true">{marks[st]}</span>'
         f'<span class="visually-hidden">{words[st]}: </span><span>{html.escape(t)}{cite_marks({"cite": cites.get(k, [])})}</span></li>'

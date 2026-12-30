@@ -76,6 +76,8 @@ INCIDENT_TYPES = {
     "nexi-breach": "Payment card breach",
     "onepassword-breach": "Customer data breach",
     "optimizely-malware": "Supply chain attack",
+    "oscar-health-breach": "Health insurer breach",
+    "p7-iphone-malware": "Mobile malware",
     "popup-maker": "Supply chain attack",
     "posthog-breach": "API key theft",
     "pymilvus": "Supply chain attack",
