@@ -9,7 +9,7 @@
     "https://access.redhat.com/hydra/rest/securitydata/csaf.json?package=kernel"
   ],
   "filter": "linux",
-  "checked": "2026-12-17",
+  "checked": "2026-12-29",
   "lines": [
     {
       "line": "Debian 13",
@@ -24,59 +24,64 @@
     {
       "line": "Ubuntu 26.04",
       "key": "Ubuntu 26.04",
-      "latest": "7.0.0-48.48",
-      "released": "2026-12-08"
+      "latest": "7.0.0-56.56",
+      "released": "2026-12-22"
     },
     {
       "line": "Ubuntu 24.04",
       "key": "Ubuntu 24.04",
-      "latest": "6.8.0-155.155",
-      "released": "2026-12-08"
+      "latest": "6.8.0-163.163",
+      "released": "2026-12-22"
     },
     {
       "line": "Ubuntu 22.04",
       "key": "Ubuntu 22.04",
-      "latest": "5.15.0-208.218",
-      "released": "2026-12-06"
+      "latest": "5.15.0-217.227",
+      "released": "2026-12-22"
     },
     {
       "line": "RHEL 10.3",
       "key": "RHEL 10.3",
-      "latest": "6.12.0-264.27.1.el10_3",
-      "released": "2026-12-15"
+      "latest": "6.12.0-264.29.1.el10_3",
+      "released": "2026-12-21"
     },
     {
       "line": "RHEL 10.2",
       "key": "RHEL 10.2",
-      "latest": "6.12.0-211.82.1.el10_2",
-      "released": "2026-12-15"
+      "latest": "6.12.0-211.86.1.el10_2",
+      "released": "2026-12-22"
     },
     {
       "line": "RHEL 9",
       "key": "RHEL 9",
-      "latest": "5.14.0-741.35.1.el9_9",
-      "released": "2026-12-11"
+      "latest": "5.14.0-741.38.1.el9_9",
+      "released": "2026-12-22"
     },
     {
       "line": "RHEL 8",
       "key": "RHEL 8",
-      "latest": "4.18.0-553.197.1.el8_10",
-      "released": "2026-12-11"
+      "latest": "4.18.0-553.201.1.el8_10",
+      "released": "2026-12-21"
     }
   ],
   "older": "Check Ubuntu 26.10, cloud and hardware enablement kernels separately in your distribution’s package tracker.",
   "unfixed": [
     {
-      "line": "Dirty Wrap on RHEL 8, 9 and 10",
+      "line": "BunkerBuster on Debian 12 and 13, Ubuntu LTS and RHEL 8, 9 and 10",
       "keys": [
+        "Debian 13",
+        "Debian 12",
+        "Ubuntu 26.04",
+        "Ubuntu 24.04",
+        "Ubuntu 22.04",
         "RHEL 10.3",
         "RHEL 10.2",
         "RHEL 9",
         "RHEL 8"
       ],
-      "note": "Dirty Wrap (CVE-2026-145930) affects these kernels. Red Hat lists no fix yet.",
+      "note": "BunkerBuster (CVE-2026-157642) affects all of these kernels, and none had a fix on 29 Dec 2026. Ubuntu is preparing fixes for 24.04 and 26.04.",
       "pages": [
-        "dirty-wrap"
+        "bunkerbuster"
       ]
     },
     {
@@ -86,8 +91,7 @@
         "Ubuntu 24.04",
         "Ubuntu 22.04"
       ],
-      "unconfirmed": true,
-      "note": "Ubuntu is still evaluating the standard kernels for Dirty Wrap (CVE-2026-145930).",
+      "note": "Dirty Wrap (CVE-2026-145930) has no released fix on Ubuntu’s page for these standard kernels yet. Ubuntu names the coming ones as 7.0.0-60.60 on 26.04, 6.8.0-166.166 on 24.04 and 5.15.0-219.229 on 22.04.",
       "pages": [
         "dirty-wrap"
       ]
@@ -109,30 +113,17 @@
       ]
     },
     {
-      "line": "Socket race on the default Debian 12 kernel, Ubuntu LTS and RHEL 9 and 10",
-      "note": "The socket race (CVE-2026-99676) remains open on the default Debian 12 kernel and the Ubuntu LTS lines tracked here. Debian 12 fixed its optional linux-6.12 kernel in 6.12.118-1~deb12u1. Ubuntu 26.10 has a fix. Red Hat has deferred the fix for RHEL 9 and 10. RHEL 8 is unaffected.",
+      "line": "Socket race on the default Debian 12 kernel, Ubuntu 22.04 and RHEL 9 and 10",
+      "note": "The socket race (CVE-2026-99676) remains open on the default Debian 12 kernel and Ubuntu 22.04’s standard 5.15 kernel. Debian 12 fixed its optional linux-6.12 kernel in 6.12.118-1~deb12u1. Ubuntu 24.04, 26.04 and 26.10 have fixes. Red Hat has deferred the fix for RHEL 9 and 10. RHEL 8 is unaffected.",
       "pages": [
         "linux-socket-race"
       ],
       "keys": [
         "Debian 12",
-        "Ubuntu 26.04",
-        "Ubuntu 24.04",
         "Ubuntu 22.04",
         "RHEL 10.3",
         "RHEL 10.2",
         "RHEL 9"
-      ]
-    },
-    {
-      "line": "Nfs2root on Ubuntu 22.04 and 24.04",
-      "note": "Ubuntu lists fixes in progress for CVE-2026-99362 on these standard kernels. Ubuntu 26.04 and 26.10 have fixes.",
-      "pages": [
-        "nfs2root"
-      ],
-      "keys": [
-        "Ubuntu 22.04",
-        "Ubuntu 24.04"
       ]
     }
   ],
@@ -230,24 +221,24 @@
       "url": "https://security.access.redhat.com/data/csaf/v2/vex/2026/cve-2026-143534.json"
     },
     {
-      "title": "Launchpad publication history for Ubuntu 26.04 kernel 7.0.0-48.48",
-      "url": "https://launchpad.net/ubuntu/+source/linux/7.0.0-48.48"
+      "title": "Launchpad publication history for Ubuntu 26.04 kernel 7.0.0-56.56",
+      "url": "https://launchpad.net/ubuntu/+source/linux/7.0.0-56.56"
     },
     {
-      "title": "Launchpad publication history for Ubuntu 24.04 kernel 6.8.0-155.155",
-      "url": "https://launchpad.net/ubuntu/+source/linux/6.8.0-155.155"
+      "title": "Launchpad publication history for Ubuntu 24.04 kernel 6.8.0-163.163",
+      "url": "https://launchpad.net/ubuntu/+source/linux/6.8.0-163.163"
     },
     {
-      "title": "Launchpad publication history for Ubuntu 22.04 kernel 5.15.0-208.218",
-      "url": "https://launchpad.net/ubuntu/+source/linux/5.15.0-208.218"
+      "title": "Launchpad publication history for Ubuntu 22.04 kernel 5.15.0-217.227",
+      "url": "https://launchpad.net/ubuntu/+source/linux/5.15.0-217.227"
     },
     {
-      "title": "Red Hat RHSA-2026:109164 for RHEL 10.3",
-      "url": "https://access.redhat.com/hydra/rest/securitydata/csaf/RHSA-2026:109164.json"
+      "title": "Red Hat RHSA-2026:120680 for RHEL 10.3",
+      "url": "https://security.access.redhat.com/data/csaf/v2/advisories/2026/rhsa-2026_120680.json"
     },
     {
-      "title": "Red Hat RHSA-2026:109165 for RHEL 10.2",
-      "url": "https://access.redhat.com/hydra/rest/securitydata/csaf/RHSA-2026:109165.json"
+      "title": "Red Hat RHSA-2026:121397 for RHEL 10.2",
+      "url": "https://security.access.redhat.com/data/csaf/v2/advisories/2026/rhsa-2026_121397.json"
     },
     {
       "title": "Linux CVE record, affected versions and stable fixes",
@@ -266,12 +257,12 @@
       "url": "https://security.access.redhat.com/data/csaf/v2/vex/2026/cve-2026-145930.json"
     },
     {
-      "title": "Red Hat kernel update for RHEL 10.2 on 15 Dec",
-      "url": "https://security.access.redhat.com/data/csaf/v2/advisories/2026/rhsa-2026_115014.json"
+      "title": "Red Hat RHSA-2026:121034 for RHEL 9",
+      "url": "https://security.access.redhat.com/data/csaf/v2/advisories/2026/rhsa-2026_121034.json"
     },
     {
-      "title": "Red Hat kernel update for RHEL 10.3 on 15 Dec",
-      "url": "https://security.access.redhat.com/data/csaf/v2/advisories/2026/rhsa-2026_115622.json"
+      "title": "Red Hat RHSA-2026:120187 for RHEL 8",
+      "url": "https://security.access.redhat.com/data/csaf/v2/advisories/2026/rhsa-2026_120187.json"
     },
     {
       "title": "Red Hat NoisyTCP fixes by release",
@@ -280,6 +271,18 @@
     {
       "title": "Linux kernel configuration for built-in, modular or disabled SCTP support",
       "url": "https://raw.githubusercontent.com/torvalds/linux/master/net/sctp/Kconfig"
+    },
+    {
+      "title": "Debian tracker: BunkerBuster (CVE-2026-157642)",
+      "url": "https://security-tracker.debian.org/tracker/CVE-2026-157642"
+    },
+    {
+      "title": "Ubuntu: BunkerBuster (CVE-2026-157642)",
+      "url": "https://ubuntu.com/security/CVE-2026-157642"
+    },
+    {
+      "title": "Red Hat: BunkerBuster (CVE-2026-157642)",
+      "url": "https://access.redhat.com/security/cve/CVE-2026-157642"
     }
   ]
 }

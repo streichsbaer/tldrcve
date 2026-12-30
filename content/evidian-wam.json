@@ -1,0 +1,154 @@
+{
+  "slug": "evidian-wam",
+  "name": "Evidian WAM",
+  "product": "Evidian Web Access Mgr",
+  "aliases": [
+    "evidian",
+    "eviden",
+    "evidian wam",
+    "evidian web access manager",
+    "eviden web access manager",
+    "web access manager",
+    "wam",
+    "webauthn",
+    "fido2",
+    "passkey",
+    "passkeys",
+    "security key",
+    "sso",
+    "single sign-on",
+    "account takeover",
+    "certfr-2026-avi-1751"
+  ],
+  "cves": [
+    "CVE-2026-146670"
+  ],
+  "disclosed": "2026-12-22",
+  "news": "2026-12-23",
+  "updated": "2026-12-30",
+  "recheck": "2027-01-05",
+  "verdict": "now",
+  "changes": [
+    {
+      "date": "2026-12-30",
+      "text": "Published."
+    }
+  ],
+  "tile_line": "Exploited. Lets strangers sign in as any user.",
+  "tldr": "A flaw in Evidian Web Access Manager, a single sign-on system, lets strangers add their own passkey to someone’s account and sign in as them. It has been exploited. Install the fix, then remove any passkeys your users didn’t add.",
+  "summary": "Companies use it to give people one login for many websites and apps, so one stolen account can open several systems. The part that manages passkeys and security keys (WebAuthn, also called FIDO2) didn’t check who was asking. Sullivan Villella and Maxence Villaeys of Login Sécurité reported the flaw. CERT-FR, the French government’s cyber agency, lists confirmed exploitation with the date 5 Dec 2026. The CVE record was published on 22 Dec, and CERT-FR’s notice a day later. We found nothing on who was attacked. The product is now sold under the Eviden name.",
+  "status": {
+    "exploit": "none",
+    "attacks": "seen",
+    "kev": null,
+    "no_login": true,
+    "scare": 3.5
+  },
+  "status_cite": {
+    "exploit": [
+      3
+    ],
+    "attacks": [
+      1,
+      2,
+      3
+    ],
+    "kev": [
+      6
+    ],
+    "no_login": [
+      1
+    ]
+  },
+  "affected": [
+    {
+      "label": "You use an affected version",
+      "text": "On your own servers, that’s 9.0.7.5 to 9.0.9.10. Evidian’s hosted version was affected up to 14 Dec 2026. The CVE record’s range stops at 9.0.9.10, yet the only fixes it names are hotfixes for Evolution 10 (9.0.10). To be safe, we’d treat Evolution 10 without the hotfix as affected until Evidian says otherwise.",
+      "cite": [
+        1
+      ]
+    },
+    {
+      "label": "Attackers can reach its passkey service",
+      "text": "The attack goes to web addresses that contain `xpadmin/webauthn/api/` on the WAM authentication server. The sources don’t say whether you’re safe if you never set up passkeys, so we wouldn’t rely on that.",
+      "cite": [
+        1
+      ]
+    }
+  ],
+  "do": [
+    {
+      "label": "Install the hotfix for your release",
+      "text": "The fixed builds are 9.0.10.8 (Evolution 10 HotFix 2), 9.0.10.9 (PL1 HotFix 4), 9.0.10.12 (PL2 HotFix 8), 9.0.10.14 (PL3 HotFix 6) and 9.0.10.15 (PL4 HotFix 2). The CVE record names no fix for 9.0.7 to 9.0.9, so ask Evidian how to move from there. We could only open the title of Evidian’s own notice, so these numbers come from the CVE record. If you use the hosted version, ask Evidian to confirm that yours is fixed.",
+      "cite": [
+        1,
+        4
+      ]
+    },
+    {
+      "label": "Can’t update yet? Block the passkey service",
+      "text": "On each WAM authentication server, open the Administration Console and go to Authentication, right-click the server, then Edit and Advanced. Add these two lines under “Specific directive configuration” and apply: `RewriteEngine On` and `RewriteRule ^.*xpadmin/webauthn/api/.*$ - [NC,F]`. Then, under Services, edit “WebAuthn registration”, set its state to Locked and apply. Nobody can sign in with a passkey while this is on, so make sure people have another way in.",
+      "cite": [
+        1
+      ]
+    },
+    {
+      "label": "Remove passkeys your users didn’t add",
+      "text": "Check every registered passkey and security key, and revoke any that the account’s owner doesn’t recognise. Hosted customers should do this too. The fix closes the hole, but we wouldn’t expect it to remove a key an attacker already added. We’d start with administrators and with keys added from 5 Dec 2026 until your system was fixed. Check older keys too, because nobody has said when the attacks began.",
+      "cite": [
+        1,
+        2
+      ]
+    },
+    {
+      "label": "Found one? Treat the account as taken over",
+      "text": "We’d end its sessions, look at what it signed in to since the key was added, and check those apps for changes. The attacker could open whatever the account could.",
+      "cite": [
+        1,
+        5
+      ]
+    },
+    {
+      "label": "Where the sources differ",
+      "text": "Orange Cyberdefense, which wrote the CVE record, and CERT-FR both say the flaw has been exploited. CISA’s note in the CVE record, dated 23 Dec 2026, says no exploitation, and its list doesn’t include the flaw. We go with the two that report attacks. Orange Cyberdefense’s own advisory names only version 9.0.9.10 as affected, so we use the wider range from the CVE record.",
+      "cite": [
+        1,
+        2,
+        3,
+        6
+      ]
+    }
+  ],
+  "versions_skip": "Evidian fixed each Evolution 10 patch level with its own hotfix, so there isn’t one safe version to list.",
+  "sources": [
+    {
+      "title": "CVE record from Orange Cyberdefense, affected and fixed versions, attacks and the workaround",
+      "url": "https://www.cve.org/CVERecord?id=CVE-2026-146670",
+      "date": "28 Dec 2026"
+    },
+    {
+      "title": "CERT-FR, the French government’s cyber agency, confirms exploitation, with the date 5 Dec 2026",
+      "url": "https://www.cert.ssi.gouv.fr/avis/CERTFR-2026-AVI-1751/",
+      "date": "23 Dec 2026"
+    },
+    {
+      "title": "Orange Cyberdefense advisory, attacks, credit and affected version",
+      "url": "https://advisories.orangecyberdefense.com/advisories/170",
+      "date": "28 Dec 2026"
+    },
+    {
+      "title": "Evidian customer support notice, only the title opened for us",
+      "url": "https://customercare.evidian.com/page/q009697",
+      "date": "22 Dec 2026"
+    },
+    {
+      "title": "Eviden, what Web Access Manager does",
+      "url": "https://www.evidian.com/products/web-access-manager/"
+    },
+    {
+      "title": "CISA, known exploited vulnerabilities catalog",
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+      "date": "29 Dec 2026"
+    }
+  ]
+}
