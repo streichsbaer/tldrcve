@@ -1,0 +1,228 @@
+{
+  "slug": "confusedtcp",
+  "name": "ConfusedTCP",
+  "product": "Linux kernel",
+  "aliases": [
+    "confusedtcp",
+    "confused tcp",
+    "linux",
+    "linux kernel",
+    "linux tcp",
+    "icmp",
+    "ipv6",
+    "syn cookies",
+    "kernel panic",
+    "remote crash",
+    "l2tp",
+    "type confusion"
+  ],
+  "cves": [
+    "CVE-2026-157840"
+  ],
+  "disclosed": "2026-11-09",
+  "news": "2026-12-29",
+  "updated": "2026-12-30",
+  "recheck": "2027-01-02",
+  "verdict": "if",
+  "changes": [
+    {
+      "date": "2026-12-30",
+      "text": "Published."
+    }
+  ],
+  "tile_line": "Strangers can crash a server over the internet.",
+  "tldr": "A Linux flaw lets attackers crash a server over the internet without a login. Taking one over has only worked in a lab, and no attacks are known. If yours has an open port and uses both IPv4 and IPv6, use the workaround until your fixed kernel is out.",
+  "summary": "The attacker sends forged network error messages that make Linux mix up IPv4 and IPv6 connections, which damages its memory. Hyunwoo Kim and Juan Agustin Niccolini found it. Kim posted a first patch on 9 Nov 2026, before anyone had shown that it works over the internet. In Niccolini’s test, a standard nginx web server on Ubuntu 24.04 crashed after 48 minutes. That attack needs about 40 GB of traffic and a network that lets the attacker fake sender addresses.",
+  "status": {
+    "exploit": "demonstrated",
+    "attacks": "none",
+    "kev": null,
+    "no_login": true,
+    "scare": 2.7
+  },
+  "status_cite": {
+    "exploit": [
+      1,
+      2,
+      11
+    ],
+    "attacks": [
+      1
+    ],
+    "kev": [
+      10
+    ],
+    "no_login": [
+      1
+    ]
+  },
+  "affected": [
+    {
+      "label": "Your kernel doesn’t have the fix",
+      "text": "Attackers have been able to damage memory this way since Linux 3.6, from 2012. The fix is in 6.18.71, 7.3.11 and 7.4. On 29 Dec 2026, Niccolini said there was none yet for the 6.12, 6.6 and 6.1 branches. Distributions can add the fix without changing to these numbers, so go by your distribution’s status under “What to do”.",
+      "cmd": "uname -r",
+      "cite": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "label": "It can be reached over both IPv4 and IPv6",
+      "text": "The attack uses a forged IPv4 message against an IPv6 connection, so the server has to support both. This command shows its IPv6 addresses. A public one usually starts with 2 or 3. Ignore `::1`, which is the server itself. If all the others start with fe80 or fd, attackers on the internet can’t reach it directly over IPv6, but someone on the same network still might.",
+      "cmd": "ip -6 addr",
+      "cite": [
+        1,
+        2
+      ]
+    },
+    {
+      "label": "It accepts connections over IPv6",
+      "text": "Any open TCP port will do, such as a website or SSH. The command lists the ones open for IPv6. An L2TP tunnel over IPv6 can also be attacked, without any guessing, if it was set up without a fixed port for the other side. That’s not a default setup.",
+      "cmd": "ss -6 -tln",
+      "cite": [
+        1,
+        2
+      ]
+    }
+  ],
+  "do": [
+    {
+      "label": "Use the workaround until you have the fix",
+      "text": "This command comes from Niccolini. It blocks the forged messages used in both attacks that work on default setups. Copy it from here or from the write-up, because the mailing list’s web archive garbled it. If you get an error, the rule isn’t active. It’s gone after a restart. Containers with their own reachable IPv4 address need it too, run inside each one.",
+      "cmd": "sudo iptables -I INPUT ! -i lo -p icmp --icmp-type destination-unreachable -m u32 --u32 \"0>>22&0x3C@20=0x7f000006\" -j DROP",
+      "cite": [
+        1,
+        2,
+        4
+      ]
+    },
+    {
+      "label": "Update the kernel and reboot when the fix arrives",
+      "text": "Fedora 44 and Arch Linux already have 7.3.11, which includes it. On 30 Dec 2026, Debian 12 and 13, Red Hat Enterprise Linux 6 to 10 and Amazon Linux 2 and 2023 were listed as affected without a fix. Ubuntu was still assessing its kernels. SUSE had no page for this flaw when we looked, and we couldn’t confirm a fixed kernel for Fedora 45. Niccolini has posted patches for similar bugs too, so expect more kernel updates. We’ll check again by 2 Jan 2027.",
+      "cite": [
+        3,
+        5,
+        6,
+        7,
+        8,
+        12,
+        13,
+        14
+      ]
+    },
+    {
+      "label": "If you use L2TP tunnels over IPv6",
+      "text": "The rule above doesn’t protect tunnels set up without a fixed port for the other side. Niccolini’s second command stops all three attacks. It also turns off the way Linux finds the right packet size for IPv4, which can slow or hang some connections. It’s gone after a restart too.",
+      "cmd": "sudo sysctl -w net.ipv4.ip_no_pmtu_disc=2",
+      "cite": [
+        1,
+        2
+      ]
+    },
+    {
+      "label": "If you don’t need IPv6",
+      "text": "We’d turn it off on the server, because the attack needs both. Blocking it in front of the server stops attacks from the internet, but not from the same network. Don’t do this over an IPv6 connection, or you’ll lock yourself out.",
+      "cite": [
+        2
+      ]
+    },
+    {
+      "label": "If a server crashed and you don’t know why",
+      "text": "Look for `ip6_xmit` next to “Kernel panic” in its kernel log. That’s where Niccolini’s test server crashed. The log can be lost in a crash, and other bugs can crash there too, so this is only a hint.",
+      "cite": [
+        2
+      ]
+    },
+    {
+      "label": "Fixed BunkerBuster? Check again",
+      "text": "[BunkerBuster](/bunkerbuster/) is a different flaw, in the IPv6 firewall. If you just installed 6.6.166, 6.12.123, 6.18.69 or 7.3.10 for it, you still don’t have this fix. 6.18.71, 7.3.11 and 7.4 fix both.",
+      "cite": [
+        3,
+        9
+      ]
+    },
+    {
+      "label": "Why it isn’t Patch now",
+      "text": "A crash is realistic, but the test took 48 minutes and a lot of traffic. The takeover worked only with a standard protection, KASLR, switched off. The tester was also handed a value that took 16.1 hours on average to find remotely. No attack code is public, we found no reports of attacks, and it isn’t on CISA’s list. Red Hat and Amazon rate it Important and describe a crash, while Ubuntu says Medium. We’d move it to Patch now if attack code comes out or attacks are reported.",
+      "cite": [
+        1,
+        2,
+        6,
+        10,
+        13,
+        14
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "Juan Agustin Niccolini on oss-security, impact, tests, versions and workaround",
+      "url": "https://www.openwall.com/lists/oss-security/2026/12/29/9",
+      "date": "29 Dec 2026"
+    },
+    {
+      "title": "Juan Agustin Niccolini, full write-up with the correct command",
+      "url": "https://agus.red/ConfusedTCP",
+      "date": "29 Dec 2026"
+    },
+    {
+      "title": "CVE record from the Linux kernel team, affected and fixed versions",
+      "url": "https://www.cve.org/CVERecord?id=CVE-2026-157840",
+      "date": "29 Dec 2026"
+    },
+    {
+      "title": "Juan Agustin Niccolini, warning about the garbled command",
+      "url": "https://www.openwall.com/lists/oss-security/2026/12/29/11",
+      "date": "29 Dec 2026"
+    },
+    {
+      "title": "Debian, status of each release",
+      "url": "https://security-tracker.debian.org/tracker/CVE-2026-157840"
+    },
+    {
+      "title": "Ubuntu, assessment under way",
+      "url": "https://ubuntu.com/security/CVE-2026-157840",
+      "date": "29 Dec 2026"
+    },
+    {
+      "title": "Fedora 44, current kernel package",
+      "url": "https://mdapi.fedoraproject.org/f44/pkg/kernel"
+    },
+    {
+      "title": "Arch Linux, current kernel package",
+      "url": "https://archlinux.org/packages/core/x86_64/linux/",
+      "date": "25 Dec 2026"
+    },
+    {
+      "title": "CVE record for BunkerBuster, fixed versions",
+      "url": "https://www.cve.org/CVERecord?id=CVE-2026-157642",
+      "date": "22 Dec 2026"
+    },
+    {
+      "title": "CISA, known exploited vulnerabilities catalog",
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+      "date": "29 Dec 2026"
+    },
+    {
+      "title": "Linux netdev list, Hyunwoo Kim’s first public patch",
+      "url": "https://lists.openwall.net/netdev/2026/11/09/133",
+      "date": "9 Nov 2026"
+    },
+    {
+      "title": "Linux netdev list, Niccolini’s patch for a similar bug",
+      "url": "https://lists.openwall.net/netdev/2026/12/13/166",
+      "date": "13 Dec 2026"
+    },
+    {
+      "title": "Red Hat, rated Important, affected releases",
+      "url": "https://access.redhat.com/security/cve/CVE-2026-157840",
+      "date": "29 Dec 2026"
+    },
+    {
+      "title": "Amazon Linux, rated Important, fixes pending",
+      "url": "https://explore.alas.aws.amazon.com/CVE-2026-157840.html",
+      "date": "30 Dec 2026"
+    }
+  ]
+}

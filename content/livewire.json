@@ -1,0 +1,162 @@
+{
+  "slug": "livewire",
+  "name": "Livewire flaw",
+  "product": "Laravel Livewire",
+  "aliases": [
+    "livewire",
+    "laravel",
+    "laravel livewire",
+    "php",
+    "composer",
+    "withpagination",
+    "app_key",
+    "pagination"
+  ],
+  "cves": [],
+  "ghsa": [
+    "GHSA-cj62-77f8-5j8p"
+  ],
+  "disclosed": "2026-12-29",
+  "updated": "2026-12-30",
+  "recheck": "2027-01-02",
+  "verdict": "if",
+  "changes": [
+    {
+      "date": "2026-12-30",
+      "text": "Published."
+    }
+  ],
+  "tile_line": "Strangers can run code on some Livewire 4 sites.",
+  "tldr": "A flaw in Livewire 4, an add-on for websites built with Laravel, lets strangers run code on the server without a login. We found no attacks or public attack code yet. If your site uses 4.3.2 to 4.4.13, update to 4.4.14 straight away.",
+  "summary": "An attacker can trick the server into signing data that Livewire later trusts. That can expose the site’s secret key and settings, let the attacker read the database, and run code. Livewire rates it critical. Its advisory credits kryzi and vicevirus. It had no CVE number when we checked, so scanners that go by CVE can miss it.",
+  "status": {
+    "exploit": "none",
+    "attacks": "none",
+    "kev": null,
+    "no_login": true,
+    "scare": 2.9
+  },
+  "status_cite": {
+    "exploit": [
+      1,
+      3
+    ],
+    "attacks": [
+      1,
+      3
+    ],
+    "kev": [
+      5
+    ],
+    "no_login": [
+      1
+    ]
+  },
+  "affected": [
+    {
+      "label": "You use Livewire 4.3.2 to 4.4.13",
+      "text": "Livewire 3 and versions 4.0.0 to 4.3.1 aren’t affected by this flaw. Run the command in your project folder. If you didn’t build the site yourself, ask whoever maintains it. Livewire can also come with other Laravel packages.",
+      "cmd": "composer show livewire/livewire",
+      "cite": [
+        1
+      ]
+    },
+    {
+      "label": "Strangers can reach a paged list",
+      "text": "This means any Livewire component that uses `WithPagination`, which splits long lists into pages. A page behind a login counts too if anyone can sign up. No special setup is needed, and production mode doesn’t protect you. Components in packages you’ve installed count as well, so searching only your own code can miss some. If you’re not sure, assume yes.",
+      "cite": [
+        1
+      ]
+    }
+  ],
+  "do": [
+    {
+      "label": "Update to 4.4.14 or later",
+      "text": "Run the command, deploy the result to every server, and check the version there. Then reload PHP-FPM, Octane or your web server and restart queue workers, because PHP can keep the old code in memory. Livewire says there’s no workaround other than updating.",
+      "cmd": "composer update livewire/livewire",
+      "versions": [
+        "livewire"
+      ],
+      "cite": [
+        1,
+        2,
+        3,
+        6
+      ]
+    },
+    {
+      "label": "Can’t update right away?",
+      "text": "We’d take the affected pages offline or put them behind a login that strangers can’t sign up for. That’s our advice, not Livewire’s, and it only makes sense for a short time.",
+      "cite": [
+        1
+      ]
+    },
+    {
+      "label": "If you think someone got in",
+      "text": "Livewire says to replace your `APP_KEY` and every password and key in your settings, such as for your database, email and other services. Update first, or the new ones can be stolen the same way. New keys don’t remove anything an attacker left behind, so we’d also look for files and accounts you don’t recognise and deploy the site again from a clean copy. A new `APP_KEY` signs everyone out, and data encrypted with the old key can’t be read any more. Laravel lets you list the old key in `APP_PREVIOUS_KEYS`, but we wouldn’t keep a stolen key there longer than you need to.",
+      "cite": [
+        1,
+        4
+      ]
+    },
+    {
+      "label": "On Livewire 3?",
+      "text": "This flaw doesn’t affect you, but an older one might. CVE-2025-54068 also lets strangers run code, affects Livewire 3 up to 3.6.3, and has been on CISA’s list of exploited flaws since 20 Mar 2026. The newest release, 3.8.15 from 14 Dec 2026, fixes that and more, so check that you have it.",
+      "cite": [
+        2,
+        5,
+        7
+      ]
+    },
+    {
+      "label": "Why it isn’t Patch now for everyone",
+      "text": "Only some Livewire 4 versions are affected, and only if strangers can reach a paged list. If that’s you, don’t wait. The fix is public, so attackers can study what changed, and they have gone after Livewire before. We’d raise this if attack code or attacks show up.",
+      "cite": [
+        1,
+        3,
+        5,
+        7
+      ]
+    }
+  ],
+  "fixed_in": {
+    "livewire": {
+      "4": "4.4.14"
+    }
+  },
+  "sources": [
+    {
+      "title": "Livewire security advisory, affected versions, conditions and fix",
+      "url": "https://github.com/livewire/livewire/security/advisories/GHSA-cj62-77f8-5j8p",
+      "date": "29 Dec 2026"
+    },
+    {
+      "title": "Livewire releases",
+      "url": "https://github.com/livewire/livewire/releases",
+      "date": "29 Dec 2026"
+    },
+    {
+      "title": "Threadlinqs, no attacks or public attack code found, and checks",
+      "url": "https://intel.threadlinqs.com/threat/TL-2026-9154",
+      "date": "29 Dec 2026"
+    },
+    {
+      "title": "Laravel documentation, changing the APP_KEY",
+      "url": "https://laravel.com/docs/12.x/encryption"
+    },
+    {
+      "title": "CISA, known exploited vulnerabilities catalog",
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+      "date": "29 Dec 2026"
+    },
+    {
+      "title": "PHP manual, when PHP keeps old code in memory",
+      "url": "https://www.php.net/manual/en/opcache.configuration.php"
+    },
+    {
+      "title": "Livewire advisory for the older flaw, CVE-2025-54068",
+      "url": "https://github.com/livewire/livewire/security/advisories/GHSA-29cq-5w36-x7w3",
+      "date": "17 Jul 2025"
+    }
+  ]
+}

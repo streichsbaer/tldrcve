@@ -21,25 +21,30 @@
   ],
   "disclosed": "2026-12-10",
   "news": "2026-12-23",
-  "updated": "2026-12-28",
+  "updated": "2026-12-30",
   "recheck": "2027-01-04",
   "verdict": "now",
   "changes": [
+    {
+      "date": "2026-12-30",
+      "text": "Italy’s national cyber agency reports that this flaw has been exploited. Microsoft still says it hasn’t. We raised the rating from 2.6 to 2.9. The advice stays the same."
+    },
     {
       "date": "2026-12-28",
       "text": "Published."
     }
   ],
-  "tile_line": "Someone intercepting traffic could change shared files.",
-  "tldr": "A flaw in Windows file sharing (SMB) lets someone who can intercept your network traffic read, change or delete shared files as you. Attack code is public, but we found no attacks. There’s no Windows fix yet, so companies should require SMB encryption.",
-  "summary": "SMB signs messages so that nobody can change them on the way. With a signing method called AES-GMAC, Windows can use the same one-time number twice, and that lets an attacker fake signatures. Requiring signing doesn’t help. Samba, which shares files on Linux and many storage devices, had the same problem and fixed it on 10 Dec 2026. It says the problem and a proof of concept had been discussed in public before that. Microsoft confirmed the flaw in Windows on 23 Dec and rates it 7.4 out of 10.",
+  "tile_line": "Exploited, says Italy. Attackers must intercept traffic.",
+  "tldr": "A flaw in Windows file sharing (SMB) lets someone who can intercept your network traffic read, change or delete shared files as you. Italy’s cyber agency says it has been exploited. There’s no Windows fix yet, so companies should require SMB encryption.",
+  "summary": "SMB signs messages so that nobody can change them on the way. With a signing method called AES-GMAC, Windows can use the same one-time number twice, and that lets an attacker fake signatures. Requiring signing doesn’t help. Samba, which shares files on Linux and many storage devices, had the same problem and fixed it on 10 Dec 2026. It says the problem and a proof of concept had been discussed in public before that. Microsoft confirmed the flaw in Windows on 23 Dec and rates it 7.4 out of 10. It says the flaw hasn’t been exploited, but Italy’s national cyber agency says it has.",
   "status": {
     "exploit": "public",
-    "attacks": "none",
+    "attacks": "seen",
     "kev": null,
     "no_login": true,
     "mitigation_only": true,
-    "scare": 2.6
+    "scare": 2.9,
+    "ongoing_unconfirmed": true
   },
   "status_cite": {
     "exploit": [
@@ -47,8 +52,7 @@
       4
     ],
     "attacks": [
-      1,
-      5
+      15
     ],
     "kev": [
       12
@@ -164,8 +168,19 @@
       ]
     },
     {
+      "label": "Are there attacks? The sources disagree",
+      "text": "On 26 Dec 2026, Italy’s national cyber agency, ACN, published an alert saying that active exploitation has been detected. It doesn’t say who found it, who was attacked, how often, or whether the targets ran Windows or Samba. ExploitPulse says security company VulnCheck has listed the flaw as exploited since that day, based on public reports, so that may go back to the same alert. Microsoft’s notice, last changed on 23 Dec, says it hasn’t been exploited. On 27 Dec, UK Cyber Defence knew of no public reports, and CISA hasn’t listed it. We show the attacks as seen because a national agency reports them. ACN’s own page didn’t open for us, so we read the copy that Tuscany’s regional cyber team published.",
+      "cite": [
+        1,
+        5,
+        12,
+        15,
+        16
+      ]
+    },
+    {
       "label": "Why it’s Harden now",
-      "text": "The public attack code worked on default settings between Windows 11 24H2, Windows Server 2022 and Windows Server 2025, according to its author. It needs Multichannel, which is on by default and works with most current network cards. We haven’t run the code. We don’t rate it higher because an attacker must already be able to intercept your traffic. Microsoft says it hasn’t been exploited and that exploitation is less likely.",
+      "text": "The public attack code worked on default settings between Windows 11 24H2, Windows Server 2022 and Windows Server 2025, according to its author. It needs Multichannel, which is on by default and works with most current network cards. We haven’t run the code. We don’t rate it higher because an attacker must already be able to intercept your traffic, and little is known about the attacks.",
       "cite": [
         1,
         3,
@@ -192,7 +207,7 @@
       "url": "https://www.cve.org/CVERecord?id=CVE-2026-126983"
     },
     {
-      "title": "UK Cyber Defence, 27 Dec, no reported attacks, checks and next update day",
+      "title": "UK Cyber Defence, checks, next update day and no public reports of attacks as of 27 Dec",
       "url": "https://www.cyber-defence.io/insights/windows-smb-signing-flaw-cve-2026-126983-no-patch-mitigations"
     },
     {
@@ -220,7 +235,7 @@
       "url": "https://www.samba.org/samba/latest_news.html"
     },
     {
-      "title": "CISA, Known Exploited Vulnerabilities catalog, 23 Dec 2026",
+      "title": "CISA, Known Exploited Vulnerabilities catalog, 29 Dec 2026",
       "url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json"
     },
     {
@@ -230,6 +245,16 @@
     {
       "title": "Microsoft, support dates for Windows 11 Home and Pro",
       "url": "https://learn.microsoft.com/en-us/lifecycle/products/windows-11-home-and-pro"
+    },
+    {
+      "title": "CSIRT Toscana, copy of the Italian cyber agency’s alert AL01/261226 on attacks (in Italian)",
+      "url": "https://csirt.regione.toscana.it/rilevato-sfruttamento-attivo-in-rete-della-cve-2026-126983-presente-nel-protocollo-smb-al01-261226-csirt-ita/",
+      "date": "26 Dec 2026"
+    },
+    {
+      "title": "ExploitPulse, says VulnCheck lists the flaw as exploited since 26 Dec",
+      "url": "https://exploitpulse.com/event/samba-samba-2026-12-26",
+      "date": "28 Dec 2026"
     }
   ]
 }

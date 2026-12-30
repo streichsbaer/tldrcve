@@ -1,0 +1,44 @@
+{
+  "id": "livewire",
+  "name": "Livewire",
+  "about": "4.4.14 fixes a flaw that lets strangers run code on some Laravel websites. Livewire 3 isn’t affected by it.",
+  "feed": "github:livewire/livewire:major",
+  "latest_from": [
+    "https://github.com/livewire/livewire/releases"
+  ],
+  "filter": "livewire",
+  "checked": "2026-12-30",
+  "lines": [
+    {
+      "line": "4",
+      "key": "4",
+      "latest": "4.4.14",
+      "released": "2026-12-29"
+    },
+    {
+      "line": "3",
+      "key": "3",
+      "latest": "3.8.15",
+      "released": "2026-12-14",
+      "note": "Not affected by the December 2026 flaw. 3.6.3 and older have another one that attackers use, CVE-2025-54068."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Livewire releases",
+      "url": "https://github.com/livewire/livewire/releases"
+    },
+    {
+      "title": "Livewire advisory GHSA-cj62-77f8-5j8p, affected and fixed versions",
+      "url": "https://github.com/livewire/livewire/security/advisories/GHSA-cj62-77f8-5j8p"
+    },
+    {
+      "title": "Livewire advisory for CVE-2025-54068, affected and fixed versions",
+      "url": "https://github.com/livewire/livewire/security/advisories/GHSA-29cq-5w36-x7w3"
+    },
+    {
+      "title": "CISA, known exploited vulnerabilities catalog",
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"
+    }
+  ]
+}

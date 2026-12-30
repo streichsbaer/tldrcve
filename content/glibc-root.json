@@ -1,0 +1,211 @@
+{
+  "slug": "glibc-root",
+  "name": "glibc root flaw",
+  "product": "glibc",
+  "aliases": [
+    "glibc",
+    "gnu c library",
+    "libc",
+    "libc6",
+    "linux",
+    "linux root",
+    "local privilege escalation",
+    "su",
+    "sudo",
+    "setuid",
+    "output_charset",
+    "gettext",
+    "wakefield",
+    "glibc-sa-2026-0033"
+  ],
+  "cves": [
+    "CVE-2026-136270"
+  ],
+  "disclosed": "2026-12-08",
+  "news": "2026-12-29",
+  "updated": "2026-12-30",
+  "recheck": "2027-01-05",
+  "verdict": "if",
+  "changes": [
+    {
+      "date": "2026-12-30",
+      "text": "Published."
+    }
+  ],
+  "tile_line": "Someone already on the machine may become root.",
+  "tldr": "A flaw in glibc, part of most Linux systems, can let someone who already runs code on the machine become root without a password. It needs installed translations, which many systems have. No attacks are known. Install the update from Dec 2026.",
+  "summary": "Linux programs can show their messages in other languages. For 26 years, glibc let any user choose the character set for programs that run as root, such as `su`. Security company Wakefield used that to become root on Debian, Ubuntu desktop, Red Hat, Fedora, Amazon Linux 2023, openSUSE and Arch. Its method relies on changes made in 2020, so it doesn’t work on some older versions, such as Amazon Linux 2. Those still have the flaw, so update them too. The fix came out on 8 Dec 2026.",
+  "status": {
+    "exploit": "demonstrated",
+    "attacks": "none",
+    "kev": null,
+    "no_login": false,
+    "needs": "an account or code already running on the machine",
+    "scare": 2.8
+  },
+  "status_cite": {
+    "exploit": [
+      1,
+      11,
+      12
+    ],
+    "attacks": [
+      1,
+      2
+    ],
+    "kev": [
+      13
+    ],
+    "no_login": [
+      1,
+      2
+    ]
+  },
+  "affected": [
+    {
+      "label": "glibc doesn’t have the fix",
+      "text": "Versions 2.2 to 2.44 are affected, and distributions add the fix to the version they already ship. Compare yours with the list under “What to do”. This command shows it on Debian, Ubuntu, Red Hat, Fedora, SUSE and Amazon Linux. Alpine doesn’t use glibc, so it isn’t affected.",
+      "cmd": "dpkg-query -W libc6 2>/dev/null || rpm -q glibc",
+      "cite": [
+        1,
+        2
+      ]
+    },
+    {
+      "label": "Someone else can run code on it",
+      "text": "That can be another user, a customer on shared hosting, a build job, or an attacker who got in through a website. The flaw doesn’t let anyone in from outside by itself. If you’re the only one who uses the machine, it’s much less urgent, but still update.",
+      "cite": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "label": "Translations are installed",
+      "text": "Desktop systems have them, and so do many servers. On Red Hat and its rebuilds, `su` and `umount` bring their own, so those count. Ubuntu server and cloud images don’t have them unless someone added a language pack. On Debian 13, the attack also needed a language setting other than the basic C one. Most container images don’t either, but Wakefield found them in the official `postgres` and `postgis` Docker images. If the command prints anything, count this as true. If it doesn’t, still update.",
+      "cmd": "find /usr/share/locale* \\( -name libc.mo -o -name util-linux.mo \\) 2>/dev/null | head -5",
+      "cite": [
+        1
+      ]
+    }
+  ],
+  "do": [
+    {
+      "label": "Update glibc",
+      "text": "Fixed packages: Debian 12 in 2.36-9+deb12u15 and Debian 13 in 2.41-12+deb13u6. Ubuntu 22.04 in 2.35-0ubuntu3.19, 24.04 in 2.39-0ubuntu8.13, 26.04 in 2.43-2ubuntu2.8 and 26.10 in 2.44-1ubuntu2.2. RHEL 8 in 2.28-251.el8_10.55, RHEL 9 in 2.34-290.el9_9.2 and RHEL 10 in 2.39-147.el10_3.2. Fedora 44 in 2.43-10.fc44. Amazon has fixes for Amazon Linux 2 and 2023, and SUSE for SUSE Linux Enterprise Server 15 SP7 and openSUSE Leap 15.6. openSUSE Tumbleweed has it in 2.44-6.1. Wakefield’s attack also worked on Fedora 45 and Arch, but we couldn’t confirm which package fixes it there. On those and other systems, install all updates and look for CVE-2026-136270 in the notes.",
+      "cite": [
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ]
+    },
+    {
+      "label": "Restart when you can",
+      "text": "New programs use the fixed glibc straight away, and this attack works by starting one. Programs that were already running keep the old copy until they restart, so we’d still reboot soon.",
+      "cite": [
+        1
+      ]
+    },
+    {
+      "label": "Update your containers too",
+      "text": "A container brings its own glibc, so updating the host doesn’t fix it. Pull or rebuild images that include translations, and start with `postgres` and `postgis`. There, a database user who is allowed to run programs from SQL could become root inside the container.",
+      "cite": [
+        1
+      ]
+    },
+    {
+      "label": "If there’s no fix for your version",
+      "text": "Red Hat lists RHEL 6 and 7 as affected without a fixed package, and also the CoreOS system that OpenShift 4 and 5 run on. Ubuntu lists 16.04, 18.04 and 20.04 as still needing one. SUSE lists Linux Enterprise Server 16.0 as in progress and openSUSE Leap 16.0 and 16.1 as affected. For Server 16.1, its page names a fixed package, 2.40-160100.5.1, but also says in progress. Debian 10 and 11 have fixes only through Freexian’s extended support. Red Hat has no workaround it recommends. We’d limit who can run code on those systems until there’s a fix, or move to a newer release.",
+      "cite": [
+        4,
+        5,
+        8,
+        14
+      ]
+    },
+    {
+      "label": "Why it isn’t Patch now for everyone",
+      "text": "An attacker already has to run code on the machine. If someone can, we’d treat this as urgent. Wakefield’s write-up explains the attack in detail, and it often worked within seconds. The slowest case took about half an hour. Two public code samples only attack test programs made for the purpose, not `su` on a real system. We found no reports of attacks, and it isn’t on CISA’s list. We’d raise this if a ready-made attack comes out.",
+      "cite": [
+        1,
+        10,
+        11,
+        12,
+        13
+      ]
+    }
+  ],
+  "versions_skip": "Each Linux distribution ships its own fixed glibc package. They’re listed in the steps.",
+  "sources": [
+    {
+      "title": "Wakefield, how the attack works, tested systems and who isn’t affected",
+      "url": "https://wakefield.co/research/glibc-local-privilege-escalation",
+      "date": "29 Dec 2026"
+    },
+    {
+      "title": "CVE record from the glibc project, affected versions",
+      "url": "https://www.cve.org/CVERecord?id=CVE-2026-136270",
+      "date": "11 Dec 2026"
+    },
+    {
+      "title": "Debian, fixed packages",
+      "url": "https://security-tracker.debian.org/tracker/CVE-2026-136270"
+    },
+    {
+      "title": "Ubuntu, priority High and fixes by release",
+      "url": "https://ubuntu.com/security/CVE-2026-136270",
+      "date": "16 Dec 2026"
+    },
+    {
+      "title": "Red Hat, rated Important, fixes by release and no workaround",
+      "url": "https://access.redhat.com/security/cve/CVE-2026-136270"
+    },
+    {
+      "title": "Amazon Linux, fixes",
+      "url": "https://explore.alas.aws.amazon.com/CVE-2026-136270.html",
+      "date": "9 Dec 2026"
+    },
+    {
+      "title": "Fedora 44 update, glibc 2.43-10.fc44",
+      "url": "https://bodhi.fedoraproject.org/updates/FEDORA-2026-88969246c3",
+      "date": "17 Dec 2026"
+    },
+    {
+      "title": "SUSE, status by product",
+      "url": "https://www.suse.com/security/cve/CVE-2026-136270.html"
+    },
+    {
+      "title": "glibc advisories on oss-security, fix and severity",
+      "url": "https://www.openwall.com/lists/oss-security/2026/12/08/8",
+      "date": "8 Dec 2026"
+    },
+    {
+      "title": "glibc, the fix",
+      "url": "https://github.com/bminor/glibc/commit/360590d3b2339f1418e82806c334a3dffc7313e7",
+      "date": "8 Dec 2026"
+    },
+    {
+      "title": "GitHub, code sample that attacks its own test program",
+      "url": "https://github.com/Ssss4562/cve-2026-136270-poc",
+      "date": "12 Dec 2026"
+    },
+    {
+      "title": "GitHub, code sample for a test container",
+      "url": "https://github.com/dexteon/CVE-2026-136270-poc",
+      "date": "13 Dec 2026"
+    },
+    {
+      "title": "CISA, known exploited vulnerabilities catalog",
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+      "date": "29 Dec 2026"
+    },
+    {
+      "title": "Freexian, extended support for Debian 10 and 11",
+      "url": "https://deb.freexian.com/extended-lts/tracker/CVE-2026-136270"
+    }
+  ]
+}

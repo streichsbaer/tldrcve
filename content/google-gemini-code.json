@@ -1,0 +1,145 @@
+{
+  "slug": "google-gemini-code",
+  "kind": "incident",
+  "name": "Gemini 4 code",
+  "product": "Gemini 4",
+  "orgs": [
+    {
+      "name": "Google",
+      "url": "https://www.google.com/"
+    }
+  ],
+  "aliases": [
+    "google",
+    "gemini",
+    "gemini 4",
+    "gemini hydrogen",
+    "gemini carbon",
+    "gemini 4 hydrogen",
+    "gemini 4 carbon",
+    "ai model code",
+    "model code theft",
+    "model weights"
+  ],
+  "cves": [],
+  "disclosed": "2026-12-29",
+  "updated": "2026-12-30",
+  "verdict": "watch",
+  "changes": [
+    {
+      "date": "2026-12-30",
+      "text": "Published."
+    }
+  ],
+  "tile_line": "Gemini model code copied from Google’s test environment.",
+  "tldr": "An attacker copied Gemini 4 code from Google’s test environment. Google says it found no signs of customer data access or model changes. We’d keep using Gemini without changing passwords or API keys because of this incident.",
+  "summary": "Google names Gemini 4 Hydrogen and Gemini 4 Carbon, both already widely available. Its notice says “copies of code”, without saying whether that includes model weights. It also reports no signs of access to user or training data or to its other models, including unreleased ones.",
+  "status": {
+    "exploit": "none",
+    "attacks": "seen",
+    "kev": null,
+    "scare": 1.8
+  },
+  "status_cite": {
+    "exploit": [
+      1
+    ],
+    "attacks": [
+      1
+    ],
+    "kev": [
+      1
+    ]
+  },
+  "versions_skip": "The intrusion was in Google’s own testing environment. Customers have no software to update.",
+  "incident": {
+    "checks": {
+      "confirmed": {
+        "state": "yes",
+        "cite": [
+          1
+        ]
+      },
+      "taken": {
+        "state": "yes",
+        "cite": [
+          1
+        ]
+      },
+      "reach": {
+        "state": "no",
+        "cite": [
+          1
+        ]
+      },
+      "entry": {
+        "state": "part",
+        "cite": [
+          1
+        ]
+      },
+      "contained": {
+        "state": "reported",
+        "cite": [
+          1
+        ]
+      }
+    }
+  },
+  "root_cause": {
+    "tags": [
+      "unknown"
+    ],
+    "text": "Google says the attacker exploited “a vulnerability involving an employee credential”. It does not explain the flaw or how the credential was obtained. Google reports no signs of insider involvement.",
+    "cite": [
+      1
+    ]
+  },
+  "timeline": [
+    {
+      "date": "2026-12-24",
+      "who": "record",
+      "text": "Google says the intrusion took place on 24 and 25 Dec 2026 in a standalone cloud testing environment hosting Gemini models. The attacker obtained copies of code from versions of Gemini 4 Hydrogen and Gemini 4 Carbon.",
+      "cite": [
+        1
+      ]
+    },
+    {
+      "date": "2026-12-29",
+      "who": "record",
+      "text": "Google disclosed the intrusion. It said its teams blocked access and that its products and operations continued normally. It was working with law enforcement to identify the attacker.",
+      "cite": [
+        1
+      ]
+    }
+  ],
+  "do": [
+    {
+      "label": "No password or API-key change needed for this report",
+      "text": "We’d keep using Gemini without changing passwords or API keys solely because of this incident. Google reports no signs of customer data access or model tampering and says its products and operations continue normally. Its notice does not mention customer API keys or ask users to do anything. This is our advice based on that report, not a specific assurance from Google about keys.",
+      "cite": [
+        1
+      ]
+    },
+    {
+      "label": "What remains unknown",
+      "text": "Google does not describe the copied files, give a size or say whether model weights were included. Its wording confirms code was copied, but does not establish whether complete working models were taken. “No signs” of customer data access is Google’s finding, not an independent guarantee.",
+      "cite": [
+        1
+      ]
+    },
+    {
+      "label": "What would change our advice",
+      "text": "We’d change the advice if Google reports customer data or key access, model tampering or steps customers need to take. We’d rate this higher if customer impact or wider access is established.",
+      "cite": [
+        1
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "Google, unauthorized exfiltration from a testing environment, 29 Dec 2026",
+      "url": "https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment"
+    }
+  ]
+}

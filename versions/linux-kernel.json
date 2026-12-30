@@ -9,7 +9,7 @@
     "https://access.redhat.com/hydra/rest/securitydata/csaf.json?package=kernel"
   ],
   "filter": "linux",
-  "checked": "2026-12-29",
+  "checked": "2026-12-30",
   "lines": [
     {
       "line": "Debian 13",
@@ -83,6 +83,34 @@
       "pages": [
         "bunkerbuster"
       ]
+    },
+    {
+      "line": "ConfusedTCP on Debian 12 and 13 and RHEL 8, 9 and 10",
+      "keys": [
+        "Debian 13",
+        "Debian 12",
+        "RHEL 10.3",
+        "RHEL 10.2",
+        "RHEL 9",
+        "RHEL 8"
+      ],
+      "note": "ConfusedTCP (CVE-2026-157840) had no fix for these kernels on 30 Dec 2026. Use the workaround on its page until there is one.",
+      "pages": [
+        "confusedtcp"
+      ]
+    },
+    {
+      "line": "ConfusedTCP on Ubuntu LTS",
+      "keys": [
+        "Ubuntu 26.04",
+        "Ubuntu 24.04",
+        "Ubuntu 22.04"
+      ],
+      "note": "The Linux kernel team lists every version before the fix as affected by ConfusedTCP (CVE-2026-157840). On 30 Dec 2026, Ubuntu was still assessing its kernels. Use the workaround on its page until Ubuntu names a fix.",
+      "pages": [
+        "confusedtcp"
+      ],
+      "unconfirmed": true
     },
     {
       "line": "Dirty Wrap on Ubuntu",
@@ -283,6 +311,22 @@
     {
       "title": "Red Hat: BunkerBuster (CVE-2026-157642)",
       "url": "https://access.redhat.com/security/cve/CVE-2026-157642"
+    },
+    {
+      "title": "Debian tracker: ConfusedTCP (CVE-2026-157840)",
+      "url": "https://security-tracker.debian.org/tracker/CVE-2026-157840"
+    },
+    {
+      "title": "Ubuntu: ConfusedTCP (CVE-2026-157840)",
+      "url": "https://ubuntu.com/security/CVE-2026-157840"
+    },
+    {
+      "title": "Red Hat: ConfusedTCP (CVE-2026-157840)",
+      "url": "https://access.redhat.com/security/cve/CVE-2026-157840"
+    },
+    {
+      "title": "CVE record: ConfusedTCP (CVE-2026-157840)",
+      "url": "https://www.cve.org/CVERecord?id=CVE-2026-157840"
     }
   ]
 }
