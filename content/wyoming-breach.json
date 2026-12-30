@@ -1,0 +1,274 @@
+{
+  "slug": "wyoming-breach",
+  "kind": "incident",
+  "name": "Wyoming breach",
+  "product": "State of Wyoming",
+  "orgs": [
+    {
+      "name": "Wyoming Enterprise Technology Services (ETS), the state’s IT department",
+      "url": "https://ets.wyo.gov/"
+    }
+  ],
+  "aliases": [
+    "wyoming",
+    "state of wyoming",
+    "wyo.gov",
+    "ets",
+    "enterprise technology services",
+    "wyobiz",
+    "secretary of state",
+    "business filing",
+    "annual report",
+    "ucc",
+    "state of emergency",
+    "national guard",
+    "mark gordon",
+    "operation bison shield",
+    "cgi",
+    "state employees"
+  ],
+  "cves": [],
+  "disclosed": "2026-12-28",
+  "updated": "2026-12-30",
+  "recheck": "2027-01-04",
+  "verdict": "if",
+  "changes": [
+    {
+      "date": "2026-12-30",
+      "text": "Published."
+    }
+  ],
+  "tile_line": "Data of the public and state employees was stolen.",
+  "tldr": "Attackers stole personal data of members of the public and state employees from Wyoming in December. The state hasn’t said what was taken or how many people are affected. Expect fake messages about it, including ones that look like the state’s own notice.",
+  "summary": "The governor declared a state of emergency on 28 Dec 2026 and expects more attacks. The state says the break-ins on its web servers are part of a nationwide campaign, but it isn’t confirmed that all four December incidents are connected. Several state websites and business filing services are offline, and filing deadlines still count.",
+  "status": {
+    "exploit": "none",
+    "attacks": "seen",
+    "kev": null,
+    "scare": 2.8
+  },
+  "status_cite": {
+    "exploit": [
+      3,
+      5
+    ],
+    "attacks": [
+      1,
+      2,
+      3
+    ],
+    "kev": [
+      8
+    ]
+  },
+  "incident": {
+    "checks": {
+      "confirmed": {
+        "state": "yes",
+        "cite": [
+          2,
+          3
+        ]
+      },
+      "taken": {
+        "state": "yes",
+        "cite": [
+          2,
+          3
+        ]
+      },
+      "reach": {
+        "state": "yes",
+        "cite": [
+          2,
+          4
+        ]
+      },
+      "entry": {
+        "state": "part",
+        "cite": [
+          3,
+          5
+        ]
+      },
+      "contained": {
+        "state": "reported",
+        "cite": [
+          1
+        ]
+      }
+    }
+  },
+  "root_cause": {
+    "tags": [
+      "unknown"
+    ],
+    "text": "News reports on the governor’s order say the attackers of 20 and 25 Dec exploited flaws in web servers and applications. The state hasn’t named the flaws. Clines, its IT chief, said the attackers were after machine keys, which protect web traffic. We don’t know whether they got them. Stolen machine keys can let attackers back in until they’re replaced, as our page on [NemesIIS](/nemesiis/) explains. The state says it’s replacing credentials as it rebuilds. Clines also believes AI was used in both attacks. Officials haven’t seen ransomware, and say it’s too early to name an attacker.",
+    "cite": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ]
+  },
+  "timeline": [
+    {
+      "date": "2026-12-08",
+      "who": "record",
+      "text": "CGI, the state’s payroll and finance supplier, shut systems down because something looked wrong in its data center. Some vendors and contractors had to wait for their money. This date and the next are approximate.",
+      "cite": [
+        3,
+        4,
+        5,
+        6
+      ]
+    },
+    {
+      "date": "2026-12-09",
+      "who": "record",
+      "text": "The security firm CrowdStrike warned the state about a mass attack that had reached state servers. DysruptionHub, citing the state’s timeline in the local news site SweetwaterNOW, says it was [NemesIIS](/nemesiis/). Attack code for that flaw is public. Nobody has said whether data was taken in this attack.",
+      "cite": [
+        3,
+        6
+      ]
+    },
+    {
+      "date": "2026-12-20",
+      "who": "record",
+      "text": "Attackers exploited flaws in the state’s web servers and applications. The state shut down more systems.",
+      "cite": [
+        3,
+        4,
+        6
+      ]
+    },
+    {
+      "date": "2026-12-25",
+      "who": "record",
+      "text": "They used the same approach again early on Christmas morning. Jeff Clines, the state’s IT chief, linked most of the stolen data to this attack.",
+      "cite": [
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "date": "2026-12-28",
+      "who": "record",
+      "text": "The governor confirmed the data theft and declared a state of emergency. He said the state has to expect further attempts. The National Guard and the federal cyber agency CISA are helping.",
+      "cite": [
+        2,
+        3
+      ]
+    },
+    {
+      "date": "2026-12-28",
+      "who": "record",
+      "text": "That evening the state said containment was complete. It’s building the affected websites again from scratch on clean servers. There’s no date for when all of them will be back.",
+      "cite": [
+        1,
+        6
+      ]
+    }
+  ],
+  "affected": [
+    {
+      "label": "Wyoming holds data about you",
+      "text": "Both state employees and members of the public are affected. The state hasn’t said which agencies the data came from, so nobody can check yet. It plans to tell each person directly. The governor said the payroll and retirement systems are working. DysruptionHub reports that data in them wasn’t compromised, according to Clines. He also said the unemployment system wasn’t affected, although some other online services for workers are down. One passage on the state’s incident page still says officials are looking into whether data was accessed. The governor’s confirmation on 28 Dec is clearer.",
+      "cite": [
+        1,
+        2,
+        3,
+        4,
+        6
+      ]
+    }
+  ],
+  "do": [
+    {
+      "label": "Don’t trust a message just because it mentions this",
+      "text": "The state warns about people who pretend to be the state and ask for passwords, Social Security numbers or bank details. That stays true after the real notices go out. Check any message against the state’s incident page. Type the address yourself: ets.wyo.gov/cybersecurity/2026-cyber-incident-update.",
+      "cite": [
+        1
+      ]
+    },
+    {
+      "label": "Watch your accounts and change reused passwords",
+      "text": "The state’s shared login service is among the systems it took offline for security checks. If you use the same password for a state website and anything else, change it everywhere and turn on two-step login. The state also advises looking through bank, credit card and benefit statements for anything unusual.",
+      "cite": [
+        1
+      ]
+    },
+    {
+      "label": "Consider a credit freeze",
+      "text": "The state hasn’t suggested this. We would, because nobody knows yet whether Social Security numbers were taken. A freeze costs nothing and makes it hard for someone else to take out credit in your name. Request one at each of the three credit bureaus, Equifax, Experian and TransUnion. Lift it before you apply for credit yourself.",
+      "cite": [
+        7
+      ]
+    },
+    {
+      "label": "Business filing due? The deadline still counts",
+      "text": "The Secretary of State says it has no power to extend deadlines, even though online services such as WyoBiz are down. If an annual report, a UCC filing or anything else is due very soon, first ask the office how to file, at 307-777-7311 or business@wyo.gov. Other critical documents should go by mail or in person, with the payment. The day they arrive counts, so a postmark isn’t enough. Commercial registered agents with a PAD account at the office can email their filings. Keep a copy and proof of delivery. The office hopes to have its website back early in the week of 4 Jan 2027.",
+      "cite": [
+        1,
+        4
+      ]
+    },
+    {
+      "label": "What we don’t know",
+      "text": "Which data was taken, from which agencies and about how many people. Most of it is linked to the Christmas attack, but nobody has said which attacks the rest came from. We also don’t know when or how the state will notify people. It promises information about help for those affected later. We also found nothing on whether data about Wyoming’s vendors was exposed at CGI. Colorado, another CGI customer, says that may have happened to its vendors. We couldn’t open the governor’s order itself, so this page relies on news reports about it. If the state confirms that Social Security numbers or bank details were taken, we’d raise our rating.",
+      "cite": [
+        1,
+        2,
+        3,
+        4
+      ]
+    }
+  ],
+  "related": [
+    "nemesiis"
+  ],
+  "versions_skip": "The data was on Wyoming’s own servers. The people affected have no software to patch.",
+  "sources": [
+    {
+      "title": "Wyoming ETS, the state’s incident page",
+      "url": "https://ets.wyo.gov/cybersecurity/2026-cyber-incident-update",
+      "date": "29 Dec 2026"
+    },
+    {
+      "title": "WyoFile, the governor’s press conference",
+      "url": "https://wyofile.com/wyoming-governor-readies-national-guard-under-cyberattack-state-of-emergency/",
+      "date": "28 Dec 2026"
+    },
+    {
+      "title": "Cowboy State Daily, the four incidents in the governor’s order",
+      "url": "https://cowboystatedaily.com/2026/12/28/personal-data-breached-in-wyo-cyber-attacks-national-guard-activates/",
+      "date": "28 Dec 2026"
+    },
+    {
+      "title": "Kiowa County Press, who is affected and business filings",
+      "url": "https://kiowacountypress.net/content/wyoming-declares-cyberattack-emergency-after-personal-information-taken",
+      "date": "29 Dec 2026"
+    },
+    {
+      "title": "SecurityWeek, the attacks of 20 and 25 Dec",
+      "url": "https://www.securityweek.com/wyoming-becomes-fourth-state-to-declare-cyber-emergency-in-december/",
+      "date": "30 Dec 2026"
+    },
+    {
+      "title": "DysruptionHub, affected services and systems",
+      "url": "https://dysruptionhub.com/wyoming-declares-state-of-emergency-after-cyberattacks/",
+      "date": "28 Dec 2026"
+    },
+    {
+      "title": "USA.gov, how to freeze your credit",
+      "url": "https://www.usa.gov/credit-freeze"
+    },
+    {
+      "title": "CISA, known exploited vulnerabilities catalog",
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+      "date": "29 Dec 2026"
+    }
+  ]
+}
