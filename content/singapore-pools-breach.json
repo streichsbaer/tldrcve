@@ -1,0 +1,198 @@
+{
+  "slug": "singapore-pools-breach",
+  "kind": "incident",
+  "name": "Singapore Pools",
+  "product": "Singapore Pools",
+  "orgs": [
+    {
+      "name": "Singapore Pools",
+      "url": "https://www.singaporepools.com.sg/"
+    }
+  ],
+  "aliases": [
+    "singapore pools",
+    "singapore",
+    "lottery",
+    "toto",
+    "4d",
+    "betting",
+    "nric",
+    "fin",
+    "singpass",
+    "customer onboarding module",
+    "kyc",
+    "tote board"
+  ],
+  "cves": [],
+  "disclosed": "2026-12-29",
+  "updated": "2026-12-30",
+  "recheck": "2027-01-06",
+  "verdict": "if",
+  "changes": [
+    {
+      "date": "2026-12-30",
+      "text": "Published."
+    }
+  ],
+  "tile_line": "ID numbers and addresses of about 494,000 people.",
+  "tldr": "Someone accessed the names, ID numbers, home addresses and birth dates of about 494,000 Singapore Pools customers who proved who they are at a branch or by video. The company says it will only email them, so treat calls or texts about this as scams.",
+  "summary": "Nationalities and about 500 supporting documents were accessed too. Singapore Pools runs Singapore’s lottery and sports betting. The data was in the system it uses to check identities when people open or reactivate an account. It says that system isn’t linked to its betting systems, and that it found no evidence that betting accounts, passwords or balances were compromised.",
+  "status": {
+    "exploit": "none",
+    "attacks": "seen",
+    "kev": null,
+    "scare": 2.6
+  },
+  "status_cite": {
+    "exploit": [
+      1
+    ],
+    "attacks": [
+      1
+    ],
+    "kev": [
+      4
+    ]
+  },
+  "incident": {
+    "checks": {
+      "confirmed": {
+        "state": "yes",
+        "cite": [
+          1
+        ]
+      },
+      "taken": {
+        "state": "yes",
+        "cite": [
+          1
+        ]
+      },
+      "reach": {
+        "state": "yes",
+        "cite": [
+          1
+        ]
+      },
+      "entry": {
+        "state": "no",
+        "cite": [
+          1,
+          2
+        ]
+      },
+      "contained": {
+        "state": "reported",
+        "cite": [
+          1
+        ]
+      }
+    }
+  },
+  "root_cause": {
+    "tags": [
+      "unknown"
+    ],
+    "text": "Singapore Pools hasn’t said how the intruder got in. A spokesperson told The Straits Times that an outside supplier built the system, but didn’t name it. The company doesn’t know who did it and says it got no ransom demand.",
+    "cite": [
+      1,
+      2
+    ]
+  },
+  "timeline": [
+    {
+      "date": "2026-12-26",
+      "who": "record",
+      "text": "Singapore Pools found the break-in. It says it was contained at 23:45 that day, and it switched the system off.",
+      "cite": [
+        1
+      ]
+    },
+    {
+      "date": "2026-12-29",
+      "who": "record",
+      "text": "The company told the public and said it had informed the authorities.",
+      "cite": [
+        1
+      ]
+    },
+    {
+      "date": "2026-12-30",
+      "who": "record",
+      "text": "The day it said it would email the customers affected.",
+      "cite": [
+        1
+      ]
+    }
+  ],
+  "affected": [
+    {
+      "label": "You proved your identity at a branch or by video",
+      "text": "This is about opening or reactivating a Singapore Pools account at a branch or in an online video check. If you used Singpass for that, you’re not affected, the company says. It says you don’t need to do anything if you get no email. If you think you should have had one, call the number below.",
+      "cite": [
+        1
+      ]
+    }
+  ],
+  "do": [
+    {
+      "label": "Know what the real notice looks like",
+      "text": "It comes by email only, planned for 30 Dec 2026, and doesn’t ask for personal details. Singapore Pools says it won’t call or text about this. We’d still not click links in an email like that. Type singaporepools.com.sg yourself instead.",
+      "cite": [
+        1
+      ]
+    },
+    {
+      "label": "Don’t trust callers who know your ID number",
+      "text": "Scammers could use your name, address, birth date and ID number to sound like your bank, the police or the government. Hang up and call back on a number you already have. In Singapore, you can ask the ScamShield helpline on 1799 at any time.",
+      "cite": [
+        1,
+        3
+      ]
+    },
+    {
+      "label": "Used your ID number or birth date as a password?",
+      "text": "We’d change it now, wherever you use it. That also goes for PINs and security questions based on your address or birth date.",
+      "cite": [
+        1
+      ]
+    },
+    {
+      "label": "Worried that someone used your details?",
+      "text": "Call Singapore Pools on +65 6786 6688. Its statement also gives an email address. The company says it’s still working out what help it can offer. If money is gone, we’d call your bank first, then report it to the police.",
+      "cite": [
+        1
+      ]
+    },
+    {
+      "label": "What we don’t know",
+      "text": "How the intruder got in, how long they had access, and which documents were among the 500. The company says there’s no sign of further access since 26 Dec. We’d raise the rating if the data is published or used for fraud.",
+      "cite": [
+        1,
+        2
+      ]
+    }
+  ],
+  "versions_skip": "The data was in a system run by Singapore Pools. Customers have no software to patch.",
+  "sources": [
+    {
+      "title": "Singapore Pools, statement and questions and answers",
+      "url": "https://www.singaporepools.com.sg/en/pr/Pages/Cybersecurity2026.aspx",
+      "date": "29 Dec 2026"
+    },
+    {
+      "title": "The Straits Times on Yahoo, the supplier and no ransom demand",
+      "url": "https://sg.news.yahoo.com/singapore-pools-becomes-latest-victim-103000959.html",
+      "date": "29 Dec 2026"
+    },
+    {
+      "title": "ScamShield, Singapore government help against scams",
+      "url": "https://www.scamshield.gov.sg/"
+    },
+    {
+      "title": "CISA, known exploited vulnerabilities catalog",
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+      "date": "29 Dec 2026"
+    }
+  ]
+}

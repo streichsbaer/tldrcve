@@ -1,0 +1,192 @@
+{
+  "slug": "apache-syncope",
+  "name": "Apache Syncope",
+  "product": "Apache Syncope",
+  "aliases": [
+    "syncope",
+    "apache software foundation",
+    "asf",
+    "apache breach",
+    "apache hack",
+    "connid",
+    "cmd connector",
+    "identity management",
+    "iam",
+    "apache infrastructure"
+  ],
+  "cves": [
+    "CVE-2026-149407"
+  ],
+  "disclosed": "2026-12-21",
+  "news": "2026-12-30",
+  "updated": "2026-12-30",
+  "recheck": "2027-01-06",
+  "verdict": "if",
+  "changes": [
+    {
+      "date": "2026-12-30",
+      "text": "Published."
+    }
+  ],
+  "tile_line": "Used to hack the Apache foundation. Needs an admin login.",
+  "tldr": "An intruder got into the Apache Software Foundation through Apache Syncope, a tool for managing user accounts. The flaw lets a Syncope administrator run commands. If you run Syncope, update to 4.1.5 or 4.2.0, then check that the old connector file is gone.",
+  "summary": "The foundation noticed the break-in on 8 Dec 2026. It started at a public Syncope demo that gave visitors an administrator login for testing. The intruder reached some internal systems, backups and credentials stored there. The foundation says it doesn’t believe the source code or releases of any Apache project were affected. It hasn’t said who did it or whether data was copied.",
+  "status": {
+    "exploit": "none",
+    "attacks": "seen",
+    "kev": null,
+    "no_login": false,
+    "needs": "a Syncope administrator account that can create or change connectors",
+    "scare": 2.6
+  },
+  "status_cite": {
+    "exploit": [
+      2,
+      6
+    ],
+    "attacks": [
+      1
+    ],
+    "kev": [
+      7
+    ],
+    "no_login": [
+      2
+    ]
+  },
+  "affected": [
+    {
+      "label": "You run Apache Syncope 3.0.0 to 4.1.4",
+      "text": "That covers 3.0.0 to 3.0.16, 4.0.0 to 4.0.9 and 4.1.0 to 4.1.4, including their early test versions. They come with a part called the ConnId CMD connector, which can run commands on the server. Using other Apache software, such as the Apache web server, doesn’t make you affected by this flaw.",
+      "cite": [
+        2
+      ]
+    },
+    {
+      "label": "Someone else could use a powerful Syncope account",
+      "text": "An attacker needs an administrator account that can create or change connectors. The demo handed one out. Look for demo or test servers, shared or default passwords, and administrators who shouldn’t have that much access. Don’t rule yourself out too quickly. Other flaws fixed in the same update can help someone get such an account, as described below.",
+      "cite": [
+        1,
+        2,
+        4
+      ]
+    }
+  ],
+  "do": [
+    {
+      "label": "Update to 4.1.5 or 4.2.0",
+      "text": "Both came out on 18 Dec 2026 and no longer include the connector. The advisory names no fixed release for 3.0 or 4.0, so plan the move to one of these two. Apache’s guide explains the upgrade from 4.0 to 4.1. We didn’t find steps there for going straight from 3.0.",
+      "versions": [
+        "apache-syncope"
+      ],
+      "cite": [
+        2,
+        3,
+        8
+      ]
+    },
+    {
+      "label": "Check that the connector is really gone",
+      "text": "Apache says to do this on every version, even after the update. Look in your bundles directory for a file whose name starts with `net.tirasa.connid.bundles.cmd`. Remove it, then restart all Syncope Core servers. If you use this connector on purpose, plan a replacement first. The setting `provisioning.connIdLocation` lists every place Syncope loads connectors from. Check them all, including container images and separate connector servers, because the command only searches the machine you run it on. Can’t update yet? Removing the file closes only this one route. An administrator could still run commands through other flaws that the update fixes, such as CVE-2026-152231.",
+      "cmd": "sudo find / -name 'net.tirasa.connid.bundles.cmd*.jar' 2>/dev/null",
+      "cite": [
+        2,
+        4,
+        5,
+        8
+      ]
+    },
+    {
+      "label": "Take test and demo servers off the internet",
+      "text": "We’d do this straight away, even before the update, because it’s how the intruder got in at the foundation. Change every default or shared administrator password, and keep Syncope’s admin pages reachable only from your own network. This is our advice.",
+      "cite": [
+        1
+      ]
+    },
+    {
+      "label": "The same update fixes 23 other flaws",
+      "text": "One of them, CVE-2026-126689, needs no login. In 4.0 and 4.1, an attacker could work out the secret link from a password reset, character by character, and take over that account. Apache says there’s no workaround while password reset is in use. Two more, CVE-2026-146426 and CVE-2026-152296, let administrators with limited rights gain more. Three others need work after the update: replace the secret keys of encrypted schemas (CVE-2026-138704), delete old propagation tasks (CVE-2026-141352), and delete the affected audit records and have those users change their passwords (CVE-2026-139813). Each advisory says when that applies to you.",
+      "cite": [
+        4,
+        3
+      ]
+    },
+    {
+      "label": "Was an open server exposed?",
+      "text": "We’d treat it as broken into. Syncope passes accounts and passwords to other systems, so check what it could reach. Look for commands started by the Syncope Core process. An attacker can test a connector without saving it, so the list of connectors may show nothing. If you find signs, keep copies of the logs, then rebuild the server and replace the passwords it stores.",
+      "cite": [
+        2,
+        6
+      ]
+    },
+    {
+      "label": "Do you use other Apache software?",
+      "text": "The foundation’s notice asks nothing of other users. It says it doesn’t believe that source code or releases were affected, that it replaced credentials that may have been exposed, and that it contacted the projects and others who need to act.",
+      "cite": [
+        1
+      ]
+    },
+    {
+      "label": "Why it isn’t Patch now",
+      "text": "The attacker needs a powerful administrator account, and strangers shouldn’t have one. Other flaws can help them get there, mainly CVE-2026-126689 if you use password reset in 4.0 or 4.1. We found no report of anyone combining them. We found no public attack code, but none is needed, because the attack uses Syncope’s own connector settings. The flaw isn’t on CISA’s exploited list. CISA’s note in the CVE record, from 21 Dec, lists exploitation as “none”, while the foundation’s notice from the same day describes a real break-in. We’d raise the rating if other organisations were attacked this way.",
+      "cite": [
+        1,
+        2,
+        4,
+        6,
+        7,
+        9
+      ]
+    }
+  ],
+  "fixed_in": {
+    "apache-syncope": {
+      "4.1": "4.1.5",
+      "4.2": "4.2.0"
+    }
+  },
+  "sources": [
+    {
+      "title": "Apache Software Foundation, security notice about the break-in",
+      "url": "https://infra.apache.org/blog/security-notice-2026.html",
+      "date": "21 Dec 2026"
+    },
+    {
+      "title": "Apache Syncope, advisory for CVE-2026-149407",
+      "url": "https://lists.apache.org/thread/jy2o8tkp6qcq3wdsb5tjll7mprtpl8cj",
+      "date": "21 Dec 2026"
+    },
+    {
+      "title": "Apache Syncope on oss-security, all 24 flaws fixed in 4.1.5 and 4.2.0",
+      "url": "https://seclists.org/oss-sec/2026/q4/1275",
+      "date": "22 Dec 2026"
+    },
+    {
+      "title": "Apache Syncope, details of each flaw",
+      "url": "https://security.apache.org/projects/syncope/",
+      "date": "21 Dec 2026"
+    },
+    {
+      "title": "Apache Syncope 4.1.4, the connector’s file name",
+      "url": "https://github.com/apache/syncope/blob/syncope-4.1.4/pom.xml"
+    },
+    {
+      "title": "Threadlinqs, no public attack code found, and what to look for",
+      "url": "https://intel.threadlinqs.com/threat/TL-2026-9101"
+    },
+    {
+      "title": "CISA, known exploited vulnerabilities catalog",
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+      "date": "29 Dec 2026"
+    },
+    {
+      "title": "Apache Syncope guide, where connectors are stored",
+      "url": "https://syncope.apache.org/docs/4.1/reference-guide.html"
+    },
+    {
+      "title": "CVE record for CVE-2026-149407, with CISA’s note",
+      "url": "https://www.cve.org/CVERecord?id=CVE-2026-149407",
+      "date": "21 Dec 2026"
+    }
+  ]
+}

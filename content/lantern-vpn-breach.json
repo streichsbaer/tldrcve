@@ -1,0 +1,279 @@
+{
+  "slug": "lantern-vpn-breach",
+  "kind": "incident",
+  "name": "Lantern VPN",
+  "product": "Lantern VPN",
+  "orgs": [
+    {
+      "name": "Lantern (Brave New Software Project)",
+      "url": "https://lantern.io/"
+    }
+  ],
+  "aliases": [
+    "lantern",
+    "getlantern",
+    "vpn",
+    "censorship",
+    "china",
+    "iran",
+    "apk",
+    "android signing key",
+    "signing key",
+    "sideload",
+    "brave new software"
+  ],
+  "cves": [],
+  "disclosed": "2026-12-28",
+  "updated": "2026-12-30",
+  "recheck": "2027-01-06",
+  "verdict": "if",
+  "changes": [
+    {
+      "date": "2026-12-30",
+      "text": "Published."
+    }
+  ],
+  "tile_line": "A fake update could look real on some Android phones.",
+  "tldr": "An attacker reached the key that signs Lantern’s Android app, a VPN used to get around censorship. No fake update is known, but one could look real, above all if you installed the app from outside Google Play. Get Lantern only from its official pages.",
+  "summary": "Android accepts an update only if it carries the same signature as the installed app. Lantern still signs its direct downloads with the exposed key, because installed apps would refuse a new one. A forum user says Lantern is also telling people that their email addresses were copied. We haven’t seen that email, and found no public statement from Lantern. The break-in and the exposed keys are in its developers’ notes on GitHub.",
+  "status": {
+    "exploit": "none",
+    "attacks": "seen",
+    "kev": null,
+    "scare": 2.7
+  },
+  "status_cite": {
+    "exploit": [
+      5,
+      6
+    ],
+    "attacks": [
+      1,
+      2,
+      3
+    ],
+    "kev": [
+      7
+    ]
+  },
+  "incident": {
+    "checks": {
+      "confirmed": {
+        "state": "yes",
+        "cite": [
+          1,
+          2,
+          3
+        ]
+      },
+      "taken": {
+        "state": "yes",
+        "cite": [
+          1,
+          2,
+          3
+        ]
+      },
+      "reach": {
+        "state": "part",
+        "cite": [
+          1,
+          6
+        ]
+      },
+      "entry": {
+        "state": "reported",
+        "cite": [
+          6
+        ]
+      },
+      "contained": {
+        "state": "unknown",
+        "cite": [
+          1,
+          6
+        ]
+      }
+    }
+  },
+  "root_cause": {
+    "tags": [
+      "unknown"
+    ],
+    "text": "Lantern hasn’t explained it in public. According to the forum user’s summary, the attacker got into an employee’s computer and used logins saved there. The developers’ notes confirm that the attacker read a store of production secrets. Separately, anyone could change files in Lantern’s download storage until 19 Dec 2026. The developers don’t link that to the break-in.",
+    "cite": [
+      2,
+      3,
+      4,
+      6
+    ]
+  },
+  "timeline": [
+    {
+      "date": "2026-12-15",
+      "who": "anonymous",
+      "text": "The attacker was inside on 15 and 16 Dec, according to the forum user’s summary of Lantern’s email.",
+      "cite": [
+        6
+      ]
+    },
+    {
+      "date": "2026-12-18",
+      "who": "anonymous",
+      "text": "Lantern noticed and cut off the access, according to the same summary.",
+      "cite": [
+        6
+      ]
+    },
+    {
+      "date": "2026-12-19",
+      "who": "record",
+      "text": "Someone without a login closed the open download storage. The developers want to find out who it was.",
+      "cite": [
+        4
+      ]
+    },
+    {
+      "date": "2026-12-21",
+      "who": "record",
+      "text": "Lantern replaced the keys for its Linux packages and for add-ons to Spark, its connection software.",
+      "cite": [
+        2,
+        3,
+        8
+      ]
+    },
+    {
+      "date": "2026-12-23",
+      "who": "record",
+      "text": "A developer wrote that the Android key “was exposed too”. Google Play uploads get a new key. Direct downloads keep the old one for now.",
+      "cite": [
+        1
+      ]
+    },
+    {
+      "date": "2026-12-28",
+      "who": "press",
+      "text": "Privacy Affairs reported the break-in. It compared the eight installers on Lantern’s site with the copies on GitHub and found them identical.",
+      "cite": [
+        6
+      ]
+    }
+  ],
+  "affected": [
+    {
+      "label": "You use Lantern",
+      "text": "The risk of a fake update is for Android phones where you installed Lantern from its website, GitHub or a file someone sent you. The Hacker News says apps from Google Play are signed with a separate key that Google holds. Lantern hasn’t confirmed that. The developers’ notes name no exposed key for Windows, Mac or iPhone. But until 19 Dec 2026, anyone could have changed the Windows, Mac, Linux and Android downloads on Lantern’s website, as described below. The copied email addresses could belong to users on any device, if the report is right.",
+      "cite": [
+        1,
+        4,
+        5,
+        6
+      ]
+    }
+  ],
+  "do": [
+    {
+      "label": "Get the app and updates only from Lantern itself",
+      "text": "Use Google Play if you can reach it, lantern.io, or Lantern’s GitHub page. Don’t install a Lantern file from a chat, an email or a file-sharing site, even if your phone accepts it as an update. Until Lantern changes the key, a correct signature doesn’t prove that the file is real.",
+      "cite": [
+        1,
+        5,
+        6
+      ]
+    },
+    {
+      "label": "Could using a VPN get you into trouble?",
+      "text": "Then the email list may matter more than the key. According to the report, it holds email addresses, account IDs, subscription status, language, and the dates of first and last use. Lantern reportedly advises people at risk to delete its emails, including this notice. That helps if someone searches your phone or mailbox. It doesn’t take you off the copied list.",
+      "cite": [
+        6
+      ]
+    },
+    {
+      "label": "Did you download or update it before 19 Dec 2026?",
+      "text": "Until then, anyone could have replaced files in Lantern’s download storage. Its update information was stored there too, so we’d include updates made inside the app. No altered file is known, but checking the older files was still on the developers’ list on 21 Dec. The current version, 11.0.1, came out on 17 Dec, after the attacker was reportedly inside and a day before Lantern noticed. On 28 Dec, the installers on Lantern’s site matched the copies on GitHub. That doesn’t show what the site offered earlier, or prove that both copies are clean. If you’re at high risk, we’d use another tool until Lantern reports the result.",
+      "cite": [
+        4,
+        6
+      ]
+    },
+    {
+      "label": "Expect fake messages about Lantern",
+      "text": "According to the summary, the real email has no links, and Lantern never asks for passwords or payment details by email. Open the app or type lantern.io yourself.",
+      "cite": [
+        6
+      ]
+    },
+    {
+      "label": "Do you run a server with Lantern’s server manager?",
+      "text": "Update it to 0.0.30. Version 0.0.29 still trusts the exposed package key as well as the new one. If updates fail with `NO_PUBKEY 9808A54C5E6EF7A6`, run the command below as root to fetch the new key. Then check it with `gpg --show-keys /etc/apt/keyrings/lantern-packages.asc`. It should show only `B927BC784C25B8F47643797F9808A54C5E6EF7A6`.",
+      "cmd": "curl -fsSL https://apt.fury.io/getlantern/gpg.key -o /etc/apt/keyrings/lantern-packages.asc",
+      "cite": [
+        2,
+        5,
+        8
+      ]
+    },
+    {
+      "label": "Does that server check signatures at all?",
+      "text": "Some don’t, and then a new key doesn’t protect them. Lantern’s own setup tool adds the package source with `[trusted=yes]`, and its Amazon Linux image uses `gpgcheck: no`. On Debian or Ubuntu, once the new key is in place, we’d replace `[trusted=yes]` with `[signed-by=/etc/apt/keyrings/lantern-packages.asc]`. This is our advice, not Lantern’s.",
+      "cite": [
+        5,
+        8
+      ]
+    },
+    {
+      "label": "What we don’t know",
+      "text": "How many people are affected, whether the email is genuine, who did it, and when direct downloads get a new key. The notes also don’t say whether Spark 0.1.5 and older would still accept add-ons signed with the old key. Reinstalling isn’t a fix that Lantern has described. We’d raise the rating if a fake app turned up.",
+      "cite": [
+        1,
+        3,
+        5,
+        6
+      ]
+    }
+  ],
+  "versions_skip": "No Lantern version fixes this yet. Direct Android downloads still carry the exposed key.",
+  "sources": [
+    {
+      "title": "Lantern developers on GitHub, new Google Play key, old key kept for downloads",
+      "url": "https://github.com/getlantern/lantern/pull/9435",
+      "date": "23 Dec 2026"
+    },
+    {
+      "title": "Lantern developers on GitHub, the new key for Linux packages",
+      "url": "https://github.com/getlantern/lantern-server-manager/pull/38",
+      "date": "21 Dec 2026"
+    },
+    {
+      "title": "Lantern developers on GitHub, the new key for Spark add-ons",
+      "url": "https://github.com/getlantern/spark/pull/243",
+      "date": "21 Dec 2026"
+    },
+    {
+      "title": "Lantern developers on GitHub, the open download storage",
+      "url": "https://github.com/getlantern/lantern/pull/9430",
+      "date": "21 Dec 2026"
+    },
+    {
+      "title": "The Hacker News, its own check of the signature and what users can do",
+      "url": "https://thehackernews.com/2026/12/lantern-vpn-breach-exposed-android-and.html",
+      "date": "29 Dec 2026"
+    },
+    {
+      "title": "Privacy Affairs, the forum summary and its own checks",
+      "url": "https://www.privacyaffairs.com/lantern-vpn-data-breach/",
+      "date": "28 Dec 2026"
+    },
+    {
+      "title": "CISA, known exploited vulnerabilities catalog",
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+      "date": "29 Dec 2026"
+    },
+    {
+      "title": "Lantern developers on GitHub, the attacker read the store with the package key",
+      "url": "https://github.com/getlantern/lantern-server-manager/pull/37",
+      "date": "21 Dec 2026"
+    }
+  ]
+}
