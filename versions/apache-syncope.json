@@ -1,0 +1,36 @@
+{
+  "id": "apache-syncope",
+  "name": "Apache Syncope",
+  "about": "4.1.5 and 4.2.0 no longer include the connector used in the Apache Software Foundation break-in, and fix 23 other flaws. Check that the old connector file is gone.",
+  "feed": null,
+  "latest_from": [
+    "https://syncope.apache.org/downloads"
+  ],
+  "filter": "syncope",
+  "checked": "2026-12-30",
+  "lines": [
+    {
+      "line": "4.2",
+      "key": "4.2",
+      "latest": "4.2.0",
+      "released": "2026-12-18"
+    },
+    {
+      "line": "4.1",
+      "key": "4.1",
+      "latest": "4.1.5",
+      "released": "2026-12-18"
+    }
+  ],
+  "older": "The December 2026 advisory names no fixed release for 3.0 or 4.0. Move to 4.1.5 or 4.2.0.",
+  "sources": [
+    {
+      "title": "Apache Syncope downloads",
+      "url": "https://syncope.apache.org/downloads"
+    },
+    {
+      "title": "Apache Syncope on oss-security, all 24 flaws",
+      "url": "https://seclists.org/oss-sec/2026/q4/1275"
+    }
+  ]
+}

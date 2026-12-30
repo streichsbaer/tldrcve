@@ -49,10 +49,15 @@
   "cves": [],
   "disclosed": "2026-12-14",
   "news": "2026-12-24",
-  "updated": "2026-12-29",
-  "recheck": "2026-12-31",
+  "updated": "2026-12-30",
+  "recheck": "2027-01-05",
   "verdict": "if",
   "changes": [
+    {
+      "date": "2026-12-30",
+      "text": "By the evening of 29 Dec, TechBag had found no announcement that Bank of India’s online transfers were back. State Bank of India blames its outage of 28 to 29 Dec on a technical issue.",
+      "minor": true
+    },
     {
       "date": "2026-12-29",
       "text": "Added Jio Payments Bank, where a police complaint says ₹3.63 crore was taken on 19 Dec, and Bandhan Bank, which says its services aren’t affected. We found no confirmation that Bank of India’s online transfers or Saraswat Bank’s digital services are back. If you use either, pay urgent bills another way.",
@@ -65,7 +70,7 @@
   ],
   "tile_line": "Unauthorised payments at three of eleven affected banks.",
   "tldr": "At least 11 Indian banks had cyber incidents made public from 14 to 28 Dec 2026, with no evidence of a single attack. Money was taken at two, and a third found unauthorised payments. Check your account and quickly report any payment you don’t recognise.",
-  "summary": "By 29 Dec 2026 we’d found no confirmation that Bank of India’s online transfers or Saraswat Bank’s app and internet banking are back. Some of the eleven reported only an attempt. Jio Payments Bank’s police complaint points to a software supplier. No other bank has said how an attacker got in.",
+  "summary": "By 30 Dec 2026 we’d found no confirmation that Bank of India’s online transfers or Saraswat Bank’s app and internet banking are back. Some of the eleven reported only an attempt. Jio Payments Bank’s police complaint points to a software supplier. No other bank has said how an attacker got in.",
   "status": {
     "exploit": "none",
     "attacks": "seen",
@@ -134,7 +139,7 @@
     "tags": [
       "unknown"
     ],
-    "text": "Most of the banks haven’t explained how an attacker got in. Jio Payments Bank’s complaint says the thieves came through a software company that handles transactions for the bank’s agents, but it isn’t known how that company was breached. Bank of India says the attempt was in the “transaction flow” of its online banking, but not how the logins might have been stolen. Police allege that the Bank of Maharashtra thieves compromised the internal systems that approve payments. Outlook Money says no evidence links all the incidents to one coordinated attack. Some lists of these incidents add State Bank of India, but its data leak dates from October. Uttar Pradesh Gramin Bank paused mobile banking on 27 Dec, but calls it scheduled maintenance, so we don’t count it.",
+    "text": "Most of the banks haven’t explained how an attacker got in. Jio Payments Bank’s complaint says the thieves came through a software company that handles transactions for the bank’s agents, but it isn’t known how that company was breached. Bank of India says the attempt was in the “transaction flow” of its online banking, but not how the logins might have been stolen. Police allege that the Bank of Maharashtra thieves compromised the internal systems that approve payments. Outlook Money says no evidence links all the incidents to one coordinated attack. Some lists of these incidents add State Bank of India, but its data leak dates from October, and it blames its outage of 28 to 29 Dec on a technical issue. Uttar Pradesh Gramin Bank paused mobile banking on 27 Dec, but calls it scheduled maintenance, so we don’t count it.",
     "cite": [
       1,
       3,
@@ -142,7 +147,8 @@
       16,
       23,
       19,
-      30
+      30,
+      32
     ]
   },
   "timeline": [
@@ -309,7 +315,7 @@
     },
     {
       "label": "If you bank with Bank of India",
-      "text": "On 25 Dec 2026 the bank said transfers and new payees were still paused in internet and mobile banking, and that all other services were working normally. An earlier message to customers said QR payments were paused too. Some reports say everything is back, but TechBag found no announcement from the bank by the evening of 28 Dec. The bank’s website didn’t open for us on 29 Dec, and we found no newer report that transfers are back. Check in the app or with your branch before you rely on it for salaries, rent or bills. The bank hasn’t told everyone to change their password, or said how the logins may have been stolen. We’d change yours from the official app or website, and anywhere else you use the same one.",
+      "text": "On 25 Dec 2026 the bank said transfers and new payees were still paused in internet and mobile banking, and that all other services were working normally. An earlier message to customers said QR payments were paused too. Some reports say everything is back, but TechBag found no announcement from the bank by 19:30 Indian time on 29 Dec. The bank’s website blocked our automated check on 30 Dec, and we found no newer report that transfers are back. Check in the app or with your branch before you rely on it for salaries, rent or bills. The bank hasn’t told everyone to change their password, or said how the logins may have been stolen. We’d change yours from the official app or website, and anywhere else you use the same one.",
       "cite": [
         1,
         2,
@@ -320,7 +326,7 @@
     },
     {
       "label": "If you bank with Saraswat Bank",
-      "text": "Its mobile and internet banking and its website went offline. An official expected them back on the evening of 28 Dec, but we found no confirmation. The website didn’t open for us on 29 Dec, though it may be blocking visitors from outside India. The Hindu reports that cash withdrawals at ATMs were affected too. Branches are open. The bank’s notice doesn’t mention UPI or cards. If a payment was pending, check with the bank or the person you paid before you send it again.",
+      "text": "Its mobile and internet banking and its website went offline. An official expected them back on the evening of 28 Dec, but we found no confirmation. The website didn’t open for us on 30 Dec, though it may be blocking visitors from outside India. The Hindu reports that cash withdrawals at ATMs were affected too. Branches are open. The bank’s notice doesn’t mention UPI or cards. If a payment was pending, check with the bank or the person you paid before you send it again.",
       "cite": [
         5,
         25
@@ -351,7 +357,7 @@
     },
     {
       "label": "What could change",
-      "text": "The banks could still say how the attackers got in, how many customers lost money, or that some of the incidents are linked. We’d rate this higher if many more customers lost money or a shared cause turned up. We’ll check again by 31 Dec 2026.",
+      "text": "The banks could still say how the attackers got in, how many customers lost money, or that some of the incidents are linked. We’d rate this higher if many more customers lost money or a shared cause turned up. We’ll check again by 5 Jan 2027.",
       "cite": [
         1,
         5,
@@ -453,7 +459,7 @@
       "url": "https://www.freepressjournal.in/mumbai/navi-mumbai-cyber-fraud-hackers-allegedly-siphon-off-363-crore-from-jio-payments-bank-through-111-transactions-in-17-minutes"
     },
     {
-      "title": "TechBag, Bank of India’s transfers with no return announced by 28 Dec 2026",
+      "title": "TechBag, Bank of India’s transfers with no return announced by 29 Dec 2026",
       "url": "https://www.thetechbag.com/blog/bank-of-india-online-transfers-stopped-cyber-attempt"
     },
     {
@@ -483,6 +489,11 @@
     {
       "title": "Reserve Bank of India, refund rules for payments banks from 1 Jan 2027",
       "url": "https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=13545&Mode=0"
+    },
+    {
+      "title": "TechBag, State Bank of India’s outage and the bank’s explanation",
+      "url": "https://www.thetechbag.com/blog/sbi-yono-digital-banking-outage-back-3am",
+      "date": "29 Dec 2026"
     }
   ]
 }
