@@ -423,7 +423,7 @@ def checklist(c: dict) -> str:
             label = words[st]
             if key == "entry" and st == "no" and s.get("attack_reported"):
                 label = "No confirmed entry point"
-            if key == "contained" and st == "reported" and c["slug"] in ("mynaportal", "korea-customs-breach"):
+            if key == "contained" and st == "reported" and c["slug"] in ("mynaportal", "korea-customs-breach", "france-cadastre-breach"):
                 label = "Agency reports containment"  # a government body runs this service
             if st == "possible" or (key == "entry" and st == "reported"):
                 st = "unknown"

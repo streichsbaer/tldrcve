@@ -1,0 +1,262 @@
+{
+  "slug": "france-cadastre-breach",
+  "kind": "incident",
+  "name": "French cadastre",
+  "product": "French land registry",
+  "orgs": [
+    {
+      "name": "Direction générale des Finances publiques (DGFiP)",
+      "url": "https://www.impots.gouv.fr/"
+    }
+  ],
+  "aliases": [
+    "cadastre",
+    "cadastre.gouv.fr",
+    "france",
+    "french tax office",
+    "dgfip",
+    "bercy",
+    "impots",
+    "impots.gouv.fr",
+    "land registry",
+    "property registry",
+    "property owners",
+    "france property registry",
+    "propriétaires",
+    "vol de données",
+    "plan cadastral"
+  ],
+  "cves": [],
+  "disclosed": "2026-12-28",
+  "updated": "2026-12-30",
+  "recheck": "2027-01-04",
+  "verdict": "if",
+  "changes": [
+    {
+      "date": "2026-12-30",
+      "text": "Published."
+    }
+  ],
+  "tile_line": "Data about property in France and its owners was stolen.",
+  "tldr": "Someone stole data about property in France and its owners from the government’s cadastre.gouv.fr website. You can be affected even if you never had an account there. A message that mentions your property may be a scam, so check it before you act.",
+  "summary": "France’s tax office, the DGFiP, runs the site, which holds records of land and buildings. The government hasn’t said how many people are affected. A seller claims 81 million owner records and 524,902 user accounts. The site FrenchBreaches says a technical document points to about 35 million ID numbers of private owners. The government hasn’t confirmed any of these numbers, and one owner can appear in several records. Tax accounts on impots.gouv.fr aren’t affected, the DGFiP says.",
+  "status": {
+    "exploit": "none",
+    "attacks": "seen",
+    "kev": null,
+    "scare": 2.8
+  },
+  "status_cite": {
+    "exploit": [
+      1
+    ],
+    "attacks": [
+      1,
+      2
+    ],
+    "kev": [
+      8
+    ]
+  },
+  "incident": {
+    "checks": {
+      "confirmed": {
+        "state": "yes",
+        "cite": [
+          1,
+          2
+        ]
+      },
+      "taken": {
+        "state": "yes",
+        "cite": [
+          1,
+          2,
+          3
+        ]
+      },
+      "reach": {
+        "state": "yes",
+        "cite": [
+          3,
+          4
+        ]
+      },
+      "entry": {
+        "state": "no",
+        "cite": [
+          1,
+          2
+        ]
+      },
+      "contained": {
+        "state": "reported",
+        "cite": [
+          1,
+          2
+        ]
+      }
+    }
+  },
+  "root_cause": {
+    "tags": [
+      "unknown"
+    ],
+    "text": "The DGFiP hasn’t said how the intruder got in. On 10 Dec 2026, two weeks earlier, France’s privacy regulator CNIL had publicly ordered the tax office to secure its files, after two other data thefts in summer 2026. One of those hit a separate land registry server for professionals. Together they affected about 700,000 people and businesses and about 200,000 entries in the land registry files, Le Figaro and AFP report. We found nothing that says the thefts are connected.",
+    "cite": [
+      1,
+      3,
+      5
+    ]
+  },
+  "timeline": [
+    {
+      "date": "2026-12-23",
+      "who": "record",
+      "text": "The intruder got in overnight, between 23 and 24 Dec. The DGFiP’s IT team noticed.",
+      "cite": [
+        1,
+        2
+      ]
+    },
+    {
+      "date": "2026-12-24",
+      "who": "record",
+      "text": "The DGFiP says it stopped the theft and took the site offline early in the afternoon.",
+      "cite": [
+        1,
+        2
+      ]
+    },
+    {
+      "date": "2026-12-28",
+      "who": "record",
+      "text": "The government announced the theft. It said it would file a complaint and was working with ANSSI, France’s cyber agency.",
+      "cite": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "date": "2026-12-29",
+      "who": "press",
+      "text": "A seller offered two databases on a forum. FrenchBreaches looked at samples. Their dates fit the ministry’s timeline, but it couldn’t confirm that they’re real. AFP asked the ministry about its findings and got no answer that day.",
+      "cite": [
+        4,
+        5,
+        6
+      ]
+    }
+  ],
+  "affected": [
+    {
+      "label": "The site held data about you",
+      "text": "The government’s questions and answers, quoted by Le Figaro and AFP, name two sets of data. One is the site’s user accounts. The other is its records of land, buildings and their owners. So if you own property in France or had an account, assume it can include you. There’s no way to look yourself up yet. The DGFiP says it will tell the people affected, but gives no date.",
+      "cite": [
+        1,
+        3
+      ]
+    }
+  ],
+  "do": [
+    {
+      "label": "Don’t trust a message because it knows your property",
+      "text": "The ministry warns of fake emails and calls that use the stolen details to sound real. Don’t click links, and don’t give out passwords, codes or bank details. If a message says it’s from the tax office, type impots.gouv.fr yourself or call your tax office on a number you already have.",
+      "cite": [
+        3,
+        4,
+        7
+      ]
+    },
+    {
+      "label": "Had an account? Change that password elsewhere",
+      "text": "If you used your cadastre.gouv.fr password anywhere else, change it there now. Start with your email account. The government hasn’t said whether passwords were taken. The seller claims to have them in scrambled (hashed) form.",
+      "cite": [
+        5,
+        6,
+        7
+      ]
+    },
+    {
+      "label": "Your tax account isn’t affected, the DGFiP says",
+      "text": "It says neither access to impots.gouv.fr accounts nor what’s in them was touched. Don’t be surprised if most of impots.gouv.fr is closed from 31 Dec 2026, 17:00, to 4 Jan 2027, 7:30 French time. That was announced as planned maintenance, and the online services are due to keep working.",
+      "cite": [
+        1,
+        2,
+        9
+      ]
+    },
+    {
+      "label": "Got a suspicious text?",
+      "text": "In France, you can forward it to 33700 for free.",
+      "cite": [
+        7
+      ]
+    },
+    {
+      "label": "Need a cadastral map while the site is offline?",
+      "text": "Use cadastre.data.gouv.fr, another public site that shows land and buildings without the owners. You can also ask your town hall or the local land tax office (centre des impôts fonciers).",
+      "cite": [
+        7
+      ]
+    },
+    {
+      "label": "What we don’t know",
+      "text": "Which details were taken, about how many people, and by whom. The seller’s list includes names, birth dates and spouses’ names for owners, and email and postal addresses for account holders. Treat that as a claim. If the DGFiP confirms the size or that passwords were taken, we’d raise our rating.",
+      "cite": [
+        3,
+        5,
+        6
+      ]
+    }
+  ],
+  "versions_skip": "The data was on the French tax office’s own website. Property owners have no software to patch.",
+  "sources": [
+    {
+      "title": "DGFiP, notice about the intrusion (in French)",
+      "url": "https://www.impots.gouv.fr/actualite/acces-illegitimes-au-service-de-consultation-du-plan-cadastral",
+      "date": "29 Dec 2026"
+    },
+    {
+      "title": "French government, press release no. 1350 (in French)",
+      "url": "https://presse.economie.gouv.fr/download?n=1350%20-%20CP%20-%20Acc%C3%A8s%20ill%C3%A9gitimes%20au%20service%20de%20consultation%20du%20plan%20cadastral%20de%20la%20Direction%20g%C3%A9n%C3%A9rale%20des%20Finances%20publiques-pdf&id=190185",
+      "date": "28 Dec 2026"
+    },
+    {
+      "title": "Le Figaro with AFP, quotes the government’s questions and answers (in French)",
+      "url": "https://www.lefigaro.fr/secteur/high-tech/bercy-annonce-un-vol-de-donnees-apres-une-intrusion-sur-le-site-de-consultation-du-cadastre-20261228",
+      "date": "28 Dec 2026"
+    },
+    {
+      "title": "The Straits Times with AFP, the claimed numbers and the ministry’s warning",
+      "url": "https://www.straitstimes.com/world/europe/data-of-millions-of-france-property-owners-stolen-in-cyberattack-monitor",
+      "date": "30 Dec 2026"
+    },
+    {
+      "title": "DPO Partage, the seller’s claims, the samples and the regulator’s order (in French)",
+      "url": "https://www.dpo-partage.fr/vol-de-donnees-cadastre-gouv-fr-dgfip-confirme-que-faire/",
+      "date": "29 Dec 2026"
+    },
+    {
+      "title": "DarknetSearch, what the seller claims and why rows aren’t people",
+      "url": "https://darknetsearch.com/knowledge/news/en/french-cadastre-data-breach",
+      "date": "29 Dec 2026"
+    },
+    {
+      "title": "Selectra, advice and other ways to see the map (in French)",
+      "url": "https://selectra.info/telecom/actualites/marche/cadastre-cyberattaque-2026-donnees-proprietaires",
+      "date": "28 Dec 2026"
+    },
+    {
+      "title": "CISA, known exploited vulnerabilities catalog",
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+      "date": "29 Dec 2026"
+    },
+    {
+      "title": "DGFiP, planned maintenance over New Year (in French)",
+      "url": "https://www.impots.gouv.fr/actualite/indisponibilite-des-portails-de-la-dgfip-et-du-site-impotsgouvfr-du-31-decembre-2026-au-4",
+      "date": "28 Dec 2026"
+    }
+  ]
+}
