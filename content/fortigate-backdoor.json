@@ -1,0 +1,281 @@
+{
+  "slug": "fortigate-backdoor",
+  "kind": "incident",
+  "name": "FortiGate backdoor",
+  "product": "Fortinet FortiGate",
+  "orgs": [
+    {
+      "name": "Fortinet",
+      "url": "https://www.fortinet.com/"
+    },
+    {
+      "name": "SOCRadar, the security firm that found the server",
+      "url": "https://socradar.io/"
+    }
+  ],
+  "aliases": [
+    "fortigate",
+    "fortinet",
+    "fortios",
+    "forticloud-sync",
+    "automatically syncing",
+    "automation stitch",
+    "contracon",
+    "the gentlemen",
+    "krybit",
+    "mora_001",
+    "superblack",
+    "socradar",
+    "firewall",
+    "ransomware",
+    "rogue admin"
+  ],
+  "cves": [],
+  "disclosed": "2026-12-10",
+  "updated": "2026-12-30",
+  "recheck": "2027-01-06",
+  "verdict": "if",
+  "changes": [
+    {
+      "date": "2026-12-30",
+      "text": "Published."
+    }
+  ],
+  "tile_line": "A deleted attacker account can return the next day.",
+  "tldr": "Attackers hid a daily job on some FortiGate firewalls that brings their administrator account back after you delete it. A ransomware server held admin sessions for 238 firewalls. If you run one, check its administrators, automation jobs and logs.",
+  "summary": "SOCRadar found the server, which someone working with a ransomware group had left open to anyone in early October 2026. The findings came out on 10 Dec. The trick is older. Forescout described the same account name and daily job in March 2025. We couldn’t open SOCRadar’s own report, so its findings here come from articles that quote it.",
+  "status": {
+    "exploit": "none",
+    "attacks": "seen",
+    "kev": null,
+    "scare": 2.9
+  },
+  "status_cite": {
+    "exploit": [
+      2,
+      3
+    ],
+    "attacks": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "kev": [
+      7
+    ]
+  },
+  "incident": {
+    "checks": {
+      "confirmed": {
+        "state": "yes",
+        "cite": [
+          2,
+          3,
+          4
+        ]
+      },
+      "taken": {
+        "state": "yes",
+        "cite": [
+          2,
+          3
+        ]
+      },
+      "reach": {
+        "state": "yes",
+        "cite": [
+          2,
+          3,
+          4
+        ]
+      },
+      "entry": {
+        "state": "no",
+        "cite": [
+          2,
+          3
+        ]
+      },
+      "contained": {
+        "state": "unknown",
+        "cite": [
+          2,
+          3
+        ]
+      }
+    }
+  },
+  "root_cause": {
+    "tags": [
+      "unknown"
+    ],
+    "text": "The attackers had working administrator logins, but nobody has shown how they got them. SOCRadar found nothing on the server that explains how they got into the firewalls. In the 2025 attacks Forescout described, the way in was two FortiOS flaws, CVE-2024-55591 and CVE-2025-24472. Nothing on this server shows they were used here.",
+    "cite": [
+      1,
+      2,
+      3
+    ]
+  },
+  "timeline": [
+    {
+      "date": "2025-03-13",
+      "who": "record",
+      "text": "Forescout described attackers who set up a daily job on FortiGates to recreate an administrator called `forticloud-sync`. It tracked them as Mora_001.",
+      "cite": [
+        1
+      ]
+    },
+    {
+      "date": "2026-10-03",
+      "who": "press",
+      "text": "SOCRadar found the ransomware server open to anyone between 3 and 7 Oct. It held admin sessions for 238 firewalls in 27 countries, 87% of them in Asia, and 60 complete firewall configurations.",
+      "cite": [
+        2,
+        3
+      ]
+    },
+    {
+      "date": "2026-12-10",
+      "who": "press",
+      "text": "SOCRadar published its findings and had told Fortinet beforehand. It confirmed nine break-ins. In six, the attackers got past the firewall into the network.",
+      "cite": [
+        2,
+        3
+      ]
+    },
+    {
+      "date": "2026-12-14",
+      "who": "press",
+      "text": "Check Point counted nine compromised organisations and said encryption was prepared on 14 VMware servers.",
+      "cite": [
+        4
+      ]
+    },
+    {
+      "date": "2026-12-29",
+      "who": "press",
+      "text": "Strongthium wrote that those 14 servers were all at one textile manufacturer, and that SOCRadar’s report is unclear about them. In one place the encryption had been started, in another it was only set up. A ransom message was set for 29 servers there, including the 14.",
+      "cite": [
+        3
+      ]
+    }
+  ],
+  "affected": [
+    {
+      "label": "You run a FortiGate firewall",
+      "text": "The reports name no safe model or version. Being up to date doesn’t rule it out, because an update doesn’t remove an account or job that’s already there. The server belonged to one attacker, so a firewall that wasn’t among the 238 could still have the same job.",
+      "cite": [
+        2,
+        3
+      ]
+    },
+    {
+      "label": "It shows a sign of these attackers",
+      "text": "One sign is enough. The first is an administrator or automatic job that nobody can explain. Fortinet calls these jobs stitches. Run the commands below, or look under Security Fabric > Automation in the web interface. We added the third command, because the script that recreates the account is stored there. Known names are the administrator `forticloud-sync`, the stitch `Automatically Syncing`, and `Forticloud-Sync` as a trigger or an action. One firewall also had stitches called `exfil-config` and `add-admin-user`. Earlier campaigns used administrators such as `forticloud-tech`, `fortinet-support` and `adnimistrator`. Names are easy to change, so every administrator and job should have an owner you can name. The second sign is in the logs. Go back as far as they reach, because the break-ins happened before or during early October 2026. Look for administrator logins and `System configuration backed up` entries from an account or address you don’t know. Also look for connections to 185.103.164[.]75, 65.108.233[.]211 on port 8443 and 109.104.134[.]209. The first address may have changed hands after 20 Nov, so a later connection to it means less. No sign doesn’t prove that the firewall is clean.",
+      "cmd": "show system admin\nshow system automation-stitch\nshow system automation-action\nshow system automation-trigger",
+      "cite": [
+        1,
+        2,
+        3,
+        5,
+        6
+      ]
+    }
+  ],
+  "do": [
+    {
+      "label": "Found a sign? Don’t just delete it",
+      "text": "Save a copy of the configuration and logs as evidence. Then block access to the firewall’s admin pages from outside, if you can on a router or other device in front of it. The usual job runs every day at 15:30. Another version runs an hour after any administrator changes the configuration. It brings back two administrator accounts and reopens admin access from the internet. So if you block access on the firewall itself, that change can set off the job. Check again after an hour that access is still off. Blocking it in front of the firewall and checking again are our advice.",
+      "cite": [
+        3
+      ]
+    },
+    {
+      "label": "Rebuild the firewall and update it",
+      "text": "SOCRadar advises a rebuild if you find `forticloud-sync` or `Automatically Syncing`. HOL says a firewall is clear once the account and the job are gone. We’d follow the stricter advice, and do the same for any other sign you can’t explain, because the attacker may have changed things you can’t see. Read a saved configuration before you restore it, because it can bring the job back. Then install the latest FortiOS release for your model. In June, Fortinet recommended the latest 7.4, 7.6 or 8.0, which protect stored administrator passwords better. Updating also closes the two flaws used in the 2025 attacks. It doesn’t remove an account or job that’s already there, so do both.",
+      "cite": [
+        1,
+        2,
+        3,
+        5
+      ]
+    },
+    {
+      "label": "Replace every password and key stored on it",
+      "text": "SOCRadar advises changing all administrator, VPN and LDAP passwords and creating new VPN certificates. We’d replace every other secret in the configuration too, such as IPsec keys and the ones for RADIUS and TACACS+ servers. The attacker had a script that decrypts the protected values in a saved configuration. If the firewall is connected to Active Directory, treat that account as compromised too and watch for its use elsewhere. That last part is Fortinet’s advice from an earlier campaign.",
+      "cite": [
+        2,
+        3,
+        5
+      ]
+    },
+    {
+      "label": "Check the network behind it",
+      "text": "Look for new accounts and unexpected logins on your domain controllers, backup systems and VMware servers. The server also held attack material for Veeam backup software (CVE-2024-40711 and CVE-2023-27532), and its records showed attempts against Synology storage (CVE-2024-10441). CISA lists all three as exploited, so make sure those systems are updated. If a forwarding rule on the firewall points to VMware vCenter, remove it. Don’t delete encrypted virtual disks, because much of a large disk may still be recoverable.",
+      "cite": [
+        3,
+        4,
+        5,
+        7
+      ]
+    },
+    {
+      "label": "Nothing found? Still end all sessions and change the passwords",
+      "text": "The hidden job was switched on in only 18 of the 60 stolen configurations, so a break-in can leave no such sign. End all administrator and VPN sessions first, then change the administrator and VPN passwords. Turn off administration from the internet and install the latest FortiOS release. Turn on two-step login for every administrator and VPN user. Fortinet gave this advice in June for an earlier campaign. We’d also change the LDAP password if the firewall uses one, and set an alert for each new administrator and automation job.",
+      "cite": [
+        2,
+        3,
+        5
+      ]
+    },
+    {
+      "label": "What we don’t know",
+      "text": "How the attackers first got in, and how many of the 238 have the hidden job. It was switched on in 18 of the 60 configurations on the server. The total could be much higher. HOL says SOCRadar saw the same trick used against more than 86,000 FortiGates in June, but we couldn’t confirm that number. We don’t know whether the attacks continue. Fortinet hadn’t answered BleepingComputer’s questions when the story came out, and we found no statement from it about this server.",
+      "cite": [
+        2,
+        3
+      ]
+    }
+  ],
+  "related": [
+    "synology-dsm"
+  ],
+  "versions_skip": "No FortiGate update removes an account or job that attackers have already added.",
+  "sources": [
+    {
+      "title": "Forescout, the same account and daily job in 2025",
+      "url": "https://www.forescout.com/blog/new-ransomware-operator-exploits-fortinet-vulnerability-duo/",
+      "date": "13 Mar 2025"
+    },
+    {
+      "title": "HOL, SOCRadar’s findings and its answers to BleepingComputer",
+      "url": "https://hol.org/blog/fortigate-forticloud-sync-backdoor",
+      "date": "11 Dec 2026, updated 30 Dec"
+    },
+    {
+      "title": "Strongthium Labs, SOCRadar’s findings in detail",
+      "url": "https://strongthium.com/notes/238-fortigate-admin-sessions-and-a-backdoor-that",
+      "date": "29 Dec 2026"
+    },
+    {
+      "title": "Check Point Research, weekly report",
+      "url": "https://research.checkpoint.com/2026/14th-december-threat-intelligence-report/",
+      "date": "14 Dec 2026"
+    },
+    {
+      "title": "Fortinet, what to do about compromised FortiGate logins (an earlier campaign)",
+      "url": "https://www.fortinet.com/blog/psirt-blogs/analysis-of-reported-credential-compromise-of-fortigate-devices",
+      "date": "19 Jun 2026"
+    },
+    {
+      "title": "Fortinet, where automation jobs are set up",
+      "url": "https://docs.fortinet.com/document/fortigate/7.6.4/administration-guide/351998/creating-automation-stitches"
+    },
+    {
+      "title": "CISA, known exploited vulnerabilities catalog",
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+      "date": "29 Dec 2026"
+    }
+  ]
+}
