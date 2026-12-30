@@ -1,0 +1,264 @@
+{
+  "slug": "oscar-health-breach",
+  "kind": "incident",
+  "name": "Oscar Health",
+  "product": "Oscar Health",
+  "orgs": [
+    {
+      "name": "Oscar Health, a US health insurer",
+      "url": "https://www.hioscar.com/"
+    }
+  ],
+  "aliases": [
+    "oscar",
+    "oscar health",
+    "hioscar",
+    "oscar management corporation",
+    "health insurance",
+    "member data",
+    "social security number",
+    "diagnosis",
+    "provider portal",
+    "fake claims"
+  ],
+  "cves": [],
+  "disclosed": "2026-12-23",
+  "news": "2026-12-28",
+  "updated": "2026-12-30",
+  "recheck": "2027-01-06",
+  "verdict": "now",
+  "changes": [
+    {
+      "date": "2026-12-30",
+      "text": "Published."
+    }
+  ],
+  "tile_line": "Data of a reported 8.1 million people was stolen.",
+  "tldr": "Intruders took data about a reported 8.1 million people from US health insurer Oscar Health. For some, that includes Social Security numbers and diagnoses. Read your letter, check insurance statements for care you didn’t get and consider a credit freeze.",
+  "summary": "Oscar found three separate incidents between 23 Nov and about 12 Dec 2026 and says the vast majority of affected members were part of only one. Some of the stolen data has already been used to file fake insurance claims. Oscar’s public notice gives no total, but its report to Texas says 8.1 million, according to Breach Tally, a site that tracks these reports.",
+  "status": {
+    "exploit": "none",
+    "attacks": "seen",
+    "kev": null,
+    "scare": 3.3
+  },
+  "status_cite": {
+    "exploit": [
+      1,
+      2
+    ],
+    "attacks": [
+      1,
+      2,
+      3
+    ],
+    "kev": [
+      6
+    ]
+  },
+  "incident": {
+    "checks": {
+      "confirmed": {
+        "state": "yes",
+        "cite": [
+          1,
+          2,
+          3
+        ]
+      },
+      "taken": {
+        "state": "yes",
+        "cite": [
+          1,
+          2,
+          3
+        ]
+      },
+      "reach": {
+        "state": "yes",
+        "cite": [
+          1,
+          2
+        ]
+      },
+      "entry": {
+        "state": "part",
+        "cite": [
+          2,
+          3
+        ]
+      },
+      "contained": {
+        "state": "unknown",
+        "cite": [
+          2,
+          3
+        ]
+      }
+    }
+  },
+  "root_cause": {
+    "tags": [
+      "stolen-login"
+    ],
+    "text": "There were three ways in: an employee’s account, healthcare provider accounts that were registered fraudulently on Oscar’s portal, and stolen logins of real providers, brokers and members. Oscar believes those logins were stolen somewhere else, for example from the devices of the people they belong to. It hasn’t said how someone got into the employee’s account or how the fraudulent accounts got through.",
+    "cite": [
+      2,
+      3
+    ]
+  },
+  "timeline": [
+    {
+      "date": "2026-11-23",
+      "who": "record",
+      "text": "Oscar found that someone had used an employee’s account to copy member data on 22 and 23 Nov. It secured the account.",
+      "cite": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "date": "2026-11-24",
+      "who": "record",
+      "text": "It found fake provider accounts that had looked up members’ insurance details. Some had also filed fake claims with stolen data. Oscar says those claims have been or are being reversed.",
+      "cite": [
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "date": "2026-12-12",
+      "who": "record",
+      "text": "Around this date, Oscar found that stolen logins had been used on its portals and, in some cases, to download member data. It reset the passwords of all affected accounts.",
+      "cite": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "date": "2026-12-23",
+      "who": "record",
+      "text": "Oscar updated its public notice and began mailing letters.",
+      "cite": [
+        2,
+        3
+      ]
+    },
+    {
+      "date": "2026-12-28",
+      "who": "press",
+      "text": "Texas listed Oscar’s report, with 1,584,789 Texans. Breach Tally says the record also gives a total of 8,103,237 people, which the visible list leaves out. ForeThreat looked for that total and didn’t find it.",
+      "cite": [
+        3,
+        7
+      ]
+    }
+  ],
+  "affected": [
+    {
+      "label": "You have or had an Oscar plan",
+      "text": "Oscar is writing to everyone affected, and the letter says which of your data was involved. Names were taken. Depending on the person, so were address, date of birth, Social Security number, diagnoses, lab results, medications, member ID and claims. A lawsuit says Oscar had about 2.7 million members in September, far fewer than the total. Neither Oscar’s notice nor the Texas figures explain the difference. In February, Oscar reported a separate, smaller case, letters sent to the wrong people. If you used to be a member, we’d call and ask: 1-855-399-4603, Monday to Friday, 8 a.m. to 11 p.m. Eastern Time, or 1-855-399-5682 in Spanish.",
+      "cite": [
+        1,
+        2,
+        3,
+        8
+      ]
+    }
+  ],
+  "do": [
+    {
+      "label": "Look for care you didn’t get",
+      "text": "Check your explanations of benefits, the statements that show what your insurance was billed for. Report anything you don’t recognize to Oscar. This matters here because fake claims have already been filed.",
+      "cite": [
+        2,
+        3
+      ]
+    },
+    {
+      "label": "Use the free identity monitoring",
+      "text": "Oscar offers it to everyone affected. How to sign up is in the letter. To avoid fake messages, don’t use links in an unexpected email or text. Call the number above or type the address of Oscar’s notice yourself: hioscar.com/datasecuritynotice.",
+      "cite": [
+        2,
+        3
+      ]
+    },
+    {
+      "label": "Freeze your credit",
+      "text": "We’d do this if your letter lists your Social Security number. A freeze is free and makes it hard for someone else to take out credit in your name. Request one at each of the three credit bureaus, Equifax, Experian and TransUnion. Lift it before you apply for credit yourself. Also plan to get an Identity Protection PIN from the US tax agency at irs.gov/ippin, so nobody else can file a tax return with your number. The IRS says that system is offline until mid-January 2027.",
+      "cite": [
+        2,
+        5,
+        8,
+        9
+      ]
+    },
+    {
+      "label": "Did Oscar reset your password?",
+      "text": "Then your login may have been stolen outside Oscar, possibly from your own device. We’d scan your devices for malware first. Then change that password everywhere else you use it.",
+      "cite": [
+        2,
+        3
+      ]
+    },
+    {
+      "label": "What we don’t know",
+      "text": "Whether the three incidents are connected, how many people each one affected, who did it and whether every way in is closed. We couldn’t open Oscar’s notice ourselves or see its entry in the Texas list, so this page relies on reports that quote them.",
+      "cite": [
+        1,
+        2,
+        3,
+        7
+      ]
+    }
+  ],
+  "versions_skip": "The data was in Oscar’s own systems. Members have no software to patch.",
+  "sources": [
+    {
+      "title": "SecurityWeek, the three incidents and the total",
+      "url": "https://www.securityweek.com/oscar-health-data-breach-impacts-8-1-million-people/",
+      "date": "30 Dec 2026"
+    },
+    {
+      "title": "HOL, Oscar’s notice, the Texas report and the lawsuit",
+      "url": "https://hol.org/blog/oscar-health-data-breach",
+      "date": "30 Dec 2026"
+    },
+    {
+      "title": "ForeThreat, details from Oscar’s notice",
+      "url": "https://forethreat.com/news/oscar-health-three-data-breaches-member-information-dec-2026/",
+      "date": "30 Dec 2026"
+    },
+    {
+      "title": "BreachNews, the Texas filing and the fake claims",
+      "url": "https://breachnews.com/breaches/oscar-health-data-breach-8-1-million-members/",
+      "date": "28 Dec 2026"
+    },
+    {
+      "title": "USA.gov, how to freeze your credit",
+      "url": "https://www.usa.gov/credit-freeze"
+    },
+    {
+      "title": "CISA, known exploited vulnerabilities catalog",
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+      "date": "30 Dec 2026"
+    },
+    {
+      "title": "Breach Tally, the total in Oscar’s report to Texas",
+      "url": "https://breachtally.com/notice/tx-ag/BR-0005676",
+      "date": "28 Dec 2026"
+    },
+    {
+      "title": "Claim, the earlier case and the lawsuit",
+      "url": "https://claimmoney.com/data-breach/oscar-health-2026-december/",
+      "date": "28 Dec 2026"
+    },
+    {
+      "title": "IRS, the Identity Protection PIN",
+      "url": "https://www.irs.gov/identity-theft-fraud-scams/get-an-identity-protection-pin"
+    }
+  ]
+}

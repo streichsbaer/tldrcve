@@ -599,6 +599,15 @@ class EvidenceLabels(unittest.TestCase):
         self.page["kind"] = "vulnerability"
         self.assertIn(("exploit", "No public exploit"), build.feed_entries([self.page], weeks=False)[0]["tags"])
 
+    def test_not_contained_is_a_warning(self):
+        page = json.loads((build.ROOT / "content" / "ai-hulud.json").read_text())
+        self.assertEqual(page["incident"]["checks"]["contained"]["state"], "no")
+        checklist = build.checklist(page)
+        self.assertIn('check--alert"><span class="check__box" aria-hidden="true">!</span>'
+                      '<span class="visually-hidden">Warning: </span><span>Not contained', checklist)
+        page["incident"]["checks"]["contained"]["state"] = "yes"
+        self.assertNotIn("check--alert", build.checklist(page))
+
     def test_exploit_qualifiers_reject_conflicting_status(self):
         for slug, key, changes in (
             ("servicenow-138442", "exploit_search_limited", {"exploit": "public"}),
