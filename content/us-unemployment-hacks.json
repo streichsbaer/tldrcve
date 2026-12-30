@@ -1,0 +1,306 @@
+{
+  "kind": "incident",
+  "cves": [],
+  "updated": "2026-12-30",
+  "verdict": "if",
+  "changes": [
+    {
+      "date": "2026-12-30",
+      "text": "Published."
+    }
+  ],
+  "slug": "us-unemployment-hacks",
+  "name": "US jobless hacks",
+  "product": "US unemployment systems",
+  "orgs": [
+    {
+      "name": "US state labor departments, listed at Unemployment.gov",
+      "url": "https://www.unemployment.gov/"
+    }
+  ],
+  "aliases": [
+    "unemployment",
+    "unemployment insurance",
+    "jobless",
+    "claimant",
+    "kdol",
+    "kansas",
+    "connecticut",
+    "ctdol",
+    "reemployct",
+    "georgia",
+    "myui",
+    "new jersey",
+    "south carolina",
+    "maryland",
+    "beacon",
+    "maine",
+    "reemployme",
+    "mississippi",
+    "texas",
+    "social security administration"
+  ],
+  "disclosed": "2026-12-09",
+  "news": "2026-12-21",
+  "recheck": "2027-01-06",
+  "tile_line": "Five US states say attackers reached personal data.",
+  "tldr": "Attackers got into unemployment systems in several US states in December. In Kansas, data about anyone who filed a claim since July 2018 may have been taken. If your state is listed, freeze your credit, and warn your bank if its details may be exposed.",
+  "summary": "At least 17 states reported attacks or disruptions from 4 Dec 2026, and Kansas says more than 30 were targeted. Kansas says an AI agent, a program that carries out steps by itself, got into its system. Nobody has been named, and it isn’t confirmed that one group is behind all of it.",
+  "status": {
+    "exploit": "none",
+    "attacks": "seen",
+    "kev": null,
+    "scare": 3.2
+  },
+  "status_cite": {
+    "exploit": [
+      1,
+      2
+    ],
+    "attacks": [
+      1,
+      2,
+      3
+    ],
+    "kev": [
+      10
+    ]
+  },
+  "incident": {
+    "checks": {
+      "confirmed": {
+        "state": "yes",
+        "cite": [
+          1,
+          2
+        ]
+      },
+      "taken": {
+        "state": "yes",
+        "cite": [
+          1,
+          5
+        ]
+      },
+      "reach": {
+        "state": "yes",
+        "cite": [
+          1,
+          2
+        ]
+      },
+      "entry": {
+        "state": "part",
+        "cite": [
+          4,
+          5
+        ]
+      },
+      "contained": {
+        "state": "unknown",
+        "cite": [
+          1,
+          3,
+          6
+        ]
+      }
+    }
+  },
+  "root_cause": {
+    "tags": [
+      "stolen-login",
+      "zero-day"
+    ],
+    "text": "It differs by state. Connecticut says the attackers used stolen names and passwords to get into people’s accounts. In South Carolina, they used a previously unknown flaw in a tax system for employers. A supplier fixed it, but on 9 Dec the state closed that system again because of a flaw that attackers were using in another state. Kansas hasn’t said how its attacker got in.",
+    "cite": [
+      1,
+      4,
+      5
+    ]
+  },
+  "timeline": [
+    {
+      "date": "2026-12-04",
+      "who": "record",
+      "text": "The attacks began. Over the next days, several states shut their unemployment websites as a precaution.",
+      "cite": [
+        5,
+        7
+      ]
+    },
+    {
+      "date": "2026-12-07",
+      "who": "record",
+      "text": "Kansas noticed suspicious activity. It closed the system to the public a day later and at first said it saw no sign that personal data was affected.",
+      "cite": [
+        1,
+        8
+      ]
+    },
+    {
+      "date": "2026-12-11",
+      "who": "record",
+      "text": "The US Department of Labor said a criminal investigation was under way.",
+      "cite": [
+        7
+      ]
+    },
+    {
+      "date": "2026-12-16",
+      "who": "record",
+      "text": "Connecticut said personal and banking data of 66,399 people was exposed. Most of them have no open claim.",
+      "cite": [
+        2
+      ]
+    },
+    {
+      "date": "2026-12-21",
+      "who": "record",
+      "text": "Kansas confirmed that an AI agent had taken personal data.",
+      "cite": [
+        1,
+        8
+      ]
+    }
+  ],
+  "affected": [
+    {
+      "label": "One of these states has data about you",
+      "text": "Kansas: anyone who filed from 1 July 2018 to 9 Dec 2026 may be affected. That can include Social Security numbers and bank details. Connecticut: 66,399 current and past claimants. It hasn’t said whether Social Security numbers are among the data. Georgia: some claimants, no number given. New Jersey: 112 people, no bank details. South Carolina: about 2,400 workers, with wages and the last four digits of their Social Security numbers. Mississippi and Texas hadn’t confirmed any exposed data in the reports we read, but that can change.",
+      "cite": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ]
+    }
+  ],
+  "do": [
+    {
+      "label": "Freeze your credit",
+      "text": "You don’t have to wait for a letter. A freeze is free and makes it hard for someone else to take out credit in your name. Request one at each of the three credit bureaus, Equifax, Experian and TransUnion. Lift it before you apply for credit yourself.",
+      "cite": [
+        3,
+        4,
+        11,
+        12
+      ]
+    },
+    {
+      "label": "Kansas, Connecticut or Georgia? Warn your bank",
+      "text": "Kansas and Connecticut say bank details may be exposed. Georgia hasn’t said which data is. Tell your bank that the account number may be exposed, and report any payment you don’t recognize. When you can log in again, check that your email address and bank details are still yours. An official in one state told the Associated Press about an unusual number of changes to both. Kansas says it has found no sign of that in its own system.",
+      "cite": [
+        4,
+        9,
+        12
+      ]
+    },
+    {
+      "label": "Change a password you’ve used twice",
+      "text": "If you use your state account’s password anywhere else, change it there now. Start with your email account. Connecticut will also make everyone set a new password for its website once it’s back.",
+      "cite": [
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "label": "Is that letter real?",
+      "text": "Kansas and Connecticut write by mail and offer free credit monitoring. Connecticut’s letters name IdentityIQ and nothing else. It never handles claims by text or social media. Georgia never asks for a password, a PIN or your full Social Security number by phone, text or email. If you’re unsure, type your state’s web address yourself.",
+      "cite": [
+        1,
+        3,
+        4,
+        6
+      ]
+    },
+    {
+      "label": "Need to claim while the website is down?",
+      "text": "In the latest reports we read, the websites of Connecticut, Kansas, Maine, Maryland, Mississippi and Texas were still fully or partly down. Many states take claims or weekly certifications by phone or on a separate page. On 30 Dec, Connecticut still couldn’t take new claims. Unemployment.gov leads you to the right office. New claims can take longer in any state. The Social Security Administration cut its connections to these systems to protect its own data. It says it’s working to restore them for states that weren’t hit or are confirmed secure. Write down the weeks you couldn’t file. Kansas accepts late claims for them.",
+      "cite": [
+        1,
+        3,
+        6,
+        7
+      ]
+    },
+    {
+      "label": "What we don’t know",
+      "text": "How many people are affected in Kansas and Georgia, who is behind the attacks and whether they’re all connected. By 10 Dec, many affected states hadn’t confirmed that AI was involved. We couldn’t open several of the states’ own websites, so parts of this page rely on news reports. Wyoming’s data breach has [its own page](/wyoming-breach/). The state says it detected attacks on its unemployment system and kept it running.",
+      "cite": [
+        1,
+        4,
+        5,
+        6,
+        7
+      ]
+    }
+  ],
+  "related": [
+    "wyoming-breach"
+  ],
+  "versions_skip": "The data was in state systems. People who claimed benefits have no software to patch.",
+  "sources": [
+    {
+      "title": "Salina Post, statement by the Kansas Department of Labor",
+      "url": "https://salinapost.com/posts/9a0ee8ff-e563-4401-bb0b-e4ea5bb85fe6",
+      "date": "21 Dec 2026"
+    },
+    {
+      "title": "WFSB, number of people affected in Connecticut",
+      "url": "https://www.wfsb.com/2026/12/14/connecticut-shuts-down-unemployment-system-after-suspicious-activity-some-claimant-data-may-be-exposed/",
+      "date": "16 Dec 2026"
+    },
+    {
+      "title": "BellCrier, exposed data and open websites by state",
+      "url": "https://bellcrier.com/news/unemployment-systems-cyberattack/",
+      "date": "24 Dec 2026"
+    },
+    {
+      "title": "Claim, how the Connecticut attack began and what its letters say",
+      "url": "https://claimmoney.com/data-breach/connecticut-department-of-labor-2026/",
+      "date": "28 Dec 2026"
+    },
+    {
+      "title": "Quartz, South Carolina, New Jersey and how the attacks began",
+      "url": "https://qz.com/cyberattacks-hitting-state-governments",
+      "date": "Dec 2026"
+    },
+    {
+      "title": "A Digital Boom, what works in each state",
+      "url": "https://adigitalboom.com/news/unemployment-websites-down/",
+      "date": "30 Dec 2026"
+    },
+    {
+      "title": "StateScoop, at least 17 states and the federal investigation",
+      "url": "https://statescoop.com/two-more-states-report-unemployment-system-cyberattacks-as-others-ramp-up-defenses-amid-barrage/",
+      "date": "15 Dec 2026"
+    },
+    {
+      "title": "KSN via Yahoo, what Kansas said at first and on 21 Dec",
+      "url": "https://www.yahoo.com/news/us/articles/kansas-unemployment-filers-had-personal-194507783.html",
+      "date": "21 Dec 2026"
+    },
+    {
+      "title": "Associated Press via SecurityWeek, changed bank details and emails",
+      "url": "https://www.securityweek.com/ai-attacks-hit-at-least-17-states-unemployment-systems-and-7-take-portals-offline-ap-source-says/",
+      "date": "10 Dec 2026"
+    },
+    {
+      "title": "CISA, known exploited vulnerabilities catalog",
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+      "date": "30 Dec 2026"
+    },
+    {
+      "title": "USA.gov, how to freeze your credit",
+      "url": "https://www.usa.gov/credit-freeze"
+    },
+    {
+      "title": "KSAL, advice from Kansas and no sign of changed claims",
+      "url": "https://www.ksal.com/cyber-attack-disaster-declaration/",
+      "date": "22 Dec 2026"
+    }
+  ]
+}
