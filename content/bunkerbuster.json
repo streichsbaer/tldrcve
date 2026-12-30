@@ -1,0 +1,226 @@
+{
+  "slug": "bunkerbuster",
+  "name": "BunkerBuster",
+  "product": "Linux kernel",
+  "aliases": [
+    "bunkerbuster",
+    "bunker buster",
+    "linux",
+    "linux kernel",
+    "ipv6",
+    "firewall bypass",
+    "netfilter",
+    "conntrack",
+    "nf_conntrack_reasm",
+    "nftables",
+    "ip6tables",
+    "ufw",
+    "firewalld",
+    "ipv6 fragments",
+    "cve-2026-139281"
+  ],
+  "cves": [
+    "CVE-2026-157642"
+  ],
+  "disclosed": "2026-11-01",
+  "news": "2026-12-28",
+  "updated": "2026-12-30",
+  "recheck": "2026-12-31",
+  "verdict": "if",
+  "changes": [
+    {
+      "date": "2026-12-30",
+      "text": "Published."
+    }
+  ],
+  "tile_line": "IPv6 traffic can get past the server’s own firewall.",
+  "tldr": "A Linux flaw lets attackers reach services over IPv6 that the server’s own firewall blocks. The service’s login still applies, and no attacks are known. Until your kernel has the fix, also block private ports in front of the server.",
+  "summary": "IPv6 traffic can arrive in pieces, called fragments. When Linux put certain ones back together, it could note the wrong place for the port number. The firewall then checked one port while the connection went to another. Ikotas Labs, which found the flaw and posted a first patch on 1 Nov 2026, reached a blocked SSH port on Ubuntu 24.04 over the public internet, then logged in with a valid password. It also worked on Arch Linux.",
+  "status": {
+    "exploit": "demonstrated",
+    "attacks": "none",
+    "kev": null,
+    "no_login": true,
+    "scare": 2.3
+  },
+  "status_cite": {
+    "exploit": [
+      1,
+      12
+    ],
+    "attacks": [
+      12
+    ],
+    "kev": [
+      15
+    ],
+    "no_login": [
+      1,
+      12
+    ]
+  },
+  "affected": [
+    {
+      "label": "Your kernel doesn’t have the fix",
+      "text": "Linux 3.13 and later is affected, and so are 3.10.23 and 3.12.4 onward in those two older branches. The flaw came in with a 2013 change. The fix is in 6.6.166, 6.12.123, 6.18.69, 7.3.10 and 7.4. The CVE record lists no fix for older branches such as 5.10, 5.15 and 6.1, so a high number there doesn’t mean you’re safe. Distributions can add the fix without changing to these numbers, so go by your distribution’s status under “What to do”.",
+      "cmd": "uname -r",
+      "cite": [
+        1,
+        2,
+        14,
+        16
+      ]
+    },
+    {
+      "label": "IPv6 traffic from outside can reach the server",
+      "text": "Look for a public IPv6 address, which usually starts with 2 or 3. Addresses that start with fd are private. Without a public address, attackers on the internet can’t reach the server directly over IPv6, but someone on the same network still might. IPv6 fragments also have to get through. A cloud or network firewall in front of the server may already drop them, but check that with your provider rather than assume it.",
+      "cmd": "ip -6 addr show scope global",
+      "cite": [
+        1
+      ]
+    },
+    {
+      "label": "You rely on the server’s own firewall",
+      "text": "This means rules set with tools like `nftables`, `ip6tables`, `ufw` or `firewalld` are what keeps a port private. The flaw is in connection tracking, which these firewalls use to recognise traffic that belongs to existing connections. It also depends on what else your rules allow, and Ikotas Labs doesn’t list which rule sets are safe.",
+      "cite": [
+        1,
+        2
+      ]
+    }
+  ],
+  "do": [
+    {
+      "label": "Update the kernel and reboot",
+      "text": "On 29 Dec 2026, Fedora 44 and Arch Linux already had a fixed kernel (7.3.11). Debian 12 and 13, Ubuntu, Red Hat Enterprise Linux 6 to 10 and Amazon Linux didn’t. Ubuntu is preparing 6.8.0-166.166 for 24.04, 7.0.0-61.61 for 26.04 and 7.3.0-28.28 for 26.10. None of them gives a date. Cloud kernels can get their fix separately. We’ll check again by 31 Dec 2026.",
+      "cite": [
+        2,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ]
+    },
+    {
+      "label": "Until then, block the ports before they reach the server",
+      "text": "Use your cloud provider’s firewall or your network firewall to block IPv6 access to private ports such as SSH, databases and admin pages. Where you can, set those services to listen only on the server itself (`127.0.0.1` for IPv4, `::1` for IPv6) or on a private network, and check that they don’t still listen on a public IPv6 address. Make sure each one needs a strong login, because the flaw doesn’t get past that. This is our advice, based on how the flaw works.",
+      "cite": [
+        1
+      ]
+    },
+    {
+      "label": "If you don’t need IPv6, you can switch it off",
+      "text": "Red Hat suggests setting `net.ipv6.conf.all.disable_ipv6` and `net.ipv6.conf.default.disable_ipv6` to 1. Put both in a file under `/etc/sysctl.d/`, or they’re lost at the next restart. This stops all IPv6 on the server and can break apps and containers that use it. Don’t do it over an IPv6 connection, or you’ll lock yourself out.",
+      "cite": [
+        6
+      ]
+    },
+    {
+      "label": "If you need IPv6, dropping fragments may help",
+      "text": "With nftables, add a chain to an `ip6` or `inet` table with `type filter hook prerouting priority -450;` and give it the rule `exthdr frag exists drop`. In an `ip` table it does nothing for IPv6. Priority -450 runs before Linux puts fragments back together at -400. Rules in the usual input chain run too late. We found no published test of this rule against BunkerBuster, so treat it as an extra layer. It also drops harmless fragments, such as some large DNS replies and some VPN or tunnel traffic.",
+      "cite": [
+        11,
+        12,
+        13
+      ]
+    },
+    {
+      "label": "Fixed the earlier IPv6 bypass? Check again",
+      "text": "CVE-2026-139281, published on 30 Nov 2026, is a separate flaw in the same part of Linux. It’s fixed in 5.10.275, 5.15.226, 6.1.193, 6.6.163, 6.12.119, 6.18.65, 7.3.6 and 7.4. A kernel with that fix can still have BunkerBuster.",
+      "cite": [
+        2,
+        10
+      ]
+    },
+    {
+      "label": "Why it isn’t Patch now",
+      "text": "An attacker needs no login to get past the firewall, but the service behind it still asks for its own. The flaw doesn’t log anyone in or run code by itself. We found no public attack code and no reported attacks, and it isn’t on CISA’s list. Ratings differ. Ubuntu says Medium, while Red Hat and Amazon say Important. Red Hat describes possible crashes, while Ikotas Labs showed a firewall bypass. We’d move it to Patch now if attack code is published or attacks are reported.",
+      "cite": [
+        1,
+        5,
+        6,
+        7,
+        12,
+        15
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "Ikotas Labs, how the bypass works, its SSH test, affected setups and fixed kernels",
+      "url": "https://ikotaslabs.com/en/news/2026-12-28",
+      "date": "28 Dec 2026"
+    },
+    {
+      "title": "CVE record from the Linux kernel team, affected and fixed versions",
+      "url": "https://www.cve.org/CVERecord?id=CVE-2026-157642",
+      "date": "22 Dec 2026"
+    },
+    {
+      "title": "Linux kernel, the fix",
+      "url": "https://github.com/torvalds/linux/commit/e048a66805d89abb1694a6cdb3353a0ec2322792",
+      "date": "7 Dec 2026"
+    },
+    {
+      "title": "Debian, status of each release",
+      "url": "https://security-tracker.debian.org/tracker/CVE-2026-157642"
+    },
+    {
+      "title": "Ubuntu, priority Medium and the kernels being prepared",
+      "url": "https://ubuntu.com/security/CVE-2026-157642",
+      "date": "27 Dec 2026"
+    },
+    {
+      "title": "Red Hat, affected releases and switching off IPv6",
+      "url": "https://access.redhat.com/security/cve/CVE-2026-157642"
+    },
+    {
+      "title": "Amazon Linux, fixes pending",
+      "url": "https://explore.alas.aws.amazon.com/CVE-2026-157642.html",
+      "date": "28 Dec 2026"
+    },
+    {
+      "title": "Fedora 44, current kernel package",
+      "url": "https://mdapi.fedoraproject.org/f44/pkg/kernel"
+    },
+    {
+      "title": "Arch Linux, current kernel package",
+      "url": "https://archlinux.org/packages/core/x86_64/linux/",
+      "date": "25 Dec 2026"
+    },
+    {
+      "title": "CVE record, the separate IPv6 firewall bypass published in November",
+      "url": "https://www.cve.org/CVERecord?id=CVE-2026-139281",
+      "date": "30 Nov 2026"
+    },
+    {
+      "title": "Linux kernel, the order in which IPv6 firewall steps run",
+      "url": "https://github.com/torvalds/linux/blob/master/include/uapi/linux/netfilter_ipv6.h"
+    },
+    {
+      "title": "Threadlinqs, no public exploit code found, and the untested fragment rule",
+      "url": "https://intel.threadlinqs.com/threat/TL-2026-9131",
+      "date": "29 Dec 2026"
+    },
+    {
+      "title": "nftables manual, matching IPv6 fragments",
+      "url": "https://www.netfilter.org/projects/nftables/manpage.html"
+    },
+    {
+      "title": "Linux kernel, the 2013 change that introduced the flaw",
+      "url": "https://github.com/torvalds/linux/commit/6aafeef03b9d9ecf255f3a80ed85ee070260e1ae",
+      "date": "6 Nov 2013"
+    },
+    {
+      "title": "CISA, known exploited vulnerabilities catalog",
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+      "date": "29 Dec 2026"
+    },
+    {
+      "title": "Linux netfilter list, Ikotas Labs’ first public patch for the flaw",
+      "url": "https://patchwork.ozlabs.org/project/netfilter-devel/patch/CAN2NGG5Y_A4ZcH3Wh8A8HeF42zOR=HnUpKYH7zxi7DJeqhwwjQ@mail.gmail.com/",
+      "date": "1 Nov 2026"
+    }
+  ]
+}

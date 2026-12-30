@@ -34,11 +34,11 @@
   "product": "Linux kernel",
   "disclosed": "2026-08-17",
   "news": "2026-11-25",
-  "updated": "2026-12-17",
+  "updated": "2026-12-30",
   "verdict": "if",
   "tile_line": "Root, no login, on NFS servers open to untrusted hosts.",
   "tldr": "A Linux kernel NFS server bug lets anyone who can reach port 2049 get root, no login needed. OpenSec showed it working but keeps its exploit private; no attacks seen. If you serve NFSv4.1 or 4.2 to untrusted hosts, firewall 2049 until you can update.",
-  "summary": "The client shrinks its session's reply cache to the minimum, then pads a request so the server copies 80 bytes into a zero-length buffer, 61 of them past the end of the kernel heap object and 40 chosen by the client; replaying the request returns 3.8 KB of kernel heap memory and the KASLR offset. Jérémy Jean of ANSSI wrote the fix (dated 17 Aug) and Chuck Lever signed it off for the kernel, and OpenSec's automated harness Antara found the bug on its own (reported 22 Sep); the fix reached the main kernel on 26 Oct and the first stable kernels on 6 Nov, and Debian and Red Hat have shipped fixes since, as has Ubuntu for 26.04 and 26.10. Red Hat now lists RHEL 6 as unaffected.",
+  "summary": "The client shrinks its session's reply cache to the minimum, then pads a request so the server copies 80 bytes into a zero-length buffer, 61 of them past the end of the kernel heap object and 40 chosen by the client; replaying the request returns 3.8 KB of kernel heap memory and the KASLR offset. Jérémy Jean of ANSSI wrote the fix (dated 17 Aug) and Chuck Lever signed it off for the kernel, and OpenSec's automated harness Antara found the bug on its own (reported 22 Sep); the fix reached the main kernel on 26 Oct and the first stable kernels on 6 Nov, and Debian and Red Hat have shipped fixes since, as has Ubuntu. Red Hat now lists RHEL 6 as unaffected.",
   "status": {
     "exploit": "demonstrated",
     "attacks": "none",
@@ -111,7 +111,7 @@
   "do": [
     {
       "label": "Update the kernel and reboot",
-      "text": "Fixed so far: Debian 13 in 6.12.117-1, Debian 12 in 6.1.192-3 (and its optional linux-6.12 kernel in 6.12.117-1~deb12u1), RHEL 8 in 4.18.0-553.190.1.el8_10 (26 Nov), RHEL 10.2 in 6.12.0-211.78.1.el10_2 (27 Nov), RHEL 9 in 5.14.0-741.29.1.el9_9 (issued 1 Dec; 2 Dec in Red Hat's CVE data) and RHEL 10.3 in 6.12.0-264.22.1.el10_3 (1 Dec). Red Hat also fixed RHEL 7 Extended Life and its older 8.4, 8.6, 8.8, 9.2, 9.4, 9.6, 9.8 and 10.0 streams. Red Hat still lists affected CoreOS images for OpenShift 4 and 5. Ubuntu fixed the standard kernel on 26.04 in 7.0.0-48.48 and 26.10 in 7.3.0-15.15. Fixes are in progress for 16.04 through 24.04 LTS. On other distros, OpenSec's advice is to install the kernel update that lists CVE-2026-99362.",
+      "text": "Fixed so far: Debian 13 in 6.12.117-1, Debian 12 in 6.1.192-3 (and its optional linux-6.12 kernel in 6.12.117-1~deb12u1), RHEL 8 in 4.18.0-553.190.1.el8_10 (26 Nov), RHEL 10.2 in 6.12.0-211.78.1.el10_2 (27 Nov), RHEL 9 in 5.14.0-741.29.1.el9_9 (issued 1 Dec; 2 Dec in Red Hat's CVE data) and RHEL 10.3 in 6.12.0-264.22.1.el10_3 (1 Dec). Red Hat also fixed RHEL 7 Extended Life and its older 8.4, 8.6, 8.8, 9.2, 9.4, 9.6, 9.8 and 10.0 streams. Red Hat still lists the OpenShift 5 CoreOS 10 image as affected. Ubuntu fixed the standard kernel on 22.04 in 5.15.0-217.227, 24.04 in 6.8.0-163.163, 26.04 in 7.0.0-48.48 and 26.10 in 7.3.0-15.15. It also lists fixes for 16.04, 18.04 and 20.04 through its extended support (ESM). On 29 Dec 2026, the 24.04 kernel was in Ubuntu’s regular updates but not yet in its security updates, so servers that only install security updates may not have it. On other distros, OpenSec's advice is to install the kernel update that lists CVE-2026-99362.",
       "cite": [
         11,
         14,
@@ -164,7 +164,9 @@
       "RHEL 8": "4.18.0-553.190.1.el8_10",
       "RHEL 10.3": "6.12.0-264.22.1.el10_3",
       "RHEL 9": "5.14.0-741.29.1.el9_9",
-      "Ubuntu 26.04": "7.0.0-48.48"
+      "Ubuntu 26.04": "7.0.0-48.48",
+      "Ubuntu 24.04": "6.8.0-163.163",
+      "Ubuntu 22.04": "5.15.0-217.227"
     }
   },
   "sources": [
@@ -244,6 +246,11 @@
   ],
   "changes": [
     {
+      "date": "2026-12-30",
+      "text": "Ubuntu has fixed its standard kernels on 22.04 and 24.04, and older ones through extended support. Red Hat now lists only the OpenShift 5 CoreOS 10 image as affected.",
+      "minor": true
+    },
+    {
       "date": "2026-12-17",
       "text": "Correction. We previously listed RHEL 6 as affected. Red Hat says it lacks the vulnerable code. Ubuntu fixed its standard kernels on 26.04 and 26.10. Earlier LTS releases still have updates in progress."
     },
@@ -260,5 +267,5 @@
       "text": "Published."
     }
   ],
-  "recheck": "2026-12-18"
+  "recheck": "2027-01-05"
 }

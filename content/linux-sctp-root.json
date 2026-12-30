@@ -22,7 +22,7 @@
   "product": "Linux kernel",
   "disclosed": "2026-11-10",
   "news": "2026-11-18",
-  "updated": "2026-12-20",
+  "updated": "2026-12-30",
   "verdict": "if",
   "tile_line": "Local user to root. Fixes for five kernel lines.",
   "tldr": "Researchers took over a Linux host from a container using SCTP, with no known attacks in the wild. Update and reboot if untrusted code can use SCTP. Blocking an unused module can help until then, but it cannot protect kernels with SCTP built in.",
@@ -76,7 +76,7 @@
   "do": [
     {
       "label": "Update the kernel and reboot",
-      "text": "The upstream fixes are in 6.1.194, 6.6.164, 6.12.121, 6.18.67 and 7.3.8. The CVE record lists no fix on 5.10 or 5.15, which kernel.org marks end of life. Debian 12 fixed it in 6.1.194-1 and Debian 13 in 6.12.121-1. For Debian 12’s optional linux-6.12 package, the first fix is 6.12.121-1~deb12u1. Install your distribution's fixed kernel and reboot. On 20 Dec 2026 Ubuntu still listed its standard kernels from 16.04 through 26.10 as vulnerable, with some fixes in progress. Red Hat listed RHEL 6 through 10 as affected.",
+      "text": "The upstream fixes are in 6.1.194, 6.6.164, 6.12.121, 6.18.67 and 7.3.8. The CVE record lists no fix on 5.10 or 5.15, which kernel.org marks end of life. Debian 12 fixed it in 6.1.194-1 and Debian 13 in 6.12.121-1. For Debian 12’s optional linux-6.12 package, the first fix is 6.12.121-1~deb12u1. Install your distribution's fixed kernel and reboot. On 29 Dec 2026 Ubuntu’s page still listed no released fix for its standard kernels from 16.04 through 26.10. It names the coming ones as 5.15.0-219.229 on 22.04, 6.8.0-164.164 or later on 24.04, 7.0.0-60.60 on 26.04 and 7.3.0-27.27 on 26.10. Version 7.3.0-27.27 reached 26.10’s regular updates on 29 Dec 2026. Red Hat still listed RHEL 6 through 10 as affected.",
       "cite": [
         35,
         36,
@@ -289,6 +289,11 @@
   ],
   "changes": [
     {
+      "date": "2026-12-30",
+      "text": "Rechecked. Ubuntu has named the kernels that will carry its fix. Red Hat still lists none.",
+      "minor": true
+    },
+    {
       "date": "2026-12-20",
       "text": "Check for built-in SCTP even if no module is loaded. Blocking the module cannot protect those kernels. Debian 12’s optional linux-6.12 package has a fix from 6.12.121-1~deb12u1.",
       "minor": true
@@ -349,5 +354,5 @@
       "Debian 13": "6.12.121-1"
     }
   },
-  "recheck": "2026-12-27"
+  "recheck": "2027-01-05"
 }

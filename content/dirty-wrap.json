@@ -16,8 +16,8 @@
   "product": "Linux kernel",
   "disclosed": "2026-10-30",
   "news": "2026-12-16",
-  "updated": "2026-12-17",
-  "recheck": "2026-12-18",
+  "updated": "2026-12-30",
+  "recheck": "2027-01-05",
   "verdict": "now",
   "tile_line": "Public code turns a local Linux account into root.",
   "tldr": "An ordinary user can take over a Linux machine through its kernel TLS support. Working attack code is public. If you run untrusted code, including in containers, install a fixed kernel and reboot or restrict that code until you can patch.",
@@ -31,6 +31,11 @@
     "needs": "a way to run code on the machine, even as an ordinary user"
   },
   "changes": [
+    {
+      "date": "2026-12-30",
+      "text": "Red Hat has fixed RHEL 8, 9 and 10. SUSE has fixed some releases. Ubuntu has named the kernels that will carry its fix.",
+      "minor": true
+    },
     {
       "date": "2026-12-17",
       "text": "Published."
@@ -74,7 +79,7 @@
   "do": [
     {
       "label": "Install a fixed kernel and reboot",
-      "text": "Debian 12 fixed this in 6.1.195-1 and Debian 13 in 6.12.122-1. We’d install your distribution’s security update, reboot into the new kernel and check the running release again. Upstream stable fixes start at 6.1.195, 6.6.165, 6.12.122, 6.18.68 and 7.3.9. The mainline fix is in 7.4-rc6.",
+      "text": "Debian 12 fixed this in 6.1.195-1 and Debian 13 in 6.12.122-1. Red Hat fixed RHEL 8 in 4.18.0-553.201.1.el8_10, RHEL 9 in 5.14.0-741.38.1.el9_9, RHEL 10.2 in 6.12.0-211.86.1.el10_2 and RHEL 10.3 in 6.12.0-264.29.1.el10_3. We’d install your distribution’s security update, reboot into the new kernel and check the running release again. Upstream stable fixes start at 6.1.195, 6.6.165, 6.12.122, 6.18.68 and 7.3.9. The mainline fix is in 7.4-rc6.",
       "versions": [
         "linux-kernel"
       ],
@@ -82,6 +87,7 @@
         1,
         2,
         3,
+        5,
         9,
         11,
         17
@@ -99,7 +105,7 @@
     },
     {
       "label": "Ubuntu and Red Hat",
-      "text": "As of 17 Dec 2026, Ubuntu still marks all the standard kernels it lists from 14.04 through 26.10 as needing evaluation. Red Hat lists RHEL 8, 9 and 10 as affected without a fixed kernel. We’d check the advisory for the exact package before assuming a recent update covers this. Red Hat describes damage to read-only files in memory. The researcher went further and demonstrated root access on RHEL 8.10.",
+      "text": "On 29 Dec 2026, Ubuntu’s page still listed no released fix for its standard kernels from 20.04 through 26.10. It names the coming ones as 5.15.0-219.229 on 22.04, 6.8.0-166.166 on 24.04, 7.0.0-60.60 on 26.04 and 7.3.0-27.27 on 26.10. Version 7.3.0-27.27 reached 26.10’s regular updates on 29 Dec 2026. Ubuntu says the 4.x and older kernels on 14.04, 16.04 and 18.04 aren’t affected. 18.04’s 5.4 kernels (`linux-hwe-5.4` and the cloud and Raspberry Pi 5.4 kernels) still need a fix. Red Hat released its fixes on 21 and 22 Dec 2026, including for older RHEL 8, 9 and 10 update streams. Red Hat describes damage to read-only files in memory. The researcher went further and demonstrated root access on RHEL 8.10.",
       "cite": [
         2,
         4,
@@ -108,7 +114,7 @@
     },
     {
       "label": "SUSE and OpenShift",
-      "text": "SUSE lists affected default kernels on SUSE Linux Enterprise Server 15 SP2 through SP6 with long-term service pack support, 15 SP7, 16.0 and 16.1. The researcher reports container exposure on 16.1 on AWS. Red Hat lists affected CoreOS images for OpenShift 4 and 5. We’d check each host running containers.",
+      "text": "SUSE has released fixes for SUSE Linux Enterprise Server 12 SP5, 15 SP5 and 15 SP6 with long-term service pack support. On 29 Dec 2026 it still listed 15 SP4, 15 SP7, 16.0 and 16.1 as in progress, and 15 SP2 and SP3 as affected. The researcher reports container exposure on 16.1 on AWS. Red Hat still lists affected CoreOS images for OpenShift 4 and 5. We’d check each host running containers.",
       "cite": [
         2,
         5,
@@ -179,7 +185,7 @@
       "url": "https://raw.githubusercontent.com/torvalds/linux/master/net/tls/Kconfig"
     },
     {
-      "title": "CISA Known Exploited Vulnerabilities catalog, checked 17 Dec 2026",
+      "title": "CISA Known Exploited Vulnerabilities catalog, checked 29 Dec 2026",
       "url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json"
     },
     {
@@ -256,7 +262,11 @@
   "fixed_in": {
     "linux-kernel": {
       "Debian 12": "6.1.195-1",
-      "Debian 13": "6.12.122-1"
+      "Debian 13": "6.12.122-1",
+      "RHEL 10.3": "6.12.0-264.29.1.el10_3",
+      "RHEL 10.2": "6.12.0-211.86.1.el10_2",
+      "RHEL 9": "5.14.0-741.38.1.el9_9",
+      "RHEL 8": "4.18.0-553.201.1.el8_10"
     }
   }
 }

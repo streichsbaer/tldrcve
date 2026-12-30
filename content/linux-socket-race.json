@@ -22,7 +22,7 @@
   "product": "Linux kernel",
   "disclosed": "2026-10-21",
   "news": "2026-11-23",
-  "updated": "2026-12-17",
+  "updated": "2026-12-30",
   "verdict": "cycle",
   "tile_line": "Scored 9.8; Red Hat: weak-order CPUs only, crash only.",
   "tldr": "A Linux TCP race is scored 9.8, but it only matters on weakly ordered CPUs such as Arm and POWER, and Red Hat says it needs hard timing and can only crash the machine. No exploit, no attacks. Update your kernel as usual.",
@@ -83,7 +83,7 @@
   "do": [
     {
       "label": "Update the kernel as usual",
-      "text": "Debian 13 has the fix in 6.12.118-1 (DSA-6652-1). Ubuntu 26.10 fixed its standard kernel in 7.3.0-15.15. Debian 12 fixed its optional linux-6.12 kernel in 6.12.118-1~deb12u1 (DLA-4961-1). The default Debian 12 kernel, Ubuntu 20.04 to 26.04 and Ubuntu 18.04's 5.4 kernels (`linux-hwe-5.4` and the cloud and Raspberry Pi 5.4 kernels) are still listed as vulnerable, and Red Hat has deferred the fix for RHEL 9 and 10, so take it when your distro ships it. Red Hat, Ubuntu and Debian list no workaround.",
+      "text": "Debian 13 has the fix in 6.12.118-1 (DSA-6652-1). Ubuntu fixed its standard kernels on 24.04 in 6.8.0-163.163, 26.04 in 7.0.0-56.56 and 26.10 in 7.3.0-15.15. On 29 Dec 2026, the 24.04 and 26.04 kernels were in Ubuntu’s regular updates but not yet in its security updates, so servers that only install security updates may not have them. Debian 12 fixed its optional linux-6.12 kernel in 6.12.118-1~deb12u1 (DLA-4961-1). The default Debian 12 kernel, Ubuntu 20.04, 22.04’s standard 5.15 kernel and Ubuntu 18.04's 5.4 kernels (`linux-hwe-5.4` and the cloud and Raspberry Pi 5.4 kernels) are still listed as vulnerable, and Red Hat has deferred the fix for RHEL 9 and 10, so take it when your distro ships it. Red Hat, Ubuntu and Debian list no workaround.",
       "cite": [
         4,
         5,
@@ -109,7 +109,9 @@
   ],
   "fixed_in": {
     "linux-kernel": {
-      "Debian 13": "6.12.118-1"
+      "Debian 13": "6.12.118-1",
+      "Ubuntu 24.04": "6.8.0-163.163",
+      "Ubuntu 26.04": "7.0.0-56.56"
     }
   },
   "sources": [
@@ -168,6 +170,11 @@
   ],
   "changes": [
     {
+      "date": "2026-12-30",
+      "text": "Ubuntu has fixed its standard kernels on 24.04 and 26.04.",
+      "minor": true
+    },
+    {
       "date": "2026-12-17",
       "text": "Ubuntu 26.10 has a fix in its standard kernel. The tracked Ubuntu LTS kernels still need an update. Debian 12 has a fix for its optional 6.12 kernel only."
     },
@@ -184,5 +191,5 @@
       "text": "Published."
     }
   ],
-  "recheck": "2026-12-18"
+  "recheck": "2027-01-05"
 }
