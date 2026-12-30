@@ -576,13 +576,28 @@ class EvidenceLabels(unittest.TestCase):
         self.assertNotIn(("attacks", label), tags)
 
     def test_campaign_exploits_are_scoped_to_incident_feeds(self):
-        self.page["kind"] = "incident"
+        self.page.update(kind="incident", cves=["CVE-2026-1"])
         self.assertIn(("exploit", "No public exploit"), build.feed_entries([self.page], weeks=False)[0]["tags"])
         self.page["status"]["campaign_used_public_exploits"] = True
         tags = build.feed_entries([self.page], weeks=False)[0]["tags"]
         self.assertIn(("exploit", "Campaign used public exploits"), tags)
         self.assertNotIn(("exploit", "No public exploit"), tags)
         self.assertTrue(build.index_row(self.page)["campaign_used_public_exploits"])
+
+    def test_incident_without_a_named_flaw_has_no_exploit_tag(self):
+        self.page.update(kind="incident", cves=["CVE-2026-1"])
+        before = build.feed_entries([self.page], weeks=False)[0]
+        self.assertIn(("exploit", "No public exploit"), before["tags"])
+        self.page["cves"] = []
+        entry = build.feed_entries([self.page], weeks=False)[0]
+        self.assertNotIn("exploit", dict(entry["tags"]))
+        self.assertIn(("attacks", "Attacks seen in the wild"), entry["tags"])
+        self.assertEqual([entry[k] for k in ("id", "date", "text", "html")], [before[k] for k in ("id", "date", "text", "html")])
+        self.page["status"]["exploit"] = "public"
+        self.assertIn(("exploit", "Public exploit code is out"), build.feed_entries([self.page], weeks=False)[0]["tags"])
+        self.page["status"]["exploit"] = "none"
+        self.page["kind"] = "vulnerability"
+        self.assertIn(("exploit", "No public exploit"), build.feed_entries([self.page], weeks=False)[0]["tags"])
 
     def test_exploit_qualifiers_reject_conflicting_status(self):
         for slug, key, changes in (

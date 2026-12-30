@@ -423,7 +423,7 @@ def checklist(c: dict) -> str:
             label = words[st]
             if key == "entry" and st == "no" and s.get("attack_reported"):
                 label = "No confirmed entry point"
-            if key == "contained" and st == "reported" and c["slug"] in ("mynaportal", "korea-customs-breach", "france-cadastre-breach"):
+            if key == "contained" and st == "reported" and c["slug"] in ("mynaportal", "korea-customs-breach", "france-cadastre-breach", "wyoming-breach"):
                 label = "Agency reports containment"  # a government body runs this service
             if st == "possible" or (key == "entry" and st == "reported"):
                 st = "unknown"
@@ -2762,7 +2762,11 @@ def feed_entries(all_c: list, weeks: bool = True) -> list:
             if is_incident(c) and c["slug"] == "anacron" and attack_tag == ATTACK_LABELS["none"][1]:
                 attack_tag = "Backdoor shipped, use on affected systems unconfirmed"
             attack_tag = link_change_label(c) or attack_tag
-            tags += [("exploit", exploit_label(c)[1]), ("attacks", attack_tag)]
+            exploit_tag = exploit_label(c)[1]
+            # "No public exploit" is about one flaw. An incident that names no CVE has none to judge, so leave it out.
+            if not (is_incident(c) and not c["cves"] and exploit_tag == EXPLOIT_LABELS["none"][1]):
+                tags.append(("exploit", exploit_tag))
+            tags.append(("attacks", attack_tag))
         if s.get("kev"):
             tags.append(("kev", kev_label(s["kev"])))
         tags += [("product", c["product"])] + [("cve", x) for x in c["cves"]]
