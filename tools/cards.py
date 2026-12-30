@@ -51,6 +51,7 @@ INCIDENT_TYPES = {
     "dicker-data": "Unauthorised access",
     "entra-device-code-phishing": "Device code phishing",
     "fidelity-uk-breach": "Customer data breach",
+    "fortigate-backdoor": "Hidden firewall admins",
     "france-cadastre-breach": "Government data breach",
     "github-fake-fixes": "Malware in issue replies",
     "google-gemini-code": "Model code theft",
