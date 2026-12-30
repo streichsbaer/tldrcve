@@ -82,7 +82,7 @@
     },
     {
       "label": "Translations are installed",
-      "text": "Desktop systems have them, and so do many servers. On Red Hat and its rebuilds, `su` and `umount` bring their own, so those count. Ubuntu server and cloud images don’t have them unless someone added a language pack. On Debian 13, the attack also needed a language setting other than the basic C one. Most container images don’t either, but Wakefield found them in the official `postgres` and `postgis` Docker images. If the command prints anything, count this as true. If it doesn’t, still update.",
+      "text": "Desktop systems have them, and so do many servers. On Red Hat and its rebuilds, `su` and `umount` bring their own, so those count. Ubuntu server and cloud images don’t have them unless someone added a language pack. On Debian 13, the attack also needed a language setting other than the basic C one. Most container images don’t have translations either, but Wakefield found them in the official `postgres` and `postgis` Docker images. If the command prints anything, count this as true. If it doesn’t, still update.",
       "cmd": "find /usr/share/locale* \\( -name libc.mo -o -name util-linux.mo \\) 2>/dev/null | head -5",
       "cite": [
         1

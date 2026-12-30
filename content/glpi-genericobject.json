@@ -1,0 +1,261 @@
+{
+  "slug": "glpi-genericobject",
+  "name": "GLPI GenericObject",
+  "product": "GLPI GenericObject",
+  "aliases": [
+    "glpi",
+    "genericobject",
+    "generic object",
+    "generic objects",
+    "teclib",
+    "helpdesk",
+    "service desk",
+    "itsm",
+    "it asset management",
+    "glpi plugin",
+    "glpi 10",
+    "cve-2020-15175"
+  ],
+  "cves": [
+    "CVE-2026-52728"
+  ],
+  "ghsa": [
+    "GHSA-6r3j-74pf-v7q5",
+    "GHSA-5wjf-f35v-r98r",
+    "GHSA-q5rg-ghpp-92cp"
+  ],
+  "disclosed": "2026-06-29",
+  "news": "2026-12-29",
+  "updated": "2026-12-30",
+  "recheck": "2027-01-05",
+  "verdict": "now",
+  "changes": [
+    {
+      "date": "2026-12-30",
+      "text": "Published."
+    }
+  ],
+  "tile_line": "Exploited with a second flaw to get in without a login.",
+  "tldr": "Attackers are combining a flaw in GenericObject, a plugin for the helpdesk software GLPI, with a second flaw to run code on servers without a login. If you use it with GLPI 10, install 2.14.16, as June’s 2.14.15 isn’t enough. Then check for a break-in.",
+  "summary": "The plugin lets companies add their own types of items to GLPI’s inventory. Renaming a type could slip code into a file that the server then runs. On its own, that needs an account with permission to change types. CISA says attackers combined it with a second flaw to get in without one, but doesn’t name that flaw. In November, the plugin’s maker published two flaws that need no login and are still in June’s 2.14.15. No link between those two and the attacks has been confirmed.",
+  "status": {
+    "exploit": "none",
+    "exploit_search_limited": true,
+    "attacks": "seen",
+    "kev": {
+      "added": "2026-12-29",
+      "due": "2027-01-01"
+    },
+    "scare": 3.4
+  },
+  "status_cite": {
+    "exploit": [
+      2,
+      3,
+      4,
+      5,
+      9
+    ],
+    "attacks": [
+      1
+    ],
+    "kev": [
+      1
+    ]
+  },
+  "affected": [
+    {
+      "label": "You use GenericObject with GLPI 10",
+      "text": "In GLPI, look under Setup, then Plugins. The command finds the plugin’s version on the server. The three flaws are in the plugin, so GLPI without it isn’t affected by them. GLPI 11 and 12 have their own version of this feature, and the plugin’s version 3 is there to move old data to it. If your GLPI is older than 9.5.2, a separate flaw in GLPI itself is under attack too. See the last step below. Still on GLPI 9.5? Its last plugin version, 2.11.1 from April 2022, also lacks the permission check that 2.14.16 added, in our code comparison. We found no fixed version for GLPI 9.5, so move to a supported GLPI, 11.0.14 or 12.0.3.",
+      "cmd": "sudo find / -path '*/genericobject/setup.php' -exec grep -H 'define.*PLUGIN_GENERICOBJECT_VERSION' {} + 2>/dev/null",
+      "cite": [
+        1,
+        2,
+        5,
+        8,
+        9,
+        17,
+        18
+      ]
+    },
+    {
+      "label": "The version is older than 2.14.16",
+      "text": "The CVE record says CVE-2026-52728 affects 2.12.0 to 2.14.14, while the maker’s advisory lists only 2.14.14. The two later advisories name only 2.14.15 as affected. We compared the code, and the permission check that 2.14.16 added is also missing in 2.12.0, so treat everything before 2.14.16 as open.",
+      "cite": [
+        2,
+        3,
+        4,
+        5,
+        7,
+        16
+      ]
+    }
+  ],
+  "do": [
+    {
+      "label": "Install 2.14.16",
+      "text": "It’s been out since 28 Sep 2026 and fixes all three flaws. The first flaw’s advisory and CVE record still name 2.14.15 as the fix, so a scanner may tell you that you’re safe when you aren’t. It may also miss versions older than 2.14.14. Afterwards, check the version again with the command above.",
+      "versions": [
+        "glpi-genericobject"
+      ],
+      "cite": [
+        2,
+        3,
+        4,
+        5,
+        6
+      ]
+    },
+    {
+      "label": "Can’t update right now?",
+      "text": "We’d block the plugin’s folder on the web server, `/plugins/genericobject/` or `/marketplace/genericobject/`, or take GLPI off the internet. This is our advice, not the maker’s. We haven’t confirmed that blocking the folder stops every attack, or that switching the plugin off in GLPI is enough.",
+      "cite": [
+        3,
+        7
+      ]
+    },
+    {
+      "label": "Does Teclib host your GLPI?",
+      "text": "In June, IT-Connect reported that the fixes were already installed on GLPI Network Cloud, the maker’s hosting service. We found no word on whether 2.14.16 is installed there, so ask support.",
+      "cite": [
+        15
+      ]
+    },
+    {
+      "label": "Check for a break-in",
+      "text": "Updating doesn’t remove an attacker who’s already in. IT-Connect says to look for PHP files added recently to the plugin’s folder. The plugin also writes and overwrites its own files in GLPI’s data folder, usually `files/_plugins/genericobject/`, so we’d look for new and changed files there too. Check for object types with strange names, and for administrators you don’t know. If you find something, keep a copy of the server and its logs before you clean up.",
+      "cite": [
+        1,
+        9,
+        14
+      ]
+    },
+    {
+      "label": "If someone got in",
+      "text": "This is our general advice. Cut the server off from the network first, and treat everything GLPI could reach as exposed. Rebuild it from a clean copy. From a computer you trust, change the database password and any passwords and keys stored in GLPI, such as for email, your company directory and connected tools.",
+      "cite": [
+        1
+      ]
+    },
+    {
+      "label": "Does your web server sign people in to GLPI?",
+      "text": "Then apply GLPI’s workaround for another critical flaw now. CVE-2026-133468 can let attackers skip the login, and GLPI 10 has no fix for it. Go to Setup, Authentication, Others authentication methods. The login field there must not be `PHP_AUTH_USER` or start with `HTTP_`. GLPI 11.0.12 and 12.0.1 fix it.",
+      "cite": [
+        11
+      ]
+    },
+    {
+      "label": "Plan your move away from GLPI 10",
+      "text": "10.0.28 from 30 Sep 2026 was its last public release. Since then, GLPI has published flaws that affect version 10 and are fixed only in newer versions. Move to 11.0.14 or 12.0.3, the newest releases on 30 Dec 2026. TICGAL, a GLPI partner, says paid extended support for GLPI 10 is only for GLPI Network subscribers and must be ordered by 31 Dec 2026.",
+      "cite": [
+        10,
+        11,
+        13,
+        18
+      ]
+    },
+    {
+      "label": "Is your GLPI older than 9.5.2?",
+      "text": "CISA says attackers also use a separate flaw in GLPI itself, CVE-2020-15175 from 2020. It needs no plugin and no login. It can delete the `.htaccess` file that protects GLPI’s `files` folder on Apache servers, so attackers may be able to read logs and take over an administrator’s session. Move to a supported version, 11.0.14 or 12.0.3. If that file is missing, treat it as a warning sign of a break-in.",
+      "cite": [
+        1,
+        9,
+        12,
+        18
+      ]
+    }
+  ],
+  "fixed_in": {
+    "glpi-genericobject": {
+      "2.14": "2.14.16"
+    }
+  },
+  "sources": [
+    {
+      "title": "CISA, known exploited vulnerabilities catalog, attacks and deadline",
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+      "date": "29 Dec 2026"
+    },
+    {
+      "title": "GenericObject advisory for CVE-2026-52728, fixed in 2.14.15",
+      "url": "https://github.com/pluginsGLPI/genericobject/security/advisories/GHSA-6r3j-74pf-v7q5",
+      "date": "24 Jul 2026"
+    },
+    {
+      "title": "GenericObject advisory, code execution without a login, fixed in 2.14.16",
+      "url": "https://github.com/pluginsGLPI/genericobject/security/advisories/GHSA-5wjf-f35v-r98r",
+      "date": "16 Nov 2026"
+    },
+    {
+      "title": "GenericObject advisory, SQL injection without a login, fixed in 2.14.16",
+      "url": "https://github.com/pluginsGLPI/genericobject/security/advisories/GHSA-q5rg-ghpp-92cp",
+      "date": "16 Nov 2026"
+    },
+    {
+      "title": "CVE record, affected versions",
+      "url": "https://www.cve.org/CVERecord?id=CVE-2026-52728",
+      "date": "29 Dec 2026"
+    },
+    {
+      "title": "GenericObject 2.14.16, the release",
+      "url": "https://github.com/pluginsGLPI/genericobject/releases/tag/2.14.16",
+      "date": "28 Sep 2026"
+    },
+    {
+      "title": "GenericObject, what changed between 2.14.15 and 2.14.16",
+      "url": "https://github.com/pluginsGLPI/genericobject/compare/2.14.15...2.14.16",
+      "date": "28 Sep 2026"
+    },
+    {
+      "title": "GenericObject, end of life notice and version 3",
+      "url": "https://github.com/pluginsGLPI/genericobject/blob/main/README.md"
+    },
+    {
+      "title": "IT-Connect, the attacks, both flaws and signs of a break-in",
+      "url": "https://www.it-connect.tech/glpi-cisa-flags-two-exploited-flaws-including-one-patched-in-2020/",
+      "date": "29 Dec 2026"
+    },
+    {
+      "title": "GLPI 10.0.28, the last release for GLPI 10",
+      "url": "https://github.com/glpi-project/glpi/releases/tag/10.0.28",
+      "date": "30 Sep 2026"
+    },
+    {
+      "title": "GLPI advisory, login bypass that affects GLPI 10, CVE-2026-133468",
+      "url": "https://github.com/glpi-project/glpi/security/advisories/GHSA-x3fr-83qm-c3w5",
+      "date": "30 Nov 2026"
+    },
+    {
+      "title": "GLPI advisory for the 2020 flaw, CVE-2020-15175",
+      "url": "https://github.com/glpi-project/glpi/security/advisories/GHSA-rm52-jx9h-rwcp",
+      "date": "7 Oct 2020"
+    },
+    {
+      "title": "TICGAL, a GLPI partner, extended support for GLPI 10",
+      "url": "https://tic.gal/glpi-10-is-dead-long-live-glpi-12/",
+      "date": "30 Sep 2026"
+    },
+    {
+      "title": "GenericObject 2.14.15, code that writes the files",
+      "url": "https://github.com/pluginsGLPI/genericobject/blob/2.14.15/inc/type.class.php"
+    },
+    {
+      "title": "IT-Connect, the June update that fixed CVE-2026-52728",
+      "url": "https://www.it-connect.tech/glpi-plugins-15-flaws-patched-including-a-critical-rce/",
+      "date": "29 Jun 2026"
+    },
+    {
+      "title": "GenericObject 2.12.0, the form without the permission check",
+      "url": "https://github.com/pluginsGLPI/genericobject/blob/2.12.0/front/type.form.php"
+    },
+    {
+      "title": "GenericObject 2.11.1, the last version for GLPI 9.5, the same form",
+      "url": "https://github.com/pluginsGLPI/genericobject/blob/2.11.1/front/type.form.php"
+    },
+    {
+      "title": "GLPI releases, 11.0.14 and 12.0.3",
+      "url": "https://github.com/glpi-project/glpi/releases",
+      "date": "2 Dec 2026"
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "id": "glpi-genericobject",
+  "name": "GLPI GenericObject plugin",
+  "about": "2.14.16 fixes all three flaws we cover in the plugin for GLPI 10. 2.14.15 from June 2026 isn’t enough.",
+  "feed": null,
+  "latest_from": [
+    "https://github.com/pluginsGLPI/genericobject/releases"
+  ],
+  "filter": "glpi",
+  "checked": "2026-12-30",
+  "lines": [
+    {
+      "line": "2.14 for GLPI 10",
+      "key": "2.14",
+      "latest": "2.14.16",
+      "released": "2026-09-28"
+    }
+  ],
+  "older": "Version 3 is there to move old data to GLPI 11. Remove it when that’s done, as its maker advises.",
+  "sources": [
+    {
+      "title": "GenericObject releases",
+      "url": "https://github.com/pluginsGLPI/genericobject/releases"
+    },
+    {
+      "title": "GenericObject security advisories",
+      "url": "https://github.com/pluginsGLPI/genericobject/security/advisories"
+    },
+    {
+      "title": "GenericObject, end of life notice",
+      "url": "https://github.com/pluginsGLPI/genericobject/blob/main/README.md"
+    }
+  ]
+}
