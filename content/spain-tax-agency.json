@@ -1,0 +1,220 @@
+{
+  "kind": "incident",
+  "cves": [],
+  "updated": "2026-12-30",
+  "verdict": "if",
+  "changes": [
+    {
+      "date": "2026-12-30",
+      "text": "Published."
+    }
+  ],
+  "slug": "spain-tax-agency",
+  "name": "Spain tax agency",
+  "product": "Agencia Tributaria",
+  "orgs": [
+    {
+      "name": "Agencia Tributaria (AEAT), Spain’s tax agency",
+      "url": "https://sede.agenciatributaria.gob.es/"
+    }
+  ],
+  "aliases": [
+    "agencia tributaria",
+    "aeat",
+    "hacienda",
+    "spain",
+    "spanish tax agency",
+    "modelo 289",
+    "sede electronica",
+    "colaboradores sociales",
+    "dpd@correo.aeat.es"
+  ],
+  "disclosed": "2026-12-17",
+  "news": "2026-12-29",
+  "recheck": "2027-01-06",
+  "tile_line": "Names, addresses and birth dates of taxpayers exposed.",
+  "tldr": "Intruders looked up names, tax addresses and birth dates of taxpayers at Spain’s tax agency. The agency warns of fake letters that use them. Before you pay or share bank details, check on the agency’s own website that the letter is real.",
+  "summary": "It’s the second case in December. From 4 to 9 Dec 2026, someone looked up names for large numbers of tax IDs (NIF) through a form for another purpose. New unauthorized access was found on 26 Dec, and this time it also showed addresses and birth dates.",
+  "status": {
+    "exploit": "none",
+    "attacks": "seen",
+    "kev": null,
+    "scare": 2.6
+  },
+  "status_cite": {
+    "exploit": [
+      1,
+      2
+    ],
+    "attacks": [
+      1,
+      2
+    ],
+    "kev": [
+      5
+    ]
+  },
+  "incident": {
+    "checks": {
+      "confirmed": {
+        "state": "yes",
+        "cite": [
+          1,
+          2
+        ]
+      },
+      "taken": {
+        "state": "part",
+        "cite": [
+          1,
+          2
+        ]
+      },
+      "reach": {
+        "state": "yes",
+        "cite": [
+          1,
+          2
+        ]
+      },
+      "entry": {
+        "state": "part",
+        "cite": [
+          1,
+          2
+        ]
+      },
+      "contained": {
+        "state": "unknown",
+        "cite": [
+          1,
+          2
+        ]
+      }
+    }
+  },
+  "root_cause": {
+    "tags": [
+      "stolen-login"
+    ],
+    "text": "The intruders signed in with valid digital certificates. In the first case, these belonged to tax advisers and others who may file for their clients (colaboradores sociales). The agency says they may have been stolen. Unnamed sources there told Europa Press that they were, in both cases. A form then filled in the name for any tax ID that was entered. The agency hasn’t named the forms used in the second case.",
+    "cite": [
+      1,
+      2,
+      3
+    ]
+  },
+  "timeline": [
+    {
+      "date": "2026-12-04",
+      "who": "record",
+      "text": "Mass lookups of names began through the help function of tax form 289. They went on until 9 Dec.",
+      "cite": [
+        2
+      ]
+    },
+    {
+      "date": "2026-12-17",
+      "who": "record",
+      "text": "The agency made this public. It had blocked the access and closed the form.",
+      "cite": [
+        2
+      ]
+    },
+    {
+      "date": "2026-12-26",
+      "who": "record",
+      "text": "It found new unauthorized access, this time also to addresses and birth dates. It blocked the forms and stepped up monitoring.",
+      "cite": [
+        1
+      ]
+    },
+    {
+      "date": "2026-12-29",
+      "who": "record",
+      "text": "It made the second case public.",
+      "cite": [
+        1
+      ]
+    },
+    {
+      "date": "2026-12-29",
+      "who": "anonymous",
+      "text": "Sources at the agency told Europa Press that both cases belong together.",
+      "cite": [
+        3
+      ]
+    }
+  ],
+  "affected": [
+    {
+      "label": "You have a Spanish tax ID (NIF)",
+      "text": "You can’t check whether someone looked you up, and the agency hasn’t said how many people are affected. In the first case, even people who had never filed that form could be included. The agency said on 17 Dec that the form gave no access to tax returns, bank accounts or passwords, and that a tax ID and a name aren’t enough to sign in as you. It didn’t repeat that for the second case, where more data was shown.",
+      "cite": [
+        1,
+        2,
+        4
+      ]
+    }
+  ],
+  "do": [
+    {
+      "label": "Check a letter before you pay or reply",
+      "text": "Correct personal details don’t prove that a letter is real. Fakes may ask you to pay a debt, give bank details for a refund or check whether you’re affected. Open the agency’s website the way you usually do. If the letter has a verification code (CSV), enter it there under “cotejo de documentos” and compare the document you see with your letter.",
+      "cite": [
+        1
+      ]
+    },
+    {
+      "label": "Don’t open links in emails or texts about this",
+      "text": "The agency says it never asks for personal data, account numbers or card numbers by email. Don’t give passwords, codes or bank details to anyone who calls or writes about the incident.",
+      "cite": [
+        2
+      ]
+    },
+    {
+      "label": "Questions about your data?",
+      "text": "Write to the agency’s data protection officer at dpd@correo.aeat.es.",
+      "cite": [
+        1,
+        2
+      ]
+    },
+    {
+      "label": "What we don’t know",
+      "text": "How many people are affected, who did it, whether anyone kept the data and which forms were used in the second case.",
+      "cite": [
+        1,
+        4
+      ]
+    }
+  ],
+  "versions_skip": "The data was shown by the tax agency’s own website. Taxpayers have no software to patch.",
+  "sources": [
+    {
+      "title": "Agencia Tributaria, notice on the second case (in Spanish)",
+      "url": "https://sede.agenciatributaria.gob.es/Sede/todas-noticias/2026/diciembre/29/actualizacion-aviso-17-diciembre-sobre-electronica.html",
+      "date": "29 Dec 2026"
+    },
+    {
+      "title": "Agencia Tributaria, notice on the first case (in Spanish)",
+      "url": "https://sede.agenciatributaria.gob.es/Sede/todas-noticias/2026/diciembre/17/consulta-no-autorizada-nombres-apellidos-electronica.html",
+      "date": "17 Dec 2026"
+    },
+    {
+      "title": "Diario de Avisos, both cases belong together (in Spanish)",
+      "url": "https://diariodeavisos.elespanol.com/2026/12/nuevo-ciberataque-agencia-tributaria/",
+      "date": "29 Dec 2026"
+    },
+    {
+      "title": "Infobae, no number of people given (in Spanish)",
+      "url": "https://www.infobae.com/espana/2026/12/29/la-agencia-tributaria-detecta-nuevos-accesos-no-autorizados-a-datos-personales-de-contribuyentes-en-su-sede-electronica/",
+      "date": "29 Dec 2026"
+    },
+    {
+      "title": "CISA, known exploited vulnerabilities catalog",
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+      "date": "30 Dec 2026"
+    }
+  ]
+}

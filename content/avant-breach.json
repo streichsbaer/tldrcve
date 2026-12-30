@@ -1,0 +1,254 @@
+{
+  "kind": "incident",
+  "cves": [],
+  "updated": "2026-12-30",
+  "verdict": "if",
+  "changes": [
+    {
+      "date": "2026-12-30",
+      "text": "Published."
+    }
+  ],
+  "slug": "avant-breach",
+  "name": "Avant breach",
+  "product": "Avant",
+  "orgs": [
+    {
+      "name": "Avant, a US online lender",
+      "url": "https://www.avant.com/"
+    }
+  ],
+  "aliases": [
+    "avant",
+    "avant card",
+    "avant llc",
+    "personal loan",
+    "online lender",
+    "qubole",
+    "transunion",
+    "cyberscout",
+    "n0n",
+    "webbank"
+  ],
+  "disclosed": "2026-12-07",
+  "recheck": "2027-01-06",
+  "tile_line": "Data of 11 million people exposed at a US lender.",
+  "tldr": "An intruder accessed data about nearly 11 million people at the US online lender Avant. For some, that includes Social Security and bank account numbers. If your notice lists them, freeze your credit and call your bank.",
+  "summary": "The intruder used a supplier’s login and may have had access from April to October 2026. Two reports describe a letter from Avant’s lawyers that names the supplier as Qubole and says many other companies appear to be affected. The extortion group N0n claims the attack, but Avant hasn’t confirmed that.",
+  "status": {
+    "exploit": "none",
+    "attacks": "seen",
+    "kev": null,
+    "scare": 3.2
+  },
+  "status_cite": {
+    "exploit": [
+      1
+    ],
+    "attacks": [
+      1,
+      2
+    ],
+    "kev": [
+      6
+    ]
+  },
+  "incident": {
+    "checks": {
+      "confirmed": {
+        "state": "yes",
+        "cite": [
+          1,
+          2
+        ]
+      },
+      "taken": {
+        "state": "part",
+        "cite": [
+          1,
+          2
+        ]
+      },
+      "reach": {
+        "state": "yes",
+        "cite": [
+          2,
+          3
+        ]
+      },
+      "entry": {
+        "state": "part",
+        "cite": [
+          1,
+          3
+        ]
+      },
+      "contained": {
+        "state": "reported",
+        "cite": [
+          1
+        ]
+      }
+    }
+  },
+  "root_cause": {
+    "tags": [
+      "stolen-login",
+      "supply-chain"
+    ],
+    "text": "Someone used the login of a company that works for Avant. Two reports describe a letter to the Iowa attorney general that names the company as Qubole. Avant says it has cut off that access. How the login was stolen isn’t public. In November, the security company Wiz reported that someone had used Qubole’s access to copy data from several of its customers. N0n claimed that attack too. But Wiz saw it in October, and Avant’s dates begin in April, so it isn’t clear that both are the same.",
+    "cite": [
+      1,
+      3,
+      4,
+      7
+    ]
+  },
+  "timeline": [
+    {
+      "date": "2026-04-08",
+      "who": "record",
+      "text": "The earliest day of access that Avant knows of.",
+      "cite": [
+        1
+      ]
+    },
+    {
+      "date": "2026-10-27",
+      "who": "record",
+      "text": "Avant noticed an alert that turned out to be the break-in.",
+      "cite": [
+        1
+      ]
+    },
+    {
+      "date": "2026-11-07",
+      "who": "record",
+      "text": "It established that personal data was involved.",
+      "cite": [
+        1
+      ]
+    },
+    {
+      "date": "2026-12-02",
+      "who": "press",
+      "text": "N0n listed Avant on its website, said Avant had refused to pay and published data it claims to have stolen.",
+      "cite": [
+        2
+      ]
+    },
+    {
+      "date": "2026-12-07",
+      "who": "record",
+      "text": "Avant went public and began sending notices. Its filing in Oregon lists 10,986,148 people.",
+      "cite": [
+        2,
+        3
+      ]
+    }
+  ],
+  "affected": [
+    {
+      "label": "Avant has data about you",
+      "text": "That’s likely if you have or had an account. Avant hasn’t said whether people who only applied for a loan are included, so don’t rule yourself out. Avant contacts affected people by email or letter, and the notice lists what applies to you. It can include your name, date of birth, contact details, Social Security number, ID numbers and bank account number. For a smaller group, Avant card numbers were exposed too. If you’re unsure, call 1-844-601-9587, any day from 8 a.m. to 8 p.m. Eastern Time.",
+      "cite": [
+        1,
+        2,
+        4
+      ]
+    }
+  ],
+  "do": [
+    {
+      "label": "Check that the notice is real",
+      "text": "The real email comes from `avantnotice@notifications.cyberscout.com`, not from avant.com, because TransUnion sends it for Avant. A fake can copy that address, so don’t use its links. Call 1-844-601-9587 instead.",
+      "cite": [
+        1,
+        4
+      ]
+    },
+    {
+      "label": "Social Security number listed? Freeze your credit",
+      "text": "A freeze is free and makes it hard for someone else to take out credit in your name. Request one at each of the three credit bureaus, Equifax, Experian and TransUnion. Lift it before you apply for credit yourself.",
+      "cite": [
+        1,
+        5
+      ]
+    },
+    {
+      "label": "Bank account listed? Call your bank",
+      "text": "Use the number on your card. Ask the bank to watch for unusual withdrawals or give you a new account number. Check your statements for payments you don’t recognize.",
+      "cite": [
+        4
+      ]
+    },
+    {
+      "label": "Use the free credit monitoring",
+      "text": "Avant pays for 24 months with TransUnion. Sign up within 90 days of the date on your notice. You need the code in it. Call 1-844-601-9587 and ask where to enroll.",
+      "cite": [
+        1
+      ]
+    },
+    {
+      "label": "Avant card listed? Use the new one",
+      "text": "Avant has replaced the affected cards and says their security codes weren’t exposed, according to two reports on its letter to Iowa. Stop using the old card and check your last statements for charges you didn’t make.",
+      "cite": [
+        3,
+        4
+      ]
+    },
+    {
+      "label": "Has your company ever used Qubole?",
+      "text": "Check your Amazon cloud account (AWS) for roles that let Qubole in. At many affected companies, the roles apparently weren’t in use any more but still worked. Delete roles you don’t need, and any AWS access keys you once created for Qubole. Wiz saw such keys misused from 8 to 11 Oct 2026, but couldn’t link that to the other attack. Search your logs from 1 Oct 2026 onward, as Wiz advises. We’d go back to April if you can, because of Avant’s dates. If a role was misused, end its active sessions and replace every password and key it could read.",
+      "cite": [
+        7
+      ]
+    },
+    {
+      "label": "What we don’t know",
+      "text": "How many people had their Social Security or bank account number exposed, and whether the data N0n published is real. We also don’t know which other companies were affected through Qubole.",
+      "cite": [
+        2,
+        3,
+        4
+      ]
+    }
+  ],
+  "versions_skip": "The data was in Avant’s own systems. Customers have no software to patch.",
+  "sources": [
+    {
+      "title": "Avant, notice filed with the California attorney general (PDF)",
+      "url": "https://oag.ca.gov/system/files/Avant%20Email%20%28Dynamic%20Notice%20to%20Individuals%29.pdf",
+      "date": "7 Dec 2026"
+    },
+    {
+      "title": "SecurityWeek, number of people, data and the extortion claim",
+      "url": "https://www.securityweek.com/avant-data-breach-impacts-close-to-11-million-people/",
+      "date": "11 Dec 2026"
+    },
+    {
+      "title": "Class Action U, what Avant told each state",
+      "url": "https://classactionu.org/current-data-breaches/avant/",
+      "date": "23 Dec 2026"
+    },
+    {
+      "title": "Xcelcor, the letter to Iowa and how to spot the real email",
+      "url": "https://xcelcor.com/breaches/avant-data-breach",
+      "date": "29 Dec 2026"
+    },
+    {
+      "title": "USA.gov, how to freeze your credit",
+      "url": "https://www.usa.gov/credit-freeze"
+    },
+    {
+      "title": "CISA, known exploited vulnerabilities catalog",
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+      "date": "30 Dec 2026"
+    },
+    {
+      "title": "Wiz, how Qubole’s access was misused and what to check",
+      "url": "https://www.wiz.io/blog/qubole-cross-account-access-abused-in-the-wild",
+      "date": "9 Nov 2026"
+    }
+  ]
+}
