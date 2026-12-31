@@ -16,21 +16,26 @@
   "product": "Linux kernel",
   "disclosed": "2026-10-30",
   "news": "2026-12-16",
-  "updated": "2026-12-30",
-  "recheck": "2027-01-05",
+  "updated": "2026-12-31",
+  "recheck": "2027-01-04",
   "verdict": "now",
-  "tile_line": "Public code turns a local Linux account into root.",
-  "tldr": "An ordinary user can take over a Linux machine through its kernel TLS support. Working attack code is public. If you run untrusted code, including in containers, install a fixed kernel and reboot or restrict that code until you can patch.",
-  "summary": "The bug lets a user change the copy of a read-only file held in memory. The researcher reports gaining full control on six distributions in their default configurations. We found no confirmed attacks in the wild.",
+  "tile_line": "Exploited. Public code turns a local account into root.",
+  "tldr": "An ordinary user can take over a Linux machine through kernel TLS support. CERT Polska reports attacks, and attack code is public. If you run untrusted code, including in containers, install a fixed kernel and reboot or restrict that code until you can.",
+  "summary": "The bug lets a user change the copy of a read-only file held in memory. The researcher reports gaining full control on six distributions in their default configurations. Poland’s national response team, CERT Polska, says attackers are actively using it, but gives no details.",
   "status": {
     "exploit": "public",
-    "attacks": "none",
+    "attacks": "seen",
     "kev": null,
-    "scare": 3.2,
+    "scare": 3.5,
     "no_login": false,
     "needs": "a way to run code on the machine, even as an ordinary user"
   },
   "changes": [
+    {
+      "date": "2026-12-31",
+      "text": "Correction: CERT Polska said on 23 Dec 2026 that attackers are using this flaw, and we still said we had found no confirmed attacks. If your machine runs other people’s code, don’t wait. New: save evidence before you restart if you suspect a break-in.",
+      "minor": true
+    },
     {
       "date": "2026-12-30",
       "text": "Red Hat has fixed RHEL 8, 9 and 10. SUSE has fixed some releases. Ubuntu has named the kernels that will carry its fix.",
@@ -79,7 +84,7 @@
   "do": [
     {
       "label": "Install a fixed kernel and reboot",
-      "text": "Debian 12 fixed this in 6.1.195-1 and Debian 13 in 6.12.122-1. Red Hat fixed RHEL 8 in 4.18.0-553.201.1.el8_10, RHEL 9 in 5.14.0-741.38.1.el9_9, RHEL 10.2 in 6.12.0-211.86.1.el10_2 and RHEL 10.3 in 6.12.0-264.29.1.el10_3. We’d install your distribution’s security update, reboot into the new kernel and check the running release again. Upstream stable fixes start at 6.1.195, 6.6.165, 6.12.122, 6.18.68 and 7.3.9. The mainline fix is in 7.4-rc6.",
+      "text": "If you suspect a break-in, save evidence before you restart, as described below. Debian 12 fixed this in 6.1.195-1 and Debian 13 in 6.12.122-1. Red Hat fixed RHEL 8 in 4.18.0-553.201.1.el8_10, RHEL 9 in 5.14.0-741.38.1.el9_9, RHEL 10.2 in 6.12.0-211.86.1.el10_2 and RHEL 10.3 in 6.12.0-264.29.1.el10_3. We’d install your distribution’s security update, reboot into the new kernel and check the running release again. Upstream stable fixes start at 6.1.195, 6.6.165, 6.12.122, 6.18.68 and 7.3.9. The mainline fix is in 7.4-rc6.",
       "versions": [
         "linux-kernel"
       ],
@@ -105,7 +110,7 @@
     },
     {
       "label": "Ubuntu and Red Hat",
-      "text": "On 29 Dec 2026, Ubuntu’s page still listed no released fix for its standard kernels from 20.04 through 26.10. It names the coming ones as 5.15.0-219.229 on 22.04, 6.8.0-166.166 on 24.04, 7.0.0-60.60 on 26.04 and 7.3.0-27.27 on 26.10. Version 7.3.0-27.27 reached 26.10’s regular updates on 29 Dec 2026. Ubuntu says the 4.x and older kernels on 14.04, 16.04 and 18.04 aren’t affected. 18.04’s 5.4 kernels (`linux-hwe-5.4` and the cloud and Raspberry Pi 5.4 kernels) still need a fix. Red Hat released its fixes on 21 and 22 Dec 2026, including for older RHEL 8, 9 and 10 update streams. Red Hat describes damage to read-only files in memory. The researcher went further and demonstrated root access on RHEL 8.10.",
+      "text": "On 31 Dec 2026, Ubuntu’s page still listed no released fix for its standard kernels from 20.04 through 26.10. It names the coming ones as 5.15.0-219.229 on 22.04, 6.8.0-166.166 on 24.04, 7.0.0-60.60 on 26.04 and 7.3.0-27.27 on 26.10. Version 7.3.0-27.27 reached 26.10’s regular updates on 29 Dec 2026. Ubuntu says the 4.x and older kernels on 14.04, 16.04 and 18.04 aren’t affected. 18.04’s 5.4 kernels (`linux-hwe-5.4` and the cloud and Raspberry Pi 5.4 kernels) still need a fix. Red Hat released its fixes on 21 and 22 Dec 2026, including for older RHEL 8, 9 and 10 update streams. Red Hat describes damage to read-only files in memory. The researcher went further and demonstrated root access on RHEL 8.10.",
       "cite": [
         2,
         4,
@@ -133,13 +138,22 @@
       ]
     },
     {
+      "label": "If you suspect a break-in",
+      "text": "The update doesn’t remove an attacker. The published attack changes files only in memory, so a restart wipes those traces, and they can disappear earlier too. We’d save evidence before you restart, then rebuild the machine from a clean copy and replace the passwords and keys stored on it.",
+      "cite": [
+        24
+      ]
+    },
+    {
       "label": "Why it’s Patch now",
-      "text": "The researcher published working code and reports that some systems load the module automatically. CISA has not listed this flaw as exploited. The public demonstration shows what is possible, not how often it happens.",
+      "text": "CERT Polska warned on 23 Dec 2026 that this flaw is actively used in attacks. It didn’t say who was hit or how. The EU’s vulnerability database has listed it as exploited since 30 Dec 2026, based on CERT Polska’s report. CISA’s list didn’t include it when we checked on 31 Dec. The researcher published working code and reports that some systems load the module automatically. CERT Polska sees the highest risk where untrusted people or their code can run, such as shared servers, containers, build servers and cloud platforms.",
       "cite": [
         2,
         4,
-        5,
-        8
+        8,
+        22,
+        23,
+        25
       ]
     },
     {
@@ -185,7 +199,7 @@
       "url": "https://raw.githubusercontent.com/torvalds/linux/master/net/tls/Kconfig"
     },
     {
-      "title": "CISA Known Exploited Vulnerabilities catalog, checked 29 Dec 2026",
+      "title": "CISA Known Exploited Vulnerabilities catalog, checked 31 Dec 2026",
       "url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json"
     },
     {
@@ -239,6 +253,22 @@
     {
       "title": "Linux patch submission, tests on older kernel branches",
       "url": "https://patchwork.kernel.org/api/1.2/patches/15011643/"
+    },
+    {
+      "title": "CERT Polska, warning about active attacks (in Polish), 23 Dec 2026",
+      "url": "https://moje.cert.pl/komunikaty/2026/244/aktywnie-wykorzystywana-podatnosc-dirty-wrap-w-systemach-linux/"
+    },
+    {
+      "title": "EU vulnerability database, listed as exploited since 30 Dec 2026",
+      "url": "https://euvdservices.enisa.europa.eu/api/enisaid?id=EUVD-2026-158386"
+    },
+    {
+      "title": "Researcher’s write-up, how the attack changes files in memory",
+      "url": "https://agus.red/DirtyWrap"
+    },
+    {
+      "title": "CIRCL, the EU entry with CERT Polska as its origin",
+      "url": "https://vulnerability.circl.lu/known-exploited-vulnerabilities-catalog/0ac20a0a-f215-4f99-bd90-665e4c6c00c8"
     }
   ],
   "status_cite": {
@@ -250,10 +280,8 @@
       2
     ],
     "attacks": [
-      2,
-      4,
-      5,
-      8
+      22,
+      23
     ],
     "kev": [
       8

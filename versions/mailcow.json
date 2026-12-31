@@ -1,0 +1,35 @@
+{
+  "id": "mailcow",
+  "name": "mailcow",
+  "about": "2026-12b fixes a flaw in its webmail SOGo that attackers use to get into mailboxes. Save your logs before you update.",
+  "feed": null,
+  "latest_from": [
+    "https://github.com/mailcow/mailcow-dockerized/releases"
+  ],
+  "filter": "mailcow",
+  "checked": "2026-12-31",
+  "lines": [
+    {
+      "line": "2026-12",
+      "key": "2026-12",
+      "latest": "2026-12b",
+      "released": "2026-12-28",
+      "note": "SOGo still shows 5.12.14. Check that the image tag is 5.12.14-2. Other fixes from SOGo 5.12.15 aren’t confirmed in it."
+    }
+  ],
+  "older": "From older stable versions, run the update script to get 2026-12b. The legacy branch lost support in February 2026. Read the release notes, then switch with ./update.sh --stable.",
+  "sources": [
+    {
+      "title": "mailcow, 2026-12b release notes",
+      "url": "https://mailcow.email/posts/2026/release-2026-12/"
+    },
+    {
+      "title": "mailcow releases",
+      "url": "https://github.com/mailcow/mailcow-dockerized/releases"
+    },
+    {
+      "title": "mailcow, the change with the fixed images",
+      "url": "https://github.com/mailcow/mailcow-dockerized/pull/7866"
+    }
+  ]
+}

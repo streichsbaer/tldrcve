@@ -46,7 +46,7 @@
   ],
   "product": "VMware vCenter / ESX",
   "disclosed": "2026-11-24",
-  "updated": "2026-12-16",
+  "updated": "2026-12-31",
   "verdict": "now",
   "tile_line": "vCenter login bypass exploited. In CISA KEV.",
   "tldr": "Attackers have used a second VMware vCenter login bypass, now in CISA KEV. Check for a break-in and patch vCenter first, then ESX. vCenter 8.0 U3m fixes both November bypasses, but vCenter 9 needs a newer build than the first patch.",
@@ -105,7 +105,7 @@
   "do": [
     {
       "label": "Did the earlier vCenter update cover you?",
-      "text": "If you installed vCenter 8.0 U3m for CVE-2026-123890, it also fixed CVE-2026-123903. On vCenter 9.1, check for 9.1.2 or later. On 9.0, you need 9.0.2.0300 or later. The earlier 9.0.2.0200 vCenter update leaves this second bug open. Check ESX separately.",
+      "text": "If you installed vCenter 8.0 U3m for CVE-2026-123890, it also fixed CVE-2026-123903. On vCenter 9.1, check for 9.1.2 or later. On 9.0, you need 9.0.2.0300 or later. The earlier 9.0.2.0200 vCenter update leaves this second bug open. Check ESX separately. Since then, attackers have used another vCenter flaw. You need [December’s update](/vmsa-2026-0012/) for that one.",
       "cite": [
         1,
         2,
@@ -176,7 +176,6 @@
     },
     "esx": {
       "9.1": "9.1.2",
-      "9.0": "9.0.2.0200",
       "8.0": "8.0 U3m"
     }
   },
@@ -403,6 +402,11 @@
   ],
   "changes": [
     {
+      "date": "2026-12-31",
+      "text": "Added a link to December’s vCenter update, which fixes another flaw that attackers use.",
+      "minor": true
+    },
+    {
       "date": "2026-12-16",
       "text": "CISA added the vCenter login bypass (CVE-2026-123903) to KEV on 15 Dec. We previously reported no known attacks. HivePro describes a break-in that left an extra administrator account. Check for compromise even if you've patched."
     },
@@ -415,5 +419,8 @@
       "text": "Published."
     }
   ],
-  "recheck": "2026-12-18"
+  "recheck": "2027-01-06",
+  "related": [
+    "vmsa-2026-0012"
+  ]
 }

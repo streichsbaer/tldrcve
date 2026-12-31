@@ -96,12 +96,13 @@
       "stolen-login",
       "supply-chain"
     ],
-    "text": "Someone used the login of a company that works for Avant. Two reports describe a letter to the Iowa attorney general that names the company as Qubole. Avant says it has cut off that access. How the login was stolen isn’t public. In November, the security company Wiz reported that someone had used Qubole’s access to copy data from several of its customers. N0n claimed that attack too. But Wiz saw it in October, and Avant’s dates begin in April, so it isn’t clear that both are the same.",
+    "text": "Someone used the login of a company that works for Avant. Two reports describe a letter to the Iowa attorney general that names the company as Qubole. Avant says it has cut off that access. How the login was stolen isn’t public. In November, the security company Wiz reported that someone had used Qubole’s access to copy data from its customers. Sentra, another security company, counts more than a dozen. N0n was reported to have claimed that attack too. The dates only partly match. The intruder’s access at Avant ended on 26 Oct, the last day Wiz saw, but began in April, months earlier. Avant’s letter also mentions keys the attacker used, and Wiz separately saw customers’ own keys misused. So it isn’t confirmed that both are the same.",
     "cite": [
       1,
       3,
       4,
-      7
+      7,
+      9
     ]
   },
   "timeline": [
@@ -199,9 +200,10 @@
     },
     {
       "label": "Has your company ever used Qubole?",
-      "text": "Check your Amazon cloud account (AWS) for roles that let Qubole in. At many affected companies, the roles apparently weren’t in use any more but still worked. Delete roles you don’t need, and any AWS access keys you once created for Qubole. Wiz saw such keys misused from 8 to 11 Oct 2026, but couldn’t link that to the other attack. Search your logs from 1 Oct 2026 onward, as Wiz advises. We’d go back to April if you can, because of Avant’s dates. If a role was misused, end its active sessions and replace every password and key it could read.",
+      "text": "Then the attackers may have got into your Amazon cloud (AWS) too, even if you stopped using Qubole. Save your logs now, because AWS only keeps its event history for 90 days. [Our Qubole page](/qubole-breach/) shows how to check, what to remove and which secrets to replace.",
       "cite": [
-        7
+        7,
+        8
       ]
     },
     {
@@ -249,6 +251,18 @@
       "title": "Wiz, how Qubole’s access was misused and what to check",
       "url": "https://www.wiz.io/blog/qubole-cross-account-access-abused-in-the-wild",
       "date": "9 Nov 2026"
+    },
+    {
+      "title": "AWS, the event history and its 90 days",
+      "url": "https://docs.aws.amazon.com/awscloudtrail/latest/userguide/view-cloudtrail-events.html"
+    },
+    {
+      "title": "Sentra, how it found the attack and what was taken",
+      "url": "https://sentra.io/blog/breaches/inside-the-qubole-supply-chain-attack",
+      "date": "9 Nov 2026"
     }
+  ],
+  "related": [
+    "qubole-breach"
   ]
 }

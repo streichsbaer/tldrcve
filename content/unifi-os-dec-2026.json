@@ -1,0 +1,195 @@
+{
+  "slug": "unifi-os-dec-2026",
+  "name": "UniFi OS flaws",
+  "product": "Ubiquiti UniFi OS",
+  "aliases": [
+    "ubiquiti",
+    "unifi",
+    "unifi os",
+    "unifi os server",
+    "dream machine",
+    "udm",
+    "dream router",
+    "dream wall",
+    "cloud gateway",
+    "cloud key",
+    "express 7",
+    "unvr",
+    "unas",
+    "bulletin 075",
+    "security advisory bulletin 075"
+  ],
+  "cves": [
+    "CVE-2026-162357",
+    "CVE-2026-162355",
+    "CVE-2026-162356",
+    "CVE-2026-162358",
+    "CVE-2026-162359",
+    "CVE-2026-162360",
+    "CVE-2026-162361",
+    "CVE-2026-162362",
+    "CVE-2026-162363",
+    "CVE-2026-162364"
+  ],
+  "disclosed": "2026-12-30",
+  "updated": "2026-12-31",
+  "recheck": "2027-01-06",
+  "verdict": "if",
+  "changes": [
+    {
+      "date": "2026-12-31",
+      "text": "Published."
+    }
+  ],
+  "tile_line": "One flaw can let people in without a login.",
+  "tldr": "Ubiquiti fixed ten flaws in UniFi OS, which runs its routers, firewalls, video recorders and storage. One can let someone who reaches the device in without a login. There are no reported attacks. Update UniFi OS, not just its apps.",
+  "summary": "Ubiquiti rates three of the ten as critical. It says the login bypass only works “under certain conditions” and doesn’t name them, so you can’t rule yourself out. For most of the others, an attacker needs an account with few rights.",
+  "status": {
+    "exploit": "none",
+    "exploit_search_limited": true,
+    "attacks": "none",
+    "kev": null,
+    "no_login": true,
+    "scare": 2.7
+  },
+  "status_cite": {
+    "exploit": [
+      1,
+      4
+    ],
+    "attacks": [
+      1,
+      5
+    ],
+    "kev": [
+      6
+    ],
+    "no_login": [
+      1
+    ]
+  },
+  "affected": [
+    {
+      "label": "Your UniFi OS is older than the fix",
+      "text": "You need 6.1.13 on Cloud Keys, Dream Machines, Dream Routers, Dream Wall, Cloud Gateways, Enterprise Firewalls, video recorders and storage devices. Express 7 needs 5.2.18, the older Express 4.0.28, and UniFi OS Server on your own computer 6.0.27. What counts is the version of UniFi OS, not of apps such as Network or Protect.",
+      "cite": [
+        1,
+        2,
+        4
+      ]
+    },
+    {
+      "label": "Someone could reach the device",
+      "text": "Ubiquiti says the attacker needs access to the network. Think of guests, staff and hacked devices at home or at work. If you’ve opened the device to the internet, we’d assume that anyone can try. Two of the ten flaws need access to the device itself instead (CVE-2026-162358 and CVE-2026-162362).",
+      "cite": [
+        1,
+        2,
+        7,
+        9
+      ]
+    }
+  ],
+  "do": [
+    {
+      "label": "Update UniFi OS",
+      "text": "Install the fixed version for your device, or a later one. Open the settings of the console and look for updates to UniFi OS itself, then check the version afterwards. One update fixes all ten flaws. If a company looks after your network, ask it to do this.",
+      "versions": [
+        "unifi-os"
+      ],
+      "cite": [
+        1,
+        2
+      ]
+    },
+    {
+      "label": "Can’t update right away?",
+      "text": "We’d close direct access to the device from the internet, keep guests and smart home devices on a separate network and remove accounts nobody needs. Until you update, a removed account may keep some of its access (CVE-2026-162364). That’s our advice. Ubiquiti’s flaw records name no workaround.",
+      "cite": [
+        1,
+        2,
+        4
+      ]
+    },
+    {
+      "label": "If you use accounts from a company directory",
+      "text": "Two of the critical flaws can reveal information that lets an attacker change accounts in a connected external directory (CVE-2026-162355 and CVE-2026-162356). They need an account with few rights. We’d update these devices first and check the directory for changes nobody made.",
+      "cite": [
+        2,
+        3
+      ]
+    },
+    {
+      "label": "Used device? Update it, then reset it",
+      "text": "With CVE-2026-162362, someone who once had full access can keep it even after a factory reset. So we’d update first and then reset, both when you buy a used device and before you pass one on. Ubiquiti doesn’t say whether the update removes access that someone already kept. UniFi OS Server isn’t affected by this one.",
+      "cite": [
+        7
+      ]
+    },
+    {
+      "label": "Why it isn’t Patch now",
+      "text": "CISA’s assessment of the critical flaws from 30 Dec 2026 records no attacks, and we found no public attack code, though our search was limited. We’d raise this if attacks or working attack code show up, or if the conditions turn out to be common. If your device is far behind on updates, it’s more urgent: attackers have used three older UniFi OS flaws (CVE-2026-34908 to CVE-2026-34910), on CISA’s list since 23 Jun 2026.",
+      "cite": [
+        1,
+        2,
+        3,
+        4,
+        6
+      ]
+    }
+  ],
+  "fixed_in": {
+    "unifi-os": {
+      "most": "6.1.13",
+      "express7": "5.2.18",
+      "express": "4.0.28",
+      "server": "6.0.27"
+    }
+  },
+  "sources": [
+    {
+      "title": "Ubiquiti’s record of the login bypass, CVE-2026-162357",
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-162357",
+      "date": "30 Dec 2026"
+    },
+    {
+      "title": "Ubiquiti’s record of CVE-2026-162355",
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-162355",
+      "date": "30 Dec 2026"
+    },
+    {
+      "title": "Ubiquiti’s record of CVE-2026-162356",
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-162356",
+      "date": "30 Dec 2026"
+    },
+    {
+      "title": "Quaerendir, all ten flaws, no attack code known on 30 Dec",
+      "url": "https://github.com/Quaerendir/cve-2026-162357-unifi-os-audit",
+      "date": "30 Dec 2026"
+    },
+    {
+      "title": "ForeThreat, what Ubiquiti’s bulletin says",
+      "url": "https://forethreat.com/news/ubiquiti-unifi-os-security-advisory-bulletin-075-dec-2026/",
+      "date": "30 Dec 2026"
+    },
+    {
+      "title": "CISA, known exploited vulnerabilities catalog",
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+      "date": "30 Dec 2026"
+    },
+    {
+      "title": "Ubiquiti’s record of CVE-2026-162362, access after a reset",
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-162362",
+      "date": "30 Dec 2026"
+    },
+    {
+      "title": "Ubiquiti, Security Advisory Bulletin 075",
+      "url": "https://community.ui.com/releases/Security-Advisory-Bulletin-075/b532d872-07a2-4281-aa7a-c276010e5ee6",
+      "date": "30 Dec 2026"
+    },
+    {
+      "title": "Ubiquiti’s record of CVE-2026-162358, local access",
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-162358",
+      "date": "30 Dec 2026"
+    }
+  ]
+}
