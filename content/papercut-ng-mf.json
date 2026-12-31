@@ -20,13 +20,18 @@
     "CVE-2026-160618"
   ],
   "disclosed": "2026-12-24",
-  "updated": "2026-12-29",
-  "recheck": "2026-12-30",
+  "updated": "2026-12-31",
+  "recheck": "2027-01-06",
   "verdict": "now",
   "tile_line": "Targeted attacks on internet-facing print servers.",
   "tldr": "Attackers are targeting PaperCut NG and MF print servers that are open to the internet. Fixes are now out, and every version before 26.0.8 and 25.0.15 is affected. Update now, even on internal networks, and check for signs of a break-in.",
   "summary": "PaperCut fixed seven flaws at 23:00 UTC on 28 Dec 2026 (29 Dec in Australia). It says attackers combined up to four flaws to run their own code on the server. The 10 Dec updates don’t fix these seven flaws. The new versions can stop Release Stations and custom card scripts from working until you set them up again.",
   "changes": [
+    {
+      "date": "2026-12-31",
+      "text": "Correction: CISA added three of these flaws to its exploited list on 30 Dec 2026, and we still said they weren’t on it. PaperCut also added a new sign of a break-in, devices you didn’t add. Look for it even if you’ve already checked your server.",
+      "minor": true
+    },
     {
       "date": "2026-12-29",
       "text": "PaperCut released the fixes, 26.0.8 and 25.0.15. Install 26.0.8 now, or 25.0.15 if every Print Provider runs on Windows, even if you applied the 10 Dec updates. Added the seven flaws, new signs of a break-in to look for and the settings that can stop working after the update."
@@ -41,7 +46,20 @@
     "code_availability_unknown": true,
     "potential_exploits_reproduced": true,
     "attacks": "seen",
-    "kev": null,
+    "kev": {
+      "added": "2026-12-30",
+      "due": "2027-01-02",
+      "cves": [
+        "CVE-2026-160619",
+        "CVE-2026-160616",
+        "CVE-2026-160618"
+      ],
+      "due_by_cve": {
+        "CVE-2026-160619": "2027-01-02",
+        "CVE-2026-160616": "2027-01-13",
+        "CVE-2026-160618": "2027-01-13"
+      }
+    },
     "scare": 3.7
   },
   "status_cite": {
@@ -70,7 +88,7 @@
   "do": [
     {
       "label": "Install 26.0.8 or 25.0.15 now",
-      "text": "If you already see signs of a break-in, follow the break-in step below before you change the server. Otherwise start with servers that are, or were, open to the internet, and keep public access blocked while you update. On 26.x, install 26.0.8. On 25.x, install 25.0.15 only if every Print Provider runs on Windows. That’s the PaperCut software on print servers, and on computers with a Direct Print Monitor. If any run on Linux or macOS, move to 26.0.8, because 25.0.15 leaves older flaws open there. Version 24 and earlier won’t get fixes. PaperCut’s bulletin says to move to 26.0.8, while its checklist also allows version 25. We’d choose 26.0.8. Check the license and system requirements and take a full backup first. Get the update from PaperCut’s download page, or open About, then Version info, and select Check for updates. On MF, tell your reseller too.",
+      "text": "If you already see signs of a break-in, follow the break-in step below before you change the server. Otherwise start with servers that are, or were, open to the internet, and keep public access blocked while you update. On 26.x, install 26.0.8. On 25.x, install 25.0.15 only if every Print Provider runs on Windows. That’s the PaperCut software on print servers, and on computers with a Direct Print Monitor. If any run on Linux or macOS, move to 26.0.8, because 25.0.15 leaves older flaws open there. Version 24 and earlier won’t get fixes. PaperCut says to move to 26.0.8, or to 25.0.15 if something stops you from using version 26. Check the license and system requirements and take a full backup first. Get the update from PaperCut’s download page, or open About, then Version info, and select Check for updates. On MF, tell your reseller too.",
       "cite": [
         1,
         2,
@@ -117,7 +135,7 @@
     },
     {
       "label": "Search the logs for these messages",
-      "text": "PaperCut lists three: `created a new scan action: \"Scan to Archive\"`, `server \"pcsite\" (pcsite.local)` and `New internal user account created via card self-registration`. Check network logs for connections from the server to `89.124.117.240` or other unfamiliar addresses. Look into unexplained restarts and security alerts too. We’d keep the logs, and we wouldn’t treat a clean search as proof that nobody got in.",
+      "text": "PaperCut lists three: `created a new scan action: \"Scan to Archive\"`, `server \"pcsite\" (pcsite.local)` and `New internal user account created via card self-registration`. On 30 Dec it added an early sign it’s still verifying: devices you didn’t add, with a random name such as `device\\devxtfuzd` and the type “Development/Beta Generic Device”. Look for those even if you’ve already checked. Check network logs for connections from the server to `89.124.117.240` or other unfamiliar addresses. Look into unexplained restarts and security alerts too. We’d keep the logs, and we wouldn’t treat a clean search as proof that nobody got in.",
       "cite": [
         1
       ]
@@ -155,11 +173,13 @@
     },
     {
       "label": "What we know about the attacks",
-      "text": "PaperCut knows of a small number of attacks on servers open to the internet. It hasn’t said which flaws were used, and it hasn’t established that all seven were. We found no public attack code on 29 Dec 2026, but our search was limited. Anthropic reproduced potential attacks in a lab. PaperCut warns that attackers can turn a fix into an attack within 24 to 48 hours. CISA’s list from 28 Dec was published before PaperCut named the flaws and doesn’t include them. It has five older PaperCut flaws.",
+      "text": "PaperCut knows of a small number of attacks on servers open to the internet. On 30 Dec it said it hadn’t confirmed a new wave since the fixes came out. It hasn’t said which flaws were used, and it hasn’t established that all seven were. CISA added three of the seven to its exploited list on 30 Dec 2026. It also added CVE-2026-94182, a Release Station flaw that the 10 Dec updates fixed and that has public attack code. 26.0.8 and 25.0.15 fix that one too. We found no public attack code for the seven on 31 Dec 2026, but our search was limited. Anthropic reproduced potential attacks in a lab. PaperCut warns that attackers can turn a fix into an attack within 24 to 48 hours.",
       "cite": [
         1,
         6,
-        9
+        7,
+        9,
+        12
       ]
     }
   ],
@@ -189,7 +209,7 @@
       "url": "https://www.papercut.com/kb/Main/advance-notice-papercut-ng-mf-security-update-scheduled-for-tuesday-29-december-2026/"
     },
     {
-      "title": "PaperCut, 10 Dec bulletin, Linux and macOS Print Provider flaws",
+      "title": "PaperCut, 10 Dec bulletin, Release Station and Print Provider flaws",
       "url": "https://www.papercut.com/kb/Main/security-bulletin-dec-2026/"
     },
     {
@@ -197,7 +217,7 @@
       "url": "https://www.papercut.com/kb/Main/how-to-check-version-numbers/"
     },
     {
-      "title": "CISA, Known Exploited Vulnerabilities catalog, 28 Dec 2026",
+      "title": "CISA, Known Exploited Vulnerabilities catalog, 30 Dec 2026",
       "url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json"
     },
     {
@@ -207,6 +227,10 @@
     {
       "title": "CVE record, CVE-2026-160619, which lists NG and MF",
       "url": "https://cveawg.mitre.org/api/cve/CVE-2026-160619"
+    },
+    {
+      "title": "SafeByte, write-up and public attack code for CVE-2026-94182",
+      "url": "https://www.safebyte.io/en/blog/papercut-cve-2026-94182/"
     }
   ],
   "fixed_in": {
