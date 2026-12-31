@@ -1884,6 +1884,15 @@ def insight_checks(articles: list) -> list:
                                    or int(value.replace(",", "")) > limit
                                    for row in rows for value, limit in zip(row[1:], limits))):
                         warnings.append(f"insights/{slug}: check annual chart years, counts and axis limits")
+            for point in entry.get("points", []):  # a prediction needs no source, but any citation must exist
+                if any(type(n) is not int or not 1 <= n <= len(a["sources"]) for n in point.get("cite", [])):
+                    warnings.append(f"insights/{slug}: invalid citations for {point['title']}")
+            if "calendar" in entry:
+                fridays = [f for q in entry["calendar"]["quarters"] for f in q["fridays"]]
+                if (any(date.fromisoformat(f["date"]).weekday() != 4 or type(f["count"]) is not int or f["count"] < 0
+                        or bool(f["count"]) != bool(f["products"]) for f in fridays)
+                        or entry["calendar"]["start"] not in [f["date"] for f in fridays]):
+                    warnings.append(f"insights/{slug}: check the calendar's dates, counts and first selection")
             for chart in entry.get("charts", []):
                 if not chart["rows"] or any(type(n) is not int or n < 0 for _, n in chart["rows"]):
                     warnings.append(f"insights/{slug}: expected non-negative counts for {chart['title']}")
@@ -1898,6 +1907,7 @@ def insights_page() -> str:
     for a in INSIGHTS:
         search = " ".join([a["title"], a["tldr"], a["intro"], *a["tags"], *a.get("aliases", []),
                            *(p for s in a["sections"] for p in s["paragraphs"]),
+                           *(p[k] for s in a["sections"] for p in s.get("points", []) for k in ("title", "text")),
                            *(label for s in a["sections"] for chart in s.get("charts", []) for label, _ in chart["rows"])])
         rows.append(f"""      <li class="row" data-search="{html.escape(plain(search).lower())}" data-disclosed="{a["published"]}">
         <a href="/insights/{a["slug"]}/">
@@ -2058,6 +2068,41 @@ def insight_comparison(table: dict) -> str:
     return insight_trend(table, data_table) if "axis_max" in table else data_table
 
 
+def insight_calendar(cal: dict) -> str:
+    """One square per Friday. The buttons fill in the line below; the list underneath works without JS."""
+    rows, items, start = [], [], ""
+    for quarter in cal["quarters"]:
+        cells = []
+        for f in quarter["fridays"]:
+            day, due = date.fromisoformat(f["date"]), date.fromisoformat(f["date"]) + timedelta(days=3)
+            n = f["count"]
+            if n:
+                line = f'{day.day} {day:%B}: {n} due Monday, {due.day} {due:%B}. {", ".join(f["products"])}.'
+                items.append(f"<li>{html.escape(line)}</li>")
+            else:
+                line = f"{day.day} {day:%B}: nothing added that day was due on Monday."
+            chosen = f["date"] == cal["start"]
+            start = line if chosen else start
+            cells.append(f'<button type="button" aria-pressed="{"true" if chosen else "false"}" data-line="{html.escape(line)}" '
+                         f'aria-label="{html.escape(line)}"{" data-hit" if n else ""}>{n or ""}</button>')
+        hits = sum(f["count"] > 0 for f in quarter["fridays"])
+        rows.append(f'<div class="cal-row" role="group" aria-label="{html.escape(quarter["label"])}">'
+                    f'<span>{html.escape(quarter["label"])}</span>{"".join(cells)}'
+                    f'<strong>{hits}/{len(quarter["fridays"])}</strong></div>')
+    return f"""<figure class="insight-calendar" data-calendar>
+      <figcaption>{html.escape(cal["caption"])}</figcaption>
+      <p>{html.escape(cal["hint"])}</p>
+      {"".join(rows)}
+      <p class="cal-line" role="status">{html.escape(start)}</p>
+      <details><summary>View as list</summary><ul>{"".join(items)}</ul></details>
+    </figure>"""
+
+
+def insight_points(points: list) -> str:
+    items = "".join(f'<li><h3>{html.escape(p["title"])}</h3><p>{text(p["text"])}{cite_marks(p)}</p></li>' for p in points)
+    return f'<ol class="insight-points">{items}</ol>'
+
+
 def insight_page(a: dict) -> str:
     path = f'/insights/{a["slug"]}/'
     # Keep the TL;DR plain for sharing. Link only the first mention in the article.
@@ -2076,10 +2121,12 @@ def insight_page(a: dict) -> str:
         paragraphs = "</p><p>".join(text(p) for p in section["paragraphs"])
         charts = insight_charts(section["charts"], section.get("group", "")) if section.get("charts") else ""
         comparison = insight_comparison(section["comparison"]) if "comparison" in section else ""
+        calendar = insight_calendar(section["calendar"]) if "calendar" in section else ""
+        points = insight_points(section["points"]) if "points" in section else ""
         sections.append(f"""    <section>
       <h2>{html.escape(section["title"])}</h2>
       <p>{paragraphs}{cite_marks(section)}</p>
-      {charts}{comparison}
+      {charts}{comparison}{calendar}{points}
     </section>""")
     body = f"""  <main class="wrap brief insight-page">
 {share_toolbar(path, ("/insights/", "Insights"), a["title"], a["tldr"])}

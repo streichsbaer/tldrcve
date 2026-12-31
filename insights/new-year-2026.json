@@ -1,0 +1,524 @@
+{
+  "slug": "new-year-2026",
+  "title": "Can this wait until Monday?",
+  "published": "2026-12-31",
+  "snapshot": "2026-12-30",
+  "tags": [
+    "CISA KEV",
+    "On call",
+    "AI agents",
+    "2027"
+  ],
+  "aliases": [
+    "New Year",
+    "year in review",
+    "2026 review",
+    "predictions",
+    "weekend",
+    "Friday",
+    "deadline",
+    "prompt injection",
+    "BOD 26-04"
+  ],
+  "headline": "110 of the 398 exploited flaws CISA listed in 2026, up to 30 December, were due on a weekend. In 2025, none were.",
+  "card_line": "We counted which exploited flaws had a weekend due date on CISA’s list. Then we made three bets for 2027.",
+  "highlight": "110 of 398.",
+  "tldr": "110 of 398. That’s how many of the flaws CISA added to its list of exploited vulnerabilities in 2026 had a weekend deadline, as of 30 December. In 2025, none did. Here’s what changed, and three bets for 2027.",
+  "lead_links": {
+    "CISA": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"
+  },
+  "intro": "It’s Friday afternoon. You go through the warnings that came in this week. Which ones can wait until Monday? In 2026, the US cybersecurity agency often set a deadline before then.",
+  "cite": [
+    1
+  ],
+  "figure": {
+    "stat": "110",
+    "title": "of the 398 exploited flaws CISA listed in 2026, up to 30 December, were due on a weekend. In 2025, none were.",
+    "unit": "flaws",
+    "bars": [
+      [
+        "Jan to Mar",
+        5
+      ],
+      [
+        "Apr to Jun",
+        11
+      ],
+      [
+        "Jul to Sep",
+        31
+      ],
+      [
+        "Oct to Dec",
+        63
+      ]
+    ],
+    "caption": "Flaws with a weekend due date, by when CISA added them in 2026. Counted up to 30 December."
+  },
+  "sections": [
+    {
+      "title": "Where did the weekend go?",
+      "paragraphs": [
+        "In 2025, most flaws on the list came with 21 days to fix them. Three weeks from a weekday is always a weekday, and no 2025 addition was due on a weekend.",
+        "In 2026, the typical deadline was three days. All 110 weekend deadlines followed the same pattern. CISA added a flaw on a Wednesday or Thursday and gave agencies three days.",
+        "Short notice reached the holidays too. [At Christmas](/insights/kev-deadlines/), two flaws were due on the day itself, three days after CISA listed them. Six are due on New Year’s Day, four of them with three days’ notice. Six more are due on 2 January, a Saturday.",
+        "The dates are meant for US federal civilian agencies, and an agency’s own deadline can differ by system. Most other organisations don’t have to follow them. But attackers have already used these flaws, so they’re a good reason to look before Monday."
+      ],
+      "cite": [
+        1,
+        2
+      ]
+    },
+    {
+      "title": "Added Friday, due Monday",
+      "paragraphs": [
+        "Even when the deadline was Monday, the warning could arrive on Friday. On 20 November 2026, CISA added four flaws, one each in Apache Roller, VMware vCenter, Cisco Expressway and SAP NetWeaver. All four were due on Monday.",
+        "In the first three months of 2026, a Friday like that came up twice. In the last three, it was 10 Fridays out of 13."
+      ],
+      "cite": [
+        1
+      ],
+      "calendar": {
+        "caption": "Fridays in 2026 with a new flaw due on Monday",
+        "hint": "Each square is a Friday. The number is how many flaws were due. Select one to see which.",
+        "start": "2026-11-20",
+        "quarters": [
+          {
+            "label": "Jan to Mar",
+            "fridays": [
+              {
+                "date": "2026-01-02",
+                "count": 0,
+                "products": []
+              },
+              {
+                "date": "2026-01-09",
+                "count": 0,
+                "products": []
+              },
+              {
+                "date": "2026-01-16",
+                "count": 0,
+                "products": []
+              },
+              {
+                "date": "2026-01-23",
+                "count": 0,
+                "products": []
+              },
+              {
+                "date": "2026-01-30",
+                "count": 0,
+                "products": []
+              },
+              {
+                "date": "2026-02-06",
+                "count": 0,
+                "products": []
+              },
+              {
+                "date": "2026-02-13",
+                "count": 1,
+                "products": [
+                  "BeyondTrust Remote Support and Privileged Remote Access"
+                ]
+              },
+              {
+                "date": "2026-02-20",
+                "count": 0,
+                "products": []
+              },
+              {
+                "date": "2026-02-27",
+                "count": 0,
+                "products": []
+              },
+              {
+                "date": "2026-03-06",
+                "count": 0,
+                "products": []
+              },
+              {
+                "date": "2026-03-13",
+                "count": 0,
+                "products": []
+              },
+              {
+                "date": "2026-03-20",
+                "count": 0,
+                "products": []
+              },
+              {
+                "date": "2026-03-27",
+                "count": 1,
+                "products": [
+                  "F5 BIG-IP"
+                ]
+              }
+            ]
+          },
+          {
+            "label": "Apr to Jun",
+            "fridays": [
+              {
+                "date": "2026-04-03",
+                "count": 0,
+                "products": []
+              },
+              {
+                "date": "2026-04-10",
+                "count": 0,
+                "products": []
+              },
+              {
+                "date": "2026-04-17",
+                "count": 0,
+                "products": []
+              },
+              {
+                "date": "2026-04-24",
+                "count": 0,
+                "products": []
+              },
+              {
+                "date": "2026-05-01",
+                "count": 0,
+                "products": []
+              },
+              {
+                "date": "2026-05-08",
+                "count": 1,
+                "products": [
+                  "BerriAI LiteLLM"
+                ]
+              },
+              {
+                "date": "2026-05-15",
+                "count": 0,
+                "products": []
+              },
+              {
+                "date": "2026-05-22",
+                "count": 0,
+                "products": []
+              },
+              {
+                "date": "2026-05-29",
+                "count": 1,
+                "products": [
+                  "Palo Alto Networks PAN-OS"
+                ]
+              },
+              {
+                "date": "2026-06-05",
+                "count": 0,
+                "products": []
+              },
+              {
+                "date": "2026-06-12",
+                "count": 1,
+                "products": [
+                  "Oracle PeopleSoft"
+                ]
+              },
+              {
+                "date": "2026-06-19",
+                "count": 0,
+                "products": []
+              },
+              {
+                "date": "2026-06-26",
+                "count": 0,
+                "products": []
+              }
+            ]
+          },
+          {
+            "label": "Jul to Sep",
+            "fridays": [
+              {
+                "date": "2026-07-03",
+                "count": 0,
+                "products": []
+              },
+              {
+                "date": "2026-07-10",
+                "count": 2,
+                "products": [
+                  "Balbooa Forms",
+                  "iCagenda"
+                ]
+              },
+              {
+                "date": "2026-07-17",
+                "count": 0,
+                "products": []
+              },
+              {
+                "date": "2026-07-24",
+                "count": 0,
+                "products": []
+              },
+              {
+                "date": "2026-07-31",
+                "count": 0,
+                "products": []
+              },
+              {
+                "date": "2026-08-07",
+                "count": 1,
+                "products": [
+                  "Progress LoadMaster"
+                ]
+              },
+              {
+                "date": "2026-08-14",
+                "count": 0,
+                "products": []
+              },
+              {
+                "date": "2026-08-21",
+                "count": 1,
+                "products": [
+                  "Zimbra"
+                ]
+              },
+              {
+                "date": "2026-08-28",
+                "count": 0,
+                "products": []
+              },
+              {
+                "date": "2026-09-04",
+                "count": 0,
+                "products": []
+              },
+              {
+                "date": "2026-09-11",
+                "count": 2,
+                "products": [
+                  "ConnectWise ScreenConnect",
+                  "GitLab"
+                ]
+              },
+              {
+                "date": "2026-09-18",
+                "count": 3,
+                "products": [
+                  "Linux Kernel"
+                ]
+              },
+              {
+                "date": "2026-09-25",
+                "count": 3,
+                "products": [
+                  "Microsoft SharePoint",
+                  "MikroTik RouterOS",
+                  "WordPress Core"
+                ]
+              }
+            ]
+          },
+          {
+            "label": "Oct to Dec",
+            "fridays": [
+              {
+                "date": "2026-10-02",
+                "count": 2,
+                "products": [
+                  "Zammad"
+                ]
+              },
+              {
+                "date": "2026-10-09",
+                "count": 0,
+                "products": []
+              },
+              {
+                "date": "2026-10-16",
+                "count": 2,
+                "products": [
+                  "BeyondTrust Remote Support",
+                  "several Fortinet products"
+                ]
+              },
+              {
+                "date": "2026-10-23",
+                "count": 2,
+                "products": [
+                  "Arista VeloCloud Orchestrator",
+                  "Collabora Online Built-in CODE Server"
+                ]
+              },
+              {
+                "date": "2026-10-30",
+                "count": 1,
+                "products": [
+                  "Ivanti Connect Secure"
+                ]
+              },
+              {
+                "date": "2026-11-06",
+                "count": 0,
+                "products": []
+              },
+              {
+                "date": "2026-11-13",
+                "count": 2,
+                "products": [
+                  "UnrealIRCd",
+                  "several Check Point products"
+                ]
+              },
+              {
+                "date": "2026-11-20",
+                "count": 4,
+                "products": [
+                  "Apache Roller",
+                  "Cisco Expressway",
+                  "SAP NetWeaver",
+                  "VMware vCenter"
+                ]
+              },
+              {
+                "date": "2026-11-27",
+                "count": 3,
+                "products": [
+                  "Drupal Core",
+                  "OSGeo GeoServer"
+                ]
+              },
+              {
+                "date": "2026-12-04",
+                "count": 1,
+                "products": [
+                  "Microsoft Azure API Management"
+                ]
+              },
+              {
+                "date": "2026-12-11",
+                "count": 1,
+                "products": [
+                  "Vite"
+                ]
+              },
+              {
+                "date": "2026-12-18",
+                "count": 8,
+                "products": [
+                  "Mitel MiCollab and MiVoice"
+                ]
+              },
+              {
+                "date": "2026-12-25",
+                "count": 0,
+                "products": []
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "title": "The Friday test",
+      "paragraphs": [
+        "Imagine you’ve just read those four names on a Friday afternoon. Which of them do you run? Can anyone reach them from the internet? Who can make a change on a Saturday?",
+        "If the answer is “we’ll have to ask someone on Monday”, you’ve found something worth fixing in January."
+      ],
+      "cite": [
+        1
+      ]
+    },
+    {
+      "title": "Sometimes an hour is enough",
+      "paragraphs": [
+        "Even a team that checks every morning can miss something that comes and goes within an hour.",
+        "On 17 November, two versions of [Microsoft’s agent-framework package](/agent-framework-pypi/) appeared on PyPI, the Python package index, with code designed to steal passwords and keys. PyPI blocked one after 31 minutes and the other after eight. The security company Wiz still found three cases of data theft in the traffic it could see.",
+        "You could have started and finished that day with a clean copy, while an automated build picked up a bad one in between. A package cache could also keep serving it after PyPI blocked it. The build log is one place to find out."
+      ],
+      "cite": [
+        3,
+        4
+      ]
+    },
+    {
+      "title": "Three bets for 2027",
+      "paragraphs": [
+        "One point each. We’ll count them up on Friday, 31 December 2027, using CISA’s list for the first one."
+      ],
+      "cite": [
+        1
+      ],
+      "points": [
+        {
+          "title": "More than half of all Fridays will come with a Monday deadline.",
+          "text": "That’s at least 27 of 53. It was 21 of 52 in 2026, but 16 of those came in the second half.",
+          "cite": [
+            1
+          ]
+        },
+        {
+          "title": "An hour will be too long, twice.",
+          "text": "In at least two separate incidents, a malicious update to a software package will lead to stolen passwords or keys, even though it’s blocked within an hour of upload. npm, PyPI or any other package registry counts."
+        },
+        {
+          "title": "An AI agent will give the data away.",
+          "text": "A company will confirm that its AI agent leaked customer data after following instructions planted by an outsider. The agent won’t need to break in. It’ll already have access. Zenity Labs demonstrated the trick on Salesforce’s Agentforce, and Salesforce fixed the specific flaw they used.",
+          "cite": [
+            5
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Who can stop the agent on Saturday?",
+      "paragraphs": [
+        "By Monday, an AI agent may already have done what an attacker asked. That’s why we expect a lot of 2027’s security work to go into three questions.",
+        "Can you see which agents are running and what they’re doing? If an outsider hides instructions in a message, what stops an agent from treating them as orders? That trick is called prompt injection. And if it works, what can the agent read or send, and who can cut off its access?",
+        "We’d start with the last one. Give an agent access only to what its job needs, and make sure someone knows how to switch it off. Yes, even on a Saturday."
+      ],
+      "cite": [
+        5
+      ]
+    },
+    {
+      "title": "Happy New Year",
+      "paragraphs": [
+        "New Year’s Day 2027 is a Friday, and six flaws on CISA’s list are due that day.",
+        "If you’re on call, may every message that starts with “Happy New Year” end there. 🎆"
+      ],
+      "cite": [
+        1
+      ]
+    }
+  ],
+  "method": "We used CISA’s Known Exploited Vulnerabilities (KEV) catalog of 30 December 2026, with 1,882 flaws, and counted calendar days from the date each was added to its due date. Due dates after 30 December count too. Flaws that CISA has since removed from the list don’t. A Friday counts if at least one flaw added that day was due the following Monday. The dates don’t show when attacks began or how quickly anyone patched. For the second bet, there must be public evidence that passwords or keys were stolen, and that the registry blocked or removed each bad version within 60 minutes of upload. Several bad versions in one attack count once. For the third, a named company must confirm in 2027 that real customers’ data got out this way. A researcher’s demo doesn’t count.",
+  "sources": [
+    {
+      "title": "CISA, KEV catalog of 30 December 2026",
+      "url": "https://github.com/cisagov/kev-data/blob/ec783829953e42a6a2f710ead72f66badf925094/known_exploited_vulnerabilities.json"
+    },
+    {
+      "title": "CISA, who the due dates apply to and how they vary by system",
+      "url": "https://www.cisa.gov/news-events/directives/bod-26-04-implementation-guidance-prioritizing-security-updates-based-risk"
+    },
+    {
+      "title": "Wiz, three cases of data theft through agent-framework",
+      "url": "https://www.wiz.io/blog/malicious-version-of-microsofts-agent-framework-published-to-pypi"
+    },
+    {
+      "title": "StepSecurity, when agent-framework was uploaded and blocked",
+      "url": "https://www.stepsecurity.io/blog/microsoft-agent-framework-pypi-package-compromised"
+    },
+    {
+      "title": "Zenity Labs, planted instructions in Salesforce Agentforce, 24 September 2026",
+      "url": "https://labs.zenity.io/post/salesbleed-0-click-data-exfiltration-on-agentforce"
+    }
+  ],
+  "changes": [
+    {
+      "date": "2026-12-31",
+      "text": "Published."
+    }
+  ]
+}

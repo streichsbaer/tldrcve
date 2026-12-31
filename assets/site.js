@@ -79,6 +79,18 @@
     select(0);
   });
 
+  // Insights calendar: show the selected Friday below the squares.
+  document.querySelectorAll("[data-calendar]").forEach(function (cal) {
+    var buttons = cal.querySelectorAll("button");
+    var line = cal.querySelector(".cal-line");
+    buttons.forEach(function (button) {
+      button.addEventListener("click", function () {
+        buttons.forEach(function (b) { b.setAttribute("aria-pressed", b === button ? "true" : "false"); });
+        line.textContent = button.dataset.line;
+      });
+    });
+  });
+
   // Overview pages: search, sort and date filters.
   var list = document.querySelector("[data-list]");
   if (list) {
