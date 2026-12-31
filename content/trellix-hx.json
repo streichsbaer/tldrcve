@@ -23,9 +23,14 @@
   ],
   "disclosed": "2026-12-14",
   "news": "2026-12-16",
-  "updated": "2026-12-23",
+  "updated": "2026-12-31",
   "verdict": "now",
   "changes": [
+    {
+      "date": "2026-12-31",
+      "text": "Correction: CISA added all three flaws to its exploited list on 30 Dec 2026, and we still said they weren’t on it. The steps stay the same.",
+      "minor": true
+    },
     {
       "date": "2026-12-23",
       "text": "Published."
@@ -38,7 +43,10 @@
     "exploit": "demonstrated",
     "code_availability_unknown": true,
     "attacks": "seen",
-    "kev": null,
+    "kev": {
+      "added": "2026-12-30",
+      "due": "2027-01-02"
+    },
     "no_login": true,
     "scare": 3.7
   },
@@ -149,8 +157,8 @@
       ]
     },
     {
-      "label": "Why the records differ",
-      "text": "CISA recorded no exploitation in its 15 Dec 2026 assessments. The Dutch National Cyber Security Centre reported exploitation that same day. The European Union’s vulnerability database lists 16 Dec 2026 in the exploitation field for all three flaws. That date does not establish when attacks began or whether anyone used all three together. None appears in CISA’s 22 Dec 2026 catalog.",
+      "label": "What other agencies say",
+      "text": "CISA added all three flaws to its exploited list on 30 Dec 2026 and says they can be chained. The Dutch National Cyber Security Centre reported exploitation on 15 Dec 2026. The European Union’s vulnerability database lists 16 Dec 2026 in the exploitation field for all three flaws. These dates don’t establish when attacks began or whether anyone used all three together.",
       "cite": [
         2,
         3,
@@ -194,7 +202,7 @@
       "url": "https://euvdservices.enisa.europa.eu/api/enisaid?id=EUVD-2026-155652"
     },
     {
-      "title": "CISA, Known Exploited Vulnerabilities catalog",
+      "title": "CISA, Known Exploited Vulnerabilities catalog, 30 Dec 2026",
       "url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json"
     },
     {
