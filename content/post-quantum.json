@@ -40,7 +40,15 @@
     "ai cryptography research",
     "nsa restrictions",
     "reuters",
-    "google"
+    "google",
+    "dsa",
+    "ike group 22",
+    "ike group 23",
+    "ike group 24",
+    "pairing-based cryptography",
+    "sp 800-131a",
+    "nist crypto transitions",
+    "curve25519"
   ],
   "cves": [],
   "product": "Cryptography",
@@ -58,6 +66,14 @@
       "url": "https://www.whitehouse.gov/oncd/"
     },
     {
+      "name": "National Institute of Standards and Technology (NIST)",
+      "url": "https://www.nist.gov/"
+    },
+    {
+      "name": "Office of the Director of National Intelligence (ODNI)",
+      "url": "https://www.dni.gov/"
+    },
+    {
       "name": "Anthropic",
       "url": "https://www.anthropic.com/"
     },
@@ -68,37 +84,41 @@
   ],
   "disclosed": "2026-11-30",
   "news": "2026-12-02",
-  "updated": "2026-12-28",
-  "tile_line": "Unnamed AI crypto finds; lattice attack is impractical.",
-  "tldr": "US agencies say AI firms found unnamed weaknesses in some cryptography but see no immediate, widespread threat. Browsers already use post-quantum key exchange. Chrome plans to distrust public CAs' P-256 keys from 15 Mar 2027: site owners, check your chain.",
-  "summary": "NSA tells national security systems to move to post-quantum cryptography \"immediately\", and NIST's final IR 8547 deprecates RSA and elliptic-curve cryptography after 2030 and disallows it after 2035; NIST says a revised, more aggressive timeline is coming, with no date given. NSA's advisory lists elliptic curves other than P-384 and P-521, and EdDSA, as not approved for national security systems; cryptographer Filippo Valsorda reads that as a sign that 256-bit curves like X25519 are weaker than thought, which NSA hasn't said.",
+  "updated": "2026-12-31",
+  "tile_line": "US agencies name priorities; NIST sets earlier cutoffs.",
+  "tldr": "US agencies name cryptography to replace; their 2 Dec 2026 threat assessment is unchanged. Sysadmins, check what you use and test upgrades. Everyone, keep devices updated; site owners, check your chain for Chrome's 15 Mar 2027 deadline.",
+  "summary": "On 30 Dec 2026, NIST brought forward its replacement schedule for systems following its approval rules. It recommends replacing elliptic curves smaller than 384 bits, such as P-256 and Ed25519, and disallows their use alone for new protection from 1 Jan 2028. Its tables give conditions for approved hybrids and processing previously protected data; NIST remains confident in its post-quantum standards.",
   "status": {
     "scare": 0.9
   },
-  "change_if": "We'd move everyone to Track it, and sysadmins to Plan now, if the government or a researcher shows a practical attack on algorithms in everyday use (X25519, P-256, Ed25519 or RSA) or on ML-KEM or ML-DSA. We'd lower the sysadmin and organisation rows if the disclosed discoveries turn out not to affect deployed systems.",
+  "change_if": "We'd move everyone to Track it if the government or a researcher shows a practical attack on algorithms in everyday use (X25519, P-256, Ed25519 or RSA) or on ML-KEM or ML-DSA. We'd reconsider the sysadmin and organisation levels if the agencies change their migration advice and NIST changes its replacement dates.",
   "audiences": [
     {
       "who": "Everyone",
       "level": 0.9,
-      "text": "Current Chrome, Edge, Firefox and Safari, and Apple's 26 systems, already use hybrid post-quantum key exchange by default. The agencies see no immediate, widespread threat. Keep updating; there's nothing to switch on. Cloudflare's CEO calls it urgent to move encrypted systems; we read that as work for the people who run them, in the rows below. The UK's NCSC says most users and systems should take \"a measured approach\".",
+      "text": "Current Chrome, Edge, Firefox and Safari, and Apple's 26 systems, already use hybrid post-quantum key exchange by default. The agencies saw no immediate, widespread threat on 2 Dec 2026 and say their assessment is unchanged on 30 Dec 2026. Keep updating; there's nothing to switch on. Cloudflare's CEO calls it urgent to move encrypted systems; we read that as work for the people who run them, in the rows below. The UK's NCSC says most users and systems should take \"a measured approach\".",
       "cite": [
         22,
         23,
         1,
         7,
-        32
+        32,
+        59
       ]
     },
     {
       "who": "Sysadmins",
-      "level": 1.9,
-      "text": "OpenSSH 10.0+ and OpenSSL 3.5+ already default to hybrid post-quantum key exchange. Check that yours support it, then watch for the government or researchers naming affected algorithms. Filippo Valsorda warns that connections without post-quantum key exchange \"might be retroactively compromised much sooner than anticipated\". Security researcher Thomas Ptacek says cryptographers he talks to see the transition timelines as having \"very definitely and abruptly changed\".",
+      "level": 2.4,
+      "text": "OpenSSH 10.0+ and OpenSSL 3.5+ default to hybrid post-quantum key exchange, combining post-quantum and classical methods. On 30 Dec 2026 the agencies called DSA (Digital Signature Algorithm), deprecated Diffie-Hellman groups such as IKE (Internet Key Exchange) groups 22, 23 and 24, and pairing-based cryptography \"the most vulnerable\" and urged immediate mitigation on sensitive systems. They call for a quick transition for prime-field elliptic curves other than P-384 or P-521. Our reading: this includes X25519 used on its own, including SSH's curve25519 and plain WireGuard; see the WireGuard step. We'd check what you use, ask vendors how to switch, and test before changing settings or keys.",
       "cite": [
         19,
         20,
         24,
-        15,
-        34
+        59,
+        60,
+        61,
+        62,
+        63
       ]
     },
     {
@@ -114,10 +134,10 @@
     {
       "who": "Organisations and developers",
       "level": 2.8,
-      "text": "NIST will deprecate RSA, elliptic-curve and other quantum-vulnerable public-key cryptography after 2030 and disallow it after 2035 (it says a more aggressive timeline is coming, no date given), eight large tech companies say to migrate as soon as possible, and the UK's NCSC wants organisations with high-value data or critical systems to finish the highest-priority work by 1 Jan 2031. We'd start the inventory now: finding every key and certificate is slow. Cloudflare's CEO: \"this is no longer a drill.\"",
+      "text": "NIST's new schedule deprecates elliptic curves smaller than 384 bits, such as P-256 and Ed25519, and disallows new protection using them alone from 1 Jan 2028; RSA and P-384 become deprecated from 1 Jan 2029, with general disallowance planned from 1 Jan 2033. Eight large tech companies say to migrate as soon as possible, and the UK's NCSC wants organisations with high-value data or critical systems to finish the highest-priority work by 1 Jan 2031. We'd start the inventory now: finding every key and certificate is slow. Cloudflare's CEO: \"this is no longer a drill.\"",
       "cite": [
-        17,
-        49,
+        60,
+        61,
         5,
         32,
         29
@@ -126,10 +146,11 @@
     {
       "who": "US federal agencies",
       "level": 2.9,
-      "text": "Hard dates: post-quantum key establishment on high-value assets and high-impact systems by 31 Dec 2030, signatures by 31 Dec 2031, and TLS 1.3 by 2 Jan 2030.",
+      "text": "Hard dates: post-quantum key establishment on high-value assets and high-impact systems by 31 Dec 2030, signatures by 31 Dec 2031, and TLS 1.3 by 2 Jan 2030. Our reading: the earlier algorithm-specific NIST cutoffs also apply; these completion dates do not extend them.",
       "cite": [
         18,
-        17
+        17,
+        60
       ]
     },
     {
@@ -146,25 +167,27 @@
     {
       "claim": "AI companies found weaknesses in cryptography that's in use",
       "state": "confirmed",
-      "text": "ONCD, NSA and CISA say \"American SI companies have disclosed discoveries that impact the security of some cryptography currently in use\" (SI is their term for super intelligence), but that these \"do not present an immediate and widespread threat\". None of the 2 Dec statements say which algorithms or which companies. Mozilla says the details weren't disclosed to it, but it understands there has been \"a substantial advance in classical cryptanalysis of at least one widely deployed public-key cryptosystem\". On 5 Dec Anthropic and OpenAI said their researchers separately found weaknesses \"in the underlying mathematics\" while testing unreleased models, that these are what the government referred to on 2 Dec, and that they don't affect NIST's post-quantum standards.",
+      "text": "ONCD, NSA and CISA say \"American SI companies have disclosed discoveries that impact the security of some cryptography currently in use\" (SI is their term for super intelligence), but that these \"do not present an immediate and widespread threat\". None of the 2 Dec 2026 statements said which algorithms or which companies. The 30 Dec 2026 follow-up from ODNI, ONCD, NSA, CISA and NIST names DSA, deprecated Diffie-Hellman groups such as IKE 22, 23 and 24, pairing-based cryptography, and prime-field elliptic curves other than P-384 or P-521, with P-256 and Ed25519 as examples. It urges immediate mitigation for the first three groups and a quick transition for elliptic curves, and says its assessment is unchanged. Mozilla says the details weren't disclosed to it, but it understands there has been \"a substantial advance in classical cryptanalysis of at least one widely deployed public-key cryptosystem\". On 5 Dec Anthropic and OpenAI said their researchers separately found weaknesses \"in the underlying mathematics\" while testing unreleased models, that these are what the government referred to on 2 Dec, and that they don't affect NIST's post-quantum standards.",
       "cite": [
         1,
         2,
         3,
         44,
         54,
-        55
+        55,
+        59
       ]
     },
     {
       "claim": "It's a nothingburger",
       "state": "misleading",
-      "text": "The same agencies want upgrades done \"expeditiously\", NSA tells national security systems to move \"immediately\", and eight large tech companies back migrating \"as soon as possible\". Cloudflare moved its own deadline to be fully post-quantum from 2029 to 2027.",
+      "text": "The same agencies want upgrades done \"expeditiously\", NSA tells national security systems to move \"immediately\", and eight large tech companies back migrating \"as soon as possible\". The 30 Dec 2026 follow-up calls for an \"increased sense of urgency and prioritization\". Cloudflare moved its own deadline to be fully post-quantum from 2029 to 2027.",
       "cite": [
         1,
         2,
         5,
-        37
+        37,
+        59
       ]
     },
     {
@@ -224,35 +247,39 @@
       ]
     },
     {
-      "claim": "NSA's advisory says P-256 and Ed25519 are broken",
+      "claim": "NSA's 2 Dec advisory says P-256 and Ed25519 are broken",
       "state": "misleading",
-      "text": "It lists \"elliptic curves other than P-384 or P-521 for ECDH or ECDSA, EdDSA\" as examples of algorithms \"not approved in CNSA 2.0 or CNSA 1.0\", NSA's approved lists for national security systems. The CNSA 1.0 table in the same advisory, from 2016, lists only P-384 for ECDH and ECDSA. It also says to remove \"all weaker elliptic-curve\" options from TLS, but never says why they're listed or that they're broken.",
+      "text": "It lists \"elliptic curves other than P-384 or P-521 for ECDH or ECDSA, EdDSA\" as examples of algorithms \"not approved in CNSA 2.0 or CNSA 1.0\", NSA's approved lists for national security systems. The CNSA 1.0 table in the same advisory, from 2016, lists only P-384 for ECDH and ECDSA. It also says to remove \"all weaker elliptic-curve\" options from TLS, but never says why they're listed or that they're broken. The 30 Dec 2026 follow-up does name P-256 and Ed25519 as migration priorities, without publishing attack details or saying they are broken.",
       "cite": [
-        3
+        3,
+        59
       ]
     },
     {
       "claim": "256-bit elliptic curves like X25519 are now broken",
       "state": "inference",
-      "text": "That's Filippo Valsorda's reading of the advisory: P-256 and X25519/Ed25519 \"are likely broken or significantly weaker than we thought\"; he argues the attack must be classical because no quantum progress is mentioned. NSA hasn't named algorithms. Mozilla, also without details, doesn't say which systems are affected, but calls P-256, Curve25519 and RSA-2048 \"weaker\", says the P-384 and RSA-4096 it mainly uses in Firefox components \"are not believed to be at immediate risk from the latest advance\", and plans to offer P-384 ahead of X25519 and P-256 where hybrid post-quantum key exchange isn't available (no date given). A classical elliptic-curve attack first released on 28 Oct 2026 and updated on 2 Dec by researchers at Ruhr University Bochum and MPI-SP puts its crossover with the standard attack \"far beyond\" P-256 and Ed25519 sizes, and no source ties it to the advisory. Even if X25519 fell, hybrid X25519MLKEM768 still has its ML-KEM half, which no one claims is broken (our reading).",
+      "text": "That's Filippo Valsorda's reading of the advisory: P-256 and X25519/Ed25519 \"are likely broken or significantly weaker than we thought\"; he argues the attack must be classical because no quantum progress is mentioned. The 30 Dec 2026 five-agency statement, including NSA, now names migration priorities, including prime-field elliptic curves other than P-384 or P-521, but gives no attack details. Mozilla, also without details, doesn't say which systems are affected, but calls P-256, Curve25519 and RSA-2048 \"weaker\", says the P-384 and RSA-4096 it mainly uses in Firefox components \"are not believed to be at immediate risk from the latest advance\", and plans to offer P-384 ahead of X25519 and P-256 where hybrid post-quantum key exchange isn't available (no date given). A classical elliptic-curve attack first released on 28 Oct 2026 and updated on 2 Dec by researchers at Ruhr University Bochum and MPI-SP puts its crossover with the standard attack \"far beyond\" P-256 and Ed25519 sizes, and no source ties it to the advisory. Even if X25519 fell, hybrid X25519MLKEM768 still has its ML-KEM half, which no one claims is broken (our reading).",
       "cite": [
         15,
         3,
         16,
         11,
-        44
+        44,
+        59
       ]
     },
     {
       "claim": "P-256 is broken",
       "state": "unconfirmed",
-      "text": "Cryptographer Bruce Schneier added to his 3 Dec post that he'd heard \"from a reliable source that ECC P-256 was broken\", reminding readers that cryptographers have a different definition of \"broken\", and that he doesn't know the details but \"other things are safe (for now)\". Earlier in the post, reading NSA's advisory as implying a break to elliptic-curve systems, he wrote: \"Almost certainly not a break that exposes operational systems, but one that significantly weakens the current parameters.\" His source is unnamed. We found no agency or vendor saying P-256 is broken: NIST's 3 Dec statement names no algorithm, Google gives only general reasons for Chrome's distrust of P-256 CA keys, and Mozilla calls P-256 \"weaker\".",
+      "text": "Cryptographer Bruce Schneier added to his 3 Dec post that he'd heard \"from a reliable source that ECC P-256 was broken\", reminding readers that cryptographers have a different definition of \"broken\", and that he doesn't know the details but \"other things are safe (for now)\". Earlier in the post, reading NSA's advisory as implying a break to elliptic-curve systems, he wrote: \"Almost certainly not a break that exposes operational systems, but one that significantly weakens the current parameters.\" His source is unnamed. We found no agency or vendor saying P-256 is broken: NIST's 3 Dec statement names no algorithm, Google gives only general reasons for Chrome's distrust of P-256 CA keys, and Mozilla calls P-256 \"weaker\". On 30 Dec 2026 the agencies named P-256 as a migration priority and NIST deprecated it, but neither publication says P-256 is broken.",
       "cite": [
         48,
         42,
         44,
         49,
-        57
+        57,
+        59,
+        60
       ]
     },
     {
@@ -279,34 +306,36 @@
     {
       "claim": "RSA is broken",
       "state": "unconfirmed",
-      "text": "No source says so. NSA's advisory still names 3072-bit RSA as an interim CNSA 1.0 option and as a base size for roots. Cloudflare's CEO replied \"Assume anything that uses RSA or Elliptic Curve cryptography\" when asked what's affected, without detail. Mozilla calls RSA-2048 \"weaker\" and says the RSA-4096 and P-384 it mainly uses aren't believed to be at immediate risk.",
+      "text": "No source says so. NSA's advisory still names 3072-bit RSA as an interim CNSA 1.0 option and as a base size for roots. Cloudflare's CEO replied \"Assume anything that uses RSA or Elliptic Curve cryptography\" when asked what's affected, without detail. Mozilla calls RSA-2048 \"weaker\" and says the RSA-4096 and P-384 it mainly uses aren't believed to be at immediate risk. The 30 Dec 2026 joint statement does not list RSA among its specific priorities. NIST cites recent AI-lab advances and quantum-computing progress in accelerating its schedule: currently approved uses of RSA with at least 2048-bit keys remain acceptable through 31 Dec 2028, deprecated from 1 Jan 2029, with disallowance for new protection planned from 1 Jan 2033 and legacy processing allowed. Key size alone does not make an RSA use approved.",
       "cite": [
         3,
         8,
-        44
+        44,
+        59,
+        60,
+        61
       ]
     },
     {
       "claim": "Older protocols are no longer secure",
       "state": "misleading",
-      "text": "Elon Musk posted this on 3 Dec, linking NSA's release; it had about 45,000 likes that day. NSA's press release names no affected algorithm, and the joint government statement says the discoveries \"do not present an immediate and widespread threat\". NSA's own advisory still lists 3072-bit RSA and P-384 as interim CNSA 1.0 options, and allows TLS 1.2 where TLS 1.3 isn't possible.",
+      "text": "Elon Musk posted this on 3 Dec, linking NSA's release; it had about 45,000 likes that day. NSA's 2 Dec 2026 press release named no affected algorithm, and that day's joint government statement said the discoveries \"do not present an immediate and widespread threat\". NSA's own advisory still lists 3072-bit RSA and P-384 as interim CNSA 1.0 options, and allows TLS 1.2 where TLS 1.3 isn't possible. The 30 Dec 2026 follow-up names migration priorities and says the assessment is unchanged.",
       "cite": [
         38,
         2,
         1,
-        3
+        3,
+        59
       ]
     },
     {
       "claim": "NSA says the AI discoveries threaten RSA and elliptic curves",
       "state": "misleading",
-      "text": "Neither NSA's press release nor the joint government statement names an algorithm: NSA speaks of \"some cryptographic systems currently in use\", the joint statement of \"some cryptography currently in use\". The RSA and elliptic-curve link comes from Cloudflare's CEO and from Filippo Valsorda's reading of NSA's approval list, not from NSA.",
+      "text": "The 2 Dec 2026 joint statement named no algorithm. On 30 Dec 2026 NSA co-signed a statement naming prime-field elliptic curves other than P-384 or P-521 as migration priorities \"in light of recent advancements by frontier SI labs\". That puts the elliptic-curve link on the record; the statement does not name RSA. NIST cites \"cryptanalytic advances recently disclosed by U.S. frontier SI labs that affect traditional public-key algorithms\" as a reason for accelerating its schedule, which covers RSA as well as elliptic curves. Neither publication says RSA or these curves are broken.",
       "cite": [
-        2,
         1,
-        8,
-        15,
-        3
+        59,
+        60
       ]
     },
     {
@@ -330,6 +359,17 @@
         31,
         7
       ]
+    },
+    {
+      "claim": "NIST's 2030 and 2035 algorithm transition dates still apply",
+      "state": "false",
+      "text": "NIST's schedule updated on 30 Dec 2026 explicitly supersedes the transition guidelines in SP 800-131A and IR 8547. Elliptic curves smaller than 384 bits, such as P-256 and Ed25519, are deprecated now: still permitted with a risk assessment, but NIST recommends moving off them now. Using these curves alone for new protection is disallowed from 1 Jan 2028; verification of earlier signatures and recomputing earlier keys remain legacy uses. Currently approved uses of RSA with at least 2048-bit keys, P-384, P-521 and safe-prime Diffie-Hellman groups of at least 2048 bits become deprecated from 1 Jan 2029; general disallowance is planned from 1 Jan 2033. Approved hybrids and dual signatures can still include a disallowed classical component under NIST's stated conditions. These are NIST approval rules for the specified uses, not a new law binding every private website. The joint statement advises the private sector to accelerate migration and advises using still-approved algorithms as an interim step; national security systems follow CNSA.",
+      "cite": [
+        60,
+        61,
+        17,
+        59
+      ]
     }
   ],
   "timeline": [
@@ -344,9 +384,10 @@
     {
       "date": "2026-10-27",
       "who": "record",
-      "text": "NIST publishes IR 8547 as final: quantum-vulnerable public-key cryptography is deprecated after 2030 and disallowed after 2035.",
+      "text": "NIST publishes IR 8547 as final: quantum-vulnerable public-key cryptography is deprecated after 2030 and disallowed after 2035. NIST supersedes these algorithm transition dates on 30 Dec 2026.",
       "cite": [
-        17
+        17,
+        60
       ]
     },
     {
@@ -514,6 +555,23 @@
       "cite": [
         42
       ]
+    },
+    {
+      "date": "2026-12-30",
+      "who": "record",
+      "text": "ODNI, ONCD, NSA, CISA and NIST publish a follow-up statement naming migration priorities. They urge immediate mitigation for DSA, deprecated Diffie-Hellman groups such as IKE 22, 23 and 24, and pairing-based cryptography, and a quick transition for prime-field elliptic curves other than P-384 or P-521. Their threat assessment is unchanged.",
+      "cite": [
+        59
+      ]
+    },
+    {
+      "date": "2026-12-30",
+      "who": "record",
+      "text": "NIST publishes an earlier transition schedule, superseding the transition guidelines in IR 8547 and SP 800-131A: elliptic curves smaller than 384 bits, such as P-256 and Ed25519, are deprecated now, and new protection using them alone is disallowed from 1 Jan 2028; RSA and P-384 become deprecated from 1 Jan 2029, with general disallowance planned from 1 Jan 2033. Legacy processing and approved hybrid components have exceptions.",
+      "cite": [
+        60,
+        61
+      ]
     }
   ],
   "do": [
@@ -529,7 +587,7 @@
     {
       "label": "Check SSH",
       "who": "Sysadmins",
-      "text": "OpenSSH has used post-quantum key exchange by default since 9.0, and `mlkem768x25519-sha256` since 10.0 (9 Apr 2025); since 10.1 it warns when a connection isn't post-quantum. `ssh -Q kex` lists the key exchange algorithms your client supports. If you see the warning, OpenSSH says to update the server or check whether `KexAlgorithms` has disabled the post-quantum ones. For keys, OpenSSH 10.6 (6 Oct 2026) added hybrid post-quantum `ssh-mldsa44-ed25519` signatures, and Filippo Valsorda's advice is to update to 10.6 and rotate to those keys; we'd check first that every server and service you log in to accepts them. On 3 Dec 2026 upstream OpenSSH also switched `ssh-keygen`'s default key type from Ed25519 to ECDSA P-384 (and plain `-t ecdsa` from 256 to 384 bits); it isn't in a release yet, and the commit gives no reason.",
+      "text": "OpenSSH has used post-quantum key exchange by default since 9.0, and `mlkem768x25519-sha256` since 10.0 (9 Apr 2025); since 10.1 it warns when a connection isn't post-quantum. `ssh -Q kex` lists the key exchange algorithms your client supports. If you see the warning, OpenSSH says to update the server or check whether `KexAlgorithms` has disabled the post-quantum ones. For keys, OpenSSH 10.6 (6 Oct 2026) added hybrid post-quantum `ssh-mldsa44-ed25519` signatures, and Filippo Valsorda advises rotating to those keys; we'd check that every server and service accepts them. For portable OpenSSH, use 10.6p2 or later (5 Nov 2026); it includes a critical workaround for Linux with musl and PAM disabled. On 3 Dec 2026 upstream OpenSSH also switched `ssh-keygen`'s default key type from Ed25519 to ECDSA P-384 (and plain `-t ecdsa` from 256 to 384 bits); it isn't in a release yet, and the commit gives no reason.",
       "cmd": "ssh -Q kex",
       "cite": [
         19,
@@ -543,7 +601,7 @@
     {
       "label": "Check TLS",
       "who": "Sysadmins",
-      "text": "OpenSSL 3.5 (8 Apr 2025) offers X25519MLKEM768 by default. `openssl list -tls-groups` lists the groups your build implements; look for `X25519MLKEM768`. Where your build offers X25519MLKEM768, we'd leave the default group list alone rather than pin a classical-only one. On macOS Tahoe 26, Apple's `nscurl --tls-diagnostics https://test.example` (your host in place of test.example) shows `X25519MLKEM768` when the server supports it. Where X25519MLKEM768 can't be deployed, Mozilla recommends enabling P-384 for key exchange, which even TLS 1.2 servers support and which \"may offer better protection in the interim\".",
+      "text": "OpenSSL 3.5 (8 Apr 2025) offers X25519MLKEM768 by default. `openssl list -tls-groups` lists the groups your build implements; look for `X25519MLKEM768`. Where your build offers X25519MLKEM768, we'd leave the default group list alone rather than pin a classical-only one. OpenSSL 3.5 also offers plain X25519 as a fallback; turning off classical options cuts off systems without post-quantum support, so test both ends before removing them. On macOS Tahoe 26, Apple's `nscurl --tls-diagnostics https://test.example` (your host in place of test.example) shows `X25519MLKEM768` when the server supports it. Where X25519MLKEM768 can't be deployed, Mozilla recommends enabling P-384 for key exchange, which even TLS 1.2 servers support and which \"may offer better protection in the interim\".",
       "cmd": "openssl list -tls-groups",
       "cite": [
         24,
@@ -554,12 +612,15 @@
     },
     {
       "who": "Sysadmins",
-      "label": "Don't panic-change things",
-      "text": "Our advice: don't switch off classical key exchange or rotate every credential before an agency or a researcher names an affected algorithm. Hybrid key exchange already pairs ML-KEM with a classical algorithm, and the agencies see no immediate, widespread threat. OpenSSL 3.5 still offers plain X25519 by default alongside X25519MLKEM768, and OpenSSH says servers without post-quantum key exchange may need upgrading; in our view, turning off the classical options would cut off those systems.",
+      "label": "Act on the named priorities",
+      "text": "The agencies say to immediately protect sensitive systems that use DSA signatures, deprecated Diffie-Hellman groups or pairing-based cryptography, and quickly replace prime-field elliptic curves other than P-384 or P-521, such as P-256 and Ed25519. Our reading: that includes X25519 used on its own. NIST's overview deprecates curves smaller than 384 bits, though its tables have no X25519-specific row. We'd check which methods your systems use, ask vendors how to switch, and test changes. Keep supported hybrid defaults. NIST's tables let a listed classical scheme remain an input to an approved hybrid when another input is approved; this is not a specific approval of X25519MLKEM768.",
       "cite": [
+        59,
+        60,
+        61,
         19,
         24,
-        1
+        62
       ]
     },
     {
@@ -595,19 +656,21 @@
     {
       "label": "Inventory your cryptography",
       "who": "Organisations and developers",
-      "text": "List where you use RSA, ECDH, ECDSA, EdDSA and Diffie-Hellman for key exchange, signatures and certificates, including firmware signing and vendor products. NIST deprecates these after 2030 and disallows them after 2035, and says a more aggressive timeline is coming, with no date given. NSA's advisory works as a checklist outside government too, in our view.",
+      "text": "List where you use RSA, ECDH, ECDSA, EdDSA and Diffie-Hellman for key exchange, signatures and certificates, including firmware signing and vendor products. NIST's 30 Dec 2026 schedule replaces IR 8547's transition dates: elliptic curves smaller than 384 bits, such as P-256 and Ed25519, are already deprecated, with new protection using them alone disallowed from 1 Jan 2028; RSA and P-384 become deprecated from 1 Jan 2029, with general disallowance planned from 1 Jan 2033. The agencies name priorities and urge immediate mitigation for DSA, deprecated Diffie-Hellman groups and pairing-based cryptography. They say to prioritize high-value systems, long-lived sensitive data, trust and authentication keys, exposure and time needed to migrate. NSA's advisory works as a checklist outside government too, in our view.",
       "cite": [
-        17,
-        49,
+        60,
+        61,
+        59,
         3,
         2
       ]
     },
     {
-      "label": "Key exchange first, then signatures",
+      "label": "Prioritize key exchange and signatures",
       "who": "Organisations and developers",
-      "text": "Recorded traffic is at risk of later decryption unless post-quantum key agreement was used; for signatures, OpenSSH notes \"there is no risk to existing traffic\". We'd rely on library defaults over hard-coded lists: Go 1.24 enables X25519MLKEM768 when `Config.CurvePreferences` is nil. CIRG recommends designing systems so algorithms can be replaced quickly. Cloudflare says authentication once could come second, but AI-accelerated research changed that, and it is \"hitting the gas on post-quantum authentication\": 73% of human connections to it use post-quantum encryption, but they \"still use classical certificates to prove who’s on the other end\".",
+      "text": "Start with the agencies' immediate priorities above, including DSA signatures, then order key exchange and signature work by the data, keys and exposure involved. Post-quantum key agreement must be used when traffic is sent to protect it against later decryption. Switching later cannot protect traffic already recorded; OpenSSH notes that signatures pose \"no risk to existing traffic\". The agencies also prioritize keys used to prove identity and trust. We'd use supported library defaults: Go 1.24 enables X25519MLKEM768 when `Config.CurvePreferences` is nil. CIRG recommends making algorithms easy to replace. Cloudflare says authentication once could come second, but AI-accelerated research changed that, and it is \"hitting the gas on post-quantum authentication\": 73% of human connections to it use post-quantum encryption, but still use classical certificates to prove who is on the other end.",
       "cite": [
+        59,
         19,
         26,
         11,
@@ -617,10 +680,12 @@
     {
       "label": "Know your dates",
       "who": "US federal agencies",
-      "text": "EO 14412: post-quantum key establishment on high-value assets and high-impact systems by 31 Dec 2030, signatures by 31 Dec 2031. NIST's IR 8547 adds that, under Executive Order 14306 and OMB memo M-26-15, agencies must support TLS 1.3 by 2 Jan 2030. EO 14412 also directs the FAR Council to publish a proposed rule requiring covered contractors to comply with NIST's FIPS, including post-quantum algorithms, by 31 Dec 2030.",
+      "text": "EO 14412: post-quantum key establishment on high-value assets and high-impact systems by 31 Dec 2030, signatures by 31 Dec 2031. NIST's IR 8547 adds that, under Executive Order 14306 and OMB memo M-26-15, agencies must support TLS 1.3 by 2 Jan 2030. EO 14412 also directs the FAR Council to publish a proposed rule requiring covered contractors to comply with NIST's FIPS, including post-quantum algorithms, by 31 Dec 2030. Our reading: those project deadlines do not extend NIST's earlier algorithm cutoffs, including 1 Jan 2028 for elliptic curves smaller than 384 bits, such as P-256 and Ed25519, used alone for new protection.",
       "cite": [
         18,
-        17
+        17,
+        60,
+        61
       ]
     },
     {
@@ -714,7 +779,7 @@
       "date": "2 Dec"
     },
     {
-      "title": "NIST: IR 8547 final, deprecated after 2030, disallowed after 2035",
+      "title": "NIST: IR 8547 final, deprecated after 2030, disallowed after 2035 (dates superseded 30 Dec 2026)",
       "url": "https://csrc.nist.gov/pubs/ir/8547/final",
       "date": "27 Oct"
     },
@@ -728,7 +793,7 @@
       "url": "https://www.openssh.org/pq.html"
     },
     {
-      "title": "OpenSSH: release notes (10.0, 10.1)",
+      "title": "OpenSSH: release notes, including portable 10.6p2, 5 Nov 2026",
       "url": "https://www.openssh.org/releasenotes.html"
     },
     {
@@ -911,9 +976,45 @@
     {
       "title": "Chrome Root Store FAQ: which platforms use it, and why iOS can't",
       "url": "https://chromium.googlesource.com/chromium/src/+/main/net/data/ssl/chrome_root_store/faq.md"
+    },
+    {
+      "title": "CISA: five-agency follow-up names migration priorities and calls for immediate mitigation",
+      "url": "https://www.cisa.gov/news-events/news/usg-follow-joint-statement-post-quantum-cryptography",
+      "date": "30 Dec 2026"
+    },
+    {
+      "title": "NIST: revised cryptographic algorithm transition dates, superseding IR 8547's dates",
+      "url": "https://csrc.nist.gov/projects/crypto-transitions",
+      "date": "30 Dec 2026"
+    },
+    {
+      "title": "NIST: full transition timelines, approval statuses and hybrid exceptions",
+      "url": "https://csrc.nist.gov/projects/crypto-transitions/timelines",
+      "date": "30 Dec 2026"
+    },
+    {
+      "title": "IETF RFC 7748: Curve25519 uses a prime field; X25519 definition",
+      "url": "https://www.rfc-editor.org/rfc/rfc7748.html",
+      "date": "January 2016"
+    },
+    {
+      "title": "WireGuard: protocol uses Curve25519 and supports a pre-shared key",
+      "url": "https://www.wireguard.com/protocol/"
     }
   ],
   "changes": [
+    {
+      "date": "2026-12-31",
+      "text": "On 30 Dec 2026, US agencies named migration priorities and NIST brought forward its replacement dates. Sysadmins should check what they use, immediately protect sensitive systems that use DSA, deprecated Diffie-Hellman groups or pairing-based cryptography, ask vendors how to switch and test changes. Sysadmins move to Plan now (2.4); other levels and Chrome's 15 Mar 2027 deadline for affected certificate chains stay unchanged. The agencies say their 2 Dec 2026 assessment of no immediate, widespread threat is unchanged.",
+      "cite": [
+        1,
+        59,
+        60,
+        61,
+        42,
+        57
+      ]
+    },
     {
       "date": "2026-12-28",
       "minor": true,
@@ -938,8 +1039,25 @@
       "level": 0.9
     }
   ],
-  "deadlines_note": "No one has said when the undisclosed discoveries could be used. These are the dates set so far, earliest first. The UK dates are NCSC targets, not rules; Cloudflare's is its own plan; Chrome's is its own browser policy. NIST says it will \"soon release a revised and more aggressive deprecation timeline\", so its deprecation dates below may move earlier.",
+  "deadlines_note": "The agencies say their 2 Dec 2026 threat assessment is unchanged. These dates describe policy and migration plans, not when an attack will become possible. NIST's 30 Dec 2026 algorithm approval schedule supersedes IR 8547's 2030 and 2035 dates; our reading is that earlier algorithm cutoffs also apply to federal systems with later project completion deadlines. It does not create a universal legal deadline for private websites. The joint statement advises the private sector; national security systems follow CNSA. UK dates are NCSC targets, Cloudflare's is its own plan, and Chrome's is its browser policy. NIST permits legacy processing and classical components in approved hybrids and dual signatures under stated conditions. NIST's overview calls legacy use the only exception after 31 Dec 2027; its tables also give conditions for hybrid key exchange and dual signatures.",
   "deadlines": [
+    {
+      "when": "30 Dec 2026",
+      "who": "Operators securing sensitive information",
+      "text": "The joint statement urges immediate mitigation for DSA, deprecated Diffie-Hellman groups such as IKE 22, 23 and 24, and pairing-based cryptography. It calls for a quick transition for prime-field elliptic curves other than P-384 or P-521. This is private-sector guidance, not a new general legal mandate.",
+      "cite": [
+        59
+      ]
+    },
+    {
+      "when": "30 Dec 2026",
+      "who": "Systems following NIST approval rules",
+      "text": "NIST's schedule deprecates elliptic curves smaller than 384 bits, such as P-256 and Ed25519, and recommends migrating off them. It lists finite-field Diffie-Hellman and MQV with FIPS 186-type parameters, including IKE groups 22, 23 and 24, as disallowed for new key establishment; this row does not date the start of that restriction.",
+      "cite": [
+        60,
+        61
+      ]
+    },
     {
       "when": "2027",
       "who": "US national security systems",
@@ -976,11 +1094,29 @@
       ]
     },
     {
+      "when": "1 Jan 2028",
+      "who": "Systems following NIST approval rules",
+      "text": "Elliptic curves smaller than 384 bits, such as P-256 and Ed25519, are disallowed for new protection on their own. Verifying earlier signatures and recomputing earlier keys remain legacy uses; approved hybrids and dual signatures have separate conditions.",
+      "cite": [
+        60,
+        61
+      ]
+    },
+    {
       "when": "2028",
       "who": "UK organisations",
       "text": "Finish discovery and assessment, and have an initial migration plan.",
       "cite": [
         36
+      ]
+    },
+    {
+      "when": "1 Jan 2029",
+      "who": "Systems following NIST approval rules",
+      "text": "Other still-approved quantum-vulnerable algorithms, including RSA with at least 2048-bit keys, P-384, P-521 and safe-prime Diffie-Hellman groups of at least 2048 bits, become deprecated.",
+      "cite": [
+        60,
+        61
       ]
     },
     {
@@ -1008,15 +1144,6 @@
       ]
     },
     {
-      "when": "After 2030",
-      "who": "Anyone following NIST",
-      "text": "RSA, elliptic-curve and other quantum-vulnerable public-key algorithms are deprecated. NIST says a more aggressive timeline is coming; no date given.",
-      "cite": [
-        17,
-        49
-      ]
-    },
-    {
       "when": "1 Jan 2031",
       "who": "UK high-value and critical systems",
       "text": "Highest-priority migration done; the NCSC repeated this date on 2 Dec 2026.",
@@ -1034,20 +1161,20 @@
       ]
     },
     {
+      "when": "1 Jan 2033",
+      "who": "Systems following NIST approval rules",
+      "text": "Quantum-vulnerable public-key algorithms are planned to be generally disallowed for new protection. Legacy processing and classical components of approved hybrids or dual signatures remain permitted under the stated conditions.",
+      "cite": [
+        60,
+        61
+      ]
+    },
+    {
       "when": "2035",
       "who": "UK organisations",
       "text": "Migration complete.",
       "cite": [
         36
-      ]
-    },
-    {
-      "when": "After 2035",
-      "who": "Anyone following NIST",
-      "text": "RSA, elliptic-curve and other quantum-vulnerable public-key algorithms are disallowed. NIST says a more aggressive timeline is coming; no date given.",
-      "cite": [
-        17,
-        49
       ]
     }
   ]
