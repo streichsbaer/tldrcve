@@ -1,0 +1,53 @@
+{
+  "id": "unifi-os",
+  "name": "Ubiquiti UniFi OS",
+  "about": "These versions fix ten flaws, one of which can let people in without a login. The number to check is UniFi OS, not Network or Protect.",
+  "feed": null,
+  "latest_from": [
+    "https://ui.com/download/unifi",
+    "https://ui.com/download/releases/firmware"
+  ],
+  "filter": "unifi",
+  "checked": "2026-12-31",
+  "lines": [
+    {
+      "line": "Most devices",
+      "key": "most",
+      "latest": "6.1.13",
+      "released": "2026-12-29",
+      "note": "Cloud Keys, Dream Machines, Dream Routers, Dream Wall, Cloud Gateways, Enterprise Firewalls, video recorders and storage."
+    },
+    {
+      "line": "Express 7",
+      "key": "express7",
+      "latest": "5.2.18",
+      "released": "2026-12-29"
+    },
+    {
+      "line": "Express",
+      "key": "express",
+      "latest": "4.0.28",
+      "released": "2026-12-29"
+    },
+    {
+      "line": "UniFi OS Server",
+      "key": "server",
+      "latest": "6.0.27",
+      "released": "2026-12-29"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Ubiquiti’s record of CVE-2026-162357, fixed versions for every device",
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-162357"
+    },
+    {
+      "title": "Ubiquiti, newest versions for each device",
+      "url": "https://ui.com/download/releases/firmware"
+    },
+    {
+      "title": "Ubiquiti, Security Advisory Bulletin 075",
+      "url": "https://community.ui.com/releases/Security-Advisory-Bulletin-075/b532d872-07a2-4281-aa7a-c276010e5ee6"
+    }
+  ]
+}

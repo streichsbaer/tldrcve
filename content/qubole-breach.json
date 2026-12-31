@@ -1,0 +1,296 @@
+{
+  "slug": "qubole-breach",
+  "kind": "incident",
+  "name": "Qubole breach",
+  "product": "Qubole",
+  "orgs": [
+    {
+      "name": "Qubole, a data platform",
+      "url": "https://www.qubole.com/"
+    }
+  ],
+  "aliases": [
+    "qubole",
+    "idera",
+    "gsudoers",
+    "n0n",
+    "aws",
+    "iam role",
+    "cross-account",
+    "assumerole",
+    "s3",
+    "cloudtrail",
+    "805246085872",
+    "quiam",
+    "avant",
+    "expedia",
+    "supply chain"
+  ],
+  "cves": [],
+  "disclosed": "2026-11-09",
+  "news": "2026-12-07",
+  "updated": "2026-12-31",
+  "recheck": "2027-01-06",
+  "verdict": "if",
+  "changes": [
+    {
+      "date": "2026-12-31",
+      "text": "Published."
+    }
+  ],
+  "tile_line": "Old access to company clouds let data thieves in.",
+  "tldr": "Attackers misused credentials of the data platform Qubole to copy files and passwords from more than a dozen companies’ Amazon clouds (AWS). If yours ever connected Qubole, save your logs now, remove access you don’t need and check whether it was misused.",
+  "summary": "Many of the companies no longer used Qubole but had never removed its access. The security company Wiz saw the attack from 14 to 26 Oct 2026. In December, the US lender Avant reported a breach that affects nearly 11 million people, and two reports say its letter to a state regulator names Qubole.",
+  "status": {
+    "exploit": "none",
+    "attacks": "seen",
+    "kev": null,
+    "scare": 3.1
+  },
+  "status_cite": {
+    "exploit": [
+      1
+    ],
+    "attacks": [
+      1,
+      2
+    ],
+    "kev": [
+      9
+    ]
+  },
+  "incident": {
+    "checks": {
+      "confirmed": {
+        "state": "yes",
+        "cite": [
+          1,
+          2
+        ]
+      },
+      "taken": {
+        "state": "yes",
+        "cite": [
+          1,
+          2
+        ]
+      },
+      "reach": {
+        "state": "yes",
+        "cite": [
+          1,
+          2
+        ]
+      },
+      "entry": {
+        "state": "part",
+        "cite": [
+          1,
+          3
+        ]
+      },
+      "contained": {
+        "state": "unknown",
+        "cite": [
+          1,
+          3
+        ]
+      }
+    }
+  },
+  "root_cause": {
+    "tags": [
+      "stolen-login",
+      "supply-chain"
+    ],
+    "text": "To use Qubole with AWS, a company sets up a role that lets in an AWS account that Qubole’s platform uses. The attackers had credentials for that account and also the External ID, a code each request needs, so every role they tried opened. How they got both isn’t public. Amazon says its own services weren’t compromised.",
+    "cite": [
+      1,
+      3
+    ]
+  },
+  "timeline": [
+    {
+      "date": "2026-10-08",
+      "who": "record",
+      "text": "Until 11 Oct, someone used AWS keys that belonged to customers and were probably created for Qubole. In a few cases, they broke in with them. Wiz couldn’t link this to the main attack.",
+      "cite": [
+        1
+      ]
+    },
+    {
+      "date": "2026-10-14",
+      "who": "record",
+      "text": "Wiz first saw the main attack. Until 26 Oct, the attackers copied stored passwords, keys and files from one company after another.",
+      "cite": [
+        1,
+        2
+      ]
+    },
+    {
+      "date": "2026-11-09",
+      "who": "record",
+      "text": "Wiz and Sentra, the company that noticed the attack, published their findings. Sentra writes both “more than a dozen” and “dozens” of affected companies. Wiz gives no number.",
+      "cite": [
+        1,
+        2
+      ]
+    },
+    {
+      "date": "2026-11-11",
+      "who": "press",
+      "text": "The extortion group N0n was reported to have claimed the attack. Wiz mentions the claim but hasn’t confirmed it.",
+      "cite": [
+        1
+      ]
+    },
+    {
+      "date": "2026-11-12",
+      "who": "record",
+      "text": "Expedia confirmed an attack through a data platform it didn’t name.",
+      "cite": [
+        4
+      ]
+    },
+    {
+      "date": "2026-12-07",
+      "who": "record",
+      "text": "Avant reported its breach. Two reports say that, according to its letter to Iowa, it appears to be one of many companies affected through Qubole. The dates only partly match. The intruder’s access at Avant ended on 26 Oct, the last day Wiz saw, but began in April, months earlier. The letter mentions keys the attacker used, so it may have been the separate misuse of keys. That isn’t confirmed.",
+      "cite": [
+        1,
+        5,
+        6
+      ]
+    }
+  ],
+  "affected": [
+    {
+      "label": "Your company has ever connected Qubole to AWS",
+      "text": "It doesn’t matter if you stopped using it. Most of the misused roles weren’t in use any more. The command lists roles whose access rules mention the AWS account Qubole’s platform uses. Run it in each of your AWS accounts and check each role it finds. An empty list isn’t proof, because someone may have deleted the role since October, or your company may have given Qubole AWS access keys instead.",
+      "cmd": "aws iam list-roles --query \"Roles[?contains(to_string(AssumeRolePolicyDocument),'805246085872')].Arn\" --output text",
+      "cite": [
+        1,
+        2
+      ]
+    }
+  ],
+  "do": [
+    {
+      "label": "Save your logs first",
+      "text": "AWS only keeps its built-in event history for 90 days, so October is disappearing day by day. The misuse of customers’ keys starts to drop out around 6 Jan 2027, the main attack around 12 Jan. If you have no longer-lasting CloudTrail log, download the event history now, for every account and region. It shows which files were read only if they were encrypted with an AWS KMS key. S3 data events in CloudTrail or S3 access logs show the others too, if they were already turned on, so save those as well.",
+      "cite": [
+        1,
+        2,
+        7
+      ]
+    },
+    {
+      "label": "Remove Qubole’s access",
+      "text": "First write down what each role and key was allowed to reach, because you’ll need that below. If you suspect misuse, open the role in the AWS console, go to Revoke sessions, choose Revoke active sessions and confirm. If you no longer use Qubole, delete its roles. For any AWS access keys you created for it, note each key’s ID and user, deactivate it now and delete it once you’ve searched your logs. Still using Qubole? Replace those keys, agree a new External ID with it, keep that code out of places the role can read and cut its rights to what it needs. Also ask Qubole for its network addresses and only accept requests from them.",
+      "cite": [
+        1,
+        2,
+        8
+      ]
+    },
+    {
+      "label": "Look for the attackers",
+      "text": "Search your logs from 1 Oct 2026 onward. We’d go back to April if you can, because of Avant’s dates. For roles, look for AssumeRole requests from account `805246085872` that don’t come from an AWS address, and for sessions whose names start with `quiam-`. For access keys you created for Qubole, look at everything they were used for, especially from 8 to 11 Oct. If a key was misused, we’d also check for new users, keys, roles or changed permissions since 8 Oct. Wiz lists more addresses and user IDs to search for.",
+      "cite": [
+        1,
+        5
+      ]
+    },
+    {
+      "label": "Replace every secret within reach",
+      "text": "Do this if a role or key was misused, or if your logs don’t go back far enough to tell. That covers Secrets Manager, Parameter Store, settings of Lambda functions, startup scripts of servers and passwords inside files. The attackers tested AWS, Microsoft Entra ID and Okta logins they found, so check the sign-in logs there too.",
+      "cite": [
+        1,
+        2
+      ]
+    },
+    {
+      "label": "Are you a customer of an affected company?",
+      "text": "You can’t check this yourself. Wait for a message from the company, and don’t trust one just because it has your details. If you have or had a loan or card from Avant, see [our page on that breach](/avant-breach/).",
+      "cite": [
+        4,
+        5
+      ]
+    },
+    {
+      "label": "What we don’t know",
+      "text": "Which companies were affected, how the attackers got the credentials and whether Qubole has replaced them. We found no public statement from Qubole. Qubole’s website still gives search engines a logo that says “An Idera, Inc. Company”, but Idera says it sold Qubole to a company called Gsudoers on 31 Mar 2025. N0n also links data from JPMorgan Chase, Visa and Mastercard to Qubole. All three reported incidents at suppliers in November, but none of them named Qubole.",
+      "cite": [
+        1,
+        3,
+        10,
+        11,
+        12
+      ]
+    }
+  ],
+  "related": [
+    "avant-breach"
+  ],
+  "versions_skip": "The attackers used access that companies had given to Qubole. There’s no software to patch.",
+  "sources": [
+    {
+      "title": "Wiz, how Qubole’s access was misused and what to check",
+      "url": "https://www.wiz.io/blog/qubole-cross-account-access-abused-in-the-wild",
+      "date": "9 Nov 2026"
+    },
+    {
+      "title": "Sentra, how it found the attack and what was taken",
+      "url": "https://sentra.io/blog/breaches/inside-the-qubole-supply-chain-attack",
+      "date": "9 Nov 2026"
+    },
+    {
+      "title": "BleepingComputer, Amazon’s statement and no answer from Qubole",
+      "url": "https://www.bleepingcomputer.com/news/security/hackers-exploit-trusted-aws-access-to-breach-multiple-cloud-environments/",
+      "date": "10 Nov 2026"
+    },
+    {
+      "title": "Skift, Expedia’s statement",
+      "url": "https://skift.com/2026/11/12/expedia-confirms-cyberattack-through-third-party-vendor/",
+      "date": "12 Nov 2026"
+    },
+    {
+      "title": "Class Action U, what Avant told each state",
+      "url": "https://classactionu.org/current-data-breaches/avant/",
+      "date": "23 Dec 2026"
+    },
+    {
+      "title": "Xcelcor, Avant’s letter to Iowa",
+      "url": "https://xcelcor.com/breaches/avant-data-breach",
+      "date": "29 Dec 2026"
+    },
+    {
+      "title": "AWS, the event history and its 90 days",
+      "url": "https://docs.aws.amazon.com/awscloudtrail/latest/userguide/view-cloudtrail-events.html"
+    },
+    {
+      "title": "AWS, how to end a role’s active sessions",
+      "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_use_revoke-sessions.html"
+    },
+    {
+      "title": "CISA, known exploited vulnerabilities catalog",
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+      "date": "30 Dec 2026"
+    },
+    {
+      "title": "PlayCISO, what the banks and card companies said",
+      "url": "https://playciso.com/blog/qubole-n0n-aws-breach-claim-chase-visa-mastercard",
+      "date": "21 Nov 2026"
+    },
+    {
+      "title": "Idera, sale of Qubole to Gsudoers",
+      "url": "https://www.ideracorp.com/pressreleases/divests-qubole",
+      "date": "31 Mar 2025"
+    },
+    {
+      "title": "Qubole, website that still gives search engines the Idera logo",
+      "url": "https://www.qubole.com/",
+      "date": "30 Dec 2026"
+    }
+  ]
+}

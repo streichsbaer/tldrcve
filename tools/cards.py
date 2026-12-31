@@ -32,6 +32,7 @@ METER = ["#8fd19e", "#ffd84d", "#ff9f43", "#ff5e57"]
 
 # Editorial labels for incident previews. Describe what happened without inferring a cause.
 INCIDENT_TYPES = {
+    "37signals-breach": "Customer data breach",
     "abbott-cancer-breach": "Patient data breach",
     "agent-framework-pypi": "Supply chain attack",
     "ai-hulud": "Supply chain attack",
@@ -84,6 +85,7 @@ INCIDENT_TYPES = {
     "posthog-breach": "API key theft",
     "pymilvus": "Supply chain attack",
     "q-dir-desktopok-trojan": "Supply chain attack",
+    "qubole-breach": "Supplier access misused",
     "quest-diagnostics-breach": "Patient data breach",
     "react2keys": "Mass credential theft",
     "redis-cloud-breach": "Customer data breach",
@@ -105,6 +107,7 @@ INCIDENT_TYPES = {
     "voya-financial": "Personal data breach",
     "wyoming-breach": "Government data breach",
     "yotpo-breach": "Third-party data breach",
+    "zoho-breach": "Customer data breach",
     "zurich-life-japan": "Customer data breach",
 }
 

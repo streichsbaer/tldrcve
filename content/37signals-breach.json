@@ -1,0 +1,155 @@
+{
+  "slug": "37signals-breach",
+  "kind": "incident",
+  "name": "37signals breach",
+  "product": "Basecamp and HEY",
+  "orgs": [
+    {
+      "name": "37signals, maker of Basecamp and HEY",
+      "url": "https://37signals.com/"
+    }
+  ],
+  "aliases": [
+    "37signals",
+    "basecamp",
+    "hey",
+    "hey email",
+    "fizzy",
+    "highrise",
+    "campfire",
+    "backpack",
+    "exposed key"
+  ],
+  "disclosed": "2026-12-30",
+  "tile_line": "Contact details of about 76,000 accounts exposed.",
+  "tldr": "Someone read the contact details of about 76,000 accounts at 37signals, the maker of Basecamp and HEY, and for some also billing details. Passwords and full card numbers are safe, it says. Watch for fake emails about your account or bill.",
+  "summary": "37signals had published one of its own keys in public code by mistake. Someone used the key on 30 Dec 2026, and the company turned it off the same day. It had been public for more than a year, and the company can’t rule out earlier use.",
+  "status": {
+    "exploit": "none",
+    "attacks": "seen",
+    "kev": null,
+    "scare": 2.1
+  },
+  "status_cite": {
+    "exploit": [
+      1
+    ],
+    "attacks": [
+      1
+    ],
+    "kev": [
+      3
+    ]
+  },
+  "root_cause": {
+    "tags": [
+      "misconfig",
+      "stolen-login"
+    ],
+    "text": "An internal key was in public code by mistake for more than a year. The logs go back about a month and show no outside use before 30 Dec 2026. 37signals can’t check any earlier. It has replaced the key and limited where keys to its billing system can be used from.",
+    "cite": [
+      1
+    ]
+  },
+  "affected": [
+    {
+      "label": "You own a Basecamp, HEY or Fizzy account",
+      "text": "This also covers older 37signals products. The company emails the owners of affected accounts, with a subject like “Your Basecamp account details were exposed”, and says what was read. If you’re not sure, or your HEY account is closed, write to privacy@37signals.com. Emails to closed HEY addresses may not arrive.",
+      "cite": [
+        1
+      ]
+    }
+  ],
+  "do": [
+    {
+      "label": "Be careful with emails about your bill",
+      "text": "Someone may know your plan, your invoices, your billing address and the last four digits of your card. So these details don’t prove that a message is real. 37signals says it never asks for your password or card number by email. If a message seems off, don’t click anything in it. Open Basecamp or HEY yourself and check there.",
+      "cite": [
+        1
+      ]
+    },
+    {
+      "label": "Tell whoever pays the invoices",
+      "text": "For some accounts, the extra email address for invoices was read too. We’d warn the people who get them, and check any change of bank details or payment method with a call to a number you already know.",
+      "cite": [
+        1
+      ]
+    },
+    {
+      "label": "You don’t need to change your account",
+      "text": "That’s what 37signals says. Passwords, full card numbers and the content of your projects and emails weren’t read, and it found no changes to accounts. The card details it lists aren’t enough to charge your card.",
+      "cite": [
+        1
+      ]
+    },
+    {
+      "label": "What was read",
+      "text": "For every affected account, the owner’s name and email address, the account’s name and plan, and when it was opened. For some, also renewal date, invoice dates and amounts, billing address, card brand, last four digits and expiry date, last use and storage, the extra email address for invoices, notes added to invoices, and a short internal note 37signals kept on the account.",
+      "cite": [
+        1
+      ]
+    }
+  ],
+  "versions_skip": "The data was in 37signals’ own systems. Customers have no software to patch.",
+  "sources": [
+    {
+      "title": "37signals, notice to its customers",
+      "url": "https://37signals.com/notice/2026-12-30",
+      "date": "30 Dec 2026"
+    },
+    {
+      "title": "9to5Mac, report on the breach",
+      "url": "https://9to5mac.com/2026/12/30/basecamp-and-hey-maker-discloses-data-breach-affecting-76000-accounts/",
+      "date": "30 Dec 2026"
+    },
+    {
+      "title": "CISA, known exploited vulnerabilities catalog",
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+      "date": "30 Dec 2026"
+    }
+  ],
+  "cves": [],
+  "updated": "2026-12-31",
+  "recheck": "2027-01-06",
+  "verdict": "if",
+  "changes": [
+    {
+      "date": "2026-12-31",
+      "text": "Published."
+    }
+  ],
+  "incident": {
+    "checks": {
+      "confirmed": {
+        "state": "yes",
+        "cite": [
+          1
+        ]
+      },
+      "taken": {
+        "state": "yes",
+        "cite": [
+          1
+        ]
+      },
+      "reach": {
+        "state": "yes",
+        "cite": [
+          1
+        ]
+      },
+      "entry": {
+        "state": "yes",
+        "cite": [
+          1
+        ]
+      },
+      "contained": {
+        "state": "reported",
+        "cite": [
+          1
+        ]
+      }
+    }
+  }
+}

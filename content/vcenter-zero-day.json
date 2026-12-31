@@ -23,7 +23,7 @@
   "product": "VMware vCenter",
   "disclosed": "2026-11-19",
   "news": "2026-11-20",
-  "updated": "2026-11-24",
+  "updated": "2026-12-31",
   "verdict": "now",
   "tile_line": "Exploited in the wild, on KEV. No workaround.",
   "tldr": "Anyone who can reach VMware vCenter can get an admin session without a password. Exploited, on CISA's exploited list. Patch now; there's no workaround, and vCenter 7.0 has no public fix.",
@@ -51,7 +51,7 @@
   "do": [
     {
       "label": "Patch now",
-      "text": "Install 9.1.1.0200, 9.0.2.0200 or 8.0 U3m (on VCF 5.x, patch vCenter to 8.0 U3m or move to VCF 5.2.5); Broadcom's patches are cumulative, so later versions also fix it. Broadcom gives no workaround. CISA's deadline for US agencies is 23 Nov 2026. 8.0 U3m and 9.0.2.0200 blocked upgrades to VCF 9.1.1; VCF 9.1.2 (24 Nov 2026) removes that block. The same advisory also covers four lesser bugs that need an account or local access, in SDDC Manager and VMware Tools for Windows (CVE-2026-123891 to CVE-2026-123894), with their own fixed versions. Broadcom's 24 Nov advisory fixes a second login bypass in the same service ([VMware Nov fixes](/vmsa-2026-0011/)): vCenter 8.0 U3m covers both, but 9.1 and 9.0 need 9.1.2 or 9.0.2.0300.",
+      "text": "Install 9.1.1.0200, 9.0.2.0200 or 8.0 U3m (on VCF 5.x, patch vCenter to 8.0 U3m or move to VCF 5.2.5); Broadcom's patches are cumulative, so later versions also fix it. Broadcom gives no workaround. CISA's deadline for US agencies is 23 Nov 2026. 8.0 U3m and 9.0.2.0200 blocked upgrades to VCF 9.1.1; VCF 9.1.2 (24 Nov 2026) removes that block. The same advisory also covers four lesser bugs that need an account or local access, in SDDC Manager and VMware Tools for Windows (CVE-2026-123891 to CVE-2026-123894), with their own fixed versions. Broadcom's 24 Nov advisory fixes a second login bypass in the same service ([VMware Nov fixes](/vmsa-2026-0011/)): vCenter 8.0 U3m covers both, but 9.1 and 9.0 need 9.1.2 or 9.0.2.0300. Attackers have since used another vCenter flaw, so install [December’s update](/vmsa-2026-0012/) or later.",
       "cite": [
         1,
         3,
@@ -131,6 +131,11 @@
   ],
   "changes": [
     {
+      "date": "2026-12-31",
+      "text": "Added a link to December’s vCenter update, which fixes another flaw that attackers use.",
+      "minor": true
+    },
+    {
       "date": "2026-11-24",
       "text": "Broadcom fixed a second, separate vCenter login bypass in the same service (CVE-2026-123903). vCenter 8.0 U3m covers both; on 9.1 and 9.0, update again to 9.1.2 or 9.0.2.0300. VCF 9.1.2 also removes the upgrade block that 8.0 U3m and 9.0.2.0200 created."
     },
@@ -164,5 +169,8 @@
       1,
       4
     ]
-  }
+  },
+  "related": [
+    "vmsa-2026-0012"
+  ]
 }

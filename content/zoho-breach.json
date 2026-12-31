@@ -1,0 +1,168 @@
+{
+  "slug": "zoho-breach",
+  "kind": "incident",
+  "name": "Zoho breach",
+  "product": "Zoho",
+  "orgs": [
+    {
+      "name": "Zoho",
+      "url": "https://www.zoho.com/"
+    }
+  ],
+  "aliases": [
+    "zoho",
+    "zoho corp",
+    "zoho mail",
+    "zoho books",
+    "zoho crm",
+    "zoho one",
+    "social engineering",
+    "invoice fraud"
+  ],
+  "disclosed": "2026-12-30",
+  "tile_line": "Contact and invoice details of some customers copied.",
+  "tldr": "Attackers tricked two Zoho employees and copied records of some customers. They may include contact details and details of invoices and contracts. Zoho says passwords and data in its apps are safe, so watch for fake payment requests.",
+  "summary": "Zoho makes business software for email, accounting and customer records. It made the breach public on 30 Dec 2026 and hasn’t said how many customers are affected or when it happened. At least one headline said passwords were copied, which Zoho’s notice rules out.",
+  "status": {
+    "exploit": "none",
+    "attacks": "seen",
+    "kev": null,
+    "scare": 2.3
+  },
+  "status_cite": {
+    "exploit": [
+      1
+    ],
+    "attacks": [
+      1
+    ],
+    "kev": [
+      4
+    ]
+  },
+  "root_cause": {
+    "tags": [
+      "stolen-login"
+    ],
+    "text": "Two employees fell for a social engineering attack, and the attackers took over their work accounts. They used one of them to copy data from the system where Zoho keeps its customer records. Zoho says it has shut off that access and is still investigating.",
+    "cite": [
+      1
+    ]
+  },
+  "affected": [
+    {
+      "label": "You or your company are a Zoho customer",
+      "text": "Zoho says it’s telling affected customers directly. The copied data can include your name, job title, email address, phone number, company name and address, details of your subscription, renewals, invoices, payments and contracts, and your contact with its sales and support teams.",
+      "cite": [
+        1
+      ]
+    }
+  ],
+  "do": [
+    {
+      "label": "Check before you pay",
+      "text": "A fake message can name your real invoice or renewal date. Zoho says to ignore any request to pay into a different bank account or in another way. We’d check changes with a call to a number you already know, not one from the message.",
+      "cite": [
+        1,
+        2
+      ]
+    },
+    {
+      "label": "Tell your finance team and Zoho admins",
+      "text": "Zoho asks you to share its notice with them. It never asks for a password, a one-time code or a backup code, and never asks you to approve a sign-in you didn’t start or to pay by gift card or cryptocurrency. The attackers could also pretend to be one of your suppliers or colleagues.",
+      "cite": [
+        1
+      ]
+    },
+    {
+      "label": "You don’t need to change your password",
+      "text": "Zoho says passwords, tokens, card and bank account numbers and the data in your Zoho apps weren’t exposed. If you typed your password into a suspicious page, change it anyway.",
+      "cite": [
+        1,
+        3
+      ]
+    },
+    {
+      "label": "Questions?",
+      "text": "Write to breach-notification@zohocorp.com or call +1 833 388 2005, free from the US. That number only takes calls. If it seems to call you, it isn’t Zoho.",
+      "cite": [
+        1
+      ]
+    },
+    {
+      "label": "What we don’t know",
+      "text": "How many customers are affected, when the attackers got in, how long they had access and what the second account was used for.",
+      "cite": [
+        1,
+        2
+      ]
+    }
+  ],
+  "versions_skip": "The attackers used employees’ accounts. Zoho customers have no software to patch.",
+  "sources": [
+    {
+      "title": "Zoho, security notice to its customers",
+      "url": "https://www.zoho.com/blog/general/security-notice.html",
+      "date": "30 Dec 2026"
+    },
+    {
+      "title": "The Hacker News, what Zoho hasn’t said",
+      "url": "https://thehackernews.com/2026/12/zoho-confirms-hackers-stole-customer.html",
+      "date": "31 Dec 2026"
+    },
+    {
+      "title": "Economic Times, report with the headline about passwords",
+      "url": "https://economictimes.indiatimes.com/news/company/corporate-trends/zoho-hacked-customer-names-phone-numbers-passwords-and-invoice-details-copied-after-employee-accounts-compromised/articleshow/137186185.cms",
+      "date": "31 Dec 2026"
+    },
+    {
+      "title": "CISA, known exploited vulnerabilities catalog",
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+      "date": "30 Dec 2026"
+    }
+  ],
+  "cves": [],
+  "updated": "2026-12-31",
+  "recheck": "2027-01-06",
+  "verdict": "if",
+  "changes": [
+    {
+      "date": "2026-12-31",
+      "text": "Published."
+    }
+  ],
+  "incident": {
+    "checks": {
+      "confirmed": {
+        "state": "yes",
+        "cite": [
+          1
+        ]
+      },
+      "taken": {
+        "state": "yes",
+        "cite": [
+          1
+        ]
+      },
+      "reach": {
+        "state": "yes",
+        "cite": [
+          1
+        ]
+      },
+      "entry": {
+        "state": "part",
+        "cite": [
+          1
+        ]
+      },
+      "contained": {
+        "state": "reported",
+        "cite": [
+          1
+        ]
+      }
+    }
+  }
+}

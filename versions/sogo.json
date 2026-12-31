@@ -1,0 +1,35 @@
+{
+  "id": "sogo",
+  "name": "SOGo",
+  "about": "5.12.15 fixes a flaw that attackers use to read passwords from the server, and many others. Update SOPE with it and restart SOGo.",
+  "feed": null,
+  "latest_from": [
+    "https://github.com/Alinto/sogo/releases"
+  ],
+  "filter": "sogo",
+  "checked": "2026-12-31",
+  "lines": [
+    {
+      "line": "5",
+      "key": "5",
+      "latest": "5.12.15",
+      "released": "2026-12-30",
+      "note": "Read the release notes first. Logins through OpenID or LDAP can need changes."
+    }
+  ],
+  "older": "Linux distributions fix their own packages under other version numbers. Check your distribution’s notice.",
+  "sources": [
+    {
+      "title": "SOGo 5.12.15 release notes",
+      "url": "https://github.com/Alinto/sogo/releases/tag/SOGo-5.12.15"
+    },
+    {
+      "title": "SOGo security advisory, affected and fixed versions",
+      "url": "https://github.com/Alinto/sogo/security/advisories/GHSA-q32f-prv7-wr9v"
+    },
+    {
+      "title": "Debian security tracker, fixes by release",
+      "url": "https://security-tracker.debian.org/tracker/CVE-2026-160795"
+    }
+  ]
+}

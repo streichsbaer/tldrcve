@@ -18,18 +18,21 @@
     "20.9373.0",
     "fraud prevention",
     "ios",
-    "android"
+    "android",
+    "glistening summit",
+    "cai_glistening_summit",
+    "sift"
   ],
   "cves": [],
   "disclosed": "2026-12-24",
-  "updated": "2026-12-29",
+  "updated": "2026-12-31",
   "tile_line": "Device data went to Anthropic in an account test.",
-  "tldr": "Claude Desktop sent device data to Anthropic in a test on some personal accounts. Anthropic says it is off and is deleting the data. We’d update the app.",
+  "tldr": "Claude Desktop sent device data to Anthropic in a test it says is off. Separate Sift fingerprinting predates that test and was captured on Mac on 30 Dec 2026. We’d update the app, but that does not remove every device check.",
   "summary": "A Windows capture on 25 Dec 2026 recorded 26 requested checks, 20 readable fields, an encrypted report and a hardware-key proof. The 136-field report came from a separate offline test. Anthropic says its similar phone-app tests are also off.",
   "status": {
     "scare": 1.6
   },
-  "change_if": "We’d move to Plan now if independent evidence shows the check was still enabled after the 27 Dec 2026 shutdown statement or Anthropic restarts it, and to Act now if new uploads are verified or reports contain chat text. We’d move to Relax if independent checks confirm the test is off and the code is gone from supported desktop and phone builds, with clear answers on what data Anthropic still holds.",
+  "change_if": "We’d move affected users to Plan now if independent evidence shows Umber Finch stayed enabled after the 27 Dec 2026 shutdown statement or restarts, or Sift keeps sending account-linked fingerprints after a control explicitly says it will stop that collection; we’d move them to Act now for verified new Umber Finch uploads, chat text in either check’s reports, or Sift sending identifiable data to an undisclosed recipient. We’d move to Relax if independent checks confirm Umber Finch is off and removed from supported desktop and phone builds, with clear answers on retained data and Sift’s recipients and controls.",
   "audiences": [
     {
       "who": "Claude Desktop users",
@@ -44,11 +47,12 @@
     {
       "who": "People on managed computers",
       "level": 1.8,
-      "text": "Anthropic says Team and Enterprise accounts were excluded, but a personal account on a work computer could have been included. We’d ask IT which account type and build you use, and who manages updates.",
+      "text": "Anthropic says Team and Enterprise accounts were excluded from Umber Finch, but a personal account on a work computer could have been included. Kaamel captured separate Sift reporting on a Team account in October 2026. We’d ask IT which account type and build you use, and who manages updates.",
       "cite": [
         1,
-        11,
-        16
+        10,
+        15,
+        25
       ]
     },
     {
@@ -63,10 +67,13 @@
     {
       "who": "Browser-only users",
       "level": 0.3,
-      "text": "This check was in the desktop app. Anthropic says the phone apps had code for a similar test. If you only use Claude in a browser, there is no desktop build to check.",
+      "text": "The native Umber Finch check was in the desktop app, so browser-only users have no desktop build to update. Sulat could not verify whether the website’s Glistening Summit code runs. LiteLoaderCC found Sift settings in bundled claude.ai web code and captured Sift requests from claude.ai pages inside the Mac app. Its test did not capture a normal browser session.",
       "cite": [
         1,
-        15
+        14,
+        22,
+        23,
+        24
       ]
     }
   ],
@@ -108,18 +115,18 @@
       "text": "The policy effective 10 Dec 2026 lists device and operating-system information, time zone settings, connection information and identifiers, including probabilistic identifiers, plus fraud and abuse prevention. That overlaps with some checks, but it does not name this test or mention keyboard, mouse, hardware, antivirus or fingerprinting. The separate 29 Dec 2026 FAQ describes the test.",
       "cite": [
         1,
-        22
+        21
       ]
     },
     {
       "claim": "The test is off and its data has been deleted",
       "state": "unconfirmed",
-      "text": "Anthropic says the test is off for everyone and data is being deleted, with exceptions where law requires it to keep data. Deletion is not a completed, independently checked fact. Researchers’ package checks show removal from specific builds, not a shutdown for every account. Anthropic’s statement covers this test only. Sulat reports a separate Sift fraud script in Claude Desktop. We found no verified later upload or confirmed link to account bans. We found no evidence linking this check to access by anyone outside Anthropic.",
+      "text": "Anthropic says the test is off for everyone and data is being deleted, with exceptions where law requires it to keep data. Deletion is not a completed, independently checked fact. Researchers’ package checks show removal from specific builds, not a shutdown for every account. Anthropic’s statement covers this test only. Separate Sift reporting is described below. We found no verified later Umber Finch upload or confirmed link to account bans. We found no evidence linking this check to access by anyone outside Anthropic.",
       "cite": [
         1,
         3,
         5,
-        19
+        18
       ]
     },
     {
@@ -128,9 +135,29 @@
       "text": "At 19:55 UTC on 27 Dec 2026, Anthropic’s Addy Osmani said the test was off. X user 32Vii23 posted at 01:10 UTC on 28 Dec 2026, saying it had run 50 minutes earlier. Their screenshot shows an assistant reporting a saved setting marked on, with a configuration timestamp of 00:06 UTC on 28 Dec 2026, about four hours after Osmani’s post. That was still 27 Dec 2026 in US Eastern time. Anthropic gives no time zone for its 15 to 27 Dec 2026 test dates. The screenshot shows no record of a run or upload. We couldn’t verify the shutdown for all accounts.",
       "cite": [
         1,
-        18,
-        20,
-        21
+        17,
+        19,
+        20
+      ]
+    },
+    {
+      "claim": "Glistening Summit replaced Umber Finch",
+      "state": "misleading",
+      "text": "Glistening Summit is browser-check code. Sulat found it in builds from before the December test and disabled in bundled 20.3155.1 and 20.3155.2. LiteLoaderCC found code to read browser and graphics details in Mac arm64 20.3155.2, but saw no run or upload. Its checks found the code absent from Mac arm64 20.10192.0, 20.10192.1 and 20.10767.0 and Windows x64 20.10192.0 and 20.10192.1. Claude can load different web code from its servers, so package checks cannot prove a shutdown for every account.",
+      "cite": [
+        22,
+        23
+      ]
+    },
+    {
+      "claim": "Separate Sift reporting still ran on 30 Dec 2026",
+      "state": "confirmed",
+      "text": "LiteLoaderCC captured Sift reports from Mac 20.10192.1 before and after sign-in, with 77 and 79 parameters. They included browser and graphics fingerprints, a device ID and session hash, and the account ID after sign-in. Sift is on Anthropic’s public supplier list for fraud and abuse detection. Requests used s-cdn.anthropic.com, an alias for b-0.hexagon-cdn.com; neither address names Sift. Kaamel says Sift likely receives the data, but its capture cannot prove onward sharing. In one October 2026 test, Kaamel saw the account ID still being sent after an in-app opt-out. It also notes that Anthropic lists Sift’s cookie as a security cookie. Checked builds omit Umber Finch but retain Sift, which can be switched on or off without an app update. This is not evidence that Umber Finch restarted.",
+      "cite": [
+        22,
+        23,
+        24,
+        25
       ]
     },
     {
@@ -139,8 +166,8 @@
       "text": "Sulat found no Umber Finch file in 20.3155.2 and 19.39161.8 on Mac, Windows and Linux. LiteLoaderCC checked Mac and Windows 20.3155.2; other device-check names remain in its bundled web code. We also listed the official Linux amd64 20.3155.2 package without running it: no Umber Finch file or matching names in its two app archives. Sulat could not obtain Latest 20.9373.0; we found no independent check of it. The file is present in 20.3155.1. A higher number alone does not prove removal.",
       "cite": [
         3,
-        9,
-        19
+        8,
+        18
       ]
     },
     {
@@ -150,7 +177,7 @@
       "cite": [
         1,
         2,
-        19
+        18
       ]
     },
     {
@@ -177,7 +204,7 @@
       "who": "record",
       "text": "LiteLoaderCC publishes its analysis of the device-check code.",
       "cite": [
-        17
+        16
       ]
     },
     {
@@ -185,7 +212,7 @@
       "who": "record",
       "text": "At 19:55 UTC, Anthropic’s Addy Osmani says the test targeted account farms and resellers, did not read chats and was switched off.",
       "cite": [
-        18
+        17
       ]
     },
     {
@@ -201,7 +228,17 @@
       "who": "press",
       "text": "Sulat quotes Osmani apologising for “this system fingerprinting check in the Claude apps”, saying it “wasn’t okay at all” and that Anthropic is tightening its review of changes before release.",
       "cite": [
-        19
+        18
+      ]
+    },
+    {
+      "date": "2026-12-30",
+      "who": "record",
+      "text": "LiteLoaderCC publishes Glistening Summit package checks without an observed run, and captures separate live Sift reporting on Mac 20.10192.1. Sulat independently reports that both checks predate the Umber Finch test.",
+      "cite": [
+        22,
+        23,
+        24
       ]
     }
   ],
@@ -212,28 +249,28 @@
       "text": "Anthropic names Stable 20.3155.2, Latest 20.9373.0 or higher, and Staggered 19.39161.8 or higher as reversal builds. Stable is the default. On Mac or Windows, open Settings > Desktop app > Release channel; About Claude adds “latest” to the version on Latest. Linux, Microsoft Store installs and computers with an IT policy have no channel choice. The install guide describes Stable and Latest; Staggered appears only in the FAQ. We’d compare the channel and version together.",
       "cite": [
         1,
-        11
+        10
       ]
     },
     {
       "label": "Update on Mac or Windows",
       "who": "Mac and Windows",
-      "text": "We’d use Claude > Check for Updates on Mac, or Help > Check for Updates on Windows, then check About Claude. On 29 Dec 2026 the public Mac and Windows x64 and ARM64 feeds pointed to 19.39161.8. These feeds do not establish what every channel or Microsoft Store install receives. Switching from Latest to Stable keeps your installed version until a newer Stable build arrives.",
+      "text": "We’d use Claude > Check for Updates on Mac, or Help > Check for Updates on Windows, then check About Claude. On 31 Dec 2026 the public Mac universal and Windows x64 feeds pointed to 20.10192.1. These feeds do not establish what every channel or Microsoft Store install receives. Switching from Latest to Stable keeps your installed version until a newer Stable build arrives.",
       "cite": [
         6,
         7,
-        8,
-        11
+        10
       ]
     },
     {
       "label": "If 20.3155.1 will not update",
       "who": "Mac and Windows",
-      "text": "The feeds’ 19.39161.8 is lower than 20.3155.1, and Anthropic says the app only moves to newer versions, so its updater may leave you on 20.3155.1. We’d get an update from claude.ai/download, as its FAQ advises. Sulat reports that the Windows download there gave 20.3155.2 on 29 Dec 2026. We couldn’t confirm what the Mac download gives. Before reinstalling, we’d save anything important: Anthropic warns that reinstalling can put local data at risk, especially on Windows.",
+      "text": "We’d try Check for Updates first: the Mac and Windows x64 feeds listed the newer 20.10192.1 on 31 Dec 2026. If the updater still leaves you on 20.3155.1, we’d get the app from claude.ai/download, as Anthropic’s FAQ advises. Before reinstalling, we’d save anything important: Anthropic warns that reinstalling can put local data at risk, especially on Windows.",
       "cite": [
         1,
-        5,
-        11
+        6,
+        7,
+        10
       ]
     },
     {
@@ -242,20 +279,21 @@
       "text": "On Mac, select Claude in Finder and choose File > Get Info. For a Windows MSIX install, the PowerShell command below reads the package version. It does not start Claude.",
       "cmd": "Get-AppxPackage -Name Claude",
       "cite": [
-        12,
-        13
+        11,
+        12
       ]
     },
     {
       "label": "Check your Linux package version",
       "who": "Linux",
-      "text": "For Anthropic’s Debian package, read the `Version` line if `Status` ends in `installed`. This reads the local package record without starting the app. Both Linux indexes listed 20.3155.2 as their newest package on 29 Dec 2026. They also list 20.3155.1, which still has the file, and the unchecked 19.56994.1, so “19.39161.8 or higher” alone does not prove removal.",
+      "text": "For Anthropic’s Debian package, read the `Version` line if `Status` ends in `installed`. This reads the local package record without starting the app. Both Linux indexes listed 20.3155.2 as their newest package on 29 Dec 2026; the amd64 index also lists 20.10192.0 and 20.10192.1 on 31 Dec 2026. We have not checked Glistening Summit’s absence in those newer Linux packages. The indexes also list 20.3155.1, which still has Umber Finch, and the unchecked 19.56994.1, so “19.39161.8 or higher” alone does not prove removal.",
       "cmd": "dpkg-query -s claude-desktop",
       "cite": [
         5,
+        8,
         9,
-        10,
-        14
+        13,
+        22
       ]
     },
     {
@@ -265,7 +303,7 @@
       "cmd": "sudo apt update && sudo apt upgrade",
       "cite": [
         1,
-        11
+        10
       ]
     },
     {
@@ -283,8 +321,8 @@
       "cite": [
         1,
         4,
-        16,
-        19
+        15,
+        18
       ]
     },
     {
@@ -295,7 +333,7 @@
         2,
         4,
         5,
-        15
+        14
       ]
     }
   ],
@@ -329,10 +367,6 @@
     {
       "title": "Anthropic, Windows x64 update list",
       "url": "https://downloads.claude.ai/releases/win32/x64/RELEASES"
-    },
-    {
-      "title": "Anthropic, Windows ARM64 update list",
-      "url": "https://downloads.claude.ai/releases/win32/arm64/RELEASES"
     },
     {
       "title": "Anthropic, Linux amd64 package list",
@@ -394,9 +428,34 @@
       "title": "Anthropic, privacy policy on device information and fraud prevention",
       "url": "https://www.anthropic.com/legal/privacy",
       "date": "10 Dec 2026"
+    },
+    {
+      "title": "LiteLoaderCC, Glistening Summit package checks and separate live Sift reporting",
+      "url": "https://github.com/LiteLoaderCC/claude-risk-control-report/blob/89924a68b7b19b03218d44e8860d306da1955ff3/README.en.md",
+      "date": "30 Dec 2026"
+    },
+    {
+      "title": "Sulat, independent checks of Glistening Summit and Sift, including earlier builds",
+      "url": "https://news.sulat.com/2026/12/30/claude-desktop-sift/",
+      "date": "30 Dec 2026"
+    },
+    {
+      "title": "LiteLoaderCC, sanitized Sift traffic capture on Mac 20.10192.1",
+      "url": "https://github.com/LiteLoaderCC/claude-risk-control-report/blob/89924a68b7b19b03218d44e8860d306da1955ff3/evidence/sift/capture-2026-12-30.json",
+      "date": "30 Dec 2026"
+    },
+    {
+      "title": "Kaamel, independent October 2026 Mac traffic audit, including Sift",
+      "url": "https://www.kaamel.com/blog/en-claude-desktop-privacy-audit",
+      "date": "30 Oct 2026"
     }
   ],
   "changes": [
+    {
+      "date": "2026-12-31",
+      "text": "Glistening Summit and Sift predate the Umber Finch test. Added package checks, live Sift reporting, its disclosed supplier status, address alias, Team-account scope and one opt-out test. Activity in a normal browser remains unverified. Updated Mac, Windows and Linux feed guidance, with Linux removal limits. Added Sift escalation triggers. Rating and main advice unchanged.",
+      "minor": true
+    },
     {
       "date": "2026-12-29",
       "text": "Anthropic says it has ended the test and is deleting its data. We now suggest updating the app. Added phone-app coverage, checked removal builds, channel and download guidance, and Osmani’s apology. Clarified the later Mac report and the privacy policy’s overlap and gaps.",

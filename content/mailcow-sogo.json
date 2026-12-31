@@ -1,0 +1,230 @@
+{
+  "slug": "mailcow-sogo",
+  "name": "mailcow and SOGo",
+  "product": "mailcow / SOGo",
+  "aliases": [
+    "mailcow",
+    "mailcow-dockerized",
+    "sogo",
+    "sope",
+    "alinto",
+    "webmail",
+    "groupware",
+    "dovecot",
+    "mail server",
+    "moocember",
+    "2026-12b",
+    "path traversal",
+    "arbitrary file read"
+  ],
+  "cves": [
+    "CVE-2026-160795"
+  ],
+  "ghsa": [
+    "GHSA-q32f-prv7-wr9v"
+  ],
+  "disclosed": "2026-12-28",
+  "updated": "2026-12-31",
+  "recheck": "2027-01-04",
+  "verdict": "now",
+  "changes": [
+    {
+      "date": "2026-12-31",
+      "text": "Published."
+    }
+  ],
+  "tile_line": "Exploited, no login. Opens every mailbox on mailcow.",
+  "tldr": "Attackers are using a flaw in SOGo, the webmail in the mail server kit mailcow. Without a login they can read its passwords, which on mailcow open every mailbox. Update mailcow to 2026-12b now, or SOGo to 5.12.15, and check your logs.",
+  "summary": "The fix had been public for weeks in the source code of SOPE, the framework SOGo is built on, but no release contained it. mailcow released it on 28 Dec 2026 and SOGo on 30 Dec. Neither says how many servers were attacked.",
+  "status": {
+    "exploit": "public",
+    "attacks": "seen",
+    "kev": null,
+    "no_login": true,
+    "scare": 3.7
+  },
+  "status_cite": {
+    "exploit": [
+      12
+    ],
+    "attacks": [
+      1,
+      2
+    ],
+    "kev": [
+      8
+    ],
+    "no_login": [
+      1,
+      2
+    ]
+  },
+  "affected": [
+    {
+      "label": "You run mailcow or SOGo without the fix",
+      "text": "On mailcow, every version before 2026-12b is affected. Its fixed and unfixed versions both contain SOGo 5.12.14, so check the image instead. Run the command in your mailcow folder: tag `5.12.14-2` has the fix, `5.12.14-1` and older don’t. If you run SOGo without mailcow, every version before 5.12.15 is affected, though a Linux distribution can fix its own older package.",
+      "cmd": "docker compose images sogo-mailcow",
+      "cite": [
+        1,
+        2,
+        3,
+        5
+      ]
+    },
+    {
+      "label": "SOGo is on, and others can reach it",
+      "text": "mailcow turns SOGo on by default. With `SKIP_SOGO=y` in `mailcow.conf` it’s off, and this flaw can’t be used. Without mailcow, it depends on your web server. SOGo names two setups that let the attack through: nginx with a plain `proxy_pass`, and Apache with `nocanon`, which SOGo’s own default setup uses. The official flaw record describes more ways to write the attack, and anyone who can reach SOGo’s own port (20000 by default) needs no web server. So if you’re not sure, assume yes.",
+      "cite": [
+        1,
+        2,
+        11
+      ]
+    }
+  ],
+  "do": [
+    {
+      "label": "Save your logs, then update mailcow",
+      "text": "Updating removes the old containers, and their logs go with them. So first run `docker compose logs > mailcow.log` in your mailcow folder. Then run the update script and check the image tag as described above. If you’re on the nightly branch or the old legacy branch, whose support ended in February 2026, read the release notes and add `--stable`. If you set `DOVECOT_MASTER_PASS` in `mailcow.conf`, change it after the update. If it’s empty, mailcow creates a new one at every start.",
+      "cmd": "./update.sh",
+      "versions": [
+        "mailcow"
+      ],
+      "cite": [
+        1,
+        3,
+        6,
+        7,
+        10,
+        13
+      ]
+    },
+    {
+      "label": "SOGo without mailcow: update to 5.12.15",
+      "text": "Update both SOGo and SOPE, the framework it’s built on, then restart SOGo. Read the release notes and test the login first, because logins through OpenID, LDAP or another central login can stop working. On 31 Dec 2026, Debian 12 and 13 still had no fix, and Ubuntu hadn’t finished checking its packages. If your distribution has no fix, follow “Can’t update right now?”.",
+      "versions": [
+        "sogo"
+      ],
+      "cite": [
+        2,
+        4,
+        5,
+        9
+      ]
+    },
+    {
+      "label": "Can’t update right now?",
+      "text": "On mailcow, set `SKIP_SOGO=y` in `mailcow.conf` and run `docker compose up -d`. That turns off webmail, calendar and contact sync and ActiveSync. Or add the nginx rules from mailcow’s release notes, which block the attack. After either one, run `docker compose restart`. SOGo’s notice has rules for Apache and nginx too. It also says to make sure nobody outside can reach SOGo’s own port, 20000 by default.",
+      "cite": [
+        1,
+        2
+      ]
+    },
+    {
+      "label": "Check whether someone got in",
+      "text": "This is the search SOGo publishes, set up for the log file from the first step. Without mailcow, put your own web server and SOGo logs at the end instead, such as `/var/log/nginx/*access*`. A result with status 200 means a file was very probably read. Status 403 or 404 means someone tried and got nothing. No result only covers the time your logs go back. mailcow’s logs start at the last update, so look at the first date in the file. If it’s after 9 Dec 2026, when the fix became public, we’d treat the log as too short and replace the passwords anyway.",
+      "cmd": "zgrep -HE '\"[A-Z]+ [^ ?\"]*/(y|WebServerResources)/[^ ?\"]*(\\\\|%(25)?(5[Cc]|2[Ff]))' mailcow.log",
+      "cite": [
+        2,
+        6,
+        11
+      ]
+    },
+    {
+      "label": "If someone did, replace the passwords",
+      "text": "Update or block the attack first. Then change every password SOGo could read: for the database, for LDAP or OpenID, and any master password for the mail server. SOGo advises this even without a finding if your logs don’t go back far enough. Check the logs of those services for unknown addresses. We’d also assume that mail was read, and look for new forwarding rules and app passwords.",
+      "cite": [
+        2
+      ]
+    },
+    {
+      "label": "Why it’s Patch now",
+      "text": "mailcow says it has reports of attacks, and SOGo’s warning is based on those. Neither gives details, and CISA’s assessment from 30 Dec 2026 doesn’t record any attacks. But no login is needed, mailcow is affected in its default setup, and working code is public: the security company Ostorlab published a scanner check that reads a harmless file through this flaw. CISA’s exploited list of 30 Dec doesn’t include it.",
+      "cite": [
+        1,
+        2,
+        8,
+        11,
+        12
+      ]
+    },
+    {
+      "label": "More SOGo fixes to come for mailcow",
+      "text": "SOGo 5.12.15 also fixes other flaws, and some of them need no login. mailcow 2026-12b is still based on 5.12.14. The change behind it adds two of the 5.12.15 fixes, both in SOPE, not the rest. We’d install mailcow’s next update quickly.",
+      "cite": [
+        3,
+        4
+      ]
+    }
+  ],
+  "fixed_in": {
+    "mailcow": {
+      "2026-12": "2026-12b"
+    },
+    "sogo": {
+      "5": "5.12.15"
+    }
+  },
+  "sources": [
+    {
+      "title": "mailcow, 2026-12b release notes, attacks, update and nginx rules",
+      "url": "https://mailcow.email/posts/2026/release-2026-12/",
+      "date": "28 Dec 2026"
+    },
+    {
+      "title": "SOGo security advisory, who is affected, rules and log search",
+      "url": "https://github.com/Alinto/sogo/security/advisories/GHSA-q32f-prv7-wr9v",
+      "date": "29 Dec 2026"
+    },
+    {
+      "title": "mailcow, the change with the fixed images",
+      "url": "https://github.com/mailcow/mailcow-dockerized/pull/7866",
+      "date": "28 Dec 2026"
+    },
+    {
+      "title": "SOGo 5.12.15 release notes",
+      "url": "https://github.com/Alinto/sogo/releases/tag/SOGo-5.12.15",
+      "date": "30 Dec 2026"
+    },
+    {
+      "title": "Debian security tracker, fixes by release",
+      "url": "https://security-tracker.debian.org/tracker/CVE-2026-160795",
+      "date": "31 Dec 2026"
+    },
+    {
+      "title": "mailcow, the update script, which removes the containers",
+      "url": "https://github.com/mailcow/mailcow-dockerized/blob/master/update.sh"
+    },
+    {
+      "title": "mailcow, settings script on the Dovecot master password",
+      "url": "https://github.com/mailcow/mailcow-dockerized/blob/master/generate_config.sh"
+    },
+    {
+      "title": "CISA, known exploited vulnerabilities catalog",
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+      "date": "30 Dec 2026"
+    },
+    {
+      "title": "Ubuntu, status of its packages",
+      "url": "https://ubuntu.com/security/CVE-2026-160795",
+      "date": "31 Dec 2026"
+    },
+    {
+      "title": "mailcow documentation, how to view the logs",
+      "url": "https://docs.mailcow.email/troubleshooting/debug-logs/"
+    },
+    {
+      "title": "Official flaw record with CISA’s assessment",
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-160795",
+      "date": "30 Dec 2026"
+    },
+    {
+      "title": "Ostorlab, public scanner check for the flaw",
+      "url": "https://github.com/Ostorlab/agent_asteroid/pull/941",
+      "date": "30 Dec 2026"
+    },
+    {
+      "title": "mailcow documentation, updates, branches and end of legacy support",
+      "url": "https://docs.mailcow.email/maintenance/update/"
+    }
+  ]
+}
