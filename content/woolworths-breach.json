@@ -1,0 +1,341 @@
+{
+  "slug": "woolworths-breach",
+  "kind": "incident",
+  "name": "Woolworths breach",
+  "product": "Everyday Rewards",
+  "orgs": [
+    {
+      "name": "Woolworths Group",
+      "url": "https://www.woolworthsgroup.com.au/"
+    }
+  ],
+  "aliases": [
+    "woolworths",
+    "woolies",
+    "everyday rewards",
+    "big w",
+    "milkrun",
+    "bank for christmas",
+    "wish gift card",
+    "egift card",
+    "woolworths new zealand",
+    "supermarket"
+  ],
+  "cves": [],
+  "disclosed": "2026-12-04",
+  "news": "2026-12-31",
+  "updated": "2026-12-31",
+  "recheck": "2027-01-06",
+  "verdict": "if",
+  "changes": [
+    {
+      "date": "2026-12-31",
+      "text": "Published."
+    }
+  ],
+  "tile_line": "Database of 14 million records hit, A$1 billion in lost sales.",
+  "tldr": "Attackers stole customer data from a Woolworths database with about 14 million Australian records. New Zealanders’ details may be exposed too. Woolworths doesn’t currently believe passwords or bank details were accessed, but beware of refund messages.",
+  "summary": "Woolworths hasn’t said how many people are affected. On 7 Dec 2026, someone offered data for sale that they said covered 10.3 million customers, and Woolworths hasn’t confirmed that it’s real. After a second attack on 8 Dec it shut down its online shops, most of which are still closed, and it puts its lost sales up to 30 Dec at about A$1 billion.",
+  "status": {
+    "exploit": "none",
+    "attacks": "seen",
+    "kev": null,
+    "scare": 3.0
+  },
+  "status_cite": {
+    "exploit": [
+      1
+    ],
+    "attacks": [
+      1,
+      5
+    ],
+    "kev": [
+      19
+    ]
+  },
+  "incident": {
+    "checks": {
+      "confirmed": {
+        "state": "yes",
+        "cite": [
+          1,
+          2
+        ]
+      },
+      "taken": {
+        "state": "yes",
+        "cite": [
+          5,
+          8
+        ]
+      },
+      "reach": {
+        "state": "yes",
+        "cite": [
+          1,
+          3,
+          8
+        ]
+      },
+      "entry": {
+        "state": "no",
+        "cite": [
+          1,
+          2
+        ]
+      },
+      "contained": {
+        "state": "unknown",
+        "cite": [
+          2,
+          5,
+          6
+        ]
+      }
+    }
+  },
+  "root_cause": {
+    "tags": [
+      "unknown"
+    ],
+    "cite": [
+      1,
+      2,
+      5,
+      16,
+      17
+    ],
+    "text": "Woolworths hasn’t said how the attackers got in, or whether the break-ins it reported on 4 and 8 Dec 2026 are connected. ABC News says the same database was hit both times, but Woolworths has only named it for 4 Dec. An outside expert told the news agency AAP that, as they understand it, criminals had turned a security-checking tool called ARTEX into a weapon. Woolworths hasn’t confirmed that."
+  },
+  "timeline": [
+    {
+      "date": "2026-12-04",
+      "who": "record",
+      "text": "Woolworths confirmed that customer data had been stolen from a database with about 14 million records of Australian members and customers. ABC News says it had noticed unusual activity the evening before. Woolworths took the database offline and began emailing customers.",
+      "cite": [
+        5,
+        10,
+        15
+      ]
+    },
+    {
+      "date": "2026-12-07",
+      "who": "press",
+      "text": "ABC News reported that someone was offering the data of 10.3 million Woolworths customers for sale. Woolworths said a sample had been published, but that it hadn’t verified it.",
+      "cite": [
+        5,
+        8
+      ]
+    },
+    {
+      "date": "2026-12-08",
+      "who": "record",
+      "text": "Woolworths found possible signs of attackers in more systems. It isolated those systems and shut down online shopping and Everyday Rewards for its supermarkets in both countries, BIG W and Milkrun.",
+      "cite": [
+        6
+      ]
+    },
+    {
+      "date": "2026-12-16",
+      "who": "press",
+      "text": "A security researcher said he had found files that appear to be from Woolworths on an open server, with file names suggesting that copying began on 1 Dec. Woolworths told ABC News it had a court order to stop people accessing the stolen data.",
+      "cite": [
+        9,
+        10
+      ]
+    },
+    {
+      "date": "2026-12-18",
+      "who": "record",
+      "text": "Woolworths told New Zealand customers that their details may have been accessed in the second attack. After the first one, it had said they weren’t affected.",
+      "cite": [
+        3,
+        5,
+        11
+      ]
+    },
+    {
+      "date": "2026-12-31",
+      "who": "record",
+      "text": "Woolworths put its lost sales from 8 to 30 Dec at about A$1 billion. It expects online shopping in Australia to be back before the end of January 2027. There’s no date for New Zealand yet.",
+      "cite": [
+        2,
+        18
+      ]
+    }
+  ],
+  "affected": [
+    {
+      "label": "Woolworths has your details",
+      "text": "If you’ve ever been an Everyday Rewards member, a customer who gave Woolworths their details, or a staff member offered Everyday Rewards for the employee discount, in Australia or New Zealand, treat your details as exposed to be safe. That means your name, email address, phone number, address and date of birth, and in Australia your Everyday Rewards card number. Woolworths has emailed customers in both countries. It’s still investigating, so we wouldn’t take a missing email as an all-clear. A former employee who says he never accepted his membership got one too. Woolworths in South Africa is a different company.",
+      "cite": [
+        1,
+        3,
+        5,
+        7,
+        14
+      ]
+    }
+  ],
+  "do": [
+    {
+      "label": "Don’t trust messages about refunds or points",
+      "text": "Woolworths really is paying refunds and restoring points, so a fake message can look convincing. Several customers told ABC News they got scam emails after the breach. Someone who knows your address or date of birth isn’t necessarily from Woolworths. The company says it never asks for your password, a one-time code or your full card or bank details. Woolworths also warns about fake parcel texts that ask for a small fee. Don’t use links in these messages. For gift cards, see the next step. If you’re not sure, call 1300 906 598 in Australia or 0800 40 40 40 in New Zealand.",
+      "cite": [
+        1,
+        4,
+        7
+      ]
+    },
+    {
+      "label": "Check a new gift card link before you open it",
+      "text": "If you bought an eGift Card through the Everyday Rewards app or website in Australia, your old link no longer works. Woolworths is sending a new link and PIN by email or text. Compare the 15-character order number in the message with your original order confirmation. Real emails come from `no-reply@giftinghub.woolworths.com.au` and real texts from `EDGifting`, but a sender can be faked, so we’d go by the order number. Woolworths says it’s normal for the link to pass through “gc.oceania”. It never asks for a fee, a password or bank details. If you’re not sure, don’t open the link and call 1300 10 1234.",
+      "cite": [
+        12
+      ]
+    },
+    {
+      "label": "Change your password if you use it elsewhere",
+      "text": "Woolworths says it doesn’t currently believe that passwords were accessed. 1News reports that New Zealand members will have to change theirs once accounts are back. If you use the same password anywhere else, we’d change it there now. Did you use the online vet service that comes with Woolworths pet insurance? A security researcher says its user records were on an open server and had a password field, though he can’t say whether it held any passwords. Woolworths hasn’t confirmed that, but we’d stop using that password too. Turn on two-step sign-in, starting with your email.",
+      "cite": [
+        1,
+        10,
+        11,
+        20
+      ]
+    },
+    {
+      "label": "Still waiting for a refund?",
+      "text": "Woolworths couldn’t deliver online orders from 8 Dec 2026 and says most refunds have been processed. If yours hasn’t arrived, call the numbers above. If you paid with a gift card, Woolworths says you don’t need to do anything for now. For questions about that, the number in Australia is 1800 000 610.",
+      "cite": [
+        1
+      ]
+    },
+    {
+      "label": "Where to get help",
+      "text": "IDCARE supports people whose details are misused, on 1800 595 160 in Australia or 0800 121 068 in New Zealand. Report scams to Scamwatch in Australia or Netsafe in New Zealand. If you’ve shared bank details or sent money, we’d call your bank first.",
+      "cite": [
+        1,
+        4,
+        13
+      ]
+    },
+    {
+      "label": "Don’t go looking for the data",
+      "text": "On 16 Dec 2026, ABC News reported that a court order “restricts all parties from accessing, viewing, publishing or transmitting the stolen data”. Cyber Daily describes orders against the attackers, so it isn’t clear how far the order reaches other people. It was due back in court on 18 Dec, and we found no report of the outcome. We don’t link to the data, and we’d avoid anyone who offers to look you up in it.",
+      "cite": [
+        9,
+        21
+      ]
+    },
+    {
+      "label": "More data may be involved",
+      "text": "A security researcher’s account suggests that identity documents, employee records, business accounts, parcel tracking and pet insurance records were exposed too. Woolworths calls the reports of its data being online unverified. In early December it said driver’s licences, passports and business customers weren’t affected. Its current notice, read on 31 Dec 2026, no longer says so, and doesn’t explain why. PetSure, which handles claims for Woolworths pet insurance, reported a breach of its own on 4 Dec. We found nothing that says whether the two are connected.",
+      "cite": [
+        1,
+        5,
+        9,
+        10,
+        15,
+        20
+      ]
+    },
+    {
+      "label": "What we don’t know",
+      "text": "Woolworths hasn’t said how many people are affected, or whether the second attack exposed more data about Australians. It hasn’t said that the attackers are out of all its systems either. We’d rate this higher if identity documents or bank details turned out to be included.",
+      "cite": [
+        1,
+        2,
+        6
+      ]
+    }
+  ],
+  "versions_skip": "Customer details were in Woolworths’ own systems. Shoppers have no software to patch.",
+  "sources": [
+    {
+      "title": "Woolworths Group, notice for customers, data involved, refunds and advice",
+      "url": "https://www.woolworthsgroup.com.au/au/en/our-newsroom/media-releases/latest-news/2026/woolworths-group-cyber-incident-update.html"
+    },
+    {
+      "title": "Woolworths Group, 31 Dec, lost sales and when systems return",
+      "url": "https://www.woolworthsgroup.com.au/au/en/our-newsroom/media-releases/latest-news/2026/ASX-annoucement-31-dec-update-on-Woolworths-Group-cyber-incidents.html"
+    },
+    {
+      "title": "Woolworths New Zealand, notice for customers",
+      "url": "https://www.woolworths.co.nz/"
+    },
+    {
+      "title": "Woolworths Group, how to spot fake messages and where to report them",
+      "url": "https://www.woolworthsgroup.com.au/au/en/cyber-incident/staying-safe-online.html"
+    },
+    {
+      "title": "Woolworths Group, 7 Dec notice, archived copy",
+      "url": "https://web.archive.org/web/20261207175300/https://www.woolworthsgroup.com.au/au/en/our-newsroom/media-releases/latest-news/2026/woolworths-group-cyber-incident.html"
+    },
+    {
+      "title": "Woolworths Group, 8 Dec stock exchange filing (PDF)",
+      "url": "https://announcements.asx.com.au/asxpdf/20261208/pdf/077ly3k78h6261.pdf"
+    },
+    {
+      "title": "ABC News, 10 Dec, scam emails and a former employee’s account",
+      "url": "https://www.abc.net.au/news/2026-12-10/woolworths-shoppers-get-scam-emails-after-cyber-attack/107473208"
+    },
+    {
+      "title": "ABC News, 7 Dec, customer data offered for sale",
+      "url": "https://www.abc.net.au/news/2026-12-07/woolworths-hack-customer-data-on-dark-web/107468870"
+    },
+    {
+      "title": "ABC News, 16 Dec, the court order and the researcher’s claims",
+      "url": "https://www.abc.net.au/news/2026-12-16/stolen-data-from-woolworths-hack-allegedly-made-public/107505124"
+    },
+    {
+      "title": "iTnews, 16 Dec, the database and the open server",
+      "url": "https://www.itnews.com.au/news/stolen-woolworths-data-left-on-open-server-for-days-631157"
+    },
+    {
+      "title": "1News, 18 Dec, New Zealand customers",
+      "url": "https://www.1news.co.nz/2026/12/18/woolworths-cyber-attack-nz-customer-data-may-have-been-exposed/"
+    },
+    {
+      "title": "Everyday Rewards, gift cards and how to recognise a real message",
+      "url": "https://www.everyday.com.au/"
+    },
+    {
+      "title": "IDCARE, contact details in Australia",
+      "url": "https://www.idcare.org/contact/get-help"
+    },
+    {
+      "title": "Wikipedia, the South African Woolworths",
+      "url": "https://en.wikipedia.org/wiki/Woolworths_(South_Africa)"
+    },
+    {
+      "title": "ABC News, 5 Dec, when it was noticed, and the breach at PetSure",
+      "url": "https://www.abc.net.au/news/2026-12-05/woolworths-warns-of-scam-attacks-after-customers-data-leaked/107465300"
+    },
+    {
+      "title": "ABC News, 31 Dec, lost sales and the two attacks",
+      "url": "https://www.abc.net.au/news/2026-12-31/impact-woolworths-cyber-attack-1-billion-dollars/107547270"
+    },
+    {
+      "title": "AAP on 1News, 17 Dec, an outside expert on the attack tool",
+      "url": "https://www.1news.co.nz/2026/12/17/how-a-self-help-tool-was-weaponised-in-woolworths-hack/"
+    },
+    {
+      "title": "1News, 31 Dec, no date for online shopping in New Zealand",
+      "url": "https://www.1news.co.nz/2026/12/31/woolworths-cyber-attack-90m-lost-in-nz-sales-no-date-for-online-return/"
+    },
+    {
+      "title": "CISA, Known Exploited Vulnerabilities catalog",
+      "url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json"
+    },
+    {
+      "title": "NZ Herald on Newstalk ZB, interview with the researcher",
+      "url": "https://www.newstalkzb.co.nz/news/business/woolworths-cyber-attack-security-expert-says-he-discovered-a-trove-of-stolen-data-suggesting-breach-larger-than-previously-thought/"
+    },
+    {
+      "title": "Cyber Daily, 17 Dec, the court orders",
+      "url": "https://www.cyberdaily.au/security/14611-woolworths-secures-court-order-against-alleged-data-thief"
+    }
+  ]
+}

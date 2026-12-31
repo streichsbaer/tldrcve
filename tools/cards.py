@@ -105,6 +105,7 @@ INCIDENT_TYPES = {
     "vimms-lair": "Malicious downloads",
     "vodafone-uk-breach": "Customer data breach",
     "voya-financial": "Personal data breach",
+    "woolworths-breach": "Customer data breach",
     "wyoming-breach": "Government data breach",
     "yotpo-breach": "Third-party data breach",
     "zoho-breach": "Customer data breach",
