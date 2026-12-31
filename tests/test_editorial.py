@@ -942,6 +942,32 @@ class WeeklyReviews(unittest.TestCase):
 
 
 class Insights(unittest.TestCase):
+    def test_insight_calendar_and_points_work_without_javascript(self):
+        cal = {"caption": "Fridays", "hint": "Select one.", "start": "2026-11-20", "quarters": [
+            {"label": "Oct to Dec", "fridays": [
+                {"date": "2026-11-20", "count": 2, "products": ["A & B", "C"]},
+                {"date": "2026-11-27", "count": 0, "products": []}]}]}
+        output = build.insight_calendar(cal)
+        self.assertEqual(output.count("<button"), 2)
+        self.assertEqual(output.count('aria-pressed="true"'), 1)
+        self.assertIn("<strong>1/2</strong>", output)
+        self.assertIn('role="status">20 November: 2 due Monday, 23 November. A &amp; B, C.</p>', output)
+        self.assertIn("<li>20 November: 2 due Monday, 23 November. A &amp; B, C.</li>", output)
+        self.assertIn("27 November: nothing added that day was due on Monday.", output)
+        points = build.insight_points([{"title": "One", "text": "Two", "cite": [1]}, {"title": "Three", "text": "Four"}])
+        self.assertEqual(points.count("<li>"), 2)
+        self.assertEqual(points.count('class="cite"'), 1)
+
+    def test_insight_checks_cover_calendar_and_points(self):
+        article = json.loads((build.ROOT / "insights" / "new-year-2026.json").read_text())
+        self.assertEqual(build.insight_checks([article]), [])
+        for change in (lambda s: s["points"][0].update(cite=[99]) if "points" in s else None,
+                       lambda s: s["calendar"].update(start="2026-11-21") if "calendar" in s else None):
+            broken = json.loads(json.dumps(article))
+            for section in broken["sections"]:
+                change(section)
+            self.assertTrue(build.insight_checks([broken]))
+
     def test_home_features_newest_insight_and_links_to_archive(self):
         newest = build.INSIGHTS[0]
         with patch.object(build, "INSIGHTS", [newest, {**newest, "slug": "older"}]):
