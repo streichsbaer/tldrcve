@@ -1,0 +1,186 @@
+{
+  "slug": "monoprix-breach",
+  "kind": "incident",
+  "name": "Monoprix breach",
+  "product": "Loyalty accounts",
+  "orgs": [
+    {
+      "name": "Monoprix",
+      "url": "https://www.monoprix.fr/"
+    }
+  ],
+  "aliases": [
+    "monoprix",
+    "plesio",
+    "casino",
+    "carte de fidélité",
+    "cagnotte",
+    "france",
+    "supermarket",
+    "leclerc"
+  ],
+  "cves": [],
+  "disclosed": "2026-12-29",
+  "updated": "2027-01-01",
+  "recheck": "2027-01-06",
+  "verdict": "if",
+  "changes": [
+    {
+      "date": "2027-01-01",
+      "text": "Published."
+    }
+  ],
+  "tile_line": "Customers’ contact and loyalty details may be exposed.",
+  "tldr": "French supermarket chain Monoprix told customers that a cyberattack may have exposed their contact details, birth dates and loyalty account information. It says passwords and bank details aren’t affected. Don’t trust messages about expiring loyalty credit.",
+  "summary": "Monoprix hasn’t said how many people are affected, when it happened or how the attackers got in. It says the incident is under control and that it has told the CNIL, France’s data protection authority. We haven’t seen its email ourselves. The news agency AFP has.",
+  "status": {
+    "exploit": "none",
+    "attacks": "seen",
+    "kev": null,
+    "scare": 2.3
+  },
+  "status_cite": {
+    "exploit": [
+      1
+    ],
+    "attacks": [
+      1,
+      2
+    ],
+    "kev": [
+      5
+    ]
+  },
+  "incident": {
+    "checks": {
+      "confirmed": {
+        "state": "yes",
+        "cite": [
+          1,
+          2
+        ]
+      },
+      "taken": {
+        "state": "possible",
+        "cite": [
+          1,
+          2
+        ]
+      },
+      "reach": {
+        "state": "yes",
+        "cite": [
+          1,
+          2
+        ]
+      },
+      "entry": {
+        "state": "no",
+        "cite": [
+          1,
+          3
+        ]
+      },
+      "contained": {
+        "state": "reported",
+        "cite": [
+          1,
+          2
+        ]
+      }
+    }
+  },
+  "root_cause": {
+    "tags": [
+      "unknown"
+    ],
+    "cite": [
+      1,
+      3
+    ],
+    "text": "Monoprix hasn’t explained how the attackers got in."
+  },
+  "timeline": [
+    {
+      "date": "2026-12-29",
+      "who": "record",
+      "text": "Monoprix emailed customers about the attack. AFP saw the email. Plesio, which owns Monoprix and used to be called Casino, couldn’t say how many people are affected.",
+      "cite": [
+        1
+      ]
+    }
+  ],
+  "affected": [
+    {
+      "label": "Monoprix has your details",
+      "text": "Your name, postal and email addresses, phone number, birth date and loyalty account information may have been exposed. Look for the email in your inbox and your spam folder. Not getting one doesn’t prove you’re safe, because Monoprix hasn’t said who is affected.",
+      "cite": [
+        1,
+        4
+      ]
+    }
+  ],
+  "do": [
+    {
+      "label": "Ignore links about your loyalty credit",
+      "text": "Under Monoprix’s rules, credit earned from January to October 2026, and any left from November and December 2025, expired on 31 Dec 2026. A scammer could offer to save it, or to bring it back afterwards. The rules say expired credit is gone for good and can’t be swapped for cash. Check your balance in the app, on the website you typed in yourself or on your till receipt.",
+      "cite": [
+        6
+      ]
+    },
+    {
+      "label": "Be careful with calls and texts",
+      "text": "A caller may know your name, address and birth date. Don’t give them a password, card number or code from a text message. Hang up and call Monoprix yourself on 0 800 04 7000. It’s free in France, Monday to Saturday from 9:00 to 20:00.",
+      "cite": [
+        4,
+        6
+      ]
+    },
+    {
+      "label": "You don’t need to block your bank card",
+      "text": "Monoprix says bank details and passwords weren’t affected. If you’ve already typed your card details into a suspicious page, call your bank straight away. If you typed in a password, change it everywhere you use it.",
+      "cite": [
+        1,
+        4
+      ]
+    },
+    {
+      "label": "What we don’t know",
+      "text": "How many people are affected, whether anything was copied, and whether attackers can see how much credit you have. Rival supermarket chain E.Leclerc reported a cyberattack on 20 Dec, but nothing shows that the two are connected. We’d raise the rating if the data is published or more sensitive details turn out to be affected.",
+      "cite": [
+        1,
+        2,
+        4
+      ]
+    }
+  ],
+  "versions_skip": "The data was in Monoprix’s own systems. Customers have nothing to update.",
+  "sources": [
+    {
+      "title": "La DH with AFP, Monoprix’s email to customers (French)",
+      "url": "https://www.dhnet.be/actu/monde/2026/12/29/les-cyberattaques-continuent-monoprix-cible-a-son-tour-G3OC6FJG2VAIPAOIEAQ64I7ZIQ/",
+      "date": "29 Dec 2026"
+    },
+    {
+      "title": "IT Social, affected data and no known link to E.Leclerc (French)",
+      "url": "https://itsocial.fr/contenus/actualites/cyberattaque-monoprix-donnees-fidelite/"
+    },
+    {
+      "title": "Entrevue, what Monoprix hasn’t explained (French)",
+      "url": "https://entrevue.fr/entrevue/cyberattaque-monoprix-victime-dune-fuite-de-donnees-personnelles-de-ses-clients/"
+    },
+    {
+      "title": "Labo Maison, loyalty credit rules and advice (French)",
+      "url": "https://labomaison.com/maison/cyberattaque-monoprix-cagnotte-faux-messages/"
+    },
+    {
+      "title": "CISA, known exploited vulnerabilities catalog",
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+      "date": "31 Dec 2026"
+    },
+    {
+      "title": "Monoprix, rules of the loyalty programme and customer service number (French)",
+      "url": "https://www.monoprix.fr/conditions-adhesion-programme-fidelite.html"
+    }
+  ]
+}

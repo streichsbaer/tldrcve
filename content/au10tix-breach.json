@@ -1,0 +1,295 @@
+{
+  "slug": "au10tix-breach",
+  "kind": "incident",
+  "name": "AU10TIX breach",
+  "product": "ID checks",
+  "orgs": [
+    {
+      "name": "AU10TIX",
+      "url": "https://www.au10tix.com/blog/security-incident-update/"
+    }
+  ],
+  "aliases": [
+    "au10tix",
+    "commsec",
+    "commonwealth bank",
+    "coinbase",
+    "saxo",
+    "saxo bank",
+    "payoneer",
+    "identity verification",
+    "kyc",
+    "passport",
+    "driver's licence",
+    "selfie",
+    "id check"
+  ],
+  "cves": [],
+  "disclosed": "2026-12-05",
+  "news": "2026-12-31",
+  "updated": "2027-01-01",
+  "recheck": "2027-01-06",
+  "verdict": "if",
+  "changes": [
+    {
+      "date": "2027-01-01",
+      "text": "Published."
+    }
+  ],
+  "tile_line": "Passport copies and selfies taken from an ID checker.",
+  "tldr": "An attacker took passport copies and selfies from AU10TIX, which checks IDs for other companies. Some Coinbase, CommSec, Payoneer and Saxo Bank customers are affected. If a copy of your ID was taken, ask about replacing it.",
+  "summary": "You may never have heard of AU10TIX, even if it has your passport. It says a limited number of its business customers were hit and hasn’t named them. Nobody has given a total, but Coinbase told Texas that 17,382 people there are affected.",
+  "status": {
+    "exploit": "none",
+    "attacks": "seen",
+    "kev": null,
+    "scare": 3.0
+  },
+  "status_cite": {
+    "exploit": [
+      1
+    ],
+    "attacks": [
+      1,
+      2
+    ],
+    "kev": [
+      13
+    ]
+  },
+  "incident": {
+    "checks": {
+      "confirmed": {
+        "state": "yes",
+        "cite": [
+          1,
+          2,
+          4
+        ]
+      },
+      "taken": {
+        "state": "yes",
+        "cite": [
+          2,
+          3,
+          8
+        ]
+      },
+      "reach": {
+        "state": "yes",
+        "cite": [
+          1,
+          2,
+          4
+        ]
+      },
+      "entry": {
+        "state": "part",
+        "cite": [
+          1
+        ]
+      },
+      "contained": {
+        "state": "reported",
+        "cite": [
+          1
+        ]
+      }
+    }
+  },
+  "root_cause": {
+    "tags": [
+      "vendor-flaw"
+    ],
+    "cite": [
+      1
+    ],
+    "text": "AU10TIX says the attacker started with genuine verification links issued through one customer’s account, then used a flaw in its platform to reach records from other companies. It hasn’t explained the flaw or how the attacker got the links. It says it fixed the flaw within hours, and that outside experts checked the fix."
+  },
+  "timeline": [
+    {
+      "date": "2026-11-10",
+      "who": "press",
+      "text": "Most of the access happened between 10 and 25 Nov, according to a Payoneer notice described by FrenchBreaches.",
+      "cite": [
+        7,
+        8
+      ]
+    },
+    {
+      "date": "2026-11-25",
+      "who": "record",
+      "text": "AU10TIX found the break-in and fixed the flaw.",
+      "cite": [
+        1
+      ]
+    },
+    {
+      "date": "2026-12-05",
+      "who": "record",
+      "text": "AU10TIX published a statement. It said affected companies would get their own findings.",
+      "cite": [
+        1,
+        2
+      ]
+    },
+    {
+      "date": "2026-12-11",
+      "who": "press",
+      "text": "Saxo Bank told some customers that copies of their ID documents, selfies, signatures and Dutch national ID numbers may have been viewed and downloaded.",
+      "cite": [
+        7
+      ]
+    },
+    {
+      "date": "2026-12-18",
+      "who": "record",
+      "text": "Coinbase told affected customers and said it had stopped using AU10TIX. Its filing in California also lists 19 Oct as a breach date, without explaining it. The same day, FrenchBreaches reported that Payoneer was telling customers their ID copies and selfies had been downloaded.",
+      "cite": [
+        4,
+        5,
+        8
+      ]
+    },
+    {
+      "date": "2026-12-30",
+      "who": "record",
+      "text": "CommSec, the share trading service of Australia’s Commonwealth Bank, started telling customers. It said it had only learned on 21 Dec that they were affected.",
+      "cite": [
+        2,
+        3
+      ]
+    }
+  ],
+  "affected": [
+    {
+      "label": "You sent your ID to a company that used AU10TIX",
+      "text": "You’d have done that on the company’s own website or app, perhaps without seeing the name AU10TIX. CommSec says a small number of customers are affected, and AAP reports that they opened or verified an international trading account during two weeks in November. Customers who only trade Australian shares aren’t affected, according to a report quoted by HackTrack. Payoneer’s notice covers checks from 14 Aug to 11 Nov 2026, according to FrenchBreaches. Coinbase and Saxo Bank have contacted only some of their customers. Booking.com and the broker FXCM have reported breaches at ID checking companies too, but neither has named the company. We cover [Booking.com](/booking-id-breach/) separately.",
+      "cite": [
+        2,
+        3,
+        4,
+        7,
+        8,
+        14
+      ]
+    }
+  ],
+  "do": [
+    {
+      "label": "Find out what was taken",
+      "text": "It differs from person to person, so go by the message from the company that checked your ID. For some people it’s photos of a passport or licence and a selfie. Coinbase lists names, birth dates, ID numbers and links to the photos, and doesn’t say whether anyone opened those links. If you’re not sure, ask the company through its app or website. AU10TIX sends questions about your check to that company too.",
+      "cite": [
+        1,
+        2,
+        4,
+        6,
+        10
+      ]
+    },
+    {
+      "label": "Ask about replacing your passport or licence",
+      "text": "CommSec tells customers to contact the Australian Passport Office, or whoever issued their document. We’d do the same in any country if a copy of your ID was taken. If you’re worried about the cost, HackTrack, an Australian breach tracker, suggests asking CommSec.",
+      "cite": [
+        2,
+        3,
+        14
+      ]
+    },
+    {
+      "label": "Don’t repeat an ID check from a link",
+      "text": "Someone with your passport details can write a very convincing message. If you’re asked to verify yourself again, open the app or type the web address yourself. Never give anyone a sign-in code, and never move money because a caller tells you to.",
+      "cite": [
+        4,
+        11
+      ]
+    },
+    {
+      "label": "Use the free help",
+      "text": "Affected CommSec customers can get 12 months of free identity monitoring. In Australia, IDCARE helps for free on 1800 595 160. Coinbase’s US letter offers free credit monitoring if you sign up by 18 Mar 2027. In the US, we’d also freeze your credit with Equifax, Experian and TransUnion, which makes it harder to open accounts in your name.",
+      "cite": [
+        3,
+        4,
+        9,
+        12
+      ]
+    },
+    {
+      "label": "What we don’t know",
+      "text": "How many people are affected in total, which other companies are, and who did it. We found no confirmed case of the stolen documents being used by 31 Dec 2026. We’d raise the rating if they’re published or used for fraud.",
+      "cite": [
+        1,
+        2,
+        7
+      ]
+    }
+  ],
+  "versions_skip": "AU10TIX fixed the flaw in its own service. There’s nothing for you to update.",
+  "sources": [
+    {
+      "title": "AU10TIX, how the attacker got in and what it fixed",
+      "url": "https://www.au10tix.com/blog/security-incident-update/",
+      "date": "5 Dec 2026"
+    },
+    {
+      "title": "ABC News, what CommSec told customers",
+      "url": "https://www.abc.net.au/news/2026-12-31/commsec-clients-passport-details-stolen-cyber-attack/107548210",
+      "date": "31 Dec 2026"
+    },
+    {
+      "title": "AAP, CommSec statement, dates and free monitoring",
+      "url": "https://aapnews.aap.com.au/news/australian-share-traders-alerted-over-data-breach",
+      "date": "31 Dec 2026"
+    },
+    {
+      "title": "Coinbase, sample letter to US customers (PDF)",
+      "url": "https://oag.ca.gov/system/files/Cover%20Letter%20Attachment%20and%20U.S.%20Individual%20Notice%20Letter%20%28combined%29_0.pdf",
+      "date": "18 Dec 2026"
+    },
+    {
+      "title": "California Attorney General, breach list with Coinbase’s dates",
+      "url": "https://oag.ca.gov/privacy/databreach/list"
+    },
+    {
+      "title": "BleepingComputer, 17,382 people in Texas",
+      "url": "https://www.bleepingcomputer.com/news/security/coinbase-discloses-vendor-data-breach-exposing-kyc-verification-info/",
+      "date": "21 Dec 2026"
+    },
+    {
+      "title": "Biometric Update, Saxo Bank, Booking.com and FXCM",
+      "url": "https://www.biometricupdate.com/202612/au10tix-breach-exposes-the-risks-of-concentrated-identity-data"
+    },
+    {
+      "title": "FrenchBreaches, the notice from Payoneer",
+      "url": "https://frenchbreaches.com/en/blog/payoneer-au10tix-hack-data-breach-identity",
+      "date": "18 Dec 2026"
+    },
+    {
+      "title": "IDCARE, free help in Australia",
+      "url": "https://www.idcare.org/"
+    },
+    {
+      "title": "Protos, Coinbase on what wasn’t accessed",
+      "url": "https://protos.com/coinbase-claims-no-ssns-were-accessed-in-au10tix-breach",
+      "date": "18 Dec 2026"
+    },
+    {
+      "title": "Coinbase, how to spot scam calls",
+      "url": "https://www.coinbase.com/security/hub-scam"
+    },
+    {
+      "title": "USA.gov, identity theft and credit freezes",
+      "url": "https://www.usa.gov/identity-theft"
+    },
+    {
+      "title": "CISA, known exploited vulnerabilities catalog",
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+      "date": "31 Dec 2026"
+    },
+    {
+      "title": "HackTrack, CommSec summary and who isn’t affected",
+      "url": "https://hacktrack.com.au/commsec-au10tix-data-breach",
+      "date": "31 Dec 2026"
+    }
+  ]
+}
