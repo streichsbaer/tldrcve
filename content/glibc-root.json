@@ -23,38 +23,42 @@
   ],
   "disclosed": "2026-12-08",
   "news": "2026-12-29",
-  "updated": "2026-12-30",
-  "recheck": "2027-01-05",
+  "updated": "2027-01-01",
+  "recheck": "2027-01-04",
   "verdict": "if",
   "changes": [
+    {
+      "date": "2027-01-01",
+      "text": "Ready-made attack code for most major Linux distributions is public. Raised from 2.8 to 2.9.",
+      "minor": true
+    },
     {
       "date": "2026-12-30",
       "text": "Published."
     }
   ],
-  "tile_line": "Someone already on the machine may become root.",
-  "tldr": "A flaw in glibc, part of most Linux systems, can let someone who already runs code on the machine become root without a password. It needs installed translations, which many systems have. No attacks are known. Install the update from Dec 2026.",
+  "tile_line": "Public attack code can make a local user root.",
+  "tldr": "A flaw in glibc, part of most Linux systems, can let someone who already runs code on the machine become root if translations are installed. Attack code is public, but no attacks are known. Install the Dec 2026 update, first on machines others can use.",
   "summary": "Linux programs can show their messages in other languages. For 26 years, glibc let any user choose the character set for programs that run as root, such as `su`. Security company Wakefield used that to become root on Debian, Ubuntu desktop, Red Hat, Fedora, Amazon Linux 2023, openSUSE and Arch. Its method relies on changes made in 2020, so it doesn’t work on some older versions, such as Amazon Linux 2. Those still have the flaw, so update them too. The fix came out on 8 Dec 2026.",
   "status": {
-    "exploit": "demonstrated",
+    "exploit": "public",
     "attacks": "none",
     "kev": null,
     "no_login": false,
     "needs": "an account or code already running on the machine",
-    "scare": 2.8
+    "scare": 2.9
   },
   "status_cite": {
     "exploit": [
-      1,
-      11,
-      12
+      13,
+      14
     ],
     "attacks": [
       1,
       2
     ],
     "kev": [
-      13
+      11
     ],
     "no_login": [
       1,
@@ -100,7 +104,8 @@
         6,
         7,
         8,
-        9
+        9,
+        10
       ]
     },
     {
@@ -119,23 +124,26 @@
     },
     {
       "label": "If there’s no fix for your version",
-      "text": "Red Hat lists RHEL 6 and 7 as affected without a fixed package, and also the CoreOS system that OpenShift 4 and 5 run on. Ubuntu lists 16.04, 18.04 and 20.04 as still needing one. SUSE lists Linux Enterprise Server 16.0 as in progress and openSUSE Leap 16.0 and 16.1 as affected. For Server 16.1, its page names a fixed package, 2.40-160100.5.1, but also says in progress. Debian 10 and 11 have fixes only through Freexian’s extended support. Red Hat has no workaround it recommends. We’d limit who can run code on those systems until there’s a fix, or move to a newer release.",
+      "text": "Red Hat lists RHEL 6 and 7 as affected without a fixed package, and also the CoreOS system that OpenShift 4 and 5 run on. Ubuntu lists 16.04, 18.04 and 20.04 as vulnerable, and a public attack kit covers 20.04. It covers Debian 11 too. SUSE lists Linux Enterprise Server 16.0 as in progress and openSUSE Leap 16.0 and 16.1 as affected. For Server 16.1, its page names a fixed package, 2.40-160100.5.1, but also says in progress. Debian 10 and 11 have fixes only through Freexian’s extended support. Red Hat has no workaround it recommends. The kit’s author suggests removing glibc’s UTF-7 converter as a stopgap. The fix’s own notes say other character sets can cause the same problem, so we wouldn’t rely on it. We’d limit who can run code on those systems until there’s a fix, or move to a newer release.",
       "cite": [
         4,
         5,
         8,
-        14
+        10,
+        12,
+        13
       ]
     },
     {
       "label": "Why it isn’t Patch now for everyone",
-      "text": "An attacker already has to run code on the machine. If someone can, we’d treat this as urgent. Wakefield’s write-up explains the attack in detail, and it often worked within seconds. The slowest case took about half an hour. Two public code samples only attack test programs made for the purpose, not `su` on a real system. We found no reports of attacks, and it isn’t on CISA’s list. We’d raise this if a ready-made attack comes out.",
+      "text": "An attacker already has to run code on the machine. If someone else can, patch it straight away. Ready-made attacks came out on 30 and 31 Dec 2026, including one from a Wakefield researcher who helped find the flaw. That kit has settings for Debian 11 to 13, Ubuntu 20.04 to 26.04, Amazon Linux 2023, Rocky Linux 8 and 9, Fedora 45, Arch and openSUSE Leap 15.6. Each one is made for specific package versions on Intel and AMD machines, and the author says all of them gave root in tests. Attackers can adapt it to other versions, so don’t feel safe because yours isn’t listed. Attacks for Ubuntu 22.04 and 24.04 on Arm are public too. We looked through the kit’s code but didn’t run it. In Wakefield’s tests, the attack often worked within seconds, and the slowest case took about half an hour. We found no reports of real attacks, and it isn’t on CISA’s list. We’d raise this again if that changes.",
       "cite": [
         1,
-        10,
         11,
-        12,
-        13
+        13,
+        14,
+        15,
+        16
       ]
     }
   ],
@@ -189,23 +197,33 @@
       "date": "8 Dec 2026"
     },
     {
-      "title": "GitHub, code sample that attacks its own test program",
-      "url": "https://github.com/Ssss4562/cve-2026-136270-poc",
-      "date": "12 Dec 2026"
-    },
-    {
-      "title": "GitHub, code sample for a test container",
-      "url": "https://github.com/dexteon/CVE-2026-136270-poc",
-      "date": "13 Dec 2026"
-    },
-    {
       "title": "CISA, known exploited vulnerabilities catalog",
       "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
-      "date": "29 Dec 2026"
+      "date": "31 Dec 2026"
     },
     {
       "title": "Freexian, extended support for Debian 10 and 11",
       "url": "https://deb.freexian.com/extended-lts/tracker/CVE-2026-136270"
+    },
+    {
+      "title": "GitHub, attack kit by one of the Wakefield researchers (don’t run it)",
+      "url": "https://github.com/oz9un/CVE-2026-136270",
+      "date": "30 Dec 2026"
+    },
+    {
+      "title": "GitHub, another public attack on `su`",
+      "url": "https://github.com/0xVyper/CVE-2026-136270-PoC",
+      "date": "31 Dec 2026"
+    },
+    {
+      "title": "GitHub, public attack for Ubuntu 22.04 on Arm",
+      "url": "https://github.com/0xSalik/glibchit",
+      "date": "30 Dec 2026"
+    },
+    {
+      "title": "GitHub, public attack for Ubuntu 24.04 on Arm",
+      "url": "https://github.com/ylh440104/CVE-2026-136270",
+      "date": "30 Dec 2026"
     }
   ]
 }

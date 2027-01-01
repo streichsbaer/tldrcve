@@ -1,0 +1,229 @@
+{
+  "slug": "nhg-health-breach",
+  "kind": "incident",
+  "name": "NHG Health breach",
+  "product": "Patient contact system",
+  "orgs": [
+    {
+      "name": "NHG Health",
+      "url": "https://nhghealth.com.sg/"
+    },
+    {
+      "name": "Synapxe",
+      "url": "https://www.synapxe.sg/"
+    }
+  ],
+  "aliases": [
+    "nhg",
+    "nhg health",
+    "national healthcare group",
+    "synapxe",
+    "healthier sg",
+    "singapore",
+    "nric",
+    "health screening",
+    "tan tock seng"
+  ],
+  "cves": [],
+  "disclosed": "2026-12-24",
+  "news": "2026-12-30",
+  "updated": "2027-01-01",
+  "recheck": "2027-01-06",
+  "verdict": "if",
+  "changes": [
+    {
+      "date": "2027-01-01",
+      "text": "Published."
+    }
+  ],
+  "tile_line": "Health-related data on 1.1 million people accessed.",
+  "tldr": "Someone accessed data on about 1.1 million people at Singapore’s NHG Health, including ID numbers and codes for chronic conditions. For 246,000 of them, it also covers screening results and vaccinations. Don’t trust callers who know such details.",
+  "summary": "NHG Health runs public hospitals and clinics in central and northern Singapore. The data was in a system it uses to manage contact with patients. It says the medical records used for treatment are kept elsewhere and weren’t accessed, and neither were card or bank details.",
+  "status": {
+    "exploit": "none",
+    "attacks": "seen",
+    "kev": null,
+    "scare": 2.8
+  },
+  "status_cite": {
+    "exploit": [
+      1
+    ],
+    "attacks": [
+      1,
+      2
+    ],
+    "kev": [
+      6
+    ]
+  },
+  "incident": {
+    "checks": {
+      "confirmed": {
+        "state": "yes",
+        "cite": [
+          1,
+          2
+        ]
+      },
+      "taken": {
+        "state": "part",
+        "cite": [
+          1,
+          3
+        ]
+      },
+      "reach": {
+        "state": "yes",
+        "cite": [
+          1,
+          2
+        ]
+      },
+      "entry": {
+        "state": "part",
+        "cite": [
+          1,
+          3
+        ]
+      },
+      "contained": {
+        "state": "reported",
+        "cite": [
+          1,
+          3
+        ]
+      }
+    }
+  },
+  "root_cause": {
+    "tags": [
+      "unknown"
+    ],
+    "cite": [
+      1,
+      3,
+      4
+    ],
+    "text": "The investigation isn’t finished. NHG Health says the access came from overseas internet addresses and misused a session key, a digital pass that keeps a service logged in. The key was linked to a supplier’s service for patient surveys, and a weakness in an application seems to have played a part. NHG Health hasn’t said which product that was or how the key was obtained."
+  },
+  "timeline": [
+    {
+      "date": "2026-12-22",
+      "who": "record",
+      "text": "NHG Health and Synapxe, which runs IT for public healthcare, noticed unusual access during a security check. Old logs showed that someone had been in the system three times in August and September.",
+      "cite": [
+        1,
+        4
+      ]
+    },
+    {
+      "date": "2026-12-24",
+      "who": "record",
+      "text": "They announced that data about 1.1 million people had been accessed. The health minister said there was no evidence yet that it had been changed or downloaded, and no ransom demand. BleepingComputer also reported from the minister’s post that no further break-ins had been found since a security update in October.",
+      "cite": [
+        1,
+        3,
+        4
+      ]
+    },
+    {
+      "date": "2026-12-30",
+      "who": "record",
+      "text": "They said about 246,000 of those people also had Healthier SG data in the system.",
+      "cite": [
+        1,
+        2
+      ]
+    }
+  ],
+  "affected": [
+    {
+      "label": "NHG Health has your details",
+      "text": "That can include your name, contact details, NRIC number, age, and codes that show whether you have a chronic condition such as diabetes, high blood pressure or high cholesterol. If you’re in Healthier SG, the national programme for preventive care, it may also include blood pressure, blood sugar and cholesterol results, vaccinations, and exercise or weight plans. NHG Health says it’s contacting all 246,000 people in that second group. The reports we read don’t say whether it will contact everyone else.",
+      "cite": [
+        1,
+        2
+      ]
+    }
+  ],
+  "do": [
+    {
+      "label": "Hang up and call back",
+      "text": "A scammer could mention your condition or your last screening to sound like your clinic. NHG Health says to check any unexpected call or message using the contact details on the organisation’s official website. That applies to its own messages too.",
+      "cite": [
+        1,
+        4
+      ]
+    },
+    {
+      "label": "Never share a password or one-time code",
+      "text": "Nobody needs one to tell you about this breach. In Singapore, you can check a suspicious call or message with the ScamShield helpline on 1799.",
+      "cite": [
+        1,
+        5
+      ]
+    },
+    {
+      "label": "Ask NHG Health what it holds about you",
+      "text": "Write to crmfeedback@nhghealth.com.sg. We’d ask whether your Healthier SG data was included.",
+      "cite": [
+        1,
+        7
+      ]
+    },
+    {
+      "label": "Keep your appointments",
+      "text": "NHG Health says the records your doctors use weren’t accessed. We found no reports that care was disrupted.",
+      "cite": [
+        1,
+        2
+      ]
+    },
+    {
+      "label": "What we don’t know",
+      "text": "Who did it, which supplier’s product was involved, and whether the data was copied. The minister’s comment that there was no evidence of that is from 24 Dec, before the health details were announced. We’d raise the rating if the data is published or used for fraud.",
+      "cite": [
+        1,
+        3
+      ]
+    }
+  ],
+  "versions_skip": "The data was in NHG Health’s own system. Patients have nothing to update.",
+  "sources": [
+    {
+      "title": "The Online Citizen, joint statement of 30 Dec, how it happened and advice",
+      "url": "https://news.theonlinecitizen.com/2026/12/30/nhg-health-breach-healthier-sg-data-of-about-246-000-people-also-accessed-traced-to-overseas-ip-addresses",
+      "date": "30 Dec 2026"
+    },
+    {
+      "title": "AsiaOne, Healthier SG data of 246,000 people",
+      "url": "https://www.asiaone.com/singapore/nhg-data-breach-healthier-sg",
+      "date": "30 Dec 2026"
+    },
+    {
+      "title": "BleepingComputer, first announcement and the health minister’s comments",
+      "url": "https://www.bleepingcomputer.com/news/security/singapore-healthcare-data-breach-impacts-11-million-people/",
+      "date": "24 Dec 2026"
+    },
+    {
+      "title": "AsiaOne, first announcement and advice",
+      "url": "https://www.asiaone.com/singapore/nhg-data-breach",
+      "date": "24 Dec 2026"
+    },
+    {
+      "title": "ScamShield, Singapore’s helpline for checking scams",
+      "url": "https://www.scamshield.gov.sg/"
+    },
+    {
+      "title": "CISA, known exploited vulnerabilities catalog",
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+      "date": "31 Dec 2026"
+    },
+    {
+      "title": "Kiosk News, contact address for questions",
+      "url": "https://kiosknews.app/article/a28c5dca96fc2abf",
+      "date": "30 Dec 2026"
+    }
+  ]
+}
