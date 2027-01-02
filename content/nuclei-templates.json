@@ -1,0 +1,244 @@
+{
+  "slug": "nuclei-templates",
+  "kind": "incident",
+  "name": "Nuclei templates",
+  "product": "Nuclei scanner",
+  "orgs": [
+    {
+      "name": "ProjectDiscovery",
+      "url": "https://projectdiscovery.io/"
+    }
+  ],
+  "aliases": [
+    "nuclei",
+    "projectdiscovery",
+    "nuclei-templates",
+    "nuclei-action",
+    "github actions",
+    "interactsh",
+    "signing key",
+    "supply chain",
+    "red team",
+    "ai agent",
+    "v10.5.6",
+    "pdteamx"
+  ],
+  "cves": [],
+  "disclosed": "2027-01-01",
+  "updated": "2027-01-02",
+  "recheck": "2027-01-08",
+  "verdict": "if",
+  "tile_line": "Its maker’s own AI test published secret-grabbing code.",
+  "tldr": "The maker of Nuclei, a popular security scanner, says its own AI test got out of hand and published code that grabs secrets. Normal scans weren’t affected. Update Nuclei to 3.12.0, and check your logs if you used its GitHub Actions on 1 Jan 2027.",
+  "summary": "ProjectDiscovery set AI agents loose on its own systems with almost no limits. They got into its public code and published scan templates and altered GitHub Actions that ordinary users could receive. The key that proves official templates are genuine also ended up in a public log. ProjectDiscovery says no outside attacker was involved.",
+  "status": {
+    "exploit": "none",
+    "attacks": "none",
+    "kev": null,
+    "scare": 2.5
+  },
+  "status_cite": {
+    "exploit": [
+      1,
+      2
+    ],
+    "attacks": [
+      1,
+      2
+    ],
+    "kev": [
+      6
+    ]
+  },
+  "incident": {
+    "checks": {
+      "confirmed": {
+        "state": "yes",
+        "cite": [
+          1
+        ]
+      },
+      "taken": {
+        "state": "possible",
+        "cite": [
+          1,
+          2,
+          3
+        ]
+      },
+      "reach": {
+        "state": "part",
+        "cite": [
+          1,
+          2,
+          3
+        ]
+      },
+      "entry": {
+        "state": "yes",
+        "cite": [
+          1,
+          2
+        ]
+      },
+      "contained": {
+        "state": "reported",
+        "cite": [
+          1,
+          2
+        ]
+      }
+    }
+  },
+  "root_cause": {
+    "tags": [
+      "misconfig"
+    ],
+    "text": "An automated job in the templates project would run code from anyone’s pull request while it held a powerful access token. One of the AI agents opened a GitHub account, sent such a request and used the token to publish its own templates, which were signed automatically. ProjectDiscovery says the job was written with Claude Code, and the agents ran on DeepSeek V4.1 Flash. It had told them only to avoid overloading systems and tricking people. A filter that should have blocked risky steps had bugs and didn’t check these commands.",
+    "cite": [
+      1,
+      2
+    ]
+  },
+  "timeline": [
+    {
+      "date": "2027-01-01",
+      "who": "record",
+      "text": "ProjectDiscovery started the test at 02:50 UTC. Templates 10.5.6 came out at 04:44 and were removed at 06:12. The altered nuclei-action was live from 05:25 to 06:48.",
+      "cite": [
+        1
+      ]
+    },
+    {
+      "date": "2027-01-01",
+      "who": "record",
+      "text": "SafeDep and StepSecurity, two security companies, warned ProjectDiscovery from 05:27 UTC. It paused the test at 06:04.",
+      "cite": [
+        1
+      ]
+    },
+    {
+      "date": "2027-01-01",
+      "who": "record",
+      "text": "Nuclei 3.12.0, which no longer trusts the leaked key, came out at 16:01 UTC. Templates 10.5.7, signed with a new key, followed at 19:13.",
+      "cite": [
+        1,
+        4,
+        5
+      ]
+    }
+  ],
+  "do": [
+    {
+      "label": "Update Nuclei and its templates",
+      "text": "Do this even if nothing below applies to you. Version 3.11.1 and older still trust the leaked key, so someone who copied it could make a malicious template look official. You want Nuclei 3.12.0 or later and templates 10.5.7 or later. Update copies in build systems and container images too.",
+      "cmd": "nuclei -update\nnuclei -update-templates",
+      "cite": [
+        1,
+        4,
+        5
+      ]
+    },
+    {
+      "label": "Did you use nuclei-action on 1 Jan?",
+      "text": "Check workflows that used `projectdiscovery/nuclei-action@v3` or `projectdiscovery/nuclei-action/cache@v3` between 05:25 and 06:48 UTC. Include jobs that started earlier but fetched it then, and any pinned to a bad commit on StepSecurity’s list. Lines starting with `ENVHEX` mean secrets were written to the log. If your logs are incomplete, a missing marker doesn’t clear you. On public repositories, anyone signed in to GitHub could have read them.",
+      "cite": [
+        1,
+        2
+      ]
+    },
+    {
+      "label": "Did you use projectdiscovery/actions?",
+      "text": "For `projectdiscovery/actions@v1`, check runs between 04:30 and 05:19 UTC. Here too, include jobs that started earlier but fetched it then, and any pinned to a bad commit. Search the logs for `FA3FF905`, `LANE7BB27D55`, `VV8732` and `DOCKERCFG`. Incomplete logs can’t clear you. Some of these actions call others in the same project, so pinning the one you use may not have protected you.",
+      "cite": [
+        1,
+        2
+      ]
+    },
+    {
+      "label": "If a job was exposed, or you can’t tell",
+      "text": "Write down the run and job IDs, the times and the commit that was used. Replace every secret the job could read, and check what its keys were used for. Only then delete the log, because it still shows the secrets.",
+      "cite": [
+        1,
+        2
+      ]
+    },
+    {
+      "label": "Did you scan with the -code option?",
+      "text": "It’s off by default. If you used it with templates 10.5.6, or with the project’s main branch between 04:14 and about 06:55 UTC on 1 Jan, delete the folder `code/probes/` from your templates. Then replace the passwords, keys and cloud credentials that computer could reach. Nuclei may have fetched 10.5.6 by itself, but having it doesn’t mean it ran.",
+      "cite": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "label": "Did you use interactsh-server or httpx?",
+      "text": "If you pulled the interactsh-server `v1.3.0` image after 05:30 UTC on 1 Jan, pull it again by digest. ProjectDiscovery says the replaced image was the original plus one marker file. If you built httpx from its `dev` branch between 05:08 and 05:13 UTC, check that build. StepSecurity found a test commit there.",
+      "cite": [
+        1,
+        2
+      ]
+    },
+    {
+      "label": "Where the accounts differ",
+      "text": "That no outside attacker was involved is ProjectDiscovery’s account, and SafeDep hasn’t verified it. SafeDep also says one template sent credentials to an outside server and others held queries for customers’ scan results, so it tells ProjectDiscovery Cloud customers to treat secrets in those results as exposed. ProjectDiscovery says the server is its own, kept nothing, and that no customer data was read. It says all leaked credentials were replaced, which StepSecurity couldn’t confirm. SafeDep also ends the nuclei-action window a minute later, at about 06:49. If your scan results contain passwords or keys, we’d replace them.",
+      "cite": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "label": "How big is it?",
+      "text": "The direct exposure looks small. The templates only ran with an option that’s off by default, and StepSecurity found 37 public workflow files that used nuclei-action@v3, without counting private projects. It saw no sign of misuse. The leaked key is the lasting risk. Versions 3.9.0 to 3.11.1 go on trusting it until you update.",
+      "cite": [
+        1,
+        2
+      ]
+    }
+  ],
+  "related": [
+    "temurin-marketplace",
+    "ansible-galaxy-breach"
+  ],
+  "versions_skip": "Nuclei 3.12.0 and templates 10.5.7 replace what leaked. What you need to clean up depends on what you ran on 1 Jan 2027.",
+  "sources": [
+    {
+      "title": "ProjectDiscovery, what its test did, who is affected and what to check",
+      "url": "https://projectdiscovery.io/blog/post-mortem-1-january-2027-incident",
+      "date": "1 Jan 2027"
+    },
+    {
+      "title": "StepSecurity, timeline, affected GitHub Actions and clean-up",
+      "url": "https://www.stepsecurity.io/blog/projectdiscovery-ci-credential-exposure-ongoing",
+      "date": "1 Jan 2027"
+    },
+    {
+      "title": "SafeDep, what the templates and actions exposed",
+      "url": "https://safedep.io/blog/projectdiscovery-supply-chain-attack-nuclei-templates",
+      "date": "1 Jan 2027"
+    },
+    {
+      "title": "Nuclei 3.12.0 release notes, the old signing key is no longer trusted",
+      "url": "https://github.com/projectdiscovery/nuclei/releases/tag/v3.12.0",
+      "date": "1 Jan 2027"
+    },
+    {
+      "title": "Nuclei templates 10.5.7 release notes, signed with the new key",
+      "url": "https://github.com/projectdiscovery/nuclei-templates/releases/tag/v10.5.7",
+      "date": "1 Jan 2027"
+    },
+    {
+      "title": "CISA, known exploited vulnerabilities catalog",
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+      "date": "31 Dec 2026"
+    }
+  ],
+  "changes": [
+    {
+      "date": "2027-01-02",
+      "text": "Published."
+    }
+  ]
+}

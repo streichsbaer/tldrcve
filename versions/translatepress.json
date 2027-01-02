@@ -1,0 +1,30 @@
+{
+  "id": "translatepress",
+  "name": "TranslatePress",
+  "about": "TranslatePress 3.4.4 fixes the WordPress account takeover flaw CVE-2026-156503. Version 3.4.5 fixes more security flaws, so install that one.",
+  "feed": null,
+  "latest_from": [
+    "https://wordpress.org/plugins/translatepress-multilingual/"
+  ],
+  "filter": "translatepress",
+  "checked": "2027-01-02",
+  "lines": [
+    {
+      "line": "3.4",
+      "key": "3.4",
+      "latest": "3.4.5",
+      "released": "2026-12-23"
+    }
+  ],
+  "older": "Update every version up to 3.4.3. Check the TranslatePress version under Plugins on each site.",
+  "sources": [
+    {
+      "title": "WordPress.org, TranslatePress version and changelog",
+      "url": "https://wordpress.org/plugins/translatepress-multilingual/"
+    },
+    {
+      "title": "Wordfence CVE record, affected versions",
+      "url": "https://www.cve.org/CVERecord?id=CVE-2026-156503"
+    }
+  ]
+}

@@ -1,0 +1,290 @@
+{
+  "slug": "foxit-breach",
+  "kind": "incident",
+  "name": "Foxit breach",
+  "product": "Foxit cloud services",
+  "orgs": [
+    {
+      "name": "Foxit",
+      "url": "https://www.foxit.com/"
+    }
+  ],
+  "aliases": [
+    "foxit",
+    "foxit admin console",
+    "foxit esign",
+    "foxit account",
+    "foxit pdf",
+    "entra id",
+    "microsoft entra",
+    "client secret",
+    "directory synchronization",
+    "saml",
+    "sso",
+    "okta",
+    "149.88.98.71",
+    "huntress"
+  ],
+  "cves": [],
+  "disclosed": "2026-12-31",
+  "updated": "2027-01-02",
+  "recheck": "2027-01-04",
+  "verdict": "if",
+  "tile_line": "Customers’ Entra keys used, eSign documents downloaded.",
+  "tldr": "Attackers broke into PDF company Foxit’s cloud services, used stolen keys from customers’ Microsoft Entra connections and downloaded eSign documents. Delete those Entra keys, but don’t create new ones until Foxit says it’s safe. Replace eSign API keys now.",
+  "summary": "A flaw in Foxit Admin Console let attackers reach settings and credentials of other customers. On 1 Jan 2027 Foxit added that its eSign service and some Foxit Accounts are affected too. Security firm Huntress first saw successful sign-ins at 75 of 100 organizations, and later counted 237 successes in 400 attempts among its customers. Foxit hasn’t said how many customers are affected, and its investigation goes on.",
+  "status": {
+    "exploit": "none",
+    "attacks": "seen",
+    "kev": null,
+    "scare": 3.4
+  },
+  "status_cite": {
+    "exploit": [
+      1,
+      2
+    ],
+    "attacks": [
+      1,
+      2,
+      3,
+      8
+    ],
+    "kev": [
+      6
+    ]
+  },
+  "incident": {
+    "checks": {
+      "confirmed": {
+        "state": "yes",
+        "cite": [
+          1,
+          2
+        ]
+      },
+      "taken": {
+        "state": "yes",
+        "cite": [
+          1,
+          2
+        ]
+      },
+      "reach": {
+        "state": "yes",
+        "cite": [
+          1,
+          2,
+          3
+        ]
+      },
+      "entry": {
+        "state": "part",
+        "cite": [
+          1
+        ]
+      },
+      "contained": {
+        "state": "part",
+        "cite": [
+          1,
+          2
+        ]
+      }
+    }
+  },
+  "root_cause": {
+    "tags": [
+      "vendor-flaw"
+    ],
+    "text": "Foxit says attackers used a flaw in Admin Console that let them cross from one customer’s data into another’s. It released an emergency fix on 30 Dec 2026, but hasn’t given technical details or a CVE ID. It hasn’t explained how eSign and Foxit Accounts were reached.",
+    "cite": [
+      1,
+      2
+    ]
+  },
+  "timeline": [
+    {
+      "date": "2026-11-24",
+      "who": "record",
+      "text": "Earliest activity Foxit has linked to the attack. It calls this step reconnaissance.",
+      "cite": [
+        1,
+        4
+      ]
+    },
+    {
+      "date": "2026-12-29",
+      "who": "record",
+      "text": "Foxit noticed unusual activity in Admin Console.",
+      "cite": [
+        1,
+        4
+      ]
+    },
+    {
+      "date": "2026-12-30",
+      "who": "record",
+      "text": "Foxit released the emergency fix at 16:00 Pacific time on 30 Dec, which was 00:00 UTC on 31 Dec.",
+      "cite": [
+        2,
+        4
+      ]
+    },
+    {
+      "date": "2026-12-31",
+      "who": "record",
+      "text": "From 07:18 to 07:34 UTC, after the fix, one address made 591 sign-ins to Foxit apps at 100 organizations, Huntress says. Foxit went public and began telling customers the same day.",
+      "cite": [
+        1,
+        3
+      ]
+    },
+    {
+      "date": "2027-01-01",
+      "who": "record",
+      "text": "Foxit confirmed downloaded documents and misused API credentials in eSign, and said credentials for Google and Okta may be exposed too.",
+      "cite": [
+        2
+      ]
+    }
+  ],
+  "affected": [
+    {
+      "label": "You have an account with a Foxit cloud service",
+      "text": "That includes Admin Console, where companies manage licences and users, Foxit eSign and the Foxit Account. The steps below say which one they’re for. Companies should act even if they’ve seen nothing odd and Foxit hasn’t contacted them. Foxit’s notices don’t mention a problem in the PDF apps themselves.",
+      "cite": [
+        1,
+        2
+      ]
+    }
+  ],
+  "do": [
+    {
+      "label": "Delete Foxit’s secrets in Microsoft Entra",
+      "text": "If Foxit syncs users from your Microsoft directory, open the Entra admin center, then App registrations, the app you made for Foxit, and Certificates & secrets. Delete every secret, including older and replacement ones. Don’t create a new one or restart the sync until Foxit says it’s safe. Resetting people’s passwords doesn’t help here.",
+      "cite": [
+        1,
+        2,
+        5
+      ]
+    },
+    {
+      "label": "Replace your eSign API keys",
+      "text": "If your systems connect to Foxit eSign, create new API credentials and access tokens in its admin settings, then confirm the old ones no longer work. We’d also make a list of the documents you sent through eSign and decide who needs to know, because Foxit confirmed that some were downloaded.",
+      "cite": [
+        2
+      ]
+    },
+    {
+      "label": "Save your logs now",
+      "text": "Export the Entra sign-in and audit logs. Entra ID Free keeps them for only 7 days, so records of the sign-ins on 31 Dec 2026 start to disappear on 7 Jan 2027. P1 and P2 keep them for 30 days.",
+      "cite": [
+        1,
+        7
+      ]
+    },
+    {
+      "label": "Look for sign-ins you don’t recognize",
+      "text": "In Entra, open Sign-in logs, then Service principal sign-ins, and filter by the Foxit app. Look for the address `149.88.98.71`, but don’t stop there. We’d go back to 24 Nov 2026 if your logs reach that far.",
+      "cite": [
+        1,
+        3
+      ]
+    },
+    {
+      "label": "Check what the app was allowed to do",
+      "text": "With read access to the directory only, the likely loss is your list of users and groups. Huntress also saw the attackers request access to Azure services such as Key Vault and to Exchange Online. If the app had an Azure role, access to mail or any right to change things, investigate that first. Look for copied data, new credentials and changed permissions.",
+      "cite": [
+        1,
+        3
+      ]
+    },
+    {
+      "label": "Did you connect Google, Okta or SAML sign-in?",
+      "text": "Foxit says those credentials may be exposed as well and promises separate instructions. Until then, save the logs. If you suspect a credential leaked, cancel it in the connected service and pause the connection. Deleting the Entra secret doesn’t switch off SAML sign-in.",
+      "cite": [
+        1,
+        2
+      ]
+    },
+    {
+      "label": "Do you have a Foxit Account?",
+      "text": "Foxit says attackers got some users’ email addresses and sign-in tokens, which can keep someone logged in. A new password alone doesn’t end those sessions. Foxit is working on cancelling the tokens. Be careful with emails that claim to come from Foxit.",
+      "cite": [
+        2
+      ]
+    },
+    {
+      "label": "Do you manage Foxit for other companies?",
+      "text": "Check every customer’s connections, even where Foxit hasn’t sent an alert.",
+      "cite": [
+        1,
+        2
+      ]
+    },
+    {
+      "label": "What we don’t know",
+      "text": "Who did it, how many customers are affected, and how much was copied. Huntress only sees its own customers, and a successful sign-in doesn’t prove that data was read. Foxit says it found no evidence that attackers signed in directly to a customer’s Admin Console. It also found no link to four older flaws, including [two in PHP](/php2shell/). In October 2026 it had no verified answer yet on whether those two were used against it.",
+      "cite": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    }
+  ],
+  "related": [
+    "ivanti-itsm-breach",
+    "citrix-cem-breach"
+  ],
+  "versions_skip": "Foxit fixed the flaw in its own cloud service. There’s no version for customers to install.",
+  "sources": [
+    {
+      "title": "Foxit, security advisory with timeline and customer steps",
+      "url": "https://www.foxit.com/support/security-advisories/",
+      "date": "31 Dec 2026"
+    },
+    {
+      "title": "Foxit status page, eSign, Foxit Account and other connections",
+      "url": "https://status.foxit.com/history/inci_EjaXR3OZucx42A",
+      "date": "1 Jan 2027"
+    },
+    {
+      "title": "The Hacker News, Huntress figures and Foxit’s advice on permissions",
+      "url": "https://thehackernews.com/2027/01/foxit-confirms-admin-console-breach.html",
+      "date": "1 Jan 2027"
+    },
+    {
+      "title": "Foxit press release, detection, earlier activity and the fix",
+      "url": "https://finance.yahoo.com/technology/ai/articles/foxit-provides-notice-coordinated-cyberattack-234500187.html",
+      "date": "31 Dec 2026"
+    },
+    {
+      "title": "Cyber Security News, why password resets don’t help",
+      "url": "https://cybersecuritynews.com/foxit-microsoft-entra-id-breach/",
+      "date": "1 Jan 2027"
+    },
+    {
+      "title": "CISA, known exploited vulnerabilities catalog",
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+      "date": "31 Dec 2026"
+    },
+    {
+      "title": "Microsoft, how long Entra keeps sign-in and audit logs",
+      "url": "https://learn.microsoft.com/en-us/entra/identity/monitoring-health/reference-reports-data-retention"
+    },
+    {
+      "title": "BreachNews, Huntress’s first count of 75 organizations",
+      "url": "https://breachnews.com/breaches/foxit-admin-console-breach-entra-secrets/",
+      "date": "1 Jan 2027"
+    }
+  ],
+  "changes": [
+    {
+      "date": "2027-01-02",
+      "text": "Published."
+    }
+  ]
+}

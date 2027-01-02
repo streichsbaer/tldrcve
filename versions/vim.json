@@ -10,24 +10,24 @@
     "https://github.com/macvim-dev/macvim/releases"
   ],
   "filter": "vim",
-  "checked": "2026-12-28",
+  "checked": "2027-01-02",
   "lines": [
     {
       "line": "Upstream",
       "key": "upstream",
-      "latest": "9.2.1611",
-      "released": "2026-12-27"
+      "latest": "9.2.1653",
+      "released": "2027-01-01"
     },
     {
       "line": "Arch Linux",
       "key": "arch",
-      "latest": "9.2.1611",
-      "released": "2026-12-27"
+      "latest": "9.2.1629",
+      "released": "2026-12-30"
     },
     {
       "line": "Homebrew",
       "key": "homebrew",
-      "latest": "9.2.1600"
+      "latest": "9.2.1653"
     },
     {
       "line": "MacVim",
@@ -37,16 +37,6 @@
     }
   ],
   "unfixed": [
-    {
-      "line": "Homebrew",
-      "keys": [
-        "homebrew"
-      ],
-      "note": "9.2.1600 on 28 Dec 2026, from before the fix. Turn modelines off as partial protection until it moves to 9.2.1611.",
-      "pages": [
-        "vim-modeline"
-      ]
-    },
     {
       "line": "MacVim",
       "keys": [

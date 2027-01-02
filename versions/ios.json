@@ -7,7 +7,7 @@
     "https://support.apple.com/en-us/100100"
   ],
   "filter": "ipados",
-  "checked": "2026-12-25",
+  "checked": "2027-01-02",
   "lines": [
     {
       "line": "iOS and iPadOS 27",
@@ -46,9 +46,20 @@
       "pages": [
         "apple-mobilebackup"
       ]
+    },
+    {
+      "line": "iOS and iPadOS 18, iPadOS 17",
+      "keys": [
+        "18",
+        "17"
+      ],
+      "note": "Apple names no fix on these branches for CVE-2026-132519, the Safari flaw the d0wnp0ur kit uses. Its record lists everything before 27.3 and iPadOS 26.7.4 as affected.",
+      "pages": [
+        "d0wnp0ur"
+      ]
     }
   ],
-  "older": "Install the latest update your device supports. The older builds fix the certificate issue. We couldn’t confirm a MobileBackup fix on those branches.",
+  "older": "Install the latest update your device supports. The newest 26, 18 and 17 builds fix the certificate issue, but we couldn’t confirm a MobileBackup fix there. The Safari flaw used by the d0wnp0ur kit is fixed on 27 and 26, not on 18 or 17.",
   "sources": [
     {
       "title": "Apple, security releases and device compatibility",
@@ -89,6 +100,10 @@
     {
       "title": "Calif, iPhone test, patched result and limits of the fix, 24 Dec 2026",
       "url": "https://calif.io/research/airdrop"
+    },
+    {
+      "title": "Apple CVE record for CVE-2026-132519, affected and fixed versions",
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-132519"
     }
   ]
 }

@@ -18,24 +18,32 @@
     "dns rebinding",
     "ghsa-h392-jwjc-v348",
     "rce",
-    "remote code execution"
+    "remote code execution",
+    "cve-2026-150238",
+    "1.2.30",
+    "symlink"
   ],
   "cves": [
     "CVE-2026-81735"
   ],
   "disclosed": "2026-08-27",
   "news": "2026-12-28",
-  "updated": "2026-12-29",
+  "updated": "2027-01-02",
   "verdict": "now",
   "changes": [
+    {
+      "date": "2027-01-02",
+      "text": "ByteDance released 1.2.30 on npm on 30 Dec 2026. It listens only on your own computer by default. We had said npm has no fix. New advice for everyone who uses its file server, also in local mode: replace it, because it has two more flaws without a fix, one of them CVE-2026-150238.",
+      "minor": true
+    },
     {
       "date": "2026-12-29",
       "text": "Published."
     }
   ],
-  "tile_line": "Attacks seen. No login needed, and npm has no fix.",
-  "tldr": "UI-TARS, ByteDance’s open-source AI agent, comes with tool servers that need no login. If you started one with a port, anyone who can reach it could run commands or open files. Attacks have been seen and npm has no fix, so use local mode or remove it.",
-  "summary": "The help text says the servers only listen on your own computer. In the npm version, starting one with just a port opens it to every network the computer is on. ByteDance fixed that in the source code on 1 Jul 2026, but never released the fix on npm, and closed the project to changes on 9 Nov 2026. VulnCheck lists the flaw as exploited. Pluto says the listing is based on what VulnCheck’s decoy systems saw. We found no details about the attackers or any victims. Pluto Security, which found the flaw, published a single request that runs a command on an open server.",
+  "tile_line": "Attacks seen, no login needed. The fix leaves gaps.",
+  "tldr": "UI-TARS, ByteDance’s open-source AI agent, has tool servers that need no login. Started with a port, versions 1.2.0 to 1.2.29 can open to the whole network, and attacks have been seen. Use local mode, and replace the file server, which has more flaws.",
+  "summary": "The help text says the servers only listen on your own computer. ByteDance made that true in the source code on 1 Jul 2026, but only released it on npm on 30 Dec, in version 1.2.30, two days after Pluto Security published its research and a single request that runs a command on an open server. The servers still have no login. The project has been closed to changes since 9 Nov. VulnCheck lists the flaw as exploited. Pluto says the listing is based on what VulnCheck’s decoy systems saw. We found no details about the attackers or any victims.",
   "status": {
     "exploit": "public",
     "attacks": "seen",
@@ -65,41 +73,46 @@
   "affected": [
     {
       "label": "You run one of its tool servers",
-      "text": "These are small add-ons, called MCP servers, that let an AI assistant run commands, work with files or control a browser. Look for `mcp-server-commands`, `mcp-server-filesystem` or `mcp-server-browser`, all under `@agent-infra` on npm. Other tools built on `mcp-http-server` 1.2.0 to 1.2.4 can have the same problem. Pluto’s warning is for people who ran one of these themselves, not for everyone who uses the UI-TARS desktop app. On Mac or Linux, the command below shows the ones running now. It can miss servers in containers, so check those too.",
+      "text": "These are small add-ons, called MCP servers, that let an AI assistant run commands, work with files or control a browser. Look for `mcp-server-commands`, `mcp-server-filesystem` or `mcp-server-browser`, all under `@agent-infra` on npm. The file server has flaws however you start it. The other two are a problem when they were started with a port or host. Other tools built on `mcp-http-server` 1.2.0 to 1.2.4 can have the same problem. Pluto’s warning is for people who ran one of these themselves, not for everyone who uses the UI-TARS desktop app. On Mac or Linux, the command below shows the ones running now. It can miss servers in containers, so check those too.",
       "cmd": "ps aux | grep -E 'mcp-server-(commands|filesystem|browser)'",
       "cite": [
         1,
         3,
-        5
-      ]
-    },
-    {
-      "label": "You started it with a port or host",
-      "text": "Look for `--port` or `--host` in the command that starts it. On any system, including Windows, also look in your AI app’s settings. If this server is set up there with a web address ending in `/mcp` or `/sse`, it was started with a port. Without a port or host, it runs in local mode (stdio) and doesn’t open a port, so neither flaw applies. The setup examples for Cursor, VS Code and Claude Desktop in ByteDance’s guide use local mode.",
-      "cite": [
-        1,
-        6
-      ]
-    },
-    {
-      "label": "Someone else can reach that port",
-      "text": "With `--port` alone, the npm version accepts connections from any network the computer is on, such as an office or public Wi-Fi. On Mac or Linux, run the command below. A `*` in front of the port means it’s open to other computers, unless a firewall blocks them. `127.0.0.1` stops other computers from connecting directly, but web pages and browser extensions can still reach the server through your browser, so we’d still switch to local mode (see “What to do”).",
-      "cmd": "lsof -nP -iTCP -sTCP:LISTEN | grep node",
-      "cite": [
-        1,
-        3,
-        7
+        5,
+        16
       ]
     }
   ],
   "do": [
     {
       "label": "Switch it to local mode or remove it",
-      "text": "Take `--port` and `--host` out of the command and restart the server. If your AI app connects to it through a web address, change that to the local setup in ByteDance’s guide. If you don’t need the server, remove it. The project is closed, so we wouldn’t wait for an update.",
+      "text": "Look for `--port` or `--host` in the command that starts it, or a web address ending in `/mcp` or `/sse` in your AI app’s settings. Take `--port` and `--host` out and restart the server. If your AI app connects to it through a web address, change that to the local setup in ByteDance’s guide. If you don’t need the server, remove it. If you keep the command or browser server, also install 1.2.30. The project is closed, so don’t count on more fixes.",
       "cite": [
         1,
         6,
-        13
+        13,
+        16
+      ]
+    },
+    {
+      "label": "Replace the file server, even in local mode",
+      "text": "`@agent-infra/mcp-server-filesystem` is supposed to stay inside the folders you allow. StepSecurity got out of them in every version it tested, including 1.2.30, in two ways. One uses folders with similar names (CVE-2026-150238). The other uses links hidden in a code project you download, and has no CVE for this package. In the official server it was CVE-2025-53109. If your AI assistant follows such a link, it could read an SSH key or change files that run when you open a terminal. Neither has a fix here, and npm shows no warning on 1.2.30. StepSecurity suggests the official `@modelcontextprotocol/server-filesystem`. Version 2.6.0 blocked all its tests, and it needs Node.js 24 or later. We found no reports of attacks on these file flaws.",
+      "cite": [
+        10,
+        16,
+        18,
+        19
+      ]
+    },
+    {
+      "label": "Check who could reach it",
+      "text": "Started with `--port` alone, versions 1.2.0 to 1.2.29 can accept connections from any network the computer is on, such as an office or public Wi-Fi. A browser server installed after 30 Dec 2026 may already use the corrected library. On Mac or Linux, run the command below. A `*` in front of the port means it’s open to other computers, unless a firewall blocks them. `127.0.0.1` stops other computers from connecting directly, but web pages and browser extensions can still reach the server through your browser.",
+      "cmd": "lsof -nP -iTCP -sTCP:LISTEN | grep node",
+      "cite": [
+        1,
+        3,
+        7,
+        16
       ]
     },
     {
@@ -110,24 +123,26 @@
       ]
     },
     {
-      "label": "Don’t rely on updating",
-      "text": "On 29 Dec 2026, the newest npm versions of all three servers were still 1.2.29, and each installs the unsafe `mcp-http-server` 1.2.4. npm now marks that library as no longer supported. The fixed source code also says 1.2.4, so a version number or a scanner that compares versions can’t tell you whether you have the fix. Agent TARS 0.3.1 fixes other security problems in the separate Agent TARS server, so install it if you use that, but it doesn’t fix these servers. Updating the official MCP toolkit they use, which had a similar flaw (CVE-2025-66414), doesn’t help either.",
+      "label": "What version 1.2.30 does and doesn’t fix",
+      "text": "It makes the servers listen only on your own computer unless you set another host. It still has no login, and web pages can still reach it through your browser. The file server’s own flaws are still there. npm marks even the corrected library, `mcp-http-server` 1.2.5, as no longer supported. Don’t run `npm audit fix --force` here. In StepSecurity’s test it installed the older 1.1.10 and reported no problems. Updating the official MCP toolkit these servers use, which had a similar flaw (CVE-2025-66414), doesn’t help either. Agent TARS 0.3.1 fixes other security problems in the separate Agent TARS server, so install it if you use that.",
       "cite": [
         1,
-        7,
         8,
         9,
         10,
         11,
         14,
-        15
+        15,
+        16,
+        17
       ]
     },
     {
       "label": "If you can’t switch yet, close it to the network",
-      "text": "Start it with `--host 127.0.0.1`. That stops other computers from connecting, but it leaves a second flaw with no fix. A web page or browser extension can still send commands to the server through your browser. In Pluto’s tests, Chrome 159 and Firefox 162 blocked this from public websites, but Firefox 152 and a Linux version of Safari’s engine didn’t. No browser it tested blocked pages on the same private network. Safari itself wasn’t tested. We’d only do this for a short time, using Chrome or an up-to-date Firefox.",
+      "text": "Install 1.2.30, or start the old version with `--host 127.0.0.1`. That stops other computers from connecting, but it leaves a second flaw with no fix. A web page or browser extension can still send commands to the server through your browser. In Pluto’s tests, Chrome 159 and Firefox 162 blocked this from public websites, but Firefox 152 and a Linux version of Safari’s engine didn’t. No browser it tested blocked pages on the same private network. Safari itself wasn’t tested. We’d only do this for a short time, using Chrome or an up-to-date Firefox.",
       "cite": [
-        1
+        1,
+        16
       ]
     },
     {
@@ -138,7 +153,7 @@
       ]
     }
   ],
-  "versions_skip": "No fixed version has been released on npm, and the project is archived.",
+  "versions_skip": "Version 1.2.30 listens only on your own computer by default, but it still has no login, its file server has unfixed flaws and the project is archived. We don’t list it as safe.",
   "sources": [
     {
       "title": "Pluto Security, how both flaws work, its tests, the npm check on 28 Dec and what to do",
@@ -192,7 +207,7 @@
     {
       "title": "CISA, known exploited vulnerabilities catalog",
       "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
-      "date": "28 Dec 2026"
+      "date": "31 Dec 2026"
     },
     {
       "title": "ByteDance, the archived UI-TARS-desktop project",
@@ -207,6 +222,24 @@
       "title": "GitHub advisory, the similar flaw in the official MCP toolkit",
       "url": "https://github.com/advisories/GHSA-w48q-cv73-mx4w",
       "date": "2 Dec 2025"
+    },
+    {
+      "title": "StepSecurity, what version 1.2.30 fixes and what it leaves open",
+      "url": "https://www.stepsecurity.io/blog/bytedance-ui-tars-cve-2026-81735-filesystem-server-escape",
+      "date": "30 Dec 2026"
+    },
+    {
+      "title": "npm, the corrected code inside mcp-http-server 1.2.5",
+      "url": "https://unpkg.com/mcp-http-server@1.2.5/dist/startServer.js"
+    },
+    {
+      "title": "CVE record, the file server’s folder limit",
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-150238"
+    },
+    {
+      "title": "npm, the official MCP file server",
+      "url": "https://www.npmjs.com/package/@modelcontextprotocol/server-filesystem"
     }
-  ]
+  ],
+  "recheck": "2027-01-08"
 }

@@ -1,0 +1,211 @@
+{
+  "slug": "d0wnp0ur",
+  "name": "d0wnp0ur",
+  "product": "iPhone",
+  "aliases": [
+    "d0wnp0ur",
+    "downpour",
+    "iphone",
+    "ios",
+    "ios 27",
+    "ipad",
+    "ipados",
+    "safari",
+    "webkit",
+    "exploit kit",
+    "sl0pra1n",
+    "darksword",
+    "iverify",
+    "report uri",
+    "cookies",
+    "session cookies",
+    "cve-2026-113897"
+  ],
+  "cves": [
+    "CVE-2026-132519"
+  ],
+  "disclosed": "2026-12-14",
+  "news": "2026-12-31",
+  "updated": "2027-01-02",
+  "recheck": "2027-01-06",
+  "verdict": "now",
+  "tile_line": "Some websites attack iPhones on iOS 27.0 to 27.2.1.",
+  "tldr": "Attackers are testing a kit called d0wnp0ur that can break into an iPhone when it opens a website. It targets iOS 27.0 to 27.2.1, but it’s unreliable and no stolen data is confirmed. Install iOS 27.3.1 or later now.",
+  "summary": "The security company Report URI found the kit on 28 Dec 2026, about 14 hours after working attack code for this Safari flaw was published. It recorded at least 449 changes to the kit within 55 hours and studied it with iVerify, another security company. About one in three iPhones ran the targeted versions in November 2026, before the fix came out, iVerify says.",
+  "status": {
+    "exploit": "public",
+    "attacks": "seen",
+    "kev": null,
+    "no_login": true,
+    "scare": 3.0
+  },
+  "status_cite": {
+    "exploit": [
+      1
+    ],
+    "attacks": [
+      1,
+      2,
+      3
+    ],
+    "kev": [
+      9
+    ],
+    "no_login": [
+      1
+    ]
+  },
+  "affected": [
+    {
+      "label": "Your iPhone runs iOS 27.0 to 27.2.1",
+      "text": "Open Settings, General, About and look at the iOS version. Version 27.3 fixed the main flaw. Opening a web page that carries the kit can be enough, with nothing to tap or approve. iVerify and Report URI saw it on a small number of sites, including Turkish-language streaming sites and an Arabic-language adult video site. They haven’t named the sites.",
+      "cite": [
+        1,
+        2,
+        4
+      ]
+    }
+  ],
+  "do": [
+    {
+      "label": "Install iOS 27.3.1 or later",
+      "text": "Open Settings, General, Software Update. Don’t wait for the automatic update, which can take weeks to reach a phone. Version 27.3 fixed the flaw this kit relies on. Version 27.3.1 also fixes [another attacked flaw](/apple-mobilebackup/).",
+      "cite": [
+        1,
+        3,
+        4,
+        5
+      ],
+      "versions": [
+        "ios"
+      ]
+    },
+    {
+      "label": "Update your iPad and Mac too",
+      "text": "iVerify only describes attacks on iPhones, but iPads and Macs have the same flaw. Install iPadOS 27.3.1 or later. If your iPad stops at version 26, install 26.7.5. The fix came with 26.7.4. Apple names no fix for iPads that stop at 18 or 17, so install the newest update they’re offered. On a Mac, the fix is in Safari 27.3 and macOS Golden Gate 27.3.",
+      "cite": [
+        1,
+        6,
+        7,
+        8
+      ]
+    },
+    {
+      "label": "Is your iPhone on an older version?",
+      "text": "This kit targets iOS 27 only. If you have an iPhone 11 or later that still runs iOS 26, move to 27.3.1, because Apple lists no fix for iPhones on 26. Older iPhones should get the newest version they’re offered, because [other kits](/p7-iphone-malware/) attack older iOS versions. Apple lists everything before iOS 27.3 as affected by this flaw and names no fix for iOS 18.",
+      "cite": [
+        1,
+        4,
+        7,
+        8
+      ]
+    },
+    {
+      "label": "Think you opened such a site?",
+      "text": "Update first. Then we’d sign out of all devices in your email, bank and other important accounts, and sign in again. The kit tries to take Safari cookies, which can let someone into an account without a password or a second factor. An update can’t show whether your phone was attacked before. iVerify hasn’t seen the kit take cookies, messages or passwords from anyone’s phone.",
+      "cite": [
+        1,
+        2
+      ]
+    },
+    {
+      "label": "Do you manage company iPhones?",
+      "text": "Require 27.3.1 or later on everything that runs version 27, including personal phones that reach company data. Limit access for devices on 27.0 to 27.2.1 until they’re updated. If a phone may have been attacked, iVerify advises a forensic scan before you update or erase it, then ending its active sessions. Its report has file hashes and a detection rule.",
+      "cite": [
+        1
+      ]
+    },
+    {
+      "label": "Do you run a website?",
+      "text": "The kit arrives through a script that loads from another server. Check every outside script on your site and remove those you don’t need. A Content Security Policy can limit where scripts load from and report new ones.",
+      "cite": [
+        1,
+        2
+      ]
+    },
+    {
+      "label": "How well does it work?",
+      "text": "In iVerify’s lab, the kit read a harmless system file and sent it off in 3 of 21 tries on a virtual iPhone with iOS 27.0.1. It also read that file on a real iPhone 17 Pro. iVerify had to change the code slightly before it could take Safari cookies. On iOS 27.2 and 27.2.1, it only got inside Safari, in 1 of 6 tries on each. To reach files outside Safari, the kit uses a second flaw, CVE-2026-113897, which Apple fixed in iOS 27.2. The attackers also tried to get at saved passwords, copied text and browsing history.",
+      "cite": [
+        1,
+        10
+      ]
+    },
+    {
+      "label": "What we don’t know",
+      "text": "Who is behind it, how many people opened an affected site, and whether anyone lost data. iVerify thinks, with moderate confidence, that the attackers speak Turkish. Apple’s notes for iOS 27.3 don’t mention attacks on this flaw, and it wasn’t on CISA’s list of exploited flaws in the 31 Dec 2026 edition.",
+      "cite": [
+        1,
+        2,
+        4,
+        9
+      ]
+    }
+  ],
+  "related": [
+    "p7-iphone-malware",
+    "apple-mobilebackup",
+    "optimizely-malware"
+  ],
+  "fixed_in": {
+    "ios": {
+      "27": "27.3",
+      "26": "26.7.4"
+    }
+  },
+  "sources": [
+    {
+      "title": "iVerify, how the kit works, what it targets and what to do",
+      "url": "https://www.iverify.com/blog/attackers-build-d0wnp0ur-ios-27-exploit-kit",
+      "date": "31 Dec 2026"
+    },
+    {
+      "title": "Report URI, how it found the kit and watched it change",
+      "url": "https://blog.report-uri.com/discovering-d0wnp0ur-a-new-ios-27-exploit-kit-in-the-wild/",
+      "date": "31 Dec 2026"
+    },
+    {
+      "title": "CyberScoop, interview with iVerify about the attacks",
+      "url": "https://cyberscoop.com/d0wnp0ur-ios-27-safari-exploit-kit-active-attacks-iverify/",
+      "date": "31 Dec 2026"
+    },
+    {
+      "title": "Apple, iOS and iPadOS 27.3 security notes with the fix",
+      "url": "https://support.apple.com/en-us/150141",
+      "date": "14 Dec 2026"
+    },
+    {
+      "title": "Apple, iOS and iPadOS 27.3.1 security notes",
+      "url": "https://support.apple.com/en-us/150281",
+      "date": "21 Dec 2026"
+    },
+    {
+      "title": "Apple, iPadOS 26.7.4 security notes with the fix",
+      "url": "https://support.apple.com/en-us/150142",
+      "date": "14 Dec 2026"
+    },
+    {
+      "title": "Apple, newest version for each iPhone and iPad",
+      "url": "https://support.apple.com/en-us/100100"
+    },
+    {
+      "title": "Apple CVE record, affected and fixed versions",
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-132519"
+    },
+    {
+      "title": "CISA, known exploited vulnerabilities catalog",
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+      "date": "31 Dec 2026"
+    },
+    {
+      "title": "Apple CVE record, the second flaw and its fixed versions",
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-113897"
+    }
+  ],
+  "changes": [
+    {
+      "date": "2027-01-02",
+      "text": "Published."
+    }
+  ]
+}
