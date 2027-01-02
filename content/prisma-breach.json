@@ -1,0 +1,319 @@
+{
+  "slug": "prisma-breach",
+  "kind": "incident",
+  "name": "Prisma card breach",
+  "product": "Card payments",
+  "orgs": [
+    {
+      "name": "Prisma Medios de Pago",
+      "url": "https://www.prismamediosdepago.com/"
+    }
+  ],
+  "aliases": [
+    "prisma",
+    "banco macro",
+    "banco hipotecario",
+    "banco comafi",
+    "prisma medios de pago",
+    "argentina",
+    "visa argentina",
+    "banco nación",
+    "banco provincia",
+    "santander argentina",
+    "icbc argentina",
+    "grupo petersen",
+    "hackeo a prisma"
+  ],
+  "cves": [],
+  "disclosed": "2026-12-31",
+  "updated": "2027-01-02",
+  "recheck": "2027-01-05",
+  "verdict": "if",
+  "changes": [
+    {
+      "date": "2027-01-02",
+      "text": "Published."
+    }
+  ],
+  "tile_line": "Card data exposed. Banks in Argentina replace cards.",
+  "tldr": "An intruder accessed card data at Prisma, which processes cards for banks and fintechs in Argentina. Banks are replacing affected cards, and we found no confirmed fraud. Check your charges, and call the number on your card about any you don’t recognise.",
+  "summary": "Prisma belongs to Visa but also handles Mastercard and American Express cards. It says “some information from some cards” was compromised, but not which details or how many cards. Unconfirmed reports speak of about 1 million cards, and of card numbers and security codes.",
+  "status": {
+    "exploit": "none",
+    "attacks": "seen",
+    "kev": null,
+    "scare": 2.9
+  },
+  "status_cite": {
+    "exploit": [
+      1,
+      2
+    ],
+    "attacks": [
+      1,
+      2
+    ],
+    "kev": [
+      13
+    ]
+  },
+  "incident": {
+    "checks": {
+      "confirmed": {
+        "state": "yes",
+        "cite": [
+          1,
+          2
+        ]
+      },
+      "taken": {
+        "state": "part",
+        "cite": [
+          1,
+          2,
+          4
+        ]
+      },
+      "reach": {
+        "state": "yes",
+        "cite": [
+          1,
+          2,
+          5
+        ]
+      },
+      "entry": {
+        "state": "no",
+        "cite": [
+          2,
+          4
+        ]
+      },
+      "contained": {
+        "state": "unknown",
+        "cite": [
+          1,
+          2
+        ]
+      }
+    }
+  },
+  "root_cause": {
+    "tags": [
+      "unknown"
+    ],
+    "text": "Prisma only speaks of “unauthorised access”. It hasn’t said how the intruder got in, how long they had access or who it was. We found no group claiming the break-in.",
+    "cite": [
+      1,
+      2,
+      4
+    ]
+  },
+  "timeline": [
+    {
+      "date": "2026-12-30",
+      "who": "press",
+      "text": "Argentine media report that the central bank was told about the break-in. Prisma then contacted the banks to work out which cards might be involved.",
+      "cite": [
+        3,
+        4
+      ]
+    },
+    {
+      "date": "2026-12-31",
+      "who": "record",
+      "text": "The story became public. Prisma confirmed to newspapers that some card information was compromised, and said it was working with the banks to protect the accounts.",
+      "cite": [
+        2,
+        3
+      ]
+    },
+    {
+      "date": "2027-01-01",
+      "who": "record",
+      "text": "Prisma repeated its statement to the news agency EFE. Banks were blocking cards and sending out new ones.",
+      "cite": [
+        1
+      ]
+    }
+  ],
+  "affected": [
+    {
+      "label": "You have a card issued in Argentina",
+      "text": "Prisma belongs to Visa and works behind the scenes for many banks and other card issuers, so you may not know the name. Banks have started telling customers whose cards are affected, but we don’t know whether they’ve told everyone. So no message doesn’t mean you’re in the clear. Reports name Banco Nación, Santander, Banco Provincia, ICBC, Macro, Hipotecario, Comafi and the four banks of Grupo Petersen (Santa Fe, Entre Ríos, San Juan and Santa Cruz), but there’s no official list. Some also mention fintech cards, without saying which. Sir Chandler, a travel blog, says fintechs were hit much less. Not every card from an affected bank is involved. Most reports are about credit cards, and some include debit and prepaid cards. Dolarhoy reports that Visa cards were hit hardest and Mastercard least, because other companies handle most Mastercard payments. Prisma hasn’t confirmed that. If you’re unsure, look in your card issuer’s app or call the number on your card.",
+      "cite": [
+        1,
+        3,
+        4,
+        5,
+        6,
+        7,
+        12,
+        14,
+        16
+      ]
+    }
+  ],
+  "do": [
+    {
+      "label": "Check your card charges",
+      "text": "Look for charges you don’t recognise, including small and pending ones, and turn on payment alerts in your bank’s app. We’d keep checking for a few months, and switch off online purchases in the app when you don’t need them.",
+      "cite": [
+        6,
+        8
+      ]
+    },
+    {
+      "label": "Report unknown charges straight away",
+      "text": "Call the number on the back of your card and keep the claim number. For credit cards, Argentine law gives you 30 days from when you receive your statement to dispute it in writing. The bank then has 7 days to say it has received your dispute and 15 more to correct or explain the charge, or 60 if it was made abroad. Ask what you should pay in the meantime. Under separate rules, you can also turn to the central bank or the consumer protection office if you’ve had no answer or no solution after 10 business days.",
+      "cite": [
+        8,
+        9,
+        10,
+        11
+      ]
+    },
+    {
+      "label": "If your card is blocked",
+      "text": "Banks are sending new ones with a different number, expiry date and security code. Reports say it’s free. Check which address yours is going to. What still works depends on the bank. Many, including Banco Nación, blocked only online purchases. Some blocked the card completely. If the card was already in Apple Pay, Google Pay or MODO, paying by phone may still work.",
+      "cite": [
+        1,
+        3,
+        5,
+        6,
+        8,
+        12,
+        16
+      ]
+    },
+    {
+      "label": "Travelling? Take another way to pay",
+      "text": "Ask your bank before you leave what still works and how you get the new card. Hotels and booking sites may still have your old card number, so give them the new one, or another card if it hasn’t arrived.",
+      "cite": [
+        3,
+        6,
+        12
+      ]
+    },
+    {
+      "label": "When the new card arrives",
+      "text": "Don’t pay with the old one any more. If you paid for a coming flight with it, keep it until after the trip, because some airlines may ask to see it. Otherwise destroy it. Update the card in your subscriptions and automatic payments, because not all of them switch by themselves. Instalments you’ve already agreed to continue on your statement.",
+      "cite": [
+        6,
+        8,
+        12
+      ]
+    },
+    {
+      "label": "Watch for fake calls and messages",
+      "text": "Scammers may pose as your bank or Prisma and offer to unblock or replace your card. Banks don’t need your password, security code or a confirmation code for that. Don’t open links in such messages. Hang up and call the number on your card.",
+      "cite": [
+        6,
+        8
+      ]
+    },
+    {
+      "label": "If your company issues cards through Prisma",
+      "text": "Infobae reports that Prisma told each bank which customers are involved. If you haven’t heard from Prisma, we’d ask for written confirmation of which cards and details were exposed, and since when.",
+      "cite": [
+        2
+      ]
+    },
+    {
+      "label": "What we don’t know",
+      "text": "Prisma hasn’t said which details were taken or how many cards are affected. More cards were blocked than are known to be stolen, according to sources of La Nación, because cards were also blocked when it wasn’t clear. One news site says Prisma itself spoke of about 1 million cards. Others say the number comes from unnamed sources, and on 2 Jan 2027 we found no statement on Prisma’s news page. We’d rate this higher if Prisma confirmed that full card numbers and security codes were taken for many cards, or if fraud showed up.",
+      "cite": [
+        2,
+        3,
+        4,
+        5,
+        15,
+        17
+      ]
+    }
+  ],
+  "versions_skip": "A payments company was broken into. Cardholders have no software to patch.",
+  "sources": [
+    {
+      "title": "EFE on Infobae, Prisma’s statement and the banks’ measures (Spanish)",
+      "url": "https://www.infobae.com/america/agencias/2027/01/01/ataque-informatico-obliga-a-bloquear-tarjetas-de-credito-en-argentina/",
+      "date": "1 Jan 2027"
+    },
+    {
+      "title": "Infobae, Prisma confirms the break-in and what still works (Spanish)",
+      "url": "https://www.infobae.com/economia/2026/12/31/hackearon-a-la-empresa-que-gestiona-las-principales-tarjetas-de-credito-del-pais-y-se-activaron-medidas-de-seguridad/",
+      "date": "31 Dec 2026"
+    },
+    {
+      "title": "Forbes Argentina on Yahoo, Banco Nación’s message and how banks differ (Spanish)",
+      "url": "https://es-us.noticias.yahoo.com/principal-procesadora-pagos-argentina-sufri%C3%B3-160000829.html",
+      "date": "1 Jan 2027"
+    },
+    {
+      "title": "elDiarioAR, unconfirmed details on the data, the number of cards and the banks (Spanish)",
+      "url": "https://www.eldiarioar.com/economia/ciberataque-prisma-habria-comprometido-datos-millon-tarjetas_1_13768852.html",
+      "date": "31 Dec 2026"
+    },
+    {
+      "title": "La Nación, Prisma’s statement and why more cards were blocked than stolen (Spanish)",
+      "url": "https://www.lanacion.com.ar/economia/un-ciberataque-a-prisma-obligo-a-bloquear-miles-de-tarjetas-de-credito-visa-mastercard-y-american-nid31122026/",
+      "date": "31 Dec 2026"
+    },
+    {
+      "title": "La Nación, what affected cardholders should do (Spanish)",
+      "url": "https://www.lanacion.com.ar/economia/que-deben-hacer-los-afectados-por-el-ciberataque-que-bloqueo-miles-de-tarjetas-de-credito-en-la-nid01012027/",
+      "date": "1 Jan 2027"
+    },
+    {
+      "title": "Económicas Bariloche, banks and types of cards (Spanish)",
+      "url": "https://www.economicasbariloche.com.ar/noticias/2027/01/01/32370-hackeo-a-prisma-bancos-bloquean-tarjetas-para-compras-por-internet",
+      "date": "1 Jan 2027"
+    },
+    {
+      "title": "Cadena 3, replacement cards, claims and scams (Spanish)",
+      "url": "https://www.cadena3.com/noticia/sociedad/hackeo-a-prisma-pasos-a-seguir-si-tu-tarjeta-visa-mastercard-o-amex-fue-bloqueada_626676",
+      "date": "1 Jan 2027"
+    },
+    {
+      "title": "Infobae, the central bank’s advice on unknown charges (Spanish)",
+      "url": "https://www.infobae.com/economia/2027/01/01/hackeo-a-la-empresa-que-controla-las-principales-tarjetas-de-credito-del-pais-que-hacer-si-aparece-un-consumo-desconocido/",
+      "date": "1 Jan 2027"
+    },
+    {
+      "title": "Argentina’s credit card law 25.065, articles 26 and 27 (Spanish)",
+      "url": "https://www.argentina.gob.ar/normativa/nacional/ley-25065-55556/actualizacion"
+    },
+    {
+      "title": "Argentine government, how to complain about a bank (Spanish)",
+      "url": "https://www.argentina.gob.ar/economia/inclusion-financiera/como-y-donde-realizar-un-reclamo"
+    },
+    {
+      "title": "Sir Chandler, advice for travellers (Spanish)",
+      "url": "https://www.sirchandler.com.ar/2027/01/prisma-incidente-seguridad-tarjetas-bancos-viajes/",
+      "date": "1 Jan 2027"
+    },
+    {
+      "title": "CISA, Known Exploited Vulnerabilities catalog",
+      "url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json"
+    },
+    {
+      "title": "Visa, purchase of Prisma completed, subject to competition review",
+      "url": "https://usa.visa.com/about-visa/newsroom/press-releases.releaseId.22186.html",
+      "date": "27 Feb 2026"
+    },
+    {
+      "title": "Prisma, news page (Spanish)",
+      "url": "https://www.prismamediosdepago.com/noticias"
+    },
+    {
+      "title": "Dolarhoy, which card brands were affected most (Spanish)",
+      "url": "https://dolarhoy.com/economia/ciberataque-a-prisma-expone-datos-de-hasta-un-millon-de-tarjetas-estos-son-los-bancos-afectados-20261231190000",
+      "date": "31 Dec 2026"
+    },
+    {
+      "title": "Corta, says Prisma spoke of about 1 million cards (Spanish)",
+      "url": "https://corta.com/economia/hubo-bloqueo-preventivo-tarjetas-tras-hackeo-hacer-como-sigue-n28448",
+      "date": "1 Jan 2027"
+    }
+  ]
+}
