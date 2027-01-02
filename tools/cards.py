@@ -73,6 +73,7 @@ INCIDENT_TYPES = {
     "lantern-vpn-breach": "App signing key exposed",
     "latitude-sh-incident": "Infrastructure compromise",
     "linktree-breach": "Third-party data breach",
+    "lithuania-breach": "Government data breach",
     "mailbird-malware": "Supply chain attack",
     "mcmaster": "Personal data breach",
     "mistral-vibe-breach": "Cloud workspace breach",

@@ -1,0 +1,261 @@
+{
+  "slug": "lithuania-breach",
+  "kind": "incident",
+  "name": "Lithuania breach",
+  "product": "E-government gateway",
+  "orgs": [
+    {
+      "name": "State Digital Solutions Agency (VSSA), Lithuania",
+      "url": "https://vssa.lrv.lt/"
+    }
+  ],
+  "aliases": [
+    "lithuania",
+    "lietuva",
+    "elektroniniai valdžios vartai",
+    "elektroninės valdžios vartai",
+    "epaslaugos",
+    "epaslaugos.lt",
+    "viisp",
+    "vssa",
+    "e-government gateway",
+    "asmens kodas",
+    "migris",
+    "lithuanian geological survey",
+    "lietuvos geologijos tarnyba",
+    "duomenų nutekėjimas"
+  ],
+  "cves": [],
+  "disclosed": "2026-12-31",
+  "updated": "2027-01-02",
+  "recheck": "2027-01-04",
+  "verdict": "now",
+  "changes": [
+    {
+      "date": "2027-01-02",
+      "text": "Published."
+    }
+  ],
+  "tile_line": "Personal codes from 2.7 million accounts were stolen.",
+  "tldr": "Attackers stole names, birth dates and personal codes from 2.7 million personal accounts at Lithuania’s e-government gateway. The agency says that isn’t enough to log in to your bank or the gateway. Don’t trust a caller just because they know your details.",
+  "summary": "Another 200,000 accounts belong to companies and organisations. About 200,000 bank account numbers and tens of thousands of addresses were taken too. From 3 Jan 2027 at 17:00 Lithuanian time, you should be able to check on the gateway what was taken from your account.",
+  "status": {
+    "exploit": "none",
+    "attacks": "seen",
+    "kev": null,
+    "scare": 3.2
+  },
+  "status_cite": {
+    "exploit": [
+      1,
+      2
+    ],
+    "attacks": [
+      1,
+      2
+    ],
+    "kev": [
+      8
+    ]
+  },
+  "incident": {
+    "checks": {
+      "confirmed": {
+        "state": "yes",
+        "cite": [
+          1,
+          2
+        ]
+      },
+      "taken": {
+        "state": "yes",
+        "cite": [
+          1,
+          2
+        ]
+      },
+      "reach": {
+        "state": "yes",
+        "cite": [
+          1,
+          2
+        ]
+      },
+      "entry": {
+        "state": "part",
+        "cite": [
+          1,
+          2
+        ]
+      },
+      "contained": {
+        "state": "reported",
+        "cite": [
+          1,
+          4
+        ]
+      }
+    }
+  },
+  "root_cause": {
+    "tags": [
+      "vendor-flaw"
+    ],
+    "text": "The attackers first broke into the network of the Lithuanian Geological Survey. Its regular connection to the gateway then led them to an internal part with a flaw, which the agency says they found with AI tools. It hasn’t described the flaw or said how they got into the Survey. These are early findings, and nobody has been named as the attacker.",
+    "cite": [
+      1,
+      2,
+      3
+    ]
+  },
+  "timeline": [
+    {
+      "date": "2026-12-31",
+      "who": "record",
+      "text": "The agency detected the break-in, blocked the access and told the public that personal data may have been reached.",
+      "cite": [
+        1,
+        5
+      ]
+    },
+    {
+      "date": "2027-01-01",
+      "who": "record",
+      "text": "It confirmed that data of 2.9 million users was stolen. The Interior Ministry said codes of some foreigners in the migration system may have been reached too.",
+      "cite": [
+        1
+      ]
+    },
+    {
+      "date": "2027-01-02",
+      "who": "record",
+      "text": "After a meeting of the National Security Commission, officials gave the split between people and organisations and announced the online check.",
+      "cite": [
+        2,
+        3
+      ]
+    }
+  ],
+  "affected": [
+    {
+      "label": "The gateway or a linked system held your data",
+      "text": "The gateway, epaslaugos.lt, is where people sign in to public services in Lithuania. The stolen account records hold names, birth dates and personal codes. If you had added a bank account number, phone number, email address or address to your profile, that may be gone too. For about 200,000 companies and other organisations, names and codes were taken. Foreigners with ties to Lithuania may be affected through MIGRIS, the migration system. The Interior Ministry says the codes that identify them there (ILTU) and some of their personal codes may have been reached. It has cut the connection.",
+      "cite": [
+        1,
+        2,
+        4
+      ]
+    }
+  ],
+  "do": [
+    {
+      "label": "Check your account from 3 Jan 2027, 17:00",
+      "text": "The economy minister says the gateway will then show whether your data was taken, which data, and what to do. Type `epaslaugos.lt` into your browser yourself. Don’t follow a link from a message, because scammers may set up fake checking pages.",
+      "cite": [
+        2,
+        4
+      ]
+    },
+    {
+      "label": "Hang up on calls about the breach",
+      "text": "A caller who knows your personal code, birth date or account number can still be a scammer, even if they say they’re from the police or your bank. Call back on a number you look up yourself.",
+      "cite": [
+        1,
+        4
+      ]
+    },
+    {
+      "label": "Don’t approve a login you didn’t start",
+      "text": "Reject any Smart-ID or mobile signature request you didn’t start, and never tell anyone your PIN codes or passwords. Those codes are what a thief still needs.",
+      "cite": [
+        1,
+        4
+      ]
+    },
+    {
+      "label": "Block loans in your name",
+      "text": "The Bank of Lithuania keeps a free list called “STOP vartojimo kreditams”. While you’re on it, lenders may not give you consumer credit. You can join online through the gateway and leave again when you want. If you don’t pick an end date, the block ends after 2 years. We’d do this if you don’t plan to borrow soon. Ignore anyone who calls and asks you to leave the list.",
+      "cite": [
+        6
+      ]
+    },
+    {
+      "label": "Warn relatives who may not read this",
+      "text": "Tell them that scammers may know their personal details and sound convincing.",
+      "cite": [
+        4
+      ]
+    },
+    {
+      "label": "If you handle payments for a company",
+      "text": "Check any change of bank details by calling the supplier on a number you already have. Scammers can now quote real company and personal details.",
+      "cite": [
+        4
+      ]
+    },
+    {
+      "label": "If you gave something away",
+      "text": "If you shared a code, approved a request or see a payment you don’t know, call your bank straight away and then report it to the police.",
+      "cite": [
+        1,
+        4
+      ]
+    },
+    {
+      "label": "What we don’t know",
+      "text": "Who did it, and whether the data is being sold or used. Officials first spoke of up to 30 minutes for the attack, later of about 40, with harmful activity in the system for more than ten hours. We’d rate this higher if the data were published or used for fraud on a large scale.",
+      "cite": [
+        1,
+        3
+      ]
+    },
+    {
+      "label": "A separate case at Sodra",
+      "text": "On 29 and 30 Dec 2026, attackers broke into people’s accounts at Sodra, Lithuania’s social insurance fund. Sodra says they used personal codes to open the main pages of 5,550 accounts, and that 1,450 detailed summaries leaked. So a personal code can be worth something on other sites, even if it isn’t enough for your bank or the gateway. Sodra says it will tell those affected itself. We found no confirmed link between the two cases.",
+      "cite": [
+        7
+      ]
+    }
+  ],
+  "versions_skip": "A government service was broken into. The people affected have no software to patch.",
+  "sources": [
+    {
+      "title": "LRT, the agency’s statement of 1 Jan, its advice and the Interior Ministry on foreigners’ data (Lithuanian)",
+      "url": "https://www.lrt.lt/naujienos/mokslas-ir-it/11/3162109/per-30-min-ataka-pavoge-2-9-mln-naudotoju-duomenu-paaiskino-ko-nedaryti-gyventojams",
+      "date": "1 Jan 2027"
+    },
+    {
+      "title": "LRT, numbers, stolen data and the online check (Lithuanian)",
+      "url": "https://www.lrt.lt/naujienos/lietuvoje/2/3163033/ministras-griksas-sekmadieni-gyventojai-gales-pasitikrinti-ar-ju-duomenys-buvo-pavogti",
+      "date": "2 Jan 2027"
+    },
+    {
+      "title": "Suvalkietis with ELTA, how long the attack took and what comes next (Lithuanian)",
+      "url": "https://www.suvalkietis.lt/2027/01/02/griksas-apie-kibernetine-ataka-gyventojai-nuo-sekmadienio-gales-pasitikrinti-ar-ju-duomenys-buvo-nutekinti/",
+      "date": "2 Jan 2027"
+    },
+    {
+      "title": "FM99, how to check safely and what to watch for (Lithuanian)",
+      "url": "https://fm99.lt/nuo-sekmadienio-gyventojai-gales-pasitikrinti-ar-ju-duomenys-buvo-pavogti/",
+      "date": "2 Jan 2027"
+    },
+    {
+      "title": "LRT, the agency’s first notice (Lithuanian)",
+      "url": "https://www.lrt.lt/naujienos/mokslas-ir-it/11/3161380/isilauzta-i-elektroninius-valdzios-vartus-galejo-buti-pasiekti-gyventoju-duomenys",
+      "date": "31 Dec 2026"
+    },
+    {
+      "title": "Suktas.lt, how the loan block works (Lithuanian)",
+      "url": "https://suktas.lt/irankiai/stop-vartojimo-kreditams/"
+    },
+    {
+      "title": "LRT, the separate break-ins at Sodra",
+      "url": "https://www.lrt.lt/en/news-in-english/19/3161265/cyberattack-on-lithuania-s-sodra-exposes-data-from-several-thousand-personal-accounts",
+      "date": "31 Dec 2026"
+    },
+    {
+      "title": "CISA, Known Exploited Vulnerabilities catalog",
+      "url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json"
+    }
+  ]
+}

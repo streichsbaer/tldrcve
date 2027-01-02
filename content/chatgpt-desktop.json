@@ -1,0 +1,366 @@
+{
+  "slug": "chatgpt-desktop",
+  "kind": "topic",
+  "name": "ChatGPT Desktop",
+  "product": "Code uploads from Codex",
+  "aliases": [
+    "openai",
+    "chatgpt",
+    "codex",
+    "codex desktop",
+    "codex app",
+    "chatgpt desktop app",
+    "codex vs code extension",
+    "openai.chatgpt",
+    "codex_turn_diff_event",
+    "turn diff",
+    "git diff",
+    "analytics opt-out",
+    "telemetry",
+    "26.1218.102019",
+    "26.1218.151242",
+    "26.51218.102019",
+    "26.51218.151242",
+    "mooth",
+    "tibo",
+    "sottiaux"
+  ],
+  "cves": [],
+  "disclosed": "2026-12-31",
+  "updated": "2027-01-02",
+  "recheck": "2027-01-06",
+  "tile_line": "Code was sent to OpenAI despite privacy settings.",
+  "tldr": "The ChatGPT desktop app sent code changes from Git projects to OpenAI, even with analytics and training turned off. OpenAI says it has stopped this and is deleting the data. Update the app, and replace any keys or passwords that were in those changes.",
+  "summary": "Codex, the coding part of the app, sent changes that weren’t committed yet and new files that Git wasn’t told to ignore. OpenAI calls it a bug from June 2026. It could switch the uploads on and off from its side, and hasn’t said for whom they were on. It can’t tell you what it received from you. Chats outside a Git project didn’t trigger it in the tests.",
+  "status": {
+    "scare": 3.0
+  },
+  "change_if": "We’d lower this once OpenAI confirms the deletion is finished and a network test shows that the new versions on Mac and Windows no longer send code. We’d raise it if the code was used for training, seen by others or kept after the deletion.",
+  "audiences": [
+    {
+      "who": "You used Codex in the desktop app on a Git project",
+      "level": 3.0,
+      "text": "This is about the ChatGPT desktop app, called the Codex app before July 2026, when you’re signed in with a ChatGPT account. Live tests caught the uploads on Mac and Linux. The same code was in the Windows app. The first version known to have it is from 2 June 2026. Mooth, which did the Mac test, read in the app’s code that Free, Plus, Pro and Team accounts were included. OpenAI hasn’t confirmed that list. The app only sent code when a switch on OpenAI’s side was on, and nobody outside OpenAI knows for whom it was on or since when. It was on for both testers in December, and a log from 5 Nov 2026 shows it on for an account in the EU. So we’d assume your code was sent, even though you can’t be certain. The older app, now called ChatGPT Classic, doesn’t have Codex.",
+      "cite": [
+        1,
+        2,
+        3,
+        4,
+        6,
+        9
+      ]
+    },
+    {
+      "who": "You use the Codex extension for VS Code",
+      "level": 3.0,
+      "text": "It had the same upload code. A tester saw versions from August and 28 Dec 2026 send made-up keys when the switch was on in their own test setup. A GitHub user reports the code in versions from June on. We found it in the version from 28 Dec 2026, but not in the one from 1 Jan 2027. OpenAI’s statement only mentions the app.",
+      "cite": [
+        5,
+        6,
+        10,
+        13
+      ]
+    },
+    {
+      "who": "You look after a company’s code",
+      "level": 3.0,
+      "text": "Ask who used the app or the extension on company projects, including freelancers. Accounts with zero data retention, a special contract with OpenAI, were left out. An Enterprise plan alone doesn’t prove you have that.",
+      "cite": [
+        1,
+        5
+      ]
+    },
+    {
+      "who": "You only chat, or use Codex another way",
+      "level": 0.5,
+      "text": "The tests found no such uploads from chats outside a Git project, from the Codex command line, or when signed in with an API key. We found no reports of it on the website or in the phone apps.",
+      "cite": [
+        1,
+        5,
+        6
+      ]
+    }
+  ],
+  "claims": [
+    {
+      "claim": "Code was sent even with analytics and training turned off",
+      "state": "confirmed",
+      "text": "Two people showed it separately, on a Mac and on Linux. In one test, typing “hi” was enough to send three files the chat had never mentioned. OpenAI’s Codex lead, Thibault Sottiaux, confirmed on X that code changes were sent “even when analytics was turned off”.",
+      "cite": [
+        1,
+        2,
+        7
+      ]
+    },
+    {
+      "claim": "Passwords and keys could be in there",
+      "state": "confirmed",
+      "text": "Made-up keys in test files arrived complete. Nothing filtered out sensitive file names or hid secrets. New files that Git was told to ignore stayed on the computer. But if Git already tracked a file, listing it in `.gitignore` later didn’t protect changes to it. Nobody has shown that real keys were misused.",
+      "cite": [
+        1,
+        2,
+        5
+      ]
+    },
+    {
+      "claim": "The whole project was uploaded",
+      "state": "false",
+      "text": "Only changes were sent, up to about 1 MB per message: edits you hadn’t committed, new files Git wasn’t told to ignore, and changes you made in another editor between two messages. Committed files without changes weren’t part of it. But if you hadn’t committed anything in a project yet, all its files counted as new.",
+      "cite": [
+        1,
+        5
+      ]
+    },
+    {
+      "claim": "OpenAI trained its models on this code",
+      "state": "unconfirmed",
+      "text": "OpenAI says no for anyone who turned training off, because its servers enforce that setting whatever the app sends. It also says the data was stored but not used. Nobody outside OpenAI can check this.",
+      "cite": [
+        1,
+        7
+      ]
+    },
+    {
+      "claim": "The new versions no longer have the upload code",
+      "state": "confirmed",
+      "text": "Others checked the apps for Windows, Mac and Linux, and we checked the VS Code extension for Linux, all in the versions from 1 Jan 2027. In a network test, the new Linux app and extension sent no code. Nobody has published such a test for Mac or Windows yet.",
+      "cite": [
+        6,
+        8,
+        10,
+        11
+      ]
+    },
+    {
+      "claim": "Old versions have stopped sending code too",
+      "state": "unconfirmed",
+      "text": "OpenAI says it switched the feature off and that its servers now throw such data away. The old versions still have the upload code, so you’d be relying on OpenAI’s word. That’s one more reason to update.",
+      "cite": [
+        5,
+        6,
+        7
+      ]
+    },
+    {
+      "claim": "Everything has been deleted",
+      "state": "unconfirmed",
+      "text": "On 31 Dec 2026 OpenAI said it would finish the same day. On 1 Jan 2027 it said the deletion would take about 5 days. We found no message that it’s done.",
+      "cite": [
+        5,
+        7,
+        14
+      ]
+    },
+    {
+      "claim": "Nothing else about your projects is sent",
+      "state": "unconfirmed",
+      "text": "Old and new versions also have code that can send the branch name, the latest commit ID and the address of the repository, but not your source code. Tin Computer read in the extension that this ignores the analytics setting too. Nobody has shown it being sent with analytics turned off. Someone asked OpenAI on 2 Jan 2027, and we saw no answer yet.",
+      "cite": [
+        5,
+        8
+      ]
+    }
+  ],
+  "timeline": [
+    {
+      "date": "2026-06-02",
+      "who": "record",
+      "text": "The first known app version with the upload code came out.",
+      "cite": [
+        4
+      ]
+    },
+    {
+      "date": "2026-11-23",
+      "who": "record",
+      "text": "Denis Vaulin and Oleksii Mai published an audit that described the upload code and the missing check.",
+      "cite": [
+        3,
+        5
+      ]
+    },
+    {
+      "date": "2026-12-31",
+      "who": "record",
+      "text": "Mooth and a developer called jimmykane published tests showing the uploads. OpenAI confirmed the bug and switched the feature off.",
+      "cite": [
+        1,
+        2,
+        7
+      ]
+    },
+    {
+      "date": "2027-01-01",
+      "who": "record",
+      "text": "New versions of the app and the VS Code extension came out without the upload code.",
+      "cite": [
+        8,
+        10,
+        11
+      ]
+    }
+  ],
+  "do": [
+    {
+      "label": "First, see if there are copies",
+      "who": "Before you update",
+      "text": "The app kept copies of your changes for about 7 days, and the new version deletes old ones. The command below lists them on Mac and Linux. On Windows, look in the folder `.codex\\turn-diff-snapshots\\checkpoints` in your user folder. Versions before 17 Dec 2026 kept them inside each project instead. To see those, run `git for-each-ref refs/codex/turn-diffs` in the project folder. A copy means your changes were prepared for sending, not that they arrived. No copy doesn’t mean you’re in the clear.",
+      "cmd": "ls -la ~/.codex/turn-diff-snapshots/checkpoints/",
+      "cite": [
+        1,
+        5,
+        6
+      ]
+    },
+    {
+      "label": "Replace keys and passwords that were in those changes",
+      "who": "Affected projects",
+      "text": "Think back to June 2026. Did you change a file that had a key or password in it and work with Codex before you committed it? Or was there one in a new file that Git wasn’t told to ignore? Then create a new one at the service it belongs to and switch off the old one. Deleting it from the file isn’t enough.",
+      "cite": [
+        1,
+        2,
+        6
+      ]
+    },
+    {
+      "label": "Update the app",
+      "who": "Mac, Windows and Linux",
+      "text": "Version 26.1218.151242 or newer doesn’t have the upload code. In the Microsoft Store, the same version is called 26.1218.20922. Then close the app and open it again. On Ubuntu or Debian, use the command below. On Fedora, use `sudo dnf upgrade --refresh chatgpt`.",
+      "cmd": "sudo apt update && sudo apt install --only-upgrade chatgpt",
+      "cite": [
+        6,
+        8,
+        11,
+        12
+      ]
+    },
+    {
+      "label": "Update the VS Code extension",
+      "who": "VS Code",
+      "text": "You want 26.1218.151242 or newer. If you use the pre-release, its number has one more digit, and you want 26.51218.151242 or newer. Restart VS Code afterwards.",
+      "cmd": "code --install-extension openai.chatgpt --force",
+      "cite": [
+        6,
+        10,
+        15
+      ]
+    },
+    {
+      "label": "If you use another editor, such as VSCodium",
+      "who": "Open VSX",
+      "text": "On 1 Jan 2027, Open VSX, the store many of these editors use, still had the version with the upload code. That store uses the pre-release numbers, so you want 26.51218.151242 or newer. If you can’t get it yet, we’d remove the extension and use the Codex command line until then.",
+      "cite": [
+        6
+      ]
+    },
+    {
+      "label": "Find files Git isn’t told to ignore",
+      "who": "Each project",
+      "text": "Run this in the project folder. If the list shows files with keys or passwords, add them to `.gitignore`. That doesn’t work for files Git already tracks, so keep keys out of those altogether. The list shows only what’s there now, not what was there before.",
+      "cmd": "git ls-files --others --exclude-standard",
+      "cite": [
+        5
+      ]
+    },
+    {
+      "label": "Tell your company",
+      "who": "Work code",
+      "text": "If you used the app on a client’s or employer’s code, tell the security or privacy team. OpenAI says it’s deleting the data and can’t say what it received, so note now which projects and dates are involved.",
+      "cite": [
+        7,
+        14
+      ]
+    },
+    {
+      "label": "Keep both settings off anyway",
+      "who": "If you don’t want to share data",
+      "text": "Turning off “Improve the model for everyone” still counts for training. To turn analytics off, put `enabled = false` under `[analytics]` in `~/.codex/config.toml`. Neither stopped these uploads, but both still apply to other data.",
+      "cite": [
+        1,
+        2,
+        7
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "Mooth, test on a Mac and how the upload worked",
+      "url": "https://mooth.ai/blog/chatgpt-desktop-privacy-switch-bypass",
+      "date": "31 Dec 2026"
+    },
+    {
+      "title": "GitHub, jimmykane’s report with the test on Linux",
+      "url": "https://github.com/openai/codex/issues/71902",
+      "date": "31 Dec 2026"
+    },
+    {
+      "title": "Denis Vaulin and Oleksii Mai, audit of the Windows and Mac apps",
+      "url": "https://github.com/NeHumorist/codex-local-audit",
+      "date": "23 Nov 2026"
+    },
+    {
+      "title": "GitHub, jimmykane on the first version with the upload code",
+      "url": "https://github.com/openai/codex/issues/71902#issuecomment-8277897448",
+      "date": "1 Jan 2027"
+    },
+    {
+      "title": "Tin Computer, the VS Code extension and the limits of the upload",
+      "url": "https://tin.computer/blog/codex-desktop-vs-code-git-diff-opt-out-bypass",
+      "date": "1 Jan 2027"
+    },
+    {
+      "title": "stillcuriouscat, tests of old and new versions and how to check",
+      "url": "https://stillcuriouscat.com/codex-sends-git-diff-analytics/",
+      "date": "1 Jan 2027"
+    },
+    {
+      "title": "Hacker News, full text of the statements by OpenAI’s Thibault Sottiaux",
+      "url": "https://news.ycombinator.com/item?id=51133672",
+      "date": "31 Dec 2026"
+    },
+    {
+      "title": "GitHub, cowboyg444 compares the old and new Windows app",
+      "url": "https://github.com/openai/codex/issues/72162",
+      "date": "2 Jan 2027"
+    },
+    {
+      "title": "OpenAI, release notes on the Codex app becoming the ChatGPT desktop app",
+      "url": "https://help.openai.com/en/articles/6825453-chatgpt-release-notes",
+      "date": "9 Jul 2026"
+    },
+    {
+      "title": "Visual Studio Marketplace, OpenAI’s Codex extension",
+      "url": "https://marketplace.visualstudio.com/items?itemName=openai.chatgpt",
+      "date": "1 Jan 2027"
+    },
+    {
+      "title": "OpenAI, update feed of the Mac app",
+      "url": "https://persistent.oaistatic.com/codex-app-prod/appcast.xml",
+      "date": "1 Jan 2027"
+    },
+    {
+      "title": "OpenAI, how to update the Linux app",
+      "url": "https://learn.chatgpt.com/docs/linux/linux-app"
+    },
+    {
+      "title": "GitHub, gatewaytofredom on older versions of the VS Code extension",
+      "url": "https://github.com/openai/codex/issues/71902#issuecomment-8262902896",
+      "date": "31 Dec 2026"
+    },
+    {
+      "title": "The New Stack, OpenAI’s new estimate for the deletion",
+      "url": "https://thenewstack.io/openai-codex-analytics-bug/",
+      "date": "1 Jan 2027"
+    },
+    {
+      "title": "Microsoft, installing VS Code extensions from the command line",
+      "url": "https://code.visualstudio.com/docs/configure/command-line"
+    }
+  ],
+  "changes": [
+    {
+      "date": "2027-01-02",
+      "text": "Published."
+    }
+  ]
+}
