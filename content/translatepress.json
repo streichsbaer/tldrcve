@@ -1,0 +1,170 @@
+{
+  "slug": "translatepress",
+  "name": "TranslatePress",
+  "product": "TranslatePress",
+  "aliases": [
+    "translatepress",
+    "translatepress-multilingual",
+    "wordpress",
+    "wordpress plugin",
+    "cozmoslabs",
+    "password reset",
+    "account takeover",
+    "multilingual",
+    "translation plugin",
+    "trp-ajax.php",
+    "sql injection"
+  ],
+  "cves": [
+    "CVE-2026-156503"
+  ],
+  "disclosed": "2027-01-01",
+  "updated": "2027-01-02",
+  "recheck": "2027-01-06",
+  "verdict": "if",
+  "tile_line": "Strangers can read admin password reset links.",
+  "tldr": "TranslatePress, a WordPress translation plugin on more than 400,000 sites, can let a stranger take over any account, even an administrator’s. We found no reports of attacks and no public attack code. Update to 3.4.5, which also fixes other security flaws.",
+  "summary": "The plugin could save password reset emails among its translations, and a second bug let anyone read those translations. So an attacker could request a reset for an administrator, read the link and set a new password. The fix had been out for more than a week when the details were published on 1 Jan 2027.",
+  "status": {
+    "exploit": "none",
+    "attacks": "none",
+    "kev": null,
+    "no_login": true,
+    "scare": 2.9
+  },
+  "status_cite": {
+    "exploit": [
+      1,
+      5
+    ],
+    "attacks": [
+      1,
+      5
+    ],
+    "kev": [
+      6
+    ],
+    "no_login": [
+      1
+    ]
+  },
+  "affected": [
+    {
+      "label": "TranslatePress 3.4.3 or older is installed",
+      "text": "In WordPress, open Plugins and look for TranslatePress. Every version up to and including 3.4.3 is affected. Count copies that are switched off too, because the vulnerable file stays on your server.",
+      "cite": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "label": "At least one translation language is set up",
+      "text": "Look under Settings, TranslatePress. Wordfence also says the site needs the default layout of `wp-config.php`, WordPress’s settings file. If nobody has moved or rebuilt yours, assume it has.",
+      "cite": [
+        1
+      ]
+    }
+  ],
+  "do": [
+    {
+      "label": "Update TranslatePress to 3.4.5",
+      "text": "Version 3.4.4 fixed this flaw. Version 3.4.5, from 23 Dec 2026, fixes more, including ways to plant harmful scripts through comments. Open Dashboard, Updates in WordPress, and check the version afterwards. Update even if you think the conditions above don’t fit your site.",
+      "cite": [
+        1,
+        2
+      ],
+      "versions": [
+        "translatepress"
+      ]
+    },
+    {
+      "label": "If you can’t update, block the file",
+      "text": "Ask your host to block all outside access to the file `trp-ajax.php` in the plugin’s `includes` folder. Also switch the plugin off under Plugins until you can update. Switching it off isn’t enough by itself, because that file runs without WordPress and may still give out stored translations, including old reset links. Your translated pages won’t work in the meantime. This is our advice, based on the plugin’s code.",
+      "cite": [
+        1,
+        3,
+        4
+      ]
+    },
+    {
+      "label": "Check whether someone got in",
+      "text": "Warning signs are password reset emails nobody asked for, and a password that suddenly stops working. Under Users, look for administrators you don’t know and changed email addresses. We’d also look at recently added plugins. A clean result doesn’t prove nobody got in.",
+      "cite": [
+        1
+      ]
+    },
+    {
+      "label": "Do you have access to the server logs?",
+      "text": "Look for web addresses that contain `/wp-login.php/%0A` or `/xmlrp%63.php`, which the fix was written to catch, followed by a request to `trp-ajax.php`. One such request can be enough. A reset requested through a form on a translated page, such as WooCommerce’s, wouldn’t show those addresses. Normal visitors use `trp-ajax.php` too, so on its own it proves nothing. This is our advice, based on the plugin’s code.",
+      "cite": [
+        1,
+        3
+      ]
+    },
+    {
+      "label": "If someone got in",
+      "text": "Save the logs, then change every administrator password and end all sessions by replacing the secret keys in `wp-config.php`. Remove accounts and plugins you don’t recognize. Ask your host or developer to check the files for changes.",
+      "cite": [
+        7
+      ]
+    },
+    {
+      "label": "Why it isn’t “Patch now” for everyone",
+      "text": "On 2 Jan 2027 we found no reports of attacks and no public attack code, and it needs a certain setup. Wordfence describes it on Apache web servers. The fix also covers reset forms on the site itself, such as WooCommerce’s, so we wouldn’t count on a different server to protect you. The fix shows how the flaw works, so that can change quickly. We’ll check again by 6 Jan 2027.",
+      "cite": [
+        1,
+        3,
+        5,
+        6
+      ]
+    }
+  ],
+  "related": [
+    "woo-email-reset",
+    "popup-maker"
+  ],
+  "fixed_in": {
+    "translatepress": {
+      "3.4": "3.4.4"
+    }
+  },
+  "sources": [
+    {
+      "title": "Wordfence CVE record, affected versions, conditions and how it works",
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-156503",
+      "date": "1 Jan 2027"
+    },
+    {
+      "title": "WordPress.org, TranslatePress changelog, version and number of sites",
+      "url": "https://wordpress.org/plugins/translatepress-multilingual/"
+    },
+    {
+      "title": "TranslatePress 3.4.4 source code, with the fix explained in comments",
+      "url": "https://downloads.wordpress.org/plugin/translatepress-multilingual.3.4.4.zip"
+    },
+    {
+      "title": "WordPress, updating and deactivating plugins",
+      "url": "https://wordpress.org/documentation/article/manage-plugins/"
+    },
+    {
+      "title": "Forendi, no public attack code listed (it doesn’t list the fix yet)",
+      "url": "https://forendi.com/cve/CVE-2026-156503"
+    },
+    {
+      "title": "CISA, known exploited vulnerabilities catalog",
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+      "date": "31 Dec 2026"
+    },
+    {
+      "title": "WordPress, what to do after a break-in",
+      "url": "https://wordpress.org/documentation/article/faq-my-site-was-hacked/"
+    }
+  ],
+  "changes": [
+    {
+      "date": "2027-01-02",
+      "text": "Published."
+    }
+  ]
+}

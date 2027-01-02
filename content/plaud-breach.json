@@ -1,0 +1,209 @@
+{
+  "slug": "plaud-breach",
+  "kind": "incident",
+  "name": "Plaud breach",
+  "product": "Plaud",
+  "orgs": [
+    {
+      "name": "Plaud",
+      "url": "https://www.plaud.ai/"
+    }
+  ],
+  "aliases": [
+    "plaud",
+    "plaud note",
+    "plaud notepin",
+    "ai voice recorder",
+    "ai note taker",
+    "recordings",
+    "transcripts",
+    "meeting notes",
+    "wearable"
+  ],
+  "cves": [],
+  "disclosed": "2026-12-31",
+  "updated": "2027-01-02",
+  "recheck": "2027-01-08",
+  "verdict": "if",
+  "tile_line": "An intruder accessed some customers’ recordings.",
+  "tldr": "Someone broke into the cloud storage of Plaud, which makes AI voice recorders, and accessed some customers’ recordings, transcripts and AI summaries. Plaud won’t say how many. Look for its email, and if you’re affected, tell the people you recorded.",
+  "summary": "Plaud noticed suspicious activity on 15 Dec 2026 and told customers on 31 Dec. It hasn’t said how long the intruder had access. It says it has no evidence that the data was misused. Plaud claims more than 3 million users, and people who were recorded by someone else’s Plaud can be affected without ever having an account.",
+  "status": {
+    "exploit": "none",
+    "attacks": "seen",
+    "kev": null,
+    "scare": 3.0
+  },
+  "status_cite": {
+    "exploit": [
+      1
+    ],
+    "attacks": [
+      1,
+      2
+    ],
+    "kev": [
+      3
+    ]
+  },
+  "incident": {
+    "checks": {
+      "confirmed": {
+        "state": "yes",
+        "cite": [
+          1
+        ]
+      },
+      "taken": {
+        "state": "part",
+        "cite": [
+          1
+        ]
+      },
+      "reach": {
+        "state": "yes",
+        "cite": [
+          1,
+          2
+        ]
+      },
+      "entry": {
+        "state": "no",
+        "cite": [
+          1,
+          2
+        ]
+      },
+      "contained": {
+        "state": "reported",
+        "cite": [
+          1
+        ]
+      }
+    }
+  },
+  "root_cause": {
+    "tags": [
+      "unknown"
+    ],
+    "text": "Plaud says the intruder got into a limited part of its storage at Amazon’s cloud service, AWS. It hasn’t said how. It mentions “increasingly common AI-driven attacks” but gives no details.",
+    "cite": [
+      1
+    ]
+  },
+  "timeline": [
+    {
+      "date": "2026-12-15",
+      "who": "record",
+      "text": "Plaud discovered possible unauthorized activity. It says it shut off the access, reported it to law enforcement and hired outside experts.",
+      "cite": [
+        1
+      ]
+    },
+    {
+      "date": "2026-12-31",
+      "who": "record",
+      "text": "Plaud determined that customer files were affected, published its notice and began emailing customers in stages.",
+      "cite": [
+        1
+      ]
+    },
+    {
+      "date": "2027-01-01",
+      "who": "press",
+      "text": "Plaud declined to tell The Verge how many customers are affected.",
+      "cite": [
+        2
+      ]
+    }
+  ],
+  "affected": [
+    {
+      "label": "A conversation of yours is in Plaud’s cloud",
+      "text": "That’s the case if you record with Plaud, or if someone else recorded you with theirs. For customers, Plaud’s email says whether your files were identified as affected. It comes from `no-reply@plaud.ai` and may be in your spam folder. No email yet doesn’t mean you’re in the clear. If you use a Team workspace, ask your administrator, because Plaud contacted them directly.",
+      "cite": [
+        1
+      ]
+    }
+  ],
+  "do": [
+    {
+      "label": "If you’re affected, work out what’s at stake",
+      "text": "Plaud can’t tell you yet which files were opened. It plans to show that in its app, without giving a date. Until then, we’d treat everything you stored there as read. Go through your recordings and note the sensitive ones, such as health, legal, money and work matters.",
+      "cite": [
+        1
+      ]
+    },
+    {
+      "label": "Tell the people you recorded",
+      "text": "They won’t hear it from Plaud unless they’re customers. We’d start with the most sensitive conversations. If you used Plaud for work, tell your company’s privacy or legal team now. Plaud says it only handles the data on its customers’ behalf, so your company may have to inform others.",
+      "cite": [
+        1,
+        2
+      ]
+    },
+    {
+      "label": "Replace anything secret that was said aloud",
+      "text": "If someone mentioned a password, door code or account number in a recording, change it where you can.",
+      "cite": [
+        1
+      ]
+    },
+    {
+      "label": "Decide what stays there",
+      "text": "Plaud says it’s safe to keep using the service. We’d still delete recordings you no longer need, after saving any you have to keep. That doesn’t undo what was already accessed.",
+      "cite": [
+        1
+      ]
+    },
+    {
+      "label": "Turn on two-step login",
+      "text": "It’s free, in Plaud’s account settings. It’s a good habit, but nothing suggests that customer logins were the way in.",
+      "cite": [
+        1
+      ]
+    },
+    {
+      "label": "Don’t trust messages about this",
+      "text": "Plaud says it never asks for your password, login code or full payment details. Instead of clicking a link, type `security.plaud.ai/notice` into your browser. Someone who heard a recording could make a very convincing call, so check by phoning back on a number you know.",
+      "cite": [
+        1
+      ]
+    },
+    {
+      "label": "Were you recorded by someone else’s Plaud?",
+      "text": "Ask them whether their account is affected and what they kept. Plaud’s notice offers nothing for people without an account.",
+      "cite": [
+        1,
+        2
+      ]
+    }
+  ],
+  "related": [
+    "mistral-vibe-breach"
+  ],
+  "versions_skip": "The break-in was in Plaud’s cloud storage. There’s no version for customers to install, and Plaud says its devices are secure.",
+  "sources": [
+    {
+      "title": "Plaud, notice about the incident and answers for customers",
+      "url": "https://security.plaud.ai/notice",
+      "date": "31 Dec 2026"
+    },
+    {
+      "title": "The Verge, what Plaud wouldn’t answer",
+      "url": "https://www.theverge.com/tech/1064085/plaud-data-breach-december-2026-ai-recorder",
+      "date": "1 Jan 2027"
+    },
+    {
+      "title": "CISA, known exploited vulnerabilities catalog",
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+      "date": "31 Dec 2026"
+    }
+  ],
+  "changes": [
+    {
+      "date": "2027-01-02",
+      "text": "Published."
+    }
+  ]
+}

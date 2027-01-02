@@ -1,0 +1,199 @@
+{
+  "slug": "zapier-breach",
+  "kind": "incident",
+  "name": "Zapier breach",
+  "product": "Zapier",
+  "orgs": [
+    {
+      "name": "Zapier",
+      "url": "https://zapier.com/"
+    }
+  ],
+  "aliases": [
+    "zapier",
+    "zap",
+    "zaps",
+    "looker",
+    "api keys",
+    "webhooks",
+    "code by zapier",
+    "storeclient",
+    "bearer token",
+    "automation",
+    "app connections",
+    "credential cleanup tool"
+  ],
+  "cves": [],
+  "disclosed": "2026-12-31",
+  "updated": "2027-01-02",
+  "recheck": "2027-01-06",
+  "verdict": "if",
+  "tile_line": "Keys and passwords typed into Zap steps are at risk.",
+  "tldr": "An intruder searched customer records and Zap settings at Zapier, which connects apps, for months in 2026. Any key or password typed straight into a Zap step may be exposed, even in deleted Zaps. Replace those now.",
+  "summary": "The access ran from 30 March to 27 July 2026, and Zapier told the public on 31 Dec 2026. The intruder also searched names, email addresses, scrambled (hashed) passwords and some support tickets. Zapier hasn’t said how many customers are affected or when it first noticed.",
+  "status": {
+    "exploit": "none",
+    "attacks": "seen",
+    "kev": null,
+    "scare": 3.1
+  },
+  "status_cite": {
+    "exploit": [
+      1
+    ],
+    "attacks": [
+      1
+    ],
+    "kev": [
+      2
+    ]
+  },
+  "incident": {
+    "checks": {
+      "confirmed": {
+        "state": "yes",
+        "cite": [
+          1
+        ]
+      },
+      "taken": {
+        "state": "part",
+        "cite": [
+          1
+        ]
+      },
+      "reach": {
+        "state": "yes",
+        "cite": [
+          1
+        ]
+      },
+      "entry": {
+        "state": "part",
+        "cite": [
+          1
+        ]
+      },
+      "contained": {
+        "state": "reported",
+        "cite": [
+          1
+        ]
+      }
+    }
+  },
+  "root_cause": {
+    "tags": [
+      "stolen-login"
+    ],
+    "text": "Zapier says the intruder used a team member’s account to get into Looker, a tool it uses to analyze its own data. That account was allowed to search customer records and Zap settings. Zapier hasn’t said how the intruder got the account. It now requires single sign-on and a second login step for these tools, without exceptions.",
+    "cite": [
+      1
+    ]
+  },
+  "timeline": [
+    {
+      "date": "2026-03-30",
+      "who": "record",
+      "text": "First known day of the intruder’s searches.",
+      "cite": [
+        1
+      ]
+    },
+    {
+      "date": "2026-07-27",
+      "who": "record",
+      "text": "Last known day. Zapier says it shut the account out once it found the activity, but gives no date for that.",
+      "cite": [
+        1
+      ]
+    },
+    {
+      "date": "2026-12-31",
+      "who": "record",
+      "text": "Zapier publishes its notice and a tool that helps customers find exposed keys. The investigation goes on.",
+      "cite": [
+        1
+      ]
+    }
+  ],
+  "affected": [
+    {
+      "label": "You had a Zapier account by 27 July 2026",
+      "text": "Your name, email address and hashed password may have been searched, and Zapier is still working out whose were. The biggest risk is a key or password you typed straight into a Zap step, for example in Webhooks, in Code by Zapier (including StoreClient) or in a web address. Zapier can’t say which ones the intruder kept, so it says to treat them all as exposed. Paused and deleted Zaps count too. It has no evidence that logins saved as App Connections were affected, or the data that passed through your Zaps.",
+      "cite": [
+        1
+      ]
+    }
+  ],
+  "do": [
+    {
+      "label": "Replace every key you typed into a Zap",
+      "text": "Create a new key at the service that issued it, store it as an App Connection where you can, then switch off the old one. Pausing or deleting the Zap isn’t enough, because the old key may still work.",
+      "cite": [
+        1
+      ]
+    },
+    {
+      "label": "Use Zapier’s tool, but don’t rely on it",
+      "text": "Sign in to Zapier and open `zapier.com/app/assets/connections/credential-cleanup`. It lists steps that may hold keys. Zapier says it can miss keys in web addresses or unusual headers, and it doesn’t check deleted Zaps or older versions. For those, we’d go through the keys at each service you ever connected by hand.",
+      "cite": [
+        1
+      ]
+    },
+    {
+      "label": "Look for misuse since 30 March 2026",
+      "text": "Check the activity logs of each service whose key you replace. Look for requests you don’t recognize. We’d go back to 30 March 2026, the first known day of access.",
+      "cite": [
+        1
+      ]
+    },
+    {
+      "label": "Keep new keys out of Zap steps",
+      "text": "Use App Connections, which store logins encrypted. For your own requests, Zapier suggests API by Zapier or a private app instead of pasting a key into Webhooks or Code steps.",
+      "cite": [
+        1
+      ]
+    },
+    {
+      "label": "Protect your Zapier login",
+      "text": "Turn on two-step login. If you used your Zapier password anywhere else, change it there. We’d change it at Zapier too, as a precaution.",
+      "cite": [
+        1
+      ]
+    },
+    {
+      "label": "Did you send a secret to Zapier support?",
+      "text": "Some support tickets were searched too, and Zapier is still working out which. If you put a key or password in one, we’d replace it.",
+      "cite": [
+        1
+      ]
+    },
+    {
+      "label": "Don’t trust messages that ask for keys",
+      "text": "Zapier says it never asks for passwords or API keys by email, phone or chat. It’s writing directly to organizations where it found keys that may have been typed into Zap steps. We wouldn’t read silence as an all-clear.",
+      "cite": [
+        1
+      ]
+    }
+  ],
+  "versions_skip": "Zapier is an online service. There’s no version for customers to install.",
+  "sources": [
+    {
+      "title": "Zapier, security bulletin with what was searched and what to do",
+      "url": "https://help.zapier.com/hc/en-us/articles/51564498263181-Security-Bulletin-December-31-2026-Unauthorized-access-to-internal-analytics-tool",
+      "date": "31 Dec 2026"
+    },
+    {
+      "title": "CISA, known exploited vulnerabilities catalog",
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+      "date": "31 Dec 2026"
+    }
+  ],
+  "changes": [
+    {
+      "date": "2027-01-02",
+      "text": "Published."
+    }
+  ]
+}
