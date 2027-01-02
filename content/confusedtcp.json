@@ -14,37 +14,46 @@
     "kernel panic",
     "remote crash",
     "l2tp",
-    "type confusion"
+    "type confusion",
+    "cve-2026-157839"
   ],
   "cves": [
     "CVE-2026-157840"
   ],
   "disclosed": "2026-11-09",
   "news": "2026-12-29",
-  "updated": "2026-12-30",
-  "recheck": "2027-01-02",
+  "updated": "2027-01-02",
+  "recheck": "2027-01-06",
   "verdict": "if",
   "changes": [
+    {
+      "date": "2027-01-02",
+      "text": "Code that claims to trigger the flaw has been on GitHub since 30 Dec 2026. Nobody we found has confirmed that it works. Debian 12 and 13 now have a fixed kernel, and so do the 6.12, 6.6 and 6.1 branches. Ubuntu raised its priority to High and is preparing fixes. Added a similar flaw, CVE-2026-157839. Rating raised from 2.7 to 2.9.",
+      "minor": true
+    },
     {
       "date": "2026-12-30",
       "text": "Published."
     }
   ],
   "tile_line": "Strangers can crash a server over the internet.",
-  "tldr": "A Linux flaw lets attackers crash a server over the internet without a login. Taking one over has only worked in a lab, and no attacks are known. If yours has an open port and uses both IPv4 and IPv6, use the workaround until your fixed kernel is out.",
+  "tldr": "A Linux flaw lets attackers crash a server over the internet without a login. Public code claims to do it, but that’s unconfirmed, and no attacks are known. If yours has an open port and uses IPv4 and IPv6, update it, or use the workaround until you can.",
   "summary": "The attacker sends forged network error messages that make Linux mix up IPv4 and IPv6 connections, which damages its memory. Hyunwoo Kim and Juan Agustin Niccolini found it. Kim posted a first patch on 9 Nov 2026, before anyone had shown that it works over the internet. In Niccolini’s test, a standard nginx web server on Ubuntu 24.04 crashed after 48 minutes. That attack needs about 40 GB of traffic and a network that lets the attacker fake sender addresses.",
   "status": {
     "exploit": "demonstrated",
+    "exploit_unverified": true,
     "attacks": "none",
     "kev": null,
     "no_login": true,
-    "scare": 2.7
+    "scare": 2.9
   },
   "status_cite": {
     "exploit": [
       1,
       2,
-      11
+      11,
+      15,
+      16
     ],
     "attacks": [
       1
@@ -59,12 +68,14 @@
   "affected": [
     {
       "label": "Your kernel doesn’t have the fix",
-      "text": "Attackers have been able to damage memory this way since Linux 3.6, from 2012. The fix is in 6.18.71, 7.3.11 and 7.4. On 29 Dec 2026, Niccolini said there was none yet for the 6.12, 6.6 and 6.1 branches. Distributions can add the fix without changing to these numbers, so go by your distribution’s status under “What to do”.",
+      "text": "Attackers have been able to damage memory this way since Linux 3.6, from 2012. The fix is in 6.1.197, 6.6.167, 6.12.124, 6.18.71, 7.3.11 and 7.4. The 5.10 and 5.15 branches have reached their end of life, and the CVE record lists no fix for them. A similar flaw is still open in the 6.x versions, see “There’s a similar flaw” below. Distributions can add the fix without changing to these numbers, so go by your distribution’s status under “What to do”.",
       "cmd": "uname -r",
       "cite": [
         1,
         2,
-        3
+        3,
+        18,
+        20
       ]
     },
     {
@@ -88,27 +99,27 @@
   ],
   "do": [
     {
-      "label": "Use the workaround until you have the fix",
-      "text": "This command comes from Niccolini. It blocks the forged messages used in both attacks that work on default setups. Copy it from here or from the write-up, because the mailing list’s web archive garbled it. If you get an error, the rule isn’t active. It’s gone after a restart. Containers with their own reachable IPv4 address need it too, run inside each one.",
-      "cmd": "sudo iptables -I INPUT ! -i lo -p icmp --icmp-type destination-unreachable -m u32 --u32 \"0>>22&0x3C@20=0x7f000006\" -j DROP",
+      "label": "Update the kernel and reboot",
+      "text": "On 2 Jan 2027, Debian 12 and 13, Fedora 44 and Arch Linux had a fixed kernel. On Debian 13 you need package version 6.12.123-1 or later, and on Debian 12 6.1.196-1 or later. After the restart, `uname -v` shows which one is running. Ubuntu had no fix yet. It’s preparing 7.0.0-62.62 for 26.04 and 7.3.0-28.28 for 26.10, and names none for 24.04 and 22.04. Red Hat Enterprise Linux 6 to 10, Amazon Linux 2 and 2023, and SUSE Linux Enterprise 15 SP7 and 16 were affected without a fix. We couldn’t confirm a fixed kernel for Fedora 45. Niccolini has posted patches for similar bugs too, so expect more kernel updates. We’ll check again by 6 Jan 2027.",
       "cite": [
-        1,
-        2,
-        4
-      ]
-    },
-    {
-      "label": "Update the kernel and reboot when the fix arrives",
-      "text": "Fedora 44 and Arch Linux already have 7.3.11, which includes it. On 30 Dec 2026, Debian 12 and 13, Red Hat Enterprise Linux 6 to 10 and Amazon Linux 2 and 2023 were listed as affected without a fix. Ubuntu was still assessing its kernels. SUSE had no page for this flaw when we looked, and we couldn’t confirm a fixed kernel for Fedora 45. Niccolini has posted patches for similar bugs too, so expect more kernel updates. We’ll check again by 2 Jan 2027.",
-      "cite": [
-        3,
         5,
         6,
         7,
         8,
         12,
         13,
-        14
+        14,
+        17
+      ]
+    },
+    {
+      "label": "No fix yet? Use the workaround",
+      "text": "This command comes from Niccolini. It blocks the forged messages used in both attacks that work on default setups. Copy it from here or from the write-up, because the mailing list’s web archive garbled it. If you get an error, the rule isn’t active. It’s gone after a restart. Containers with their own reachable IPv4 address need it too, run inside each one.",
+      "cmd": "sudo iptables -I INPUT ! -i lo -p icmp --icmp-type destination-unreachable -m u32 --u32 \"0>>22&0x3C@20=0x7f000006\" -j DROP",
+      "cite": [
+        1,
+        2,
+        4
       ]
     },
     {
@@ -136,22 +147,47 @@
     },
     {
       "label": "Fixed BunkerBuster? Check again",
-      "text": "[BunkerBuster](/bunkerbuster/) is a different flaw, in the IPv6 firewall. If you just installed 6.6.166, 6.12.123, 6.18.69 or 7.3.10 for it, you still don’t have this fix. 6.18.71, 7.3.11 and 7.4 fix both.",
+      "text": "[BunkerBuster](/bunkerbuster/) is a different flaw, in the IPv6 firewall. Kernel versions 6.6.166, 6.12.123, 6.18.69 and 7.3.10 fix it, but not this one. 6.6.167, 6.12.124, 6.18.71, 7.3.11 and 7.4 fix both. Debian adds fixes by itself, so its numbers don’t match these. Its packages 6.12.123-1 and 6.1.196-1 already have both.",
       "cite": [
         3,
-        9
+        5,
+        9,
+        19
+      ]
+    },
+    {
+      "label": "There’s a similar flaw",
+      "text": "CVE-2026-157839 mixes up IPv4 and IPv6 in the same part of Linux. It can crash a server or leak small pieces of its memory. The CVE record says it can also damage memory, as ConfusedTCP does, while Red Hat only mentions the crash and the leak. The attacker has to be on the same local network or already have an account on the machine. Someone with an account who can create user namespaces can skip the long search. The fix closes the flaw, but not the leak behind that shortcut. The workaround above doesn’t block this flaw. The fix is in 7.3.11 and 7.4, and in the Debian packages named above. The CVE record lists none for 6.1, 6.6, 6.12 or 6.18. Ubuntu plans its fix in the same kernels as this one, and Red Hat has put its fix off.",
+      "cite": [
+        20,
+        21,
+        22,
+        23
+      ]
+    },
+    {
+      "label": "What the public code does",
+      "text": "A project on GitHub, posted on 30 Dec 2026, claims to trigger the memory error. It doesn’t include a way to take over a server. It uses the slower of the two default routes, which took 16.1 hours on average in Niccolini’s tests. Attackers need their own routed IPv6 range for it. Its author reports two lab tests, both without the full search. On a specially built kernel, it triggered the memory error. On their own machine, one of the connection’s values turned to garbage, and the connection went silent. Neither was a crash of a normal remote server, and the log file the project points to as proof is missing. We read the code but didn’t run it, and Corgea calls it unverified. Niccolini held back their own code until 6.12, 6.6 and 6.1 had a fix. They’ve had one since 30 Dec, so more code may follow.",
+      "cite": [
+        2,
+        15,
+        16,
+        18
       ]
     },
     {
       "label": "Why it isn’t Patch now",
-      "text": "A crash is realistic, but the test took 48 minutes and a lot of traffic. The takeover worked only with a standard protection, KASLR, switched off. The tester was also handed a value that took 16.1 hours on average to find remotely. No attack code is public, we found no reports of attacks, and it isn’t on CISA’s list. Red Hat and Amazon rate it Important and describe a crash, while Ubuntu says Medium. We’d move it to Patch now if attack code comes out or attacks are reported.",
+      "text": "On a normal setup, a crash is realistic but takes many hours or a lot of traffic. Only L2TP tunnels over IPv6 without a fixed port for the other side can be attacked without any guessing. The takeover worked only with a standard protection, KASLR, switched off, and the tester was handed a value that took 16.1 hours on average to find remotely. We’d said we’d move this to Patch now if attack code came out. Some has, but nobody we found has confirmed that it works, and we found no reports of attacks. It isn’t on CISA’s list. Ubuntu rates it High, and Red Hat, Amazon and SUSE rate it Important. If your server is open to the internet over both IPv4 and IPv6, we wouldn’t wait. We’d move it to Patch now if someone confirms the code works or attacks are reported.",
       "cite": [
         1,
         2,
         6,
         10,
         13,
-        14
+        14,
+        15,
+        16,
+        17
       ]
     }
   ],
@@ -177,13 +213,13 @@
       "date": "29 Dec 2026"
     },
     {
-      "title": "Debian, status of each release",
+      "title": "Debian, fixed versions for each release",
       "url": "https://security-tracker.debian.org/tracker/CVE-2026-157840"
     },
     {
-      "title": "Ubuntu, assessment under way",
+      "title": "Ubuntu, priority High and the kernels being prepared",
       "url": "https://ubuntu.com/security/CVE-2026-157840",
-      "date": "29 Dec 2026"
+      "date": "1 Jan 2027"
     },
     {
       "title": "Fedora 44, current kernel package",
@@ -202,7 +238,7 @@
     {
       "title": "CISA, known exploited vulnerabilities catalog",
       "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
-      "date": "29 Dec 2026"
+      "date": "31 Dec 2026"
     },
     {
       "title": "Linux netdev list, Hyunwoo Kim’s first public patch",
@@ -223,6 +259,45 @@
       "title": "Amazon Linux, rated Important, fixes pending",
       "url": "https://explore.alas.aws.amazon.com/CVE-2026-157840.html",
       "date": "30 Dec 2026"
+    },
+    {
+      "title": "GitHub, the public code that claims to trigger the flaw, unconfirmed",
+      "url": "https://github.com/re4/ConfusedTCP-CVE-2026-157840-POC",
+      "date": "30 Dec 2026"
+    },
+    {
+      "title": "Corgea, timeline, which calls the public code unverified",
+      "url": "https://corgea.com/research/confusedtcp-linux-kernel-icmp-ipv6-type-confusion-cve-2026-157840-december-2026",
+      "date": "30 Dec 2026"
+    },
+    {
+      "title": "SUSE, rated important, affected products",
+      "url": "https://www.suse.com/security/cve/CVE-2026-157840.html"
+    },
+    {
+      "title": "Linux kernel, current releases and end-of-life branches",
+      "url": "https://www.kernel.org/"
+    },
+    {
+      "title": "Debian, fixed versions for BunkerBuster",
+      "url": "https://security-tracker.debian.org/tracker/CVE-2026-157642"
+    },
+    {
+      "title": "CVE record for the similar flaw, conditions and fixed versions",
+      "url": "https://www.cve.org/CVERecord?id=CVE-2026-157839",
+      "date": "29 Dec 2026"
+    },
+    {
+      "title": "Debian, fixed versions for the similar flaw",
+      "url": "https://security-tracker.debian.org/tracker/CVE-2026-157839"
+    },
+    {
+      "title": "Ubuntu, kernels being prepared for the similar flaw",
+      "url": "https://ubuntu.com/security/CVE-2026-157839"
+    },
+    {
+      "title": "Red Hat, fix for the similar flaw deferred",
+      "url": "https://access.redhat.com/security/cve/CVE-2026-157839"
     }
   ]
 }

@@ -1,8 +1,8 @@
 {
   "slug": "claude-desktop",
   "kind": "topic",
-  "name": "Claude Desktop",
-  "product": "Device check",
+  "name": "Claude privacy",
+  "product": "Titles and device checks",
   "aliases": [
     "anthropic",
     "claude desktop",
@@ -21,67 +21,182 @@
     "android",
     "glistening summit",
     "cai_glistening_summit",
-    "sift"
+    "sift",
+    "claude privacy",
+    "chat titles",
+    "project titles",
+    "artifact titles",
+    "location data",
+    "claude duet",
+    "claude console"
   ],
   "cves": [],
   "disclosed": "2026-12-24",
-  "updated": "2026-12-31",
-  "tile_line": "Device data went to Anthropic in an account test.",
-  "tldr": "Claude Desktop sent device data to Anthropic in a test it says is off. Separate Sift fingerprinting predates that test and was captured on Mac on 30 Dec 2026. We’d update the app, but that does not remove every device check.",
-  "summary": "A Windows capture on 25 Dec 2026 recorded 26 requested checks, 20 readable fields, an encrypted report and a hardware-key proof. The 136-field report came from a separate offline test. Anthropic says its similar phone-app tests are also off.",
+  "updated": "2027-01-02",
+  "tile_line": "Private titles went to Sift, including on the web.",
+  "tldr": "Anthropic says Claude shared private titles with Sift on web and desktop, across all plans. Some phone location data may also have reached Sift. We’d refresh tabs, restart Desktop, update phone apps and review sensitive titles.",
+  "summary": "Titles can quote prompts, and page addresses could contain prompt text. Anthropic says full conversations and API requests and responses were not shared. Its separate Umber Finch device test is covered below.",
   "status": {
-    "scare": 1.6
+    "scare": 3.0
   },
-  "change_if": "We’d move affected users to Plan now if independent evidence shows Umber Finch stayed enabled after the 27 Dec 2026 shutdown statement or restarts, or Sift keeps sending account-linked fingerprints after a control explicitly says it will stop that collection; we’d move them to Act now for verified new Umber Finch uploads, chat text in either check’s reports, or Sift sending identifiable data to an undisclosed recipient. We’d move to Relax if independent checks confirm Umber Finch is off and removed from supported desktop and phone builds, with clear answers on retained data and Sift’s recipients and controls.",
+  "change_if": "Private titles in Sift reports meet our Act now trigger for chat text. For Umber Finch, we’d move affected users to Plan now if independent evidence shows it kept running after 27 Dec 2026 or restarted, and to Act now for verified new uploads. For Sift fingerprints, we’d use Plan now if collection continues after a control explicitly promises to stop it. We’d also use Act now for identifiable Sift data reaching an undisclosed recipient. We’d lower the Sift level after independent checks confirm the fix and deletion. Relax also needs verified Umber Finch removal from supported desktop and phone builds, plus clear answers on retained data and Sift’s recipients and controls.",
   "audiences": [
     {
-      "who": "Claude Desktop users",
-      "level": 1.6,
-      "text": "Anthropic says fewer than 10% of Free, Pro, Max and Ultra accounts using Claude Desktop were included. You can check your build, but a file alone cannot show whether your account ran the check.",
+      "who": "Claude web and Desktop users",
+      "level": 3.0,
+      "text": "Anthropic says chat, project and artifact titles went to Sift from Claude on the web and Desktop, on all plans, from June 2024 to December 2026. It gives no desktop operating-system split or complete affected build list. We’d refresh tabs, restart Desktop and review sensitive titles. This is separate from the smaller December Umber Finch test.",
       "cite": [
-        1,
-        2,
-        5
+        26,
+        27,
+        28
       ]
     },
     {
       "who": "People on managed computers",
-      "level": 1.8,
-      "text": "Anthropic says Team and Enterprise accounts were excluded from Umber Finch, but a personal account on a work computer could have been included. Kaamel captured separate Sift reporting on a Team account in October 2026. We’d ask IT which account type and build you use, and who manages updates.",
+      "level": 3.0,
+      "text": "All plans includes Team and Enterprise for this Sift disclosure. Their exclusion from Umber Finch does not exclude them here. We’d tell the privacy or security team if titles, project names or prompt-bearing links held work information, and ask IT to coordinate the refresh and restart.",
       "cite": [
         1,
-        10,
-        15,
-        25
-      ]
-    },
-    {
-      "who": "iOS and Android users",
-      "level": 1.6,
-      "text": "Anthropic says similar tests in its phone apps are off and data is being deleted. It has not given removal versions or a release date. We’d install the next official app update when it is available.",
-      "cite": [
-        1,
-        3
+        25,
+        26
       ]
     },
     {
       "who": "Browser-only users",
-      "level": 0.3,
-      "text": "The native Umber Finch check was in the desktop app, so browser-only users have no desktop build to update. Sulat could not verify whether the website’s Glistening Summit code runs. LiteLoaderCC found Sift settings in bundled claude.ai web code and captured Sift requests from claude.ai pages inside the Mac app. Its test did not capture a normal browser session.",
+      "level": 3.0,
+      "text": "Claude on the web is explicitly covered. Switching from Desktop to a browser avoids the native Umber Finch path but does not rule out this Sift sharing. We’d refresh open Claude and Duet tabs and review sensitive titles. The earlier Mac captures alone did not establish ordinary-browser exposure; Anthropic now names it. Sulat could not verify whether the website’s separate Glistening Summit code runs.",
       "cite": [
         1,
-        14,
-        22,
         23,
-        24
+        24,
+        26
+      ]
+    },
+    {
+      "who": "iOS and Android users",
+      "level": 2.4,
+      "text": "Anthropic says Sift may have collected location from apps released from September 2025 to July 2026 if location access was granted. It gives no precision or affected-user count. We’d use version 1.260709 or later and review that permission. This minimum addresses the Sift issue, not removal of the separate December device-check code; the notice gives no phone title-sharing window.",
+      "cite": [
+        1,
+        3,
+        26,
+        34,
+        35
+      ]
+    },
+    {
+      "who": "Claude Code, Duet and Console users",
+      "level": 3.0,
+      "text": "Anthropic gives these title-sharing windows: January to May 2026 for Claude Code on the web, January to December 2026 for Code in Desktop, and September to December 2026 for Duet on web and Desktop. Console page addresses may have held search text, usage filters or the start of a shared Playground prompt. It gives no Console date range. We’d review sensitive work information in those fields.",
+      "cite": [
+        26
+      ]
+    },
+    {
+      "who": "Users of the excluded products",
+      "level": 0.3,
+      "text": "Anthropic says titles were not shared from the Claude API, Bedrock, Vertex AI, Foundry, Code in the terminal, Desktop in third-party mode or Claude for Government. API requests and responses were not shared. These exclusions concern this disclosure; they do not prove those products collect no device data. The native Umber Finch test had its own exclusions and update advice. A personal account on a work computer could have been included in that separate test.",
+      "cite": [
+        1,
+        26
       ]
     }
   ],
   "claims": [
     {
+      "claim": "Private titles reached Sift",
+      "state": "confirmed",
+      "text": "Anthropic confirms sending chat, project and artifact titles to Sift, its fraud-prevention vendor. It says titles are usually generated summaries but can quote prompts word for word or be edited by users. Bellamy’s published Mac cache record independently contains a sensitive title, chat address, account identifiers and fingerprints. Its response is dated 11 Sep 2026 and its user agent names Claude 1.52386.3. This is content about a conversation, not just device data.",
+      "cite": [
+        26,
+        27,
+        28
+      ]
+    },
+    {
+      "claim": "Full conversations were sent to Sift",
+      "state": "unconfirmed",
+      "text": "Anthropic says full conversations were not shared. Bellamy’s beacon contains a title rather than message bodies. Sulat’s local test also included a title but not its made-up message. That is not an independent audit of every report sent over the full period. Separately, Anthropic says a page address could contain a pre-filled prompt, and Console addresses could include the start of a shared Playground prompt.",
+      "cite": [
+        26,
+        27,
+        28,
+        29
+      ]
+    },
+    {
+      "claim": "The Sift sharing affected only Mac users or personal plans",
+      "state": "false",
+      "text": "Anthropic names Claude on web and Desktop on all plans from June 2024 to December 2026. It also lists separate 2026 windows for Code and Duet. It gives no Mac, Windows or Linux split, exact first or last day, or complete affected desktop version range. The September Mac record is one direct example, not the boundary of the incident.",
+      "cite": [
+        26,
+        27,
+        28
+      ]
+    },
+    {
+      "claim": "Some phone location data may have reached Sift",
+      "state": "confirmed",
+      "text": "Anthropic says location may have been collected in limited cases when users granted the mobile app location access, on apps released from September 2025 to July 2026. It does not say whether this was approximate or precise, how often it happened or how many people were affected. We have no independent phone location capture. This is distinct from a time zone, region setting or location inferred from an internet address.",
+      "cite": [
+        26
+      ]
+    },
+    {
+      "claim": "The fix and Sift deletion are complete",
+      "state": "unconfirmed",
+      "text": "Anthropic says it is fixing the issue for all users and Sift is working with it to delete the relevant data promptly. It gives no completion date or independently checked deletion record. Sift assured Anthropic that it does not use title data to train its models. That assurance is about titles; it does not establish how every shared field was used. Anthropic gives no technical root cause, affected-user count or account-level exposure lookup.",
+      "cite": [
+        26
+      ]
+    },
+    {
+      "claim": "Independent checks prove every current build has stopped sharing titles",
+      "state": "unconfirmed",
+      "text": "Tom’s Hardware reports that Priyesh found title-sharing restrictions in newer code after a Mac and Windows audit. In contrast, Sulat’s 31 Dec 2026 report describes a local test of Sift’s then-current script with Claude’s own settings: the address filter did not cover the title, and intercepted requests contained a made-up title. Sulat stopped those requests before they left and did not test a signed-in account. LiteLoaderCC’s 30 Dec 2026 capture from Mac 20.10192.1 includes page titles and addresses, plus an account ID after sign-in, but only generic login and new-chat page names. No existing chat was opened, so that capture does not show private chat titles being sent or contradict the reported restrictions. These checks do not establish every user’s live behavior or a completed fix. Anthropic still describes its remedy as work in progress. We have not independently checked the remedy across platforms.",
+      "cite": [
+        22,
+        24,
+        26,
+        29,
+        36
+      ]
+    },
+    {
+      "claim": "An analytics or training opt-out is a verified Sift fix",
+      "state": "false",
+      "text": "Kaamel observed an account ID still being sent after one in-app opt-out in October 2026, and notes that Sift is classified as a security cookie. That does not show a broken promise explicitly to stop Sift collection. Anthropic’s new remedy is refresh, restart and a minimum phone version. It does not name an opt-out that recalls titles, addresses or location already sent.",
+      "cite": [
+        25,
+        26
+      ]
+    },
+    {
+      "claim": "Anthropic has told every affected person what was shared",
+      "state": "unconfirmed",
+      "text": "Business Insider reports an Anthropic email to some users. The public statement gives no affected-user count or plan to notify everyone individually. The Verge says Anthropic declined further comment when asked. These reports do not establish complete notification, individual exposure or completed deletion.",
+      "cite": [
+        26,
+        30,
+        31
+      ]
+    },
+    {
+      "claim": "Separate Sift reporting still ran on 30 Dec 2026",
+      "state": "confirmed",
+      "text": "LiteLoaderCC captured Sift reports from Mac 20.10192.1 before and after sign-in, with 77 and 79 parameters. They included browser and graphics fingerprints, a device ID and session hash, and the account ID after sign-in. The page titles were generic login and new-chat names; no existing chat was opened, so this capture does not show a private chat title being sent. Sift is on Anthropic’s public supplier list for fraud and abuse detection. Requests used s-cdn.anthropic.com, an alias for b-0.hexagon-cdn.com; neither address names Sift. Kaamel’s October capture could not prove onward sharing. Anthropic now confirms that titles and page addresses reached Sift. In one October 2026 test, Kaamel saw the account ID still being sent after an in-app opt-out. It also notes that Anthropic lists Sift’s cookie as a security cookie. Checked builds omit Umber Finch but retain Sift, which can be switched on or off without an app update. This is not evidence that Umber Finch restarted.",
+      "cite": [
+        22,
+        23,
+        24,
+        25,
+        26
+      ]
+    },
+    {
       "claim": "The Umber Finch device check ran on some accounts",
       "state": "confirmed",
-      "text": "LiteLoaderCC captured one upload on Windows 20.3155.1. The audited path needed a signed-in eligible Anthropic account, code in the app and server permission. Anthropic says the desktop test ran from 15 to 27 Dec 2026 on fewer than 10% of Free, Pro, Max and Ultra accounts. We found no confirmed upload from a Mac or Linux device. The dates and total reach are its account, not an independent count.",
+      "text": "LiteLoaderCC captured one upload on Windows 20.3155.1 on 25 Dec 2026, including an encrypted report and a hardware-key proof. The audited path needed a signed-in eligible Anthropic account, code in the app and server permission. Anthropic says the desktop test ran from 15 to 27 Dec 2026 on fewer than 10% of Free, Pro, Max and Ultra accounts. We found no confirmed upload from a Mac or Linux device. The dates and total reach are its account, not an independent count.",
       "cite": [
         1,
         2,
@@ -92,7 +207,7 @@
     {
       "claim": "Anthropic received all 136 fields",
       "state": "unconfirmed",
-      "text": "The offline test made 153 system queries and built a 136-field report with some dummy inputs. It showed what the tested code could collect, not the live report’s contents. Researchers did not publish the full list of 26 requested checks or 20 readable live fields. The tested path showed no sign of reading chat text, and the encrypted live contents remain unknown.",
+      "text": "The live Windows capture requested 26 checks and had 20 readable fields. The offline test made 153 system queries and built a 136-field report with some dummy inputs. It showed what the tested code could collect, not the live report’s contents. Researchers did not publish the full list of 26 requested checks or 20 readable live fields. The tested path showed no sign of reading chat text, and the encrypted live contents remain unknown.",
       "cite": [
         2,
         3,
@@ -100,7 +215,7 @@
       ]
     },
     {
-      "claim": "Anthropic has published a partial list of what it collected",
+      "claim": "Anthropic has published a partial list for Umber Finch",
       "state": "confirmed",
       "text": "Anthropic lists device identifiers, hardware, system and security settings, network and region settings, remote access, device management and certain tools. It says identifiers were hashed on the device, except an app-created public key hashed before storage, and says the test did not read chats, documents or typed text. Researchers also found code for usernames, paths, local network addresses, open ports and five-second key and mouse counts. Those counts record activity in Claude’s window, not characters or mouse positions. The published list omits these specifics, but the offline test cannot prove they were uploaded.",
       "cite": [
@@ -110,7 +225,7 @@
       ]
     },
     {
-      "claim": "Anthropic’s privacy policy explains this check",
+      "claim": "Anthropic’s privacy policy explains Umber Finch",
       "state": "false",
       "text": "The policy effective 10 Dec 2026 lists device and operating-system information, time zone settings, connection information and identifiers, including probabilistic identifiers, plus fraud and abuse prevention. That overlaps with some checks, but it does not name this test or mention keyboard, mouse, hardware, antivirus or fingerprinting. The separate 29 Dec 2026 FAQ describes the test.",
       "cite": [
@@ -119,18 +234,19 @@
       ]
     },
     {
-      "claim": "The test is off and its data has been deleted",
+      "claim": "Umber Finch is off and its data has been deleted",
       "state": "unconfirmed",
-      "text": "Anthropic says the test is off for everyone and data is being deleted, with exceptions where law requires it to keep data. Deletion is not a completed, independently checked fact. Researchers’ package checks show removal from specific builds, not a shutdown for every account. Anthropic’s statement covers this test only. Separate Sift reporting is described below. We found no verified later Umber Finch upload or confirmed link to account bans. We found no evidence linking this check to access by anyone outside Anthropic.",
+      "text": "Anthropic says the test is off for everyone and data is being deleted, with exceptions where law requires it to keep data. Deletion is not a completed, independently checked fact. Researchers’ package checks show removal from specific builds, not a shutdown for every account. Anthropic’s statement covers this test only. We found no verified later Umber Finch upload or confirmed link to account bans. We found no evidence linking Umber Finch uploads to access by anyone outside Anthropic. Anthropic separately confirms sharing titles with Sift.",
       "cite": [
         1,
         3,
         5,
-        18
+        18,
+        26
       ]
     },
     {
-      "claim": "The check ran after Anthropic said it was off",
+      "claim": "Umber Finch ran after Anthropic said it was off",
       "state": "unconfirmed",
       "text": "At 19:55 UTC on 27 Dec 2026, Anthropic’s Addy Osmani said the test was off. X user 32Vii23 posted at 01:10 UTC on 28 Dec 2026, saying it had run 50 minutes earlier. Their screenshot shows an assistant reporting a saved setting marked on, with a configuration timestamp of 00:06 UTC on 28 Dec 2026, about four hours after Osmani’s post. That was still 27 Dec 2026 in US Eastern time. Anthropic gives no time zone for its 15 to 27 Dec 2026 test dates. The screenshot shows no record of a run or upload. We couldn’t verify the shutdown for all accounts.",
       "cite": [
@@ -147,17 +263,6 @@
       "cite": [
         22,
         23
-      ]
-    },
-    {
-      "claim": "Separate Sift reporting still ran on 30 Dec 2026",
-      "state": "confirmed",
-      "text": "LiteLoaderCC captured Sift reports from Mac 20.10192.1 before and after sign-in, with 77 and 79 parameters. They included browser and graphics fingerprints, a device ID and session hash, and the account ID after sign-in. Sift is on Anthropic’s public supplier list for fraud and abuse detection. Requests used s-cdn.anthropic.com, an alias for b-0.hexagon-cdn.com; neither address names Sift. Kaamel says Sift likely receives the data, but its capture cannot prove onward sharing. In one October 2026 test, Kaamel saw the account ID still being sent after an in-app opt-out. It also notes that Anthropic lists Sift’s cookie as a security cookie. Checked builds omit Umber Finch but retain Sift, which can be switched on or off without an app update. This is not evidence that Umber Finch restarted.",
-      "cite": [
-        22,
-        23,
-        24,
-        25
       ]
     },
     {
@@ -183,7 +288,7 @@
     {
       "claim": "Android had related device-check code",
       "state": "confirmed",
-      "text": "LiteLoaderCC found a related path in Android 1.261218.19 by reading code, without live traffic. Anthropic says similar iOS and Android tests are off, their data is being deleted and updates will remove the code. It gives no phone-specific dates, reach or data list. Only Anthropic says iOS had such code, and the shutdown and deletion are also its account. This does not cover every phone check: LiteLoaderCC also found separate Sift code to send the raw Android ID.",
+      "text": "LiteLoaderCC found a related path in Android 1.261218.19 by reading code, without live traffic. Anthropic says similar iOS and Android tests are off, their data is being deleted and updates will remove the code. For that test it gives no phone-specific dates, reach or data list. Only Anthropic says iOS had such code, and the shutdown and deletion are also its account. This does not cover every phone check: LiteLoaderCC also found separate Sift code to send the raw Android ID.",
       "cite": [
         1,
         3
@@ -191,6 +296,15 @@
     }
   ],
   "timeline": [
+    {
+      "date": "2026-09-11",
+      "who": "record",
+      "text": "The response in Bellamy’s later-published Mac cache record is dated 11 Sep 2026. It contains a sensitive chat title, chat address, identifiers and fingerprints in a Sift request. This is the record date, not the date he published it.",
+      "cite": [
+        27,
+        28
+      ]
+    },
     {
       "date": "2026-12-15",
       "who": "press",
@@ -234,19 +348,93 @@
     {
       "date": "2026-12-30",
       "who": "record",
-      "text": "LiteLoaderCC publishes Glistening Summit package checks without an observed run, and captures separate live Sift reporting on Mac 20.10192.1. Sulat independently reports that both checks predate the Umber Finch test.",
+      "text": "LiteLoaderCC publishes Glistening Summit package checks without an observed run, and captures separate live Sift reporting on Mac 20.10192.1 from login and new-chat screens. The captured titles are generic page names, and no existing chat was opened. Sulat independently reports that both checks predate the Umber Finch test.",
       "cite": [
         22,
         23,
         24
       ]
+    },
+    {
+      "date": "2026-12-31",
+      "who": "record",
+      "text": "Bellamy publishes the Mac cache evidence. Sulat checks the file and reports a separate local test with a made-up title and intercepted requests. That test is not a signed-in live capture.",
+      "cite": [
+        27,
+        29
+      ]
+    },
+    {
+      "date": "2027-01-01",
+      "who": "record",
+      "text": "Anthropic acknowledges unintended sharing of titles, page addresses and some mobile location data with Sift. It names all-plan web and Desktop exposure, gives refresh and restart steps and a minimum phone version, and says the fix and deletion are in progress.",
+      "cite": [
+        26
+      ]
+    },
+    {
+      "date": "2027-01-01",
+      "who": "press",
+      "text": "Business Insider reports an email to some users. The Verge reports the disclosure and CTO Rahul Patil’s apology, and says Anthropic declined further comment. Patil promises privacy principles and reviews of vendors and data collection.",
+      "cite": [
+        30,
+        31
+      ]
     }
   ],
   "do": [
     {
-      "label": "Check your release channel",
+      "label": "Refresh web tabs and restart Desktop",
+      "who": "Web and Desktop",
+      "text": "Anthropic says to refresh any open Claude and Claude Duet tabs and restart Claude Desktop. We’d do that before resuming use, on work plans too. It names no desktop fix version for this issue. This follows its remedy; it does not prove that every account is fixed or remove copies already sent to Sift.",
+      "cite": [
+        26
+      ]
+    },
+    {
+      "label": "Check the phone version and location permission",
+      "who": "iOS and Android",
+      "text": "Anthropic says to use version 1.260709 or later. We’d update from the official app store if needed and revoke location access if it is unnecessary. On iPhone, review Settings > Privacy & Security > Location Services > Claude. On Android, touch and hold Claude, then App info > Permissions > Location > Don’t allow; menus can vary. These steps affect future app access, not earlier collection, and current permission settings cannot prove past exposure.",
+      "cite": [
+        26,
+        34,
+        35
+      ]
+    },
+    {
+      "label": "Review sensitive titles and links",
+      "who": "Affected users",
+      "text": "We’d review whether chat, project or artifact titles revealed personal or work information, including text Claude copied from prompts. We’d avoid putting sensitive text in titles or pre-filled prompt links while the fix remains unverified. Full conversations were not shared according to Anthropic, but a short title or prompt-bearing address can still reveal private information.",
+      "cite": [
+        26,
+        27,
+        28
+      ]
+    },
+    {
+      "label": "Rename or delete chats you do not need",
+      "who": "Chat users",
+      "text": "Anthropic documents opening a conversation, clicking its name at the top and choosing Rename or Delete. We’d use plain titles and delete unneeded chats after considering any work-record requirements. For consumer chats, Anthropic says deletion removes them from history immediately and backend storage within 30 days, subject to its retention exceptions. Neither renaming nor deleting a chat recalls titles already held by Sift; its separate deletion remains unverified. Sulat reports Tony Davis’s claim of login-page Sift requests on 4 Nov 2026 and 19 Dec 2026 after account deletion. Sulat has not seen the requests. The notices do not mention chat titles in them or establish a link to the deleted account. Account deletion is not shown to stop all Sift collection.",
+      "cite": [
+        26,
+        29,
+        32,
+        33
+      ]
+    },
+    {
+      "label": "Assess work information with your privacy team",
+      "who": "Team and Enterprise",
+      "text": "We’d tell the privacy or security team if titles or shared prompt links held client names, staff matters or other confidential information. Anthropic names all plans here, despite excluding Team and Enterprise from Umber Finch. There is no public lookup to identify which titles or locations were sent for an individual account.",
+      "cite": [
+        1,
+        26
+      ]
+    },
+    {
+      "label": "Check your channel for the separate device test",
       "who": "Desktop users",
-      "text": "Anthropic names Stable 20.3155.2, Latest 20.9373.0 or higher, and Staggered 19.39161.8 or higher as reversal builds. Stable is the default. On Mac or Windows, open Settings > Desktop app > Release channel; About Claude adds “latest” to the version on Latest. Linux, Microsoft Store installs and computers with an IT policy have no channel choice. The install guide describes Stable and Latest; Staggered appears only in the FAQ. We’d compare the channel and version together.",
+      "text": "For the separate Umber Finch test, Anthropic names Stable 20.3155.2, Latest 20.9373.0 or higher, and Staggered 19.39161.8 or higher as reversal builds. Stable is the default. On Mac or Windows, open Settings > Desktop app > Release channel; About Claude adds “latest” to the version on Latest. Linux, Microsoft Store installs and computers with an IT policy have no channel choice. The install guide describes Stable and Latest; Staggered appears only in the FAQ. We’d compare the channel and version together.",
       "cite": [
         1,
         10
@@ -307,17 +495,19 @@
       ]
     },
     {
-      "label": "Install the next official phone update",
+      "label": "Keep the separate phone device test in view",
       "who": "iOS and Android",
-      "text": "Anthropic says upcoming updates will remove the related code, with no date or version given. We’d install that update from the App Store or Google Play when it is available, or let automatic app updates do it.",
+      "text": "For the separate Umber Finch-related test, Anthropic says future phone updates will remove the code, with no date or removal version given in that FAQ. We’d keep official phone apps updated. The Sift minimum 1.260709 does not establish removal of the later related code found in Android 1.261218.19.",
       "cite": [
-        1
+        1,
+        3,
+        26
       ]
     },
     {
-      "label": "Ask IT about your work computer",
+      "label": "Ask IT about the separate device test",
       "who": "Managed computers",
-      "text": "We’d ask IT which account type and build you use, whether updates are managed, and whether a personal account on the device could have been included. Anthropic says Team, Enterprise and API accounts, Claude for Government and third-party Claude were excluded. The macOS audit found that `disableEssentialTelemetry` blocks this path, but lists that setting as scoped to third-party deployments. We have not verified it for a personal account on a managed computer. Anthropic offers no account lookup and does not say whether the test led to bans.",
+      "text": "We’d ask IT which account type and build you use, whether updates are managed, and whether a personal account on the device could have been included. For Umber Finch, Anthropic says Team, Enterprise and API accounts, Claude for Government and third-party Claude were excluded. The macOS audit found that `disableEssentialTelemetry` blocks this path, but lists that setting as scoped to third-party deployments. We have not verified it for a personal account on a managed computer. Anthropic offers no account lookup and does not say whether the test led to bans.",
       "cite": [
         1,
         4,
@@ -326,14 +516,16 @@
       ]
     },
     {
-      "label": "Use the browser if you want to avoid the app",
+      "label": "Separate native checks from web sharing",
       "who": "App users",
-      "text": "If you prefer to avoid the native app checks, we’d quit the app and use Claude in a browser. The macOS audit found that the analytics opt-out did not stop this desktop check. The website has its own device checks.",
+      "text": "Quitting Desktop and using a browser avoids the native Umber Finch path. It does not avoid the disclosed Sift title sharing, which Anthropic explicitly says affected the web. We’d follow the refresh and restart advice above. The earlier macOS audit’s analytics opt-out did not stop the native check; it is not a verified Sift remedy either.",
       "cite": [
         2,
         4,
         5,
-        14
+        14,
+        25,
+        26
       ]
     }
   ],
@@ -448,9 +640,64 @@
       "title": "Kaamel, independent October 2026 Mac traffic audit, including Sift",
       "url": "https://www.kaamel.com/blog/en-claude-desktop-privacy-audit",
       "date": "30 Oct 2026"
+    },
+    {
+      "title": "Anthropic, titles, page addresses and conditional phone location sharing with Sift",
+      "url": "https://support.claude.com/en/articles/19350237-chat-titles-and-location-data-erroneously-shared-with-our-fraud-prevention-provider",
+      "date": "1 Jan 2027"
+    },
+    {
+      "title": "David Bellamy, pinned publication of the Mac cache evidence",
+      "url": "https://github.com/DavidBellamy/claude-sift-beacon-evidence/blob/d22d896800f39986a912138c5848a84500e1e9fe/README.md",
+      "date": "31 Dec 2026"
+    },
+    {
+      "title": "David Bellamy, raw Mac cache beacon with a title, chat address and identifiers",
+      "url": "https://github.com/DavidBellamy/claude-sift-beacon-evidence/blob/d22d896800f39986a912138c5848a84500e1e9fe/198745b96454e578_0"
+    },
+    {
+      "title": "Sulat, Bellamy file inspection and a local script test with intercepted requests",
+      "url": "https://news.sulat.com/2026/12/31/claude-chat-titles-sift/",
+      "date": "31 Dec 2026"
+    },
+    {
+      "title": "The Verge, disclosure, CTO apology and Anthropic declining further comment",
+      "url": "https://www.theverge.com/ai-artificial-intelligence/1063985/anthropic-claude-chat-location-data-sift",
+      "date": "1 Jan 2027"
+    },
+    {
+      "title": "Business Insider, Anthropic email to some users and CTO apology",
+      "url": "https://www.businessinsider.com/anthropic-collected-sent-user-data-to-vendor-for-2-years-2026-12",
+      "date": "1 Jan 2027"
+    },
+    {
+      "title": "Anthropic, how to rename or delete a conversation",
+      "url": "https://privacy.claude.com/en/articles/11117329-how-can-i-delete-or-rename-a-conversation"
+    },
+    {
+      "title": "Anthropic, consumer chat deletion and retention limits",
+      "url": "https://privacy.claude.com/en/articles/10023548-how-long-do-you-store-my-data"
+    },
+    {
+      "title": "Apple, reviewing and revoking an app’s location access",
+      "url": "https://support.apple.com/en-us/102515"
+    },
+    {
+      "title": "Google, managing Android app location permissions",
+      "url": "https://support.google.com/accounts/answer/6179507?hl=en"
+    },
+    {
+      "title": "Tom’s Hardware, Bellamy evidence and Priyesh’s reported Mac and Windows audit",
+      "url": "https://www.tomshardware.com/tech-industry/cyber-security/claude-desktop-sent-plaintext-chat-titles-to-third-party-tracker-sift-through-a-cloaked-subdomain-telemetry-included-hardware-details-timestamps-and-chat-urls-with-zero-exemptions-for-enterprise-customers",
+      "date": "31 Dec 2026"
     }
   ],
   "changes": [
+    {
+      "date": "2027-01-02",
+      "text": "Anthropic confirms Sift received titles and page addresses across all web and Desktop plans, and possibly location from older phone apps with permission. Renamed the wider topic Claude privacy. Raised the rating from 1.6 to 3.0 because titles can contain chat text. A browser does not avoid this: we’d refresh tabs, restart Desktop, use phone version 1.260709 or later and review sensitive titles.",
+      "level": 3.0
+    },
     {
       "date": "2026-12-31",
       "text": "Glistening Summit and Sift predate the Umber Finch test. Added package checks, live Sift reporting, its disclosed supplier status, address alias, Team-account scope and one opt-out test. Activity in a normal browser remains unverified. Updated Mac, Windows and Linux feed guidance, with Linux removal limits. Added Sift escalation triggers. Rating and main advice unchanged.",

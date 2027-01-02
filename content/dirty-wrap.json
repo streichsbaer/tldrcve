@@ -16,7 +16,7 @@
   "product": "Linux kernel",
   "disclosed": "2026-10-30",
   "news": "2026-12-16",
-  "updated": "2026-12-31",
+  "updated": "2027-01-02",
   "recheck": "2027-01-04",
   "verdict": "now",
   "tile_line": "Exploited. Public code turns a local account into root.",
@@ -31,6 +31,11 @@
     "needs": "a way to run code on the machine, even as an ordinary user"
   },
   "changes": [
+    {
+      "date": "2027-01-02",
+      "text": "Ubuntu names 5.15.0-220.230 as the coming kernel for 22.04. We’d listed 5.15.0-219.229.",
+      "minor": true
+    },
     {
       "date": "2026-12-31",
       "text": "Correction: CERT Polska said on 23 Dec 2026 that attackers are using this flaw, and we still said we had found no confirmed attacks. If your machine runs other people’s code, don’t wait. New: save evidence before you restart if you suspect a break-in.",
@@ -110,7 +115,7 @@
     },
     {
       "label": "Ubuntu and Red Hat",
-      "text": "On 31 Dec 2026, Ubuntu’s page still listed no released fix for its standard kernels from 20.04 through 26.10. It names the coming ones as 5.15.0-219.229 on 22.04, 6.8.0-166.166 on 24.04, 7.0.0-60.60 on 26.04 and 7.3.0-27.27 on 26.10. Version 7.3.0-27.27 reached 26.10’s regular updates on 29 Dec 2026. Ubuntu says the 4.x and older kernels on 14.04, 16.04 and 18.04 aren’t affected. 18.04’s 5.4 kernels (`linux-hwe-5.4` and the cloud and Raspberry Pi 5.4 kernels) still need a fix. Red Hat released its fixes on 21 and 22 Dec 2026, including for older RHEL 8, 9 and 10 update streams. Red Hat describes damage to read-only files in memory. The researcher went further and demonstrated root access on RHEL 8.10.",
+      "text": "On 31 Dec 2026, Ubuntu’s page still listed no released fix for its standard kernels from 20.04 through 26.10. It names the coming ones as 5.15.0-220.230 on 22.04, 6.8.0-166.166 on 24.04, 7.0.0-60.60 on 26.04 and 7.3.0-27.27 on 26.10. Version 7.3.0-27.27 reached 26.10’s regular updates on 29 Dec 2026. Ubuntu says the 4.x and older kernels on 14.04, 16.04 and 18.04 aren’t affected. 18.04’s 5.4 kernels (`linux-hwe-5.4` and the cloud and Raspberry Pi 5.4 kernels) still need a fix. Red Hat released its fixes on 21 and 22 Dec 2026, including for older RHEL 8, 9 and 10 update streams. Red Hat describes damage to read-only files in memory. The researcher went further and demonstrated root access on RHEL 8.10.",
       "cite": [
         2,
         4,

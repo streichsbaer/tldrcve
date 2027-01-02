@@ -24,10 +24,15 @@
   ],
   "disclosed": "2026-11-01",
   "news": "2026-12-28",
-  "updated": "2026-12-30",
+  "updated": "2027-01-02",
   "recheck": "2027-01-06",
   "verdict": "if",
   "changes": [
+    {
+      "date": "2027-01-02",
+      "text": "Debian 12 and 13 now have a fixed kernel. Rating and main advice unchanged.",
+      "minor": true
+    },
     {
       "date": "2026-12-30",
       "text": "Published."
@@ -91,7 +96,7 @@
   "do": [
     {
       "label": "Update the kernel and reboot",
-      "text": "On 30 Dec 2026, Fedora 44 and Arch Linux had a fixed kernel (7.3.11). Debian 12 and 13, Ubuntu, Red Hat Enterprise Linux 6 to 10 and Amazon Linux didn’t. Ubuntu is preparing 6.8.0-166.166 for 24.04, 7.0.0-61.61 for 26.04 and 7.3.0-28.28 for 26.10. None of them gives a date. Cloud kernels can get their fix separately. We’ll check again by 6 Jan 2027.",
+      "text": "On 2 Jan 2027, Fedora 44 and Arch Linux had a fixed kernel (7.3.11), and so did Debian 13 (6.12.123-1 or later) and Debian 12 (6.1.196-1 or later). Ubuntu, Red Hat Enterprise Linux 6 to 10 and Amazon Linux didn’t. Ubuntu is preparing 6.8.0-166.166 for 24.04, 7.0.0-61.61 for 26.04 and 7.3.0-28.28 for 26.10. None of them gives a date. Cloud kernels can get their fix separately. We’ll check again by 6 Jan 2027.",
       "cite": [
         2,
         4,

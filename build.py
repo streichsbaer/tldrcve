@@ -369,6 +369,8 @@ def exploit_label(c: dict) -> tuple:
         return "part", "Shown working, code availability unknown"
     if c["status"].get("campaign_used_public_exploits"):
         return "yes", "Campaign used public exploits"
+    if status == "demonstrated" and c["status"].get("exploit_unverified"):
+        return "part", "Shown working, public code unverified"
     if status == "none" and c["status"].get("exploit_unverified"):
         return "part", "Public code reported, working exploit unverified"
     if status == "none" and c["status"].get("exploit_search_limited"):
@@ -2592,15 +2594,15 @@ def editor_checks(all_c: list) -> list:
                 valid = False
             if not valid:
                 warnings.append(f'{c["slug"]}: kev.due_by_cve needs a date for each listed CVE and the earliest in kev.due')
-        if c["status"].get("exploit_unverified") and c["status"].get("exploit") != "none":
-            warnings.append(f'{c["slug"]}: exploit_unverified requires exploit none')
+        if c["status"].get("exploit_unverified") and c["status"].get("exploit") not in ("none", "demonstrated"):
+            warnings.append(f'{c["slug"]}: exploit_unverified requires exploit none or demonstrated')
         if c["status"].get("exploit_search_limited") and (
                 c["status"].get("exploit") != "none" or c["status"].get("exploit_unverified")
                 or is_incident(c) or is_topic(c)):
             warnings.append(f'{c["slug"]}: exploit_search_limited requires a vulnerability with exploit none and no exploit_unverified')
         if c["status"].get("code_availability_unknown") and (
-                c["status"].get("exploit") != "demonstrated" or is_incident(c) or is_topic(c)):
-            warnings.append(f'{c["slug"]}: code_availability_unknown requires a demonstrated vulnerability')
+                c["status"].get("exploit") != "demonstrated" or c["status"].get("exploit_unverified") or is_incident(c) or is_topic(c)):
+            warnings.append(f'{c["slug"]}: code_availability_unknown requires a demonstrated vulnerability and no exploit_unverified')
         if c["status"].get("campaign_used_public_exploits") and (
                 not is_incident(c) or c["status"].get("attacks") != "seen" or
                 c["status"].get("exploit") != "none" or c["status"].get("exploit_unverified")):

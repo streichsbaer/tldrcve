@@ -9,17 +9,17 @@
     "https://access.redhat.com/hydra/rest/securitydata/csaf.json?package=kernel"
   ],
   "filter": "linux",
-  "checked": "2026-12-30",
+  "checked": "2027-01-02",
   "lines": [
     {
       "line": "Debian 13",
       "key": "Debian 13",
-      "latest": "6.12.122-1"
+      "latest": "6.12.124-1"
     },
     {
       "line": "Debian 12",
       "key": "Debian 12",
-      "latest": "6.1.195-1"
+      "latest": "6.1.197-1"
     },
     {
       "line": "Ubuntu 26.04",
@@ -67,10 +67,8 @@
   "older": "Check Ubuntu 26.10, cloud and hardware enablement kernels separately in your distribution’s package tracker.",
   "unfixed": [
     {
-      "line": "BunkerBuster on Debian 12 and 13, Ubuntu LTS and RHEL 8, 9 and 10",
+      "line": "BunkerBuster on Ubuntu LTS and RHEL 8, 9 and 10",
       "keys": [
-        "Debian 13",
-        "Debian 12",
         "Ubuntu 26.04",
         "Ubuntu 24.04",
         "Ubuntu 22.04",
@@ -79,22 +77,20 @@
         "RHEL 9",
         "RHEL 8"
       ],
-      "note": "BunkerBuster (CVE-2026-157642) affects all of these kernels, and none had a fix on 29 Dec 2026. Ubuntu is preparing fixes for 24.04 and 26.04.",
+      "note": "BunkerBuster (CVE-2026-157642) affects all of these kernels, and none had a fix on 2 Jan 2027. Ubuntu is preparing fixes for 24.04 and 26.04.",
       "pages": [
         "bunkerbuster"
       ]
     },
     {
-      "line": "ConfusedTCP on Debian 12 and 13 and RHEL 8, 9 and 10",
+      "line": "ConfusedTCP on RHEL 8, 9 and 10",
       "keys": [
-        "Debian 13",
-        "Debian 12",
         "RHEL 10.3",
         "RHEL 10.2",
         "RHEL 9",
         "RHEL 8"
       ],
-      "note": "ConfusedTCP (CVE-2026-157840) had no fix for these kernels on 30 Dec 2026. Use the workaround on its page until there is one.",
+      "note": "ConfusedTCP (CVE-2026-157840) had no fix for these kernels on 2 Jan 2027. Use the workaround on its page until there is one.",
       "pages": [
         "confusedtcp"
       ]
@@ -106,11 +102,10 @@
         "Ubuntu 24.04",
         "Ubuntu 22.04"
       ],
-      "note": "The Linux kernel team lists every version before the fix as affected by ConfusedTCP (CVE-2026-157840). On 30 Dec 2026, Ubuntu was still assessing its kernels. Use the workaround on its page until Ubuntu names a fix.",
+      "note": "Ubuntu lists these kernels as affected by ConfusedTCP (CVE-2026-157840), without a fix on 2 Jan 2027. It’s preparing 7.0.0-62.62 for 26.04. Use the workaround on its page until yours has a fix.",
       "pages": [
         "confusedtcp"
-      ],
-      "unconfirmed": true
+      ]
     },
     {
       "line": "Dirty Wrap on Ubuntu",
@@ -119,7 +114,7 @@
         "Ubuntu 24.04",
         "Ubuntu 22.04"
       ],
-      "note": "Dirty Wrap (CVE-2026-145930) has no released fix on Ubuntu’s page for these standard kernels yet. Ubuntu names the coming ones as 7.0.0-60.60 on 26.04, 6.8.0-166.166 on 24.04 and 5.15.0-219.229 on 22.04.",
+      "note": "Dirty Wrap (CVE-2026-145930) has no released fix on Ubuntu’s page for these standard kernels yet. Ubuntu names the coming ones as 7.0.0-60.60 on 26.04, 6.8.0-166.166 on 24.04 and 5.15.0-220.230 on 22.04.",
       "pages": [
         "dirty-wrap"
       ]

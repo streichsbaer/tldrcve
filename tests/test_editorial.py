@@ -639,6 +639,18 @@ class EvidenceLabels(unittest.TestCase):
         self.assertTrue(row["exploit_unverified"])
         self.assertEqual(row["attacks"], "seen")
 
+    def test_demonstrated_flaw_with_separate_unverified_public_code(self):
+        self.page["status"].update(exploit="demonstrated", attacks="none", exploit_unverified=True)
+        label = "Shown working, public code unverified"
+        self.assertIn(label, build.checklist(self.page))
+        self.assertNotIn("code not public", build.checklist(self.page))
+        self.assertIn(("exploit", label), build.feed_entries([self.page], weeks=False)[0]["tags"])
+        page = json.loads((build.ROOT / "content" / "confusedtcp.json").read_text())
+        page["status"] = dict(self.page["status"])
+        self.assertFalse(any("exploit_unverified" in w for w in build.editor_checks([page])))
+        page["status"]["code_availability_unknown"] = True
+        self.assertTrue(any("exploit_unverified" in w for w in build.editor_checks([page])))
+
     def test_catalog_due_date_and_listing_date_are_distinct(self):
         self.page["status"]["kev"] = {"added": "2026-12-17", "due": "2026-12-20"}
         with patch.object(build, "date", wraps=date) as clock:
