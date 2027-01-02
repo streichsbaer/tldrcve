@@ -89,6 +89,7 @@ INCIDENT_TYPES = {
     "plaud-breach": "Customer data breach",
     "popup-maker": "Supply chain attack",
     "posthog-breach": "API key theft",
+    "prisma-breach": "Payment card breach",
     "pymilvus": "Supply chain attack",
     "q-dir-desktopok-trojan": "Supply chain attack",
     "qubole-breach": "Supplier access misused",
