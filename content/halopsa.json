@@ -17,10 +17,15 @@
     "CVE-2026-160778"
   ],
   "disclosed": "2026-12-27",
-  "updated": "2026-12-29",
-  "recheck": "2026-12-30",
+  "updated": "2027-01-02",
+  "recheck": "2027-01-05",
   "verdict": "now",
   "changes": [
+    {
+      "date": "2027-01-02",
+      "text": "CISA added CVE-2026-160777 to its list of exploited vulnerabilities on 31 Dec 2026. US federal agencies have to fix it by 3 Jan 2027. Added signs of a crypto miner that attackers prepared for HaloPSA servers, and Halo’s latest advice on logins and API applications. Rating and main advice unchanged.",
+      "minor": true
+    },
     {
       "date": "2026-12-29",
       "text": "Halo confirmed attacks on unpatched self-hosted servers. We previously said none were reported. The fixed versions are 2.250.115 and, for the beta, 2.264.9. Versions from 2.251 to 2.264.8 are affected too. Check for a break-in even if you’ve already updated.",
@@ -37,7 +42,13 @@
   "status": {
     "exploit": "public",
     "attacks": "seen",
-    "kev": null,
+    "kev": {
+      "added": "2026-12-31",
+      "due": "2027-01-03",
+      "cves": [
+        "CVE-2026-160777"
+      ]
+    },
     "no_login": true,
     "scare": 3.7
   },
@@ -114,6 +125,13 @@
       ]
     },
     {
+      "label": "Look for a crypto miner too",
+      "text": "Security company Lupovis found the files of a group that uses fresh flaws to mine cryptocurrency. They include settings made for HaloPSA servers, first downloaded on 28 Dec 2026. On the server, look for `msedge_upd.log` in `C:\\Windows\\Temp`. Some victims also get `s4.exe`, `c.json` and a file called `k` there. Look for scheduled tasks that start with `EdgeUpdSvc` or `WinCacheSync`, for `xmrig.exe`, for folders in the Temp folder that start with `xsvc`, and for connections to `164.52.193.95`, `38.17.125.28` or `pool.supportxmr.com`. If you find any, treat it as a break-in. Other attackers leave other traces, so a server without these files isn’t cleared.",
+      "cite": [
+        12
+      ]
+    },
+    {
       "label": "If you find something",
       "text": "Disconnect the server from the internet and your own network, keep the logs and backups, and contact Halo support before you change anything else. HaloPSA can hold passwords and keys for Microsoft 365 and for tools that control customers’ computers. We’d replace all of them from a clean computer, check those systems and warn your customers. If someone ran code on the server, we’d rebuild it.",
       "cite": [
@@ -124,14 +142,14 @@
     },
     {
       "label": "Before you open it to the internet again",
-      "text": "Make sure the SQL Server account Halo uses doesn’t have the `sysadmin` role, and that `xp_cmdshell` is off. On 28 Dec 2026 Halo said it knew of no more flaws that work without a login, but it was still testing. It keeps features that work without a login switched off on its hosted service for now. We’d do the same, and only let people in from your own network or a VPN until Halo switches them back on.",
+      "text": "Make sure the SQL Server account Halo uses doesn’t have the `sysadmin` role, and that `xp_cmdshell` is off. On 30 Dec 2026 Halo said it had found no more problems so far, but it was still strengthening the features that work without a login. It keeps those features switched off on its hosted service for now. We’d do the same, and only let people in from your own network or a VPN until Halo switches them back on. On 31 Dec Halo advised all customers to require single sign-on or two-step login for agents, to remove API applications they don’t use, and to give the others only the permissions they need.",
       "cite": [
         1
       ]
     },
     {
       "label": "If Halo hosts it for you",
-      "text": "Halo says every hosted system is patched and that it has found no evidence of a break-in there. Features that work without a login are still off, so test your customer portal and web forms. Halo expects to publish what went wrong within seven days of 28 Dec 2026.",
+      "text": "Halo says every hosted system is patched and that it has found no evidence of a break-in there. On 31 Dec 2026 it advised all customers to require single sign-on or two-step login for agents, to remove API applications they don’t use, and to give the others only the permissions they need. Features that work without a login are still off, so test your customer portal and web forms. Halo expected to publish what went wrong within seven days of 28 Dec. We hadn’t seen that by 2 Jan 2027.",
       "cite": [
         1
       ]
@@ -154,12 +172,13 @@
     },
     {
       "label": "What we know about the attacks",
-      "text": "Halo said on 28 Dec 2026 that some unpatched self-hosted servers had been attacked. It hasn’t said how many. Security company Huntress saw more than 220 attack requests from three addresses that day, according to BleepingComputer. It contained an attack at one organisation and found no evidence that the attacker had run code on the server, according to Previdian. Neither flaw is on CISA’s list of exploited vulnerabilities yet. Its latest edition, from 28 Dec, came out before the CVE numbers did.",
+      "text": "Halo said on 28 Dec 2026 that some unpatched self-hosted servers had been attacked. It hasn’t said how many. Security company Huntress saw more than 220 attack requests from three addresses that day, according to BleepingComputer. It contained an attack at one organisation and found no evidence that the attacker had run code on the server, according to Previdian. CISA added CVE-2026-160777 to its list of exploited vulnerabilities on 31 Dec. US federal agencies have to fix it by 3 Jan 2027 and check for a break-in. CVE-2026-160778 isn’t on the list. Lupovis also described an automated tool that created tickets without a login on one hosted system in early December. It used the same entry point as the published attack but not the steps that give administrator access. Halo says it didn’t use the published flaw, and that it found no sign of administrator access or access to customer data.",
       "cite": [
         1,
         7,
         8,
-        9
+        9,
+        13
       ]
     },
     {
@@ -185,7 +204,7 @@
   ],
   "sources": [
     {
-      "title": "Halo, status page, attacks confirmed on 28 Dec 2026",
+      "title": "Halo, status page, attacks confirmed on 28 Dec 2026, latest update 31 Dec",
       "url": "https://status.haloservicesolutions.com/"
     },
     {
@@ -213,7 +232,7 @@
       "url": "https://blog.previdian.com/halo2shell-halopsa/"
     },
     {
-      "title": "CISA, Known Exploited Vulnerabilities catalog, 28 Dec 2026 edition",
+      "title": "CISA, Known Exploited Vulnerabilities catalog, 31 Dec 2026 edition",
       "url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json"
     },
     {
@@ -227,6 +246,14 @@
     {
       "title": "CVE-2026-160778, the voting flaw",
       "url": "https://cveawg.mitre.org/api/cve/CVE-2026-160778"
+    },
+    {
+      "title": "Lupovis, files from a crypto mining group that targeted HaloPSA, 29 Dec 2026",
+      "url": "https://www.lupovis.io/blog/papercut-halo2shell-monero-crew-p2s"
+    },
+    {
+      "title": "Lupovis, automated probing of a hosted Halo system in early December, 28 Dec 2026",
+      "url": "https://www.lupovis.io/blog/halo2shell-numa-anonymous-tickets-24-days-before"
     }
   ],
   "fixed_in": {

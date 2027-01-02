@@ -59,7 +59,7 @@
       ]
     }
   ],
-  "older": "Install the latest update your device supports. The newest 26, 18 and 17 builds fix the certificate issue, but we couldn’t confirm a MobileBackup fix there. The Safari flaw used by the d0wnp0ur kit is fixed on 27 and 26, not on 18 or 17.",
+  "older": "Install the latest update your device supports. The newest 26, 18 and 17 builds fix the certificate issue, but we couldn’t confirm a MobileBackup fix there. The Safari flaw used by the d0wnp0ur kit is fixed on version 27 and on iPadOS 26, not on 18 or 17.",
   "sources": [
     {
       "title": "Apple, security releases and device compatibility",

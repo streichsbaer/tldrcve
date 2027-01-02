@@ -152,7 +152,8 @@
       "text": "For `projectdiscovery/actions@v1`, check runs between 04:30 and 05:19 UTC. Here too, include jobs that started earlier but fetched it then, and any pinned to a bad commit. Search the logs for `FA3FF905`, `LANE7BB27D55`, `VV8732` and `DOCKERCFG`. Incomplete logs can’t clear you. Some of these actions call others in the same project, so pinning the one you use may not have protected you.",
       "cite": [
         1,
-        2
+        2,
+        3
       ]
     },
     {
@@ -191,10 +192,11 @@
     },
     {
       "label": "How big is it?",
-      "text": "The direct exposure looks small. The templates only ran with an option that’s off by default, and StepSecurity found 37 public workflow files that used nuclei-action@v3, without counting private projects. It saw no sign of misuse. The leaked key is the lasting risk. Versions 3.9.0 to 3.11.1 go on trusting it until you update.",
+      "text": "The direct exposure looks small. The templates only ran with an option that’s off by default, and StepSecurity found 37 public workflow files that used nuclei-action@v3, without counting private projects. It saw no sign of misuse. The leaked key is the lasting risk. Nuclei 3.11.1 and older go on trusting it until you update. Correction on 2 Jan 2027: we first wrote 3.9.0 to 3.11.1, but older versions trust it too.",
       "cite": [
         1,
-        2
+        2,
+        4
       ]
     }
   ],
