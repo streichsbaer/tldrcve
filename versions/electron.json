@@ -12,19 +12,19 @@
     {
       "line": "45",
       "key": "45",
-      "latest": "45.6.0",
-      "released": "2026-12-02"
+      "latest": "45.6.1",
+      "released": "2026-12-03"
     },
     {
       "line": "44",
       "key": "44",
-      "latest": "44.12.0",
-      "released": "2026-12-02"
+      "latest": "44.12.1",
+      "released": "2026-12-03"
     },
     {
       "line": "43",
       "key": "43",
-      "latest": "43.8.13"
+      "latest": "43.9.0"
     }
   ],
   "older": "Apps built on Electron are fixed only once they ship one of these.",
